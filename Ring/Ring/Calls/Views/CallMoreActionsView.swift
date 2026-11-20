@@ -26,6 +26,7 @@ struct CallMoreActionsView: View {
         static let glyphSpacing: CGFloat = 14
         static let grabberClearance: CGFloat = 10
         static let verticalInset: CGFloat = 8
+        static let sectionTitleSpacing: CGFloat = 8
 
         static let topPadding = grabberClearance + verticalInset
         static let bottomPadding = verticalInset
@@ -40,8 +41,15 @@ struct CallMoreActionsView: View {
 
     var body: some View {
         let actions = model.controlsPlan?.more ?? []
+        let outputs = model.audioOutputs
         ScrollView {
             VStack(spacing: 0) {
+                if outputs.available.count > 1 {
+                    audioOutputSection(outputs)
+                    if !actions.isEmpty {
+                        Divider()
+                    }
+                }
                 ForEach(actions) { action in
                     row(action)
                     if action.id != actions.last?.id {
@@ -83,6 +91,21 @@ struct CallMoreActionsView: View {
             .buttonStyle(PlainButtonStyle())
             .disabled(!action.isEnabled)
         }
+    }
+
+    // MARK: - Audio output
+
+    private func audioOutputSection(_ state: AudioOutputState) -> some View {
+        VStack(alignment: .leading, spacing: Metrics.sectionTitleSpacing) {
+            Text(L10n.Calls.audioOutput)
+                .font(.footnote)
+                .foregroundColor(.secondary)
+                .textCase(.uppercase)
+                .accessibilityHidden(true)
+            AudioOutputPicker(state: state, onSelect: model.selectAudioOutput)
+        }
+        .padding(.horizontal, Metrics.margin)
+        .padding(.bottom, Metrics.margin - Metrics.verticalInset)
     }
 
     private func rowInsets<Content: View>(_ content: Content) -> some View {
