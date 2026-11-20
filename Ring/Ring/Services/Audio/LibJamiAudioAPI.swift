@@ -18,8 +18,14 @@
 
 import Foundation
 
+struct LibJamiAudioOutputs: Sendable {
+    let names: [String]
+    let currentIndex: Int?
+}
+
 /// Typed audio-device commands toward libjami.
 protocol LibJamiAudioAPI: AnyObject {
+    func outputs() -> LibJamiAudioOutputs
     func setCallAudioRoute(_ output: String)
     func setAudioInputDevice(_ index: Int)
 }
@@ -31,6 +37,13 @@ final class LibJamiAudioClient: LibJamiAudioAPI {
 
     init(adapter: AudioAdapter) {
         self.adapter = adapter
+    }
+
+    func outputs() -> LibJamiAudioOutputs {
+        let names = adapter.audioOutputDevices() ?? []
+        let index = adapter.currentAudioOutputIndex()
+        return LibJamiAudioOutputs(names: names,
+                                   currentIndex: names.indices.contains(index) ? index : nil)
     }
 
     func setCallAudioRoute(_ output: String) {
