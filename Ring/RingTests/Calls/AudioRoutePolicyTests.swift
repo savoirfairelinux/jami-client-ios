@@ -24,14 +24,10 @@ final class AudioRoutePolicyTests: XCTestCase {
     func testConnectedHeadsetsTakePriorityOverSpeakerPreference() {
         XCTAssertEqual(AudioRoutePolicy.route(bluetoothConnected: true,
                                               headphonesConnected: false,
-                                              prefersSpeaker: true), .bluetooth)
-        XCTAssertEqual(AudioRoutePolicy.route(bluetoothConnected: true,
-                                              headphonesConnected: true,
-                                              prefersSpeaker: false), .bluetooth,
-                       "bluetooth wins over wired headphones")
+                                              prefersSpeaker: true), .system)
         XCTAssertEqual(AudioRoutePolicy.route(bluetoothConnected: false,
                                               headphonesConnected: true,
-                                              prefersSpeaker: true), .headphones)
+                                              prefersSpeaker: true), .system)
     }
 
     func testSpeakerPreferenceAppliesWithoutHeadset() {
@@ -40,85 +36,60 @@ final class AudioRoutePolicyTests: XCTestCase {
                                               prefersSpeaker: true), .builtinSpeaker)
         XCTAssertEqual(AudioRoutePolicy.route(bluetoothConnected: false,
                                               headphonesConnected: false,
-                                              prefersSpeaker: false), .receiver)
+                                              prefersSpeaker: false), .system)
     }
 
-    func testDefaultSpeakerPreferenceMatchesVideoCapability() {
-        XCTAssertTrue(AudioRoutePolicy.defaultSpeakerPreference(callHasVideo: true))
-        XCTAssertFalse(AudioRoutePolicy.defaultSpeakerPreference(callHasVideo: false))
-    }
-
-    func testOverrideOnActivationOnlyForIncoming() {
-        XCTAssertTrue(AudioRoutePolicy.shouldOverrideOnActivation(direction: .incoming))
-        XCTAssertFalse(AudioRoutePolicy.shouldOverrideOnActivation(direction: .outgoing))
-    }
-
-    func testLibJamiPortNumbersAreStable() {
-        XCTAssertEqual(AudioRoute.builtinSpeaker.rawValue, 0)
-        XCTAssertEqual(AudioRoute.bluetooth.rawValue, 1)
-        XCTAssertEqual(AudioRoute.headphones.rawValue, 2)
-        XCTAssertEqual(AudioRoute.receiver.rawValue, 3)
+    func testLibJamiRouteNamesAreStable() {
+        XCTAssertEqual(AudioRoute.builtinSpeaker.rawValue, "speaker")
+        XCTAssertEqual(AudioRoute.system.rawValue, "")
     }
 }
 
 final class AudioServiceTests: XCTestCase {
 
     private final class FakeAudioAPI: LibJamiAudioAPI {
-        var outputDevices: [Int] = []
+        var outputDevices: [String] = []
 
-        func setAudioOutputDevice(_ index: Int) {
-            outputDevices.append(index)
+        func setCallAudioRoute(_ output: String) {
+            outputDevices.append(output)
         }
 
         func setAudioInputDevice(_ index: Int) {}
     }
 
-    func testToggleSpeakerUsesActualReceiverWhenPreferenceIsStale() {
-        let api = FakeAudioAPI()
-        let service = AudioService(
-            audio: api,
-            currentRoute: {
-                AudioRouteState(speakerActive: false,
-                                bluetoothConnected: false,
-                                headphonesConnected: false)
-            },
-            notificationCenter: NotificationCenter())
-
-        service.toggleSpeaker()
-
-        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue])
+    private final class Route {
+        var state = AudioRouteState(speakerActive: false,
+                                    bluetoothConnected: false,
+                                    headphonesConnected: false, callAudio: true)
     }
 
-    func testRapidSpeakerTogglesUseLastKnownState() {
-        let api = FakeAudioAPI()
-        let service = AudioService(
-            audio: api,
-            currentRoute: {
-                AudioRouteState(speakerActive: false,
-                                bluetoothConnected: false,
-                                headphonesConnected: false)
-            },
-            notificationCenter: NotificationCenter())
+    private let api = FakeAudioAPI()
+    private let route = Route()
+    private let queue = DispatchQueue(label: "AudioServiceTests")
+    private var service: AudioService!
 
+    override func setUp() {
+        super.setUp()
+        let route = self.route
+        service = AudioService(audio: api, currentRoute: { route.state }, routeQueue: queue)
+    }
+
+    private func routeChanged() {
+        service.audioDevicesChanged()
+        queue.sync {}
+    }
+
+    func testToggleSpeakerTurnsSpeakerOnThenReturnsToSystemRoute() {
         service.toggleSpeaker()
         service.toggleSpeaker()
 
-        XCTAssertEqual(api.outputDevices, [
-            AudioRoute.builtinSpeaker.rawValue,
-            AudioRoute.receiver.rawValue
-        ])
+        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue,
+                                           AudioRoute.system.rawValue])
     }
 
     func testToggleSpeakerOverridesConnectedHeadset() {
-        let api = FakeAudioAPI()
-        let service = AudioService(
-            audio: api,
-            currentRoute: {
-                AudioRouteState(speakerActive: false,
-                                bluetoothConnected: true,
-                                headphonesConnected: false)
-            },
-            notificationCenter: NotificationCenter())
+        route.state = AudioRouteState(speakerActive: false, bluetoothConnected: true,
+                                      headphonesConnected: false, callAudio: true)
 
         service.toggleSpeaker()
 
@@ -126,37 +97,100 @@ final class AudioServiceTests: XCTestCase {
                        "an explicit user action must override automatic headset routing")
     }
 
-    func testToggleSpeakerUsesActualSpeakerWhenPreferenceIsStale() {
-        let api = FakeAudioAPI()
-        let service = AudioService(
-            audio: api,
-            currentRoute: {
-                AudioRouteState(speakerActive: true,
-                                bluetoothConnected: false,
-                                headphonesConnected: false)
-            },
-            notificationCenter: NotificationCenter())
-        service.callKitActivated(callHasVideo: false, direction: .outgoing)
+    func testAudioCallLeavesTheRouteToTheSystem() {
+        service.callKitActivated()
+
+        XCTAssertEqual(api.outputDevices, [],
+                       "iOS settings such as Call Audio Routing must not be overridden")
+    }
+
+    func testVideoCallKeepsConnectedHeadset() {
+        route.state = AudioRouteState(speakerActive: false, bluetoothConnected: true,
+                                      headphonesConnected: false, callAudio: true)
+
+        service.callVideoChanged(true)
+        service.callKitActivated()
+
+        XCTAssertEqual(api.outputDevices, [])
+    }
+
+    func testVideoCallWithoutHeadsetUsesSpeakerUntilTheCallEnds() {
+        service.callVideoChanged(true)
+        service.callKitActivated()
+        service.callKitDeactivated()
+
+        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue,
+                                           AudioRoute.system.rawValue],
+                       "the route is cleared when the call ends")
+    }
+
+    func testVideoCallMovesToSpeakerWhenHeadsetDisconnects() {
+        route.state = AudioRouteState(speakerActive: false, bluetoothConnected: true,
+                                      headphonesConnected: false, callAudio: true)
+        service.callVideoChanged(true)
+        service.callKitActivated()
+
+        route.state = AudioRouteState(speakerActive: false, bluetoothConnected: false,
+                                      headphonesConnected: false, callAudio: true)
+        routeChanged()
+
+        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue])
+    }
+
+    func testVideoEndingReturnsToSystemRoute() {
+        service.callVideoChanged(true)
+        service.callKitActivated()
+
+        service.callVideoChanged(false)
+
+        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue,
+                                           AudioRoute.system.rawValue])
+    }
+
+    func testSpeakerShowsTheChosenRouteBeforeCallAudioStarts() {
+        service.callKitActivated()
+        route.state = AudioRouteState(speakerActive: true, bluetoothConnected: false,
+                                      headphonesConnected: false, callAudio: false)
+        routeChanged()
 
         service.toggleSpeaker()
 
-        XCTAssertEqual(api.outputDevices, [AudioRoute.receiver.rawValue])
+        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue],
+                       "the ringback's loudspeaker is not the call's route")
     }
 
-    func testIncomingActivationStillPrefersConnectedHeadset() {
-        let api = FakeAudioAPI()
-        let service = AudioService(
-            audio: api,
-            currentRoute: {
-                AudioRouteState(speakerActive: false,
-                                bluetoothConnected: true,
-                                headphonesConnected: false)
-            },
-            notificationCenter: NotificationCenter())
+    func testHeadsetPluggedInBeforeCallAudioTurnsTheSpeakerOff() {
+        route.state = AudioRouteState(speakerActive: true, bluetoothConnected: false,
+                                      headphonesConnected: false, callAudio: false)
+        service.callVideoChanged(true)
+        service.callKitActivated()
 
-        service.callKitActivated(callHasVideo: true, direction: .incoming)
+        route.state = AudioRouteState(speakerActive: false, bluetoothConnected: false,
+                                      headphonesConnected: true, callAudio: false)
+        routeChanged()
+        service.toggleSpeaker()
 
-        XCTAssertEqual(api.outputDevices, [AudioRoute.bluetooth.rawValue],
-                       "automatic routing still follows a newly connected headset")
+        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue,
+                                           AudioRoute.builtinSpeaker.rawValue],
+                       "the button shows the speaker off once the headset takes the call")
+    }
+
+    func testUserChoiceIsKeptUntilADeviceChanges() {
+        service.callVideoChanged(true)
+        service.callKitActivated()
+        service.toggleSpeaker()
+
+        routeChanged()
+        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue,
+                                           AudioRoute.system.rawValue])
+
+        route.state = AudioRouteState(speakerActive: false, bluetoothConnected: true,
+                                      headphonesConnected: false, callAudio: true)
+        routeChanged()
+        route.state = AudioRouteState(speakerActive: false, bluetoothConnected: false,
+                                      headphonesConnected: false, callAudio: true)
+        routeChanged()
+        XCTAssertEqual(api.outputDevices.last, AudioRoute.builtinSpeaker.rawValue,
+                       "after a device change the call goes back to its default")
     }
 }

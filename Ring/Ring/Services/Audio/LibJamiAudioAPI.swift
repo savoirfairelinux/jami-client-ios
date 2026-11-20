@@ -20,7 +20,7 @@ import Foundation
 
 /// Typed audio-device commands toward libjami.
 protocol LibJamiAudioAPI: AnyObject {
-    func setAudioOutputDevice(_ index: Int)
+    func setCallAudioRoute(_ output: String)
     func setAudioInputDevice(_ index: Int)
 }
 
@@ -33,8 +33,8 @@ final class LibJamiAudioClient: LibJamiAudioAPI {
         self.adapter = adapter
     }
 
-    func setAudioOutputDevice(_ index: Int) {
-        adapter.setAudioOutputDevice(index)
+    func setCallAudioRoute(_ output: String) {
+        adapter.setCallAudioRoute(output)
     }
 
     func setAudioInputDevice(_ index: Int) {

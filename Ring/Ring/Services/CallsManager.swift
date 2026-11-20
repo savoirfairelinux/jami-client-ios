@@ -82,6 +82,7 @@ final class CallsManager: CallCameraCoordinating {
     // MARK: - Call events → CallKit, camera, contacts
 
     private func handle(_ event: CallSystemEvent) {
+        updateCallVideo()
         switch event {
         case .callMatched(_, let call):
             reportIncoming(call)
@@ -122,6 +123,12 @@ final class CallsManager: CallCameraCoordinating {
         default:
             break
         }
+    }
+
+    private func updateCallVideo() {
+        let state = callService.stateMirror
+        let call = state.ongoingCalls.first ?? state.calls.values.first { !$0.status.isTerminal }
+        audioService.callVideoChanged(call?.hasNegotiatedVideo ?? false)
     }
 
     private func reportIncoming(_ call: CallState) {
@@ -193,17 +200,9 @@ final class CallsManager: CallCameraCoordinating {
                 await self.callService.toggleMute(callId, label: .defaultAudio)
             }
         case .audioSessionActivated:
-            Task { [weak self] in
-                guard let self = self else { return }
-                let snapshot = await self.callService.snapshot()
-                let call = snapshot.ongoingCalls.first
-                    ?? snapshot.calls.values.first { !$0.status.isTerminal }
-                self.audioService.callKitActivated(
-                    callHasVideo: call.map { !$0.isAudioOnly || $0.hasVideo } ?? false,
-                    direction: call?.direction ?? .outgoing)
-            }
+            audioService.callKitActivated()
         case .audioSessionDeactivated:
-            break
+            audioService.callKitDeactivated()
         }
     }
 

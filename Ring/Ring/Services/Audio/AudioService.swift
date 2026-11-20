@@ -24,18 +24,26 @@ struct AudioRouteState: Sendable, Equatable {
     let speakerActive: Bool
     let bluetoothConnected: Bool
     let headphonesConnected: Bool
+    /// Whether the session is set up for call audio. Before that, libjami
+    /// plays the ringback through the loudspeaker.
+    let callAudio: Bool
 }
 
 final class AudioService {
 
     private let audio: LibJamiAudioAPI
     private let currentRoute: () -> AudioRouteState
-    private let notificationCenter: NotificationCenter
-    private let lock = NSLock()
-    private var prefersSpeaker = true
     private let speakerActiveSubject = CurrentValueSubject<Bool, Never>(false)
-    private let routeQueue = DispatchQueue(label: "com.savoirfairelinux.jami.audio.route")
-    private var observer: NSObjectProtocol?
+    private let routeQueue: DispatchQueue
+
+    // Confined to `routeQueue`.
+    private var inCall = false
+    private var callHasVideo = false
+    /// The user's speaker choice, kept until a device connects or disconnects.
+    private var userRoute: AudioRoute?
+    private var sentRoute = AudioRoute.system
+    /// The headsets last seen, to tell device changes from other route changes.
+    private var headsets: AudioRouteState
 
     /// Emits on an unspecified queue; receive on main before binding to the UI.
     var speakerActive: AnyPublisher<Bool, Never> {
@@ -44,100 +52,120 @@ final class AudioService {
 
     convenience init(audioAdapter: AudioAdapter = AudioAdapter()) {
         self.init(audio: LibJamiAudioClient(adapter: audioAdapter))
+        AudioAdapter.delegate = self
     }
 
     convenience init(audio: LibJamiAudioAPI) {
-        self.init(audio: audio,
-                  currentRoute: { AudioService.systemRouteState() },
-                  notificationCenter: .default)
+        self.init(audio: audio, currentRoute: { AudioService.systemRouteState() })
     }
 
     init(audio: LibJamiAudioAPI,
          currentRoute: @escaping () -> AudioRouteState,
-         notificationCenter: NotificationCenter) {
+         routeQueue: DispatchQueue = DispatchQueue(label: "com.savoirfairelinux.jami.audio.route")) {
         self.audio = audio
         self.currentRoute = currentRoute
-        self.notificationCenter = notificationCenter
-        refreshRouteState()
-        observer = notificationCenter.addObserver(
-            forName: AVAudioSession.routeChangeNotification,
-            object: nil,
-            queue: nil
-        ) { [weak self] notification in
-            guard let reasonValue = notification
-                    .userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
-                  let reason = AVAudioSession.RouteChangeReason(rawValue: reasonValue),
-                  reason == .newDeviceAvailable
-                    || reason == .oldDeviceUnavailable
-                    || reason == .categoryChange else {
-                return
-            }
-            self?.routeQueue.async { self?.applyAutomaticRoute() }
+        self.routeQueue = routeQueue
+        headsets = currentRoute()
+        publishSpeaker(headsets)
+    }
+
+    func callKitActivated() {
+        routeQueue.sync {
+            inCall = true
+            applyDefaultRoute()
         }
     }
 
-    deinit {
-        if let observer = observer {
-            notificationCenter.removeObserver(observer)
+    /// libjami keeps the route across calls until it is cleared.
+    func callKitDeactivated() {
+        routeQueue.sync {
+            inCall = false
+            userRoute = nil
+            select(.system)
         }
     }
 
-    func callKitActivated(callHasVideo: Bool, direction: CallDirection) {
-        setPrefersSpeaker(AudioRoutePolicy.defaultSpeakerPreference(callHasVideo: callHasVideo))
-        if AudioRoutePolicy.shouldOverrideOnActivation(direction: direction) {
-            applyAutomaticRoute()
-        } else {
-            refreshRouteState()
+    /// Whether the call has video, sent or received.
+    func callVideoChanged(_ hasVideo: Bool) {
+        routeQueue.sync {
+            guard hasVideo != callHasVideo else { return }
+            callHasVideo = hasVideo
+            applyDefaultRoute()
         }
     }
 
     func toggleSpeaker() {
-        // A button tap is an explicit override: match the old client behavior
-        // and invert the real route even when a headset is connected.
-        let route: AudioRoute = speakerActiveSubject.value
-            ? .receiver : .builtinSpeaker
-        setPrefersSpeaker(route == .builtinSpeaker)
-        select(route)
+        routeQueue.sync {
+            // Turning the speaker on overrides a connected headset; turning it
+            // off returns to the headset, or to the earpiece without one.
+            let route: AudioRoute = speakerActiveSubject.value ? .system : .builtinSpeaker
+            userRoute = route
+            select(route)
+        }
     }
 
-    private func applyAutomaticRoute() {
+    // MARK: - Route queue
+
+    private func routeChanged() {
+        let current = currentRoute()
+        // The speaker hides headsets; iOS leaves it when a device comes or goes.
+        if !current.speakerActive,
+           current.bluetoothConnected != headsets.bluetoothConnected
+            || current.headphonesConnected != headsets.headphonesConnected {
+            // A device connected or disconnected, or a headset cannot take
+            // the call (A2DP only): libjami dropped its route and iOS chose.
+            headsets = current
+            userRoute = nil
+            sentRoute = .system
+        }
+        publishSpeaker(current)
+        applyDefaultRoute()
+    }
+
+    /// Calls with video use the speaker unless a headset takes them.
+    private func applyDefaultRoute() {
+        guard inCall, userRoute == nil else { return }
         let current = currentRoute()
         let route = AudioRoutePolicy.route(bluetoothConnected: current.bluetoothConnected,
                                            headphonesConnected: current.headphonesConnected,
-                                           prefersSpeaker: currentPrefersSpeaker())
-        select(route)
+                                           prefersSpeaker: callHasVideo)
+        if route != sentRoute {
+            select(route)
+        }
+    }
+
+    /// The actual route only describes the call once call audio runs.
+    private func publishSpeaker(_ route: AudioRouteState) {
+        speakerActiveSubject.send(route.callAudio ? route.speakerActive : sentRoute == .builtinSpeaker)
     }
 
     private func select(_ route: AudioRoute) {
-        audio.setAudioOutputDevice(route.rawValue)
+        sentRoute = route
+        audio.setCallAudioRoute(route.rawValue)
         speakerActiveSubject.send(route == .builtinSpeaker)
     }
 
-    private func refreshRouteState() {
-        speakerActiveSubject.send(currentRoute().speakerActive)
-    }
-
-    private func setPrefersSpeaker(_ value: Bool) {
-        lock.lock()
-        defer { lock.unlock() }
-        prefersSpeaker = value
-    }
-
-    private func currentPrefersSpeaker() -> Bool {
-        lock.lock()
-        defer { lock.unlock() }
-        return prefersSpeaker
-    }
-
     private static func systemRouteState() -> AudioRouteState {
-        let outputs = AVAudioSession.sharedInstance().currentRoute.outputs
+        let session = AVAudioSession.sharedInstance()
+        let outputs = session.currentRoute.outputs
         return AudioRouteState(
             speakerActive: outputs.contains { $0.portType == .builtInSpeaker },
             bluetoothConnected: outputs.contains {
-                $0.portType == .bluetoothA2DP || $0.portType == .bluetoothHFP
-                    || $0.portType == .bluetoothLE
+                [.bluetoothA2DP, .bluetoothHFP, .bluetoothLE, .carAudio].contains($0.portType)
             },
-            headphonesConnected: outputs.contains { $0.portType == .headphones }
+            headphonesConnected: outputs.contains {
+                [.headphones, .usbAudio].contains($0.portType)
+            },
+            callAudio: session.category == .playAndRecord
         )
+    }
+}
+
+extension AudioService: AudioAdapterDelegate {
+
+    /// libjami reports route changes after updating its own route, so a
+    /// route sent from here is not dropped by libjami.
+    func audioDevicesChanged() {
+        routeQueue.async { [self] in routeChanged() }
     }
 }

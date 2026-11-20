@@ -18,36 +18,21 @@
 
 import Foundation
 
-/// Audio output routes. Raw values are libjami's device indices —
-/// do not renumber.
-enum AudioRoute: Int, Sendable {
-    case builtinSpeaker = 0
-    case bluetooth = 1
-    case headphones = 2
-    case receiver = 3
+/// Call audio routes. Raw values are libjami's setCallAudioRoute names.
+enum AudioRoute: String, Sendable {
+    case builtinSpeaker = "speaker"
+    /// iOS routes the call: a connected headset, otherwise the earpiece.
+    case system = ""
 }
 
 /// The one place audio-route policy lives.
 enum AudioRoutePolicy {
 
-    /// A connected headset always wins (bluetooth over wired); otherwise
-    /// the user's speaker/receiver preference applies.
+    /// A connected headset always wins; otherwise the speaker when preferred
+    /// (calls with video).
     static func route(bluetoothConnected: Bool, headphonesConnected: Bool,
                       prefersSpeaker: Bool) -> AudioRoute {
-        if bluetoothConnected { return .bluetooth }
-        if headphonesConnected { return .headphones }
-        return prefersSpeaker ? .builtinSpeaker : .receiver
-    }
-
-    /// Video calls default to speaker, audio-only calls to the receiver.
-    static func defaultSpeakerPreference(callHasVideo: Bool) -> Bool {
-        return callHasVideo
-    }
-
-    /// Outgoing calls create the audio session with default parameters;
-    /// only incoming calls need the route overridden on CallKit
-    /// activation.
-    static func shouldOverrideOnActivation(direction: CallDirection) -> Bool {
-        return direction == .incoming
+        if bluetoothConnected || headphonesConnected { return .system }
+        return prefersSpeaker ? .builtinSpeaker : .system
     }
 }
