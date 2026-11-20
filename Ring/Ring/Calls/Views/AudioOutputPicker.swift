@@ -1,0 +1,147 @@
+/*
+ * Copyright (C) 2026-2026 Savoir-faire Linux Inc.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301 USA.
+ */
+
+import SwiftUI
+
+/// One round button per output, or plain rows at accessibility text sizes.
+struct AudioOutputPicker: View {
+
+    private enum Metrics {
+        static let maxPerRow = 4
+        static let columnSpacing: CGFloat = 8
+        static let rowSpacing: CGFloat = 14
+        static let nameSpacing: CGFloat = 8
+        static let rowHeight: CGFloat = 52
+        static let rowGlyphSpacing: CGFloat = 14
+    }
+
+    let state: AudioOutputState
+    let onSelect: (AudioOutput) -> Void
+
+    @Environment(\.dynamicTypeSize)
+    private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .title3)
+    private var circle: CGFloat = 56
+    @ScaledMetric(relativeTo: .body)
+    private var glyph: CGFloat = 24
+
+    var body: some View {
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(spacing: 0) {
+                    ForEach(state.available, id: \.self, content: row)
+                }
+            } else {
+                LazyVGrid(columns: columns, spacing: Metrics.rowSpacing) {
+                    ForEach(state.available, id: \.self, content: button)
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(L10n.Calls.audioOutput)
+        .animation(.default, value: state.available)
+        .animation(.default, value: state.current)
+    }
+
+    /// Always the full row's columns, so a few outputs start at the leading
+    /// edge at the size they have in a full row.
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Metrics.columnSpacing, alignment: .top),
+              count: Metrics.maxPerRow)
+    }
+
+    private func button(_ output: AudioOutput) -> some View {
+        let isSelected = output == state.current
+        return Button {
+            onSelect(output)
+        } label: {
+            VStack(spacing: Metrics.nameSpacing) {
+                Image(systemName: output.systemImage)
+                    .font(.title3)
+                    .foregroundColor(isSelected ? .black : .white)
+                    .frame(width: circle, height: circle)
+                    .background(Circle().fill(isSelected ? Color.white : Color.white.opacity(0.14)))
+                    .accessibilityHidden(true)
+                // Two lines are always reserved so names in a row line up.
+                ZStack(alignment: .top) {
+                    Text(verbatim: " \n ")
+                        .hidden()
+                    Text(output.displayName)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.center)
+                }
+                .font(.caption.weight(isSelected ? .semibold : .regular))
+                .foregroundColor(.primary)
+            }
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PlainButtonStyle())
+        .accessibilityLabel(output.displayName)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private func row(_ output: AudioOutput) -> some View {
+        let isSelected = output == state.current
+        return Button {
+            onSelect(output)
+        } label: {
+            HStack(spacing: Metrics.rowGlyphSpacing) {
+                Image(systemName: output.systemImage)
+                    .font(.body)
+                    .frame(width: glyph, height: glyph)
+                    .accessibilityHidden(true)
+                Text(output.displayName)
+                    .font(.body)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if isSelected {
+                    Image(systemName: "checkmark")
+                        .font(.body.weight(.semibold))
+                        .accessibilityHidden(true)
+                }
+            }
+            .foregroundColor(.primary)
+            .frame(minHeight: Metrics.rowHeight)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PlainButtonStyle())
+        .accessibilityLabel(output.displayName)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+private extension AudioOutput {
+    var displayName: String {
+        switch self {
+        case .iPhone: return UIDevice.current.localizedModel
+        case .speaker: return L10n.Calls.speaker
+        case .wired: return L10n.Calls.headphones
+        case let .bluetooth(_, name): return name.isEmpty ? L10n.Calls.headphones : name
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .iPhone: return "iphone"
+        case .speaker: return "speaker.wave.2.fill"
+        case .wired: return "headphones"
+        case let .bluetooth(_, name):
+            return name.localizedCaseInsensitiveContains("AirPods") ? "airpods" : "headphones"
+        }
+    }
+}

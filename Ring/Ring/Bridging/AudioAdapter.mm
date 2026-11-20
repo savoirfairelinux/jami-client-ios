@@ -53,6 +53,22 @@ static id <AudioAdapterDelegate> _delegate;
     setCallAudioRoute(std::string([output UTF8String]));
 }
 
+- (NSArray<NSString*>*)audioOutputDevices {
+    NSMutableArray<NSString*>* devices = [NSMutableArray array];
+    for (const auto& device : getAudioOutputDeviceList())
+        [devices addObject:[NSString stringWithUTF8String:device.c_str()]];
+    return devices;
+}
+
+- (NSInteger)currentAudioOutputIndex {
+    auto indexes = getCurrentAudioDevicesIndex();
+    if (indexes.empty())
+        return -1;
+    char* end = nullptr;
+    long index = std::strtol(indexes[0].c_str(), &end, 10);
+    return end != indexes[0].c_str() && *end == '\0' ? index : -1;
+}
+
 - (void)setAudioInputDevice:(NSInteger)index {
     setAudioInputDevice((int32_t)index);
 }

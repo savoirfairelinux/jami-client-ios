@@ -19,35 +19,45 @@
 import Foundation
 import AVFoundation
 import Combine
+import UIKit
 
 struct AudioRouteState: Sendable, Equatable {
     let speakerActive: Bool
     let bluetoothConnected: Bool
     let headphonesConnected: Bool
-    /// Whether the session is set up for call audio. Before that, libjami
-    /// plays the ringback through the loudspeaker.
+    /// Whether the session is set up for call audio. Before that, it only
+    /// plays the ringback, and its route is not the call's.
     let callAudio: Bool
+}
+
+struct AudioOutputState: Equatable, Sendable {
+    var available: [AudioOutput]
+    var current: AudioOutput?
+
+    static let idle = AudioOutputState(available: [], current: nil)
 }
 
 final class AudioService {
 
     private let audio: LibJamiAudioAPI
     private let currentRoute: () -> AudioRouteState
-    private let speakerActiveSubject = CurrentValueSubject<Bool, Never>(false)
+    private let hasReceiver: Bool
+    private let bluetoothName: (String) -> String?
+    private let stateSubject = CurrentValueSubject<AudioOutputState, Never>(.idle)
     private let routeQueue: DispatchQueue
 
     // Confined to `routeQueue`.
     private var inCall = false
     private var callHasVideo = false
-    /// The user's speaker choice, kept until a device connects or disconnects.
-    private var userRoute: AudioRoute?
-    private var sentRoute = AudioRoute.system
+    /// The user's choice of output, kept until a device connects or disconnects.
+    private var userRoute: String?
+    private var sentRoute = AudioRoute.system.rawValue
     /// The headsets last seen, to tell device changes from other route changes.
     private var headsets: AudioRouteState
 
     /// Emits on an unspecified queue; receive on main before binding to the UI.
-    var speakerActive: AnyPublisher<Bool, Never> {
-        speakerActiveSubject.removeDuplicates().eraseToAnyPublisher()
+    var outputState: AnyPublisher<AudioOutputState, Never> {
+        stateSubject.removeDuplicates().eraseToAnyPublisher()
     }
 
     convenience init(audioAdapter: AudioAdapter = AudioAdapter()) {
@@ -61,18 +71,22 @@ final class AudioService {
 
     init(audio: LibJamiAudioAPI,
          currentRoute: @escaping () -> AudioRouteState,
+         hasReceiver: Bool = UIDevice.current.userInterfaceIdiom == .phone,
+         bluetoothName: @escaping (String) -> String? = AudioService.systemBluetoothName,
          routeQueue: DispatchQueue = DispatchQueue(label: "com.savoirfairelinux.jami.audio.route")) {
         self.audio = audio
         self.currentRoute = currentRoute
+        self.hasReceiver = hasReceiver
+        self.bluetoothName = bluetoothName
         self.routeQueue = routeQueue
         headsets = currentRoute()
-        publishSpeaker(headsets)
     }
 
     func callKitActivated() {
         routeQueue.sync {
             inCall = true
             applyDefaultRoute()
+            publish(currentRoute())
         }
     }
 
@@ -81,7 +95,7 @@ final class AudioService {
         routeQueue.sync {
             inCall = false
             userRoute = nil
-            select(.system)
+            send(AudioRoute.system.rawValue)
         }
     }
 
@@ -94,13 +108,10 @@ final class AudioService {
         }
     }
 
-    func toggleSpeaker() {
+    func select(_ output: AudioOutput) {
         routeQueue.sync {
-            // Turning the speaker on overrides a connected headset; turning it
-            // off returns to the headset, or to the earpiece without one.
-            let route: AudioRoute = speakerActiveSubject.value ? .system : .builtinSpeaker
-            userRoute = route
-            select(route)
+            userRoute = output.outputKey
+            send(output.outputKey)
         }
     }
 
@@ -116,9 +127,9 @@ final class AudioService {
             // the call (A2DP only): libjami dropped its route and iOS chose.
             headsets = current
             userRoute = nil
-            sentRoute = .system
+            sentRoute = AudioRoute.system.rawValue
         }
-        publishSpeaker(current)
+        publish(current)
         applyDefaultRoute()
     }
 
@@ -129,20 +140,36 @@ final class AudioService {
         let route = AudioRoutePolicy.route(bluetoothConnected: current.bluetoothConnected,
                                            headphonesConnected: current.headphonesConnected,
                                            prefersSpeaker: callHasVideo)
-        if route != sentRoute {
-            select(route)
+        if route.rawValue != sentRoute {
+            send(route.rawValue)
         }
     }
 
-    /// The actual route only describes the call once call audio runs.
-    private func publishSpeaker(_ route: AudioRouteState) {
-        speakerActiveSubject.send(route.callAudio ? route.speakerActive : sentRoute == .builtinSpeaker)
+    private func publish(_ route: AudioRouteState) {
+        // The ringback's session lists neither the call's headsets nor its route.
+        guard inCall, route.callAudio else {
+            stateSubject.send(.idle)
+            return
+        }
+        let outputs = audio.outputs()
+        let all = outputs.names.map { AudioOutput(outputKey: $0, bluetoothName: bluetoothName) }
+        let current = outputs.currentIndex.map { all[$0] }
+        // libjami lists the earpiece on devices without one too.
+        stateSubject.send(AudioOutputState(available: all.filter { hasReceiver || $0 != .iPhone },
+                                           current: current))
     }
 
-    private func select(_ route: AudioRoute) {
+    private func send(_ route: String) {
         sentRoute = route
-        audio.setCallAudioRoute(route.rawValue)
-        speakerActiveSubject.send(route == .builtinSpeaker)
+        audio.setCallAudioRoute(route)
+        publish(currentRoute())
+    }
+
+    /// libjami names a Bluetooth headset by the UID of its input.
+    static func systemBluetoothName(id: String) -> String? {
+        let session = AVAudioSession.sharedInstance()
+        let ports = (session.availableInputs ?? []) + session.currentRoute.inputs
+        return ports.first { $0.uid == id }?.portName
     }
 
     private static func systemRouteState() -> AudioRouteState {

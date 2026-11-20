@@ -17,6 +17,7 @@
  */
 
 import XCTest
+import Combine
 @testable import Ring
 
 final class AudioRoutePolicyTests: XCTestCase {
@@ -49,6 +50,12 @@ final class AudioServiceTests: XCTestCase {
 
     private final class FakeAudioAPI: LibJamiAudioAPI {
         var outputDevices: [String] = []
+        var names: [String] = []
+        var currentIndex: Int?
+
+        func outputs() -> LibJamiAudioOutputs {
+            LibJamiAudioOutputs(names: names, currentIndex: currentIndex)
+        }
 
         func setCallAudioRoute(_ output: String) {
             outputDevices.append(output)
@@ -67,11 +74,19 @@ final class AudioServiceTests: XCTestCase {
     private let route = Route()
     private let queue = DispatchQueue(label: "AudioServiceTests")
     private var service: AudioService!
+    private var state = AudioOutputState.idle
+    private var cancellable: AnyCancellable?
 
     override func setUp() {
         super.setUp()
+        makeService(hasReceiver: true)
+    }
+
+    private func makeService(hasReceiver: Bool) {
         let route = self.route
-        service = AudioService(audio: api, currentRoute: { route.state }, routeQueue: queue)
+        service = AudioService(audio: api, currentRoute: { route.state }, hasReceiver: hasReceiver,
+                               bluetoothName: { $0 == "aa" ? "AirPods" : nil }, routeQueue: queue)
+        cancellable = service.outputState.sink { [weak self] in self?.state = $0 }
     }
 
     private func routeChanged() {
@@ -79,22 +94,23 @@ final class AudioServiceTests: XCTestCase {
         queue.sync {}
     }
 
-    func testToggleSpeakerTurnsSpeakerOnThenReturnsToSystemRoute() {
-        service.toggleSpeaker()
-        service.toggleSpeaker()
+    func testOutputsAreListedAsLibJamiReportsThem() {
+        api.names = ["receiver", "speaker", "bluetooth:aa"]
+        api.currentIndex = 2
+        makeService(hasReceiver: false)
 
-        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue,
-                                           AudioRoute.system.rawValue])
+        service.callKitActivated()
+
+        let airPods = AudioOutput.bluetooth(id: "aa", name: "AirPods")
+        XCTAssertEqual(state.available, [.speaker, airPods], "no earpiece without a receiver")
+        XCTAssertEqual(state.current, airPods)
     }
 
-    func testToggleSpeakerOverridesConnectedHeadset() {
-        route.state = AudioRouteState(speakerActive: false, bluetoothConnected: true,
-                                      headphonesConnected: false, callAudio: true)
+    func testSelectingAnOutputSendsItsLibJamiName() {
+        service.select(.speaker)
+        service.select(.bluetooth(id: "aa", name: "AirPods"))
 
-        service.toggleSpeaker()
-
-        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue],
-                       "an explicit user action must override automatic headset routing")
+        XCTAssertEqual(api.outputDevices, ["speaker", "bluetooth:aa"])
     }
 
     func testAudioCallLeavesTheRouteToTheSystem() {
@@ -147,42 +163,29 @@ final class AudioServiceTests: XCTestCase {
                                            AudioRoute.system.rawValue])
     }
 
-    func testSpeakerShowsTheChosenRouteBeforeCallAudioStarts() {
-        service.callKitActivated()
-        route.state = AudioRouteState(speakerActive: true, bluetoothConnected: false,
+    func testOutputsAreOfferedOnlyWhileCallAudioRuns() {
+        api.names = ["receiver", "speaker"]
+        route.state = AudioRouteState(speakerActive: false, bluetoothConnected: false,
                                       headphonesConnected: false, callAudio: false)
-        routeChanged()
-
-        service.toggleSpeaker()
-
-        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue],
-                       "the ringback's loudspeaker is not the call's route")
-    }
-
-    func testHeadsetPluggedInBeforeCallAudioTurnsTheSpeakerOff() {
-        route.state = AudioRouteState(speakerActive: true, bluetoothConnected: false,
-                                      headphonesConnected: false, callAudio: false)
-        service.callVideoChanged(true)
         service.callKitActivated()
+        XCTAssertEqual(state, .idle, "the ringback's session does not list the call's outputs")
 
         route.state = AudioRouteState(speakerActive: false, bluetoothConnected: false,
-                                      headphonesConnected: true, callAudio: false)
+                                      headphonesConnected: false, callAudio: true)
         routeChanged()
-        service.toggleSpeaker()
+        XCTAssertEqual(state.available, [.iPhone, .speaker])
 
-        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue,
-                                           AudioRoute.builtinSpeaker.rawValue],
-                       "the button shows the speaker off once the headset takes the call")
+        service.callKitDeactivated()
+        XCTAssertEqual(state, .idle, "an ended call's outputs are not shown on the next call")
     }
 
     func testUserChoiceIsKeptUntilADeviceChanges() {
         service.callVideoChanged(true)
         service.callKitActivated()
-        service.toggleSpeaker()
+        service.select(.iPhone)
 
         routeChanged()
-        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue,
-                                           AudioRoute.system.rawValue])
+        XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue, "receiver"])
 
         route.state = AudioRouteState(speakerActive: false, bluetoothConnected: true,
                                       headphonesConnected: false, callAudio: true)

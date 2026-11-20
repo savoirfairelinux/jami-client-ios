@@ -25,6 +25,39 @@ enum AudioRoute: String, Sendable {
     case system = ""
 }
 
+/// A place the user can send call audio to.
+enum AudioOutput: Hashable, Sendable {
+    case iPhone
+    case speaker
+    case wired
+    case bluetooth(id: String, name: String)
+
+    /// libjami names a Bluetooth headset by the UID of its input;
+    /// `bluetoothName` gives the headset's name for that UID.
+    init(outputKey: String, bluetoothName: (String) -> String?) {
+        switch outputKey {
+        case "receiver": self = .iPhone
+        case AudioRoute.builtinSpeaker.rawValue: self = .speaker
+        case "headphones": self = .wired
+        default:
+            let id = String(outputKey.dropFirst(Self.bluetoothPrefix.count))
+            self = .bluetooth(id: id, name: bluetoothName(id) ?? "")
+        }
+    }
+
+    /// The key libjami lists the output by, and that setCallAudioRoute takes.
+    var outputKey: String {
+        switch self {
+        case .iPhone: return "receiver"
+        case .speaker: return AudioRoute.builtinSpeaker.rawValue
+        case .wired: return "headphones"
+        case let .bluetooth(id, _): return Self.bluetoothPrefix + id
+        }
+    }
+
+    private static let bluetoothPrefix = "bluetooth:"
+}
+
 /// The one place audio-route policy lives.
 enum AudioRoutePolicy {
 

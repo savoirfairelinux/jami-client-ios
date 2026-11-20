@@ -27,6 +27,8 @@
 @property (class, nonatomic, weak) id <AudioAdapterDelegate> delegate;
 
 - (void)setCallAudioRoute:(NSString*)output;
+- (NSArray<NSString*>*)audioOutputDevices;
+- (NSInteger)currentAudioOutputIndex;
 - (void)setAudioInputDevice:(NSInteger)index;
 - (void)setAudioRingtoneDevice:(NSInteger)index;
 
