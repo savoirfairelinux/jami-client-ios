@@ -192,6 +192,8 @@ final class CallsManager: CallCameraCoordinating {
                 guard call.effectiveAudioMuted(in: conference) != muted else { return }
                 await self.callService.toggleMute(callId, label: .defaultAudio)
             }
+        case let .prepareAudioSession(uuid):
+            audioService.prepareForCall(hasVideo: callKitCallHasVideo(uuid))
         case .audioSessionActivated:
             Task { [weak self] in
                 guard let self = self else { return }
@@ -199,12 +201,19 @@ final class CallsManager: CallCameraCoordinating {
                 let call = snapshot.ongoingCalls.first
                     ?? snapshot.calls.values.first { !$0.status.isTerminal }
                 self.audioService.callKitActivated(
-                    callHasVideo: call.map { !$0.isAudioOnly || $0.hasVideo } ?? false,
-                    direction: call?.direction ?? .outgoing)
+                    callHasVideo: call.map { !$0.isAudioOnly || $0.hasVideo } ?? false)
             }
         case .audioSessionDeactivated:
-            break
+            audioService.callKitDeactivated()
         }
+    }
+
+    /// A push placeholder has no call yet; its video comes from the push.
+    private func callKitCallHasVideo(_ uuid: UUID) -> Bool {
+        if let callId = callKit.directory.callId(for: uuid) {
+            return callService.stateMirror.calls[callId].map { !$0.isAudioOnly } ?? false
+        }
+        return callKit.directory.placeholder(uuid: uuid)?.hasVideo ?? false
     }
 
     // MARK: - Camera

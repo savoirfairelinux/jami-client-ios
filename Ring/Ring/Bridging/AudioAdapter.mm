@@ -21,13 +21,52 @@
 #import "AudioAdapter.h"
 
 #import "jami/configurationmanager_interface.h"
+#import "jami/callmanager_interface.h"
+#import "Ring-Swift.h"
 
 @implementation AudioAdapter
 
 using namespace libjami;
 
-- (void)setAudioOutputDevice:(NSInteger)index {
-    setAudioOutputDevice((int32_t)index);
+static id <AudioAdapterDelegate> _delegate;
+
++ (id <AudioAdapterDelegate>)delegate {
+    return _delegate;
+}
+
++ (void)setDelegate:(id <AudioAdapterDelegate>)delegate {
+    _delegate = delegate;
+}
+
+- (instancetype)init {
+    if (self = [super init]) {
+        std::map<std::string, std::shared_ptr<CallbackWrapperBase>> handlers;
+        handlers.insert(exportable_callback<AudioSignal::DeviceEvent>([] {
+            [AudioAdapter.delegate audioDevicesChanged];
+        }));
+        registerSignalHandlers(handlers);
+    }
+    return self;
+}
+
+- (void)setCallAudioRoute:(NSString*)output {
+    setCallAudioRoute(std::string([output UTF8String]));
+}
+
+- (NSArray<NSString*>*)audioOutputDevices {
+    NSMutableArray<NSString*>* devices = [NSMutableArray array];
+    for (const auto& device : getAudioOutputDeviceList())
+        [devices addObject:[NSString stringWithUTF8String:device.c_str()]];
+    return devices;
+}
+
+- (NSInteger)currentAudioOutputIndex {
+    auto indexes = getCurrentAudioDevicesIndex();
+    if (indexes.empty())
+        return -1;
+    char* end = nullptr;
+    long index = std::strtol(indexes[0].c_str(), &end, 10);
+    return end != indexes[0].c_str() && *end == '\0' ? index : -1;
 }
 
 - (void)setAudioInputDevice:(NSInteger)index {

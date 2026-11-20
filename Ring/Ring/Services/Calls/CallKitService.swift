@@ -33,6 +33,8 @@ enum CallKitAction {
     case end(callId: CallId)
     case declinePending(peerId: String, accountId: String)
     case setMuted(callId: CallId, muted: Bool)
+    /// CallKit is about to activate the audio session for this call.
+    case prepareAudioSession(callUUID: UUID)
     case audioSessionActivated(AVAudioSession)
     case audioSessionDeactivated(AVAudioSession)
 }
@@ -256,6 +258,7 @@ extension CallKitService: CXProviderDelegate {
 
     func provider(_ provider: CXProvider, perform action: CXAnswerCallAction) {
         defer { action.fulfill() }
+        onAction?(.prepareAudioSession(callUUID: action.callUUID))
         switch directory.recordCallAction(uuid: action.callUUID, .accepted(withVideo: true)) {
         case .applyToCall(let callId):
             onAction?(.answer(callId: callId, withVideo: true))
@@ -288,6 +291,7 @@ extension CallKitService: CXProviderDelegate {
 
     func provider(_ provider: CXProvider, perform action: CXStartCallAction) {
         defer { action.fulfill() }
+        onAction?(.prepareAudioSession(callUUID: action.callUUID))
         // Report the display name so call history shows it correctly.
         let update = CXCallUpdate()
         update.remoteHandle = action.handle
