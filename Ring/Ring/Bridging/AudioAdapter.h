@@ -23,6 +23,9 @@
 @interface AudioAdapter : NSObject
 
 - (void)setAudioOutputDevice:(NSInteger)index;
+- (void)setCallAudioRoute:(NSString* _Nonnull)output;
+- (NSArray<NSString*>* _Nonnull)audioOutputDevices;
+- (NSInteger)currentAudioOutputIndex;
 - (void)setAudioInputDevice:(NSInteger)index;
 - (void)setAudioRingtoneDevice:(NSInteger)index;
 

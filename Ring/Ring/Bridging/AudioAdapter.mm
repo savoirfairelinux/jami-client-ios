@@ -21,6 +21,7 @@
 #import "AudioAdapter.h"
 
 #import "jami/configurationmanager_interface.h"
+#import "jami/callmanager_interface.h"
 
 @implementation AudioAdapter
 
@@ -28,6 +29,22 @@ using namespace libjami;
 
 - (void)setAudioOutputDevice:(NSInteger)index {
     setAudioOutputDevice((int32_t)index);
+}
+
+- (void)setCallAudioRoute:(NSString*)output {
+    setCallAudioRoute(std::string([output UTF8String]));
+}
+
+- (NSArray<NSString*>*)audioOutputDevices {
+    NSMutableArray<NSString*>* devices = [NSMutableArray array];
+    for (const auto& device : getAudioOutputDeviceList())
+        [devices addObject:[NSString stringWithUTF8String:device.c_str()]];
+    return devices;
+}
+
+- (NSInteger)currentAudioOutputIndex {
+    auto indexes = getCurrentAudioDevicesIndex();
+    return indexes.empty() ? -1 : std::stoi(indexes[0]);
 }
 
 - (void)setAudioInputDevice:(NSInteger)index {
