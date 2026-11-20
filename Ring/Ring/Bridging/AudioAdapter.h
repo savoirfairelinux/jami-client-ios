@@ -20,9 +20,13 @@
 
 #import <Foundation/Foundation.h>
 
+@protocol AudioAdapterDelegate;
+
 @interface AudioAdapter : NSObject
 
-- (void)setAudioOutputDevice:(NSInteger)index;
+@property (class, nonatomic, weak) id <AudioAdapterDelegate> delegate;
+
+- (void)setCallAudioRoute:(NSString*)output;
 - (void)setAudioInputDevice:(NSInteger)index;
 - (void)setAudioRingtoneDevice:(NSInteger)index;
 
