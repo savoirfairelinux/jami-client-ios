@@ -139,6 +139,35 @@ final class AudioServiceTests: XCTestCase {
         XCTAssertTrue(state.isDefault)
     }
 
+    func testCameraOnMovesAudioCallFromEarpieceOnce() {
+        startCall(video: false)
+
+        perform { $0.cameraTurnedOn() }
+        XCTAssertEqual(state.current, .speaker)
+        XCTAssertTrue(state.isDefault)
+
+        perform { $0.select(.iPhone) }
+        perform { $0.cameraTurnedOn() }
+        XCTAssertEqual(state.current, .iPhone, "a later choice is kept")
+    }
+
+    func testVideoCallKeepsConnectedHeadset() {
+        route.bluetooth = philips
+        startCall(video: true)
+
+        XCTAssertEqual(state.current, philipsOutput)
+        XCTAssertTrue(state.isDefault)
+    }
+
+    func testCameraOnKeepsHeadset() {
+        route.bluetooth = philips
+        startCall(video: false)
+
+        perform { $0.cameraTurnedOn() }
+
+        XCTAssertEqual(state.current, philipsOutput)
+    }
+
     func testRouteChangesOutsideTheAppAreFollowed() {
         route.bluetooth = philips
         startCall(video: false)
