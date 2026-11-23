@@ -187,6 +187,7 @@ final class AudioServiceTests: XCTestCase {
 
         routeChanged()
         XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue, "receiver"])
+        XCTAssertFalse(state.isDefault)
 
         route.state = AudioRouteState(speakerActive: false, bluetoothConnected: true,
                                       headphonesConnected: false, callAudio: true)
@@ -196,5 +197,6 @@ final class AudioServiceTests: XCTestCase {
         routeChanged()
         XCTAssertEqual(api.outputDevices.last, AudioRoute.builtinSpeaker.rawValue,
                        "after a device change the call goes back to its default")
+        XCTAssertTrue(state.isDefault)
     }
 }
