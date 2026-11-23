@@ -125,7 +125,7 @@ struct AudioOutputPicker: View {
     }
 }
 
-private extension AudioOutput {
+extension AudioOutput {
     var displayName: String {
         switch self {
         case .iPhone: return UIDevice.current.localizedModel
@@ -143,5 +143,11 @@ private extension AudioOutput {
         case let .bluetooth(_, name):
             return name.localizedCaseInsensitiveContains("AirPods") ? "airpods" : "headphones"
         }
+    }
+
+    /// The call bar shows where the sound comes out: a speaker without
+    /// waves reads as the earpiece next to the other round buttons.
+    var buttonSystemImage: String {
+        self == .iPhone ? "speaker.fill" : systemImage
     }
 }

@@ -33,6 +33,13 @@ struct AudioRouteState: Sendable, Equatable {
 struct AudioOutputState: Equatable, Sendable {
     var available: [AudioOutput]
     var current: AudioOutput?
+    /// Whether audio is where the call put it, not where the user moved it.
+    var isDefault = true
+
+    /// With exactly two outputs, a tap switches to the other one.
+    var toggleTarget: AudioOutput? {
+        available.count == 2 ? available.first { $0 != current } : nil
+    }
 
     static let idle = AudioOutputState(available: [], current: nil)
 }
@@ -156,7 +163,8 @@ final class AudioService {
         let current = outputs.currentIndex.flatMap { all[$0] }
         // libjami lists the earpiece on devices without one too.
         stateSubject.send(AudioOutputState(available: all.compactMap { $0 }.filter { hasReceiver || $0 != .iPhone },
-                                           current: current))
+                                           current: current,
+                                           isDefault: userRoute == nil))
     }
 
     private func send(_ route: String) {
