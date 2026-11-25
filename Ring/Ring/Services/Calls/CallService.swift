@@ -329,10 +329,6 @@ final class CallService {
         Task { await store.playDTMF(code: code) }
     }
 
-    func updateVideoSource(_ id: CallId, source: String) async {
-        await store.updateVideoSource(id, source: source)
-    }
-
     func setLayout(_ layout: ConferenceLayoutMode, in confId: ConfId) async {
         await store.setLayout(layout, in: confId)
     }

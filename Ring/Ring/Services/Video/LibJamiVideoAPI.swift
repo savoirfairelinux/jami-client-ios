@@ -38,7 +38,6 @@ protocol LibJamiVideoAPI: AnyObject {
     func setDecodingAccelerated(_ state: Bool)
     func setEncodingAccelerated(_ state: Bool)
     func decodingAccelerated() -> Bool
-    func encodingAccelerated() -> Bool
 
     // Local recorder (media messages / future call recording)
     func startLocalRecording(videoInputId: String, path: String) -> String?
@@ -113,10 +112,6 @@ final class LibJamiVideoClient: LibJamiVideoAPI {
 
     func decodingAccelerated() -> Bool {
         return adapter.getDecodingAccelerated()
-    }
-
-    func encodingAccelerated() -> Bool {
-        return adapter.getEncodingAccelerated()
     }
 
     func startLocalRecording(videoInputId: String, path: String) -> String? {

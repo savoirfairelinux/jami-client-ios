@@ -245,7 +245,6 @@ final class TestLibJamiVideoAPI: LibJamiVideoAPI {
     func setDecodingAccelerated(_ state: Bool) {}
     func setEncodingAccelerated(_ state: Bool) {}
     func decodingAccelerated() -> Bool { true }
-    func encodingAccelerated() -> Bool { true }
 
     func startLocalRecording(videoInputId: String, path: String) -> String? {
         recordingInputs[path] = videoInputId

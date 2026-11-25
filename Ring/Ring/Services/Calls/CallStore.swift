@@ -489,32 +489,6 @@ actor CallStore { // swiftlint:disable:this type_body_length
         state.calls[id] = call
     }
 
-    /// Re-invites with a new camera source. libjami cannot hot-swap the
-    /// capture device, so a capture-quality change has to travel as a
-    /// media change on every unmuted video stream.
-    func updateVideoSource(_ id: CallId, source: String) {
-        guard var call = state.calls[id], call.status.allows(.changeMedia) else { return }
-        if requestHostedConferenceMediaChange(for: call, transform: { media in
-            var media = media
-            for index in media.indices where media[index].type == .video && !media[index].muted {
-                media[index].source = source
-            }
-            return media
-        }) { return }
-        var newList = call.media
-        for index in newList.indices where newList[index].type == .video && !newList[index].muted {
-            newList[index].source = source
-        }
-        guard newList != call.media else { return }
-        let accountId = call.accountId
-        let raw = id.raw
-        let requested = newList
-        send(reporting: { $0.requestMediaChange(callId: raw, accountId: accountId,
-                                                media: requested) })
-        call.pendingMediaRequest = requested
-        state.calls[id] = call
-    }
-
     func sendInCallMessage(_ id: CallId, message: [String: String],
                            from jamiId: String, isMixed: Bool) {
         guard let call = state.calls[id] else { return }
@@ -689,11 +663,10 @@ actor CallStore { // swiftlint:disable:this type_body_length
             applyIncomingCall(accountId: accountId, callId: callId,
                               peerUri: peerUri, media: media, details: details)
         case let .callStateChanged(callId, libJamiState, rawState, _, _,
-                                   negotiatedMedia, videoCodec):
+                                   negotiatedMedia):
             applyStateChange(callId: CallId(raw: callId),
                              libJamiState: libJamiState, rawState: rawState,
-                             negotiatedMedia: negotiatedMedia,
-                             videoCodec: videoCodec)
+                             negotiatedMedia: negotiatedMedia)
         case let .mediaChangeRequested(accountId, callId, media):
             applyMediaChangeRequest(accountId: accountId,
                                     callId: CallId(raw: callId), requested: media)
@@ -755,8 +728,7 @@ actor CallStore { // swiftlint:disable:this type_body_length
     }
 
     private func applyStateChange(callId: CallId, libJamiState: LibJamiCallState?,
-                                  rawState: String, negotiatedMedia: [MediaItem],
-                                  videoCodec: String?) {
+                                  rawState: String, negotiatedMedia: [MediaItem]) {
         guard var call = state.calls[callId] else { return }
         guard let libJamiState = libJamiState else {
             NSLog("CallStore: unknown call state '%@' for %@", rawState, callId.raw)
@@ -791,9 +763,6 @@ actor CallStore { // swiftlint:disable:this type_body_length
                 if !negotiatedMedia.isEmpty {
                     call.media = negotiatedMedia
                 }
-            }
-            if let videoCodec = videoCodec, !videoCodec.isEmpty {
-                call.videoCodec = videoCodec
             }
         }
         call.status = newStatus

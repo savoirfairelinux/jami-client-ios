@@ -786,43 +786,6 @@ final class CallStoreTests: XCTestCase {
                        "the stream is still negotiated, so the peer's video keeps rendering")
     }
 
-    func testUpdateVideoSourceReInvitesUnmutedVideoWithTheNewSource() async {
-        let id = await receiveIncomingCall()
-        sendEvent(.callStateChanged(callId: id.raw, state: LibJamiCallState.current.rawValue,
-                                    accountId: accountId1, code: 0))
-        await expectEvent { if case .callUpdated = $0 { return true }; return false }
-
-        await store.updateVideoSource(id, source: "camera://mediumCamera")
-        flushCommands()
-
-        XCTAssertEqual(callAPI.requestedMediaChanges.count, 1)
-        let media = callAPI.requestedMediaChanges[0].media
-        XCTAssertEqual(media.first { $0.type == .video }?.source, "camera://mediumCamera")
-        XCTAssertEqual(media.first { $0.type == .audio }?.source, "",
-                       "audio streams keep their own source")
-    }
-
-    func testUpdateVideoSourceIgnoresMutedVideo() async {
-        let id = await receiveIncomingCall()
-        sendEvent(.callStateChanged(callId: id.raw, state: LibJamiCallState.current.rawValue,
-                                    accountId: accountId1, code: 0))
-        await expectEvent { if case .callUpdated = $0 { return true }; return false }
-        sendEvent(.mediaNegotiationStatus(
-                    callId: id.raw, event: "NEGOTIATION_SUCCESS",
-                    media: [MediaItem.audio(),
-                            MediaItem(type: .video, enabled: true,
-                                      muted: true, label: .defaultVideo)].toDictionaries()))
-        await expectEvent { event in
-            if case let .callUpdated(updated) = event { return updated.isVideoMuted }
-            return false
-        }
-
-        await store.updateVideoSource(id, source: "camera://mediumCamera")
-        flushCommands()
-
-        XCTAssertTrue(callAPI.requestedMediaChanges.isEmpty)
-    }
-
     func testToggleMuteSendsReInviteAndConfirmsOnNegotiation() async {
         let id = await receiveIncomingCall()
         sendEvent(.callStateChanged(callId: id.raw, state: LibJamiCallState.current.rawValue,
