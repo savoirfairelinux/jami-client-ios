@@ -30,6 +30,10 @@ struct SettingsSummaryView: View {
                     NavigationLink(destination: SecuritySettingsView(injectionBag: model.injectionBag, account: model.account)) {
                         SettingsRow(iconName: "shield", title: L10n.AccountPage.security)
                     }
+                    NavigationLink(destination: SoundSettingsView(injectionBag: model.injectionBag,
+                                                                  scope: .account(model.account.id))) {
+                        SettingsRow(iconName: "speaker.wave.2", title: L10n.Sounds.title)
+                    }
                 } else {
                     NavigationLink(destination: ChatSettingsView(injectionBag: model.injectionBag, account: model.account)) {
                         SettingsRow(iconName: "message", title: L10n.AccountPage.chats)
@@ -39,6 +43,10 @@ struct SettingsSummaryView: View {
                     }
                     NavigationLink(destination: NotificationsSettingsView(injectionBag: model.injectionBag, account: model.account)) {
                         SettingsRow(iconName: "bell", title: L10n.AccountPage.notificationsHeader)
+                    }
+                    NavigationLink(destination: SoundSettingsView(injectionBag: model.injectionBag,
+                                                                  scope: .account(model.account.id))) {
+                        SettingsRow(iconName: "speaker.wave.2", title: L10n.Sounds.title)
                     }
 
                     NavigationLink(destination: NameServerView(injectionBag: model.injectionBag, account: model.account)) {
@@ -61,6 +69,9 @@ struct SettingsSummaryView: View {
                     NavigationLink(destination: VideoSettingsView(injectionBag: model.injectionBag)) {
                         SettingsRow(iconName: "video", title: L10n.Global.video)
                     }
+                }
+                NavigationLink(destination: SoundSettingsView(injectionBag: model.injectionBag, scope: .app)) {
+                    SettingsRow(iconName: "speaker.wave.2", title: L10n.Sounds.title)
                 }
                 NavigationLink(destination: LogUI(injectiomBag: model.injectionBag)) {
                     SettingsRow(iconName: "waveform.path.ecg", title: L10n.LogView.title)

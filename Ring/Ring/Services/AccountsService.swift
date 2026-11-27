@@ -493,6 +493,7 @@ class AccountsService: AccountAdapterDelegate {
         self.dbManager.removeDBForAccount(accountId: id, removeFolder: shouldRemoveFolder)
         self.accountAdapter.removeAccount(id)
         if self.getAccount(fromAccountId: id) == nil {
+            SoundSettings().removeAccount(id)
             guard let documentsURL = Constants.documentsPath else {
                 return
             }
