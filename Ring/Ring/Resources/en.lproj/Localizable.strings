@@ -582,6 +582,7 @@
 "notifications.locationSharingStarted" = "Incoming location sharing started";
 "notifications.locationSharingStopped" = "Incoming location sharing stopped";
 "notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Decline";
 "dataTransfer.readableStatusAccept" = "Accept";
 "dataTransfer.sendMessage" = "Send";

@@ -59,6 +59,7 @@ class AdapterService {
         case action = "action"
         case duration = "duration"
         case uri = "uri"
+        case replyTo = "reply-to"
     }
 
     enum InteractionType: String {
@@ -266,7 +267,9 @@ extension AdapterService: AdapterDelegate {
         let content = message[InteractionAttributes.body.rawValue] ?? ""
         switch interactionType {
         case .message:
-            handler(.message, EventData(accountId: accountId, jamiId: from, conversationId: conversationId, content: content, groupTitle: ""))
+            let isReply = !(message[InteractionAttributes.replyTo.rawValue] ?? "").isEmpty
+            let text = isReply ? L10n.Notifications.reply(content) : content
+            handler(.message, EventData(accountId: accountId, jamiId: from, conversationId: conversationId, content: text, groupTitle: ""))
         case.fileTransfer:
             guard let fileId = message[InteractionAttributes.fileId.rawValue],
                   let url = self.getFileUrlFor(fileName: fileId, accountId: accountId, conversationId: conversationId) else {

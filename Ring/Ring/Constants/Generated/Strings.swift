@@ -1539,6 +1539,10 @@ internal enum L10n {
     internal static let missedCall = L10n.tr("Localizable", "notifications.missedCall", fallback: "Missed Call")
     /// New file
     internal static let newFile = L10n.tr("Localizable", "notifications.newFile", fallback: "New file")
+    /// Replied: %@
+    internal static func reply(_ p1: Any) -> String {
+      return L10n.tr("Localizable", "notifications.reply", String(describing: p1), fallback: "Replied: %@")
+    }
   }
   internal enum PeerServices {
     /// Done
