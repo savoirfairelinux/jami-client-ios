@@ -42,6 +42,7 @@
 		04399AAD1D1C304300E99CD9 /* DRingAdapter.mm in Sources */ = {isa = PBXBuildFile; fileRef = 04399AA81D1C304300E99CD9 /* DRingAdapter.mm */; };
 		04399AAE1D1C304300E99CD9 /* Utils.mm in Sources */ = {isa = PBXBuildFile; fileRef = 04399AAB1D1C304300E99CD9 /* Utils.mm */; };
 		0586C94B1F684DF600613517 /* UIImage+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0586C94A1F684DF600613517 /* UIImage+Helpers.swift */; };
+		07069C652EDFB09C4B223325 /* 07_RingTribal.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5EAA27024E25DC5625D0EBB2 /* 07_RingTribal.caf */; };
 		0769ACCE032643E496BC13A5 /* PeerSharingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDE8CA20E60048678054756B /* PeerSharingSheet.swift */; };
 		0E0FF1AA1FC3843E003898C2 /* DBContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E0FF1A91FC3843E003898C2 /* DBContainer.swift */; };
 		0E0FF1B51FC3947B003898C2 /* DBManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E0FF1B41FC3947B003898C2 /* DBManager.swift */; };
@@ -430,6 +431,8 @@
 		26GRPAVT0129BA000000000001 /* GroupAvatarRendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26GRPAVT0029BA000000000001 /* GroupAvatarRendererTests.swift */; };
 		2E95DB7F67AC7C0D12E4014B /* LinkDeviceVMTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63CC8DA55AF00F04FF329D3D /* LinkDeviceVMTests.swift */; };
 		2E95DB7F67AC7C0D12E4014C /* LinkToAccountVMTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63CC8DA55AF00F04FF329D3E /* LinkToAccountVMTests.swift */; };
+		31A743C8E43B7A59173304FE /* 05_AcousticIndia.caf in Resources */ = {isa = PBXBuildFile; fileRef = CE9C3F55E8B1F212E7E33C52 /* 05_AcousticIndia.caf */; };
+		323E52944277CB2723B91DC1 /* 06_RingSoft.caf in Resources */ = {isa = PBXBuildFile; fileRef = C2235CB64EC822589DA8751D /* 06_RingSoft.caf */; };
 		3CEA336174A72703F1F7193B /* SoundSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F659AB505937FA6E6D2F294 /* SoundSettings.swift */; };
 		3D0E697A2DDCD9C80046FA3D /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0E69792DDCD9C80046FA3D /* ShareViewController.swift */; };
 		3D0E69812DDCD9C80046FA3D /* jamiShareExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 3D0E69772DDCD9C80046FA3D /* jamiShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -556,12 +559,16 @@
 		6661C73A216D2EA300E48D94 /* Gif+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6661C739216D2EA300E48D94 /* Gif+Helpers.swift */; };
 		66ACB430214AE28C00A94162 /* ScanViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66ACB42F214AE28C00A94162 /* ScanViewController.swift */; };
 		66F295DE2166A5930044ED6F /* Devices+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66F295DD2166A5930044ED6F /* Devices+Helpers.swift */; };
+		774EBFDAC8C0F3A01107D6D1 /* 01_AfroNigeria.caf in Resources */ = {isa = PBXBuildFile; fileRef = 4C493C07981D405DEA06D3DB /* 01_AfroNigeria.caf */; };
 		7C583E15A5920A5D661FE768 /* GroupAvatarRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FE00A4B452D77EC0CA26ED4 /* GroupAvatarRenderer.swift */; };
 		803EA760EE82660B036D3FD8 /* IdentityBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = C760772C22CC601BCEA3449C /* IdentityBackdrop.swift */; };
+		8E713D08D11C4988E21803D4 /* 04_ElectricGuitar.caf in Resources */ = {isa = PBXBuildFile; fileRef = FBA4C17461501A6AF40339E6 /* 04_ElectricGuitar.caf */; };
+		9AF3D839E12359C8E547E4D6 /* 09_ElectroCloud.caf in Resources */ = {isa = PBXBuildFile; fileRef = 63D8E133520808A914CE0C0E /* 09_ElectroCloud.caf */; };
 		9F5F2102C5C96402A066ADA0 /* GroupAvatarRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FE00A4B452D77EC0CA26ED4 /* GroupAvatarRenderer.swift */; };
 		A1D0C0DE0000000000000B02 /* CallsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE0000000000000B01 /* CallsManager.swift */; };
 		A1D0C0DE0000000000000C11 /* ConversationEventOrderingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE0000000000000C12 /* ConversationEventOrderingTests.swift */; };
 		A1D0C0DE0000000000000C13 /* ObjCMockConversationsAdapter.m in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE0000000000000C14 /* ObjCMockConversationsAdapter.m */; };
+		A4DA35C87922F6F5D1DE9E43 /* 03_AcousticGuitar.caf in Resources */ = {isa = PBXBuildFile; fileRef = 317BDD3AE979CE4578DF1C90 /* 03_AcousticGuitar.caf */; };
 		A7C3E1F52F80A10100C0FFEE /* PeerSharingTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C3E1F42F80A10100C0FFEE /* PeerSharingTracker.swift */; };
 		A7C3E1F72F80A10100C0FFEE /* MessageEditHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C3E1F62F80A10100C0FFEE /* MessageEditHistoryView.swift */; };
 		A7EH00102F20000300000002 /* MessageEditHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7EH00102F20000300000001 /* MessageEditHistory.swift */; };
@@ -603,6 +610,8 @@
 		AB7E00010000000000000001 /* RecentReactions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7E00010000000000000002 /* RecentReactions.swift */; };
 		AB7E00010000000000000003 /* RecentReactionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7E00010000000000000004 /* RecentReactionsTests.swift */; };
 		AB7E00010000000000000005 /* ReactionActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7E00010000000000000006 /* ReactionActions.swift */; };
+		B0132DC2845C62545E655B83 /* 08_RingFirefly.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5937502B60F07B9BEF73F3FF /* 08_RingFirefly.caf */; };
+		B222F79B3B81B5F419E429A1 /* 10_UrbanTrap.caf in Resources */ = {isa = PBXBuildFile; fileRef = 7A3864DA51126D3723B49B7B /* 10_UrbanTrap.caf */; };
 		BB06BD8129D491F80064F0FC /* CustomAnnotationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB06BD8029D491F80064F0FC /* CustomAnnotationModel.swift */; };
 		BB06BD8329D492AA0064F0FC /* LocationSharingVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB06BD8229D492AA0064F0FC /* LocationSharingVM.swift */; };
 		BB06BD8529D4C1210064F0FC /* DurationPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB06BD8429D4C1210064F0FC /* DurationPicker.swift */; };
@@ -1131,6 +1140,7 @@
 		26FDF43C2C1353A9009D036B /* AccountSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSummaryView.swift; sourceTree = "<group>"; };
 		26FDF43E2C1353BA009D036B /* AccountSummaryVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSummaryVM.swift; sourceTree = "<group>"; };
 		26GRPAVT0029BA000000000001 /* GroupAvatarRendererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupAvatarRendererTests.swift; sourceTree = "<group>"; };
+		317BDD3AE979CE4578DF1C90 /* 03_AcousticGuitar.caf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = 03_AcousticGuitar.caf; sourceTree = "<group>"; };
 		3D0E69772DDCD9C80046FA3D /* jamiShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = jamiShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		3D0E69792DDCD9C80046FA3D /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		3D0E697E2DDCD9C80046FA3D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -1694,6 +1704,7 @@
 		44DFB397288704820023878C /* RxRelay.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = RxRelay.xcframework; path = Carthage/Build/RxRelay.xcframework; sourceTree = "<group>"; };
 		44DFB398288704860023878C /* SQLite.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SQLite.xcframework; path = Carthage/Build/SQLite.xcframework; sourceTree = "<group>"; };
 		44DFB3992887048A0023878C /* RealmSwift.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = RealmSwift.xcframework; path = Carthage/Build/RealmSwift.xcframework; sourceTree = "<group>"; };
+		4C493C07981D405DEA06D3DB /* 01_AfroNigeria.caf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = 01_AfroNigeria.caf; sourceTree = "<group>"; };
 		5516C29E1E71CEFF009D3D2D /* AccountModelHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AccountModelHelper.swift; sourceTree = "<group>"; };
 		5557FD491E81AE850043E394 /* AccountModelHelperTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AccountModelHelperTests.swift; sourceTree = "<group>"; };
 		557086501E8ADB9D001A7CE4 /* SystemAdapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SystemAdapter.h; sourceTree = "<group>"; };
@@ -1720,6 +1731,7 @@
 		56BBC9DE1EDDC9D300CDAF8B /* LookupNameResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LookupNameResponse.m; sourceTree = "<group>"; };
 		56C715FD1F0D36C600770048 /* ContactsAdapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ContactsAdapter.h; sourceTree = "<group>"; };
 		56C715FE1F0D36C600770048 /* ContactsAdapter.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = ContactsAdapter.mm; sourceTree = "<group>"; };
+		5937502B60F07B9BEF73F3FF /* 08_RingFirefly.caf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = 08_RingFirefly.caf; sourceTree = "<group>"; };
 		59925B0D7D5637130975B6FC /* SwarmInviteCandidates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwarmInviteCandidates.swift; sourceTree = "<group>"; };
 		5C093F001FB495830011D90E /* Differentiator.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Differentiator.framework; path = Carthage/Build/iOS/Differentiator.framework; sourceTree = "<group>"; };
 		5CE66F731FBF769B00EE9291 /* InitialLoadingViewController.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = InitialLoadingViewController.storyboard; sourceTree = "<group>"; };
@@ -1732,6 +1744,7 @@
 		5D11A000000000000000000B /* SmartListMenuActionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartListMenuActionTests.swift; sourceTree = "<group>"; };
 		5D11A0000000000000000010 /* NavigationBarItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationBarItems.swift; sourceTree = "<group>"; };
 		5D11A0000000000000000012 /* ConversationTrailingButtonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationTrailingButtonTests.swift; sourceTree = "<group>"; };
+		5EAA27024E25DC5625D0EBB2 /* 07_RingTribal.caf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = 07_RingTribal.caf; sourceTree = "<group>"; };
 		5FE00A4B452D77EC0CA26ED4 /* GroupAvatarRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupAvatarRenderer.swift; sourceTree = "<group>"; };
 		62006E03203F4DD6003C3197 /* UITextField+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITextField+Helpers.swift"; sourceTree = "<group>"; };
 		621231F81F880EDF009B86F0 /* UILabel+Ring.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UILabel+Ring.swift"; sourceTree = "<group>"; };
@@ -1801,6 +1814,7 @@
 		62E55B6E1F793ADE00D3FEF4 /* AvatarsColors.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AvatarsColors.swift; sourceTree = "<group>"; };
 		63CC8DA55AF00F04FF329D3D /* LinkDeviceVMTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkDeviceVMTests.swift; sourceTree = "<group>"; };
 		63CC8DA55AF00F04FF329D3E /* LinkToAccountVMTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkToAccountVMTests.swift; sourceTree = "<group>"; };
+		63D8E133520808A914CE0C0E /* 09_ElectroCloud.caf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = 09_ElectroCloud.caf; sourceTree = "<group>"; };
 		642AD48324EC64CE00521127 /* CopyableLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyableLabel.swift; sourceTree = "<group>"; };
 		6452144124B4AC9F007203D5 /* libc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
 		6452144324B4ACA7007203D5 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
@@ -1816,6 +1830,7 @@
 		6661C739216D2EA300E48D94 /* Gif+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gif+Helpers.swift"; sourceTree = "<group>"; };
 		66ACB42F214AE28C00A94162 /* ScanViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanViewController.swift; sourceTree = "<group>"; };
 		66F295DD2166A5930044ED6F /* Devices+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Devices+Helpers.swift"; sourceTree = "<group>"; };
+		7A3864DA51126D3723B49B7B /* 10_UrbanTrap.caf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = 10_UrbanTrap.caf; sourceTree = "<group>"; };
 		8F4B2F4109DDE431843A88A2 /* VoiceRecordingVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceRecordingVM.swift; sourceTree = "<group>"; };
 		8F659AB505937FA6E6D2F294 /* SoundSettings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SoundSettings.swift; sourceTree = "<group>"; };
 		A1D0C0DE0000000000000B01 /* CallsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallsManager.swift; sourceTree = "<group>"; };
@@ -1881,6 +1896,7 @@
 		C00000000000000000000032 /* CollaborativeDocument.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CollaborativeDocument.swift; sourceTree = "<group>"; };
 		C1A0DE5E0000000000000F01 /* SwarmCreationUIModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwarmCreationUIModelTests.swift; sourceTree = "<group>"; };
 		C1A0DE5E0000000000000F02 /* SwarmInviteCandidatesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwarmInviteCandidatesTests.swift; sourceTree = "<group>"; };
+		C2235CB64EC822589DA8751D /* 06_RingSoft.caf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = 06_RingSoft.caf; sourceTree = "<group>"; };
 		C30000000000000000000002 /* CollabEditorViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CollabEditorViewModel.swift; sourceTree = "<group>"; };
 		C30000000000000000000004 /* CollabEditorViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CollabEditorViewController.swift; sourceTree = "<group>"; };
 		C30000000000000000000006 /* CollabSchemeHandler.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CollabSchemeHandler.swift; sourceTree = "<group>"; };
@@ -1895,6 +1911,7 @@
 		C30000000000000000000017 /* CollabFormatBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CollabFormatBar.swift; sourceTree = "<group>"; };
 		C40000000000000000000001 /* CollaborationServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollaborationServiceTests.swift; sourceTree = "<group>"; };
 		C760772C22CC601BCEA3449C /* IdentityBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdentityBackdrop.swift; sourceTree = "<group>"; };
+		CE9C3F55E8B1F212E7E33C52 /* 05_AcousticIndia.caf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = 05_AcousticIndia.caf; sourceTree = "<group>"; };
 		DB0100010000000000000001 /* DBManagerConversationDeletionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DBManagerConversationDeletionTests.swift; sourceTree = "<group>"; };
 		DB0200010000000000000001 /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
 		DDE8CA20E60048678054756B /* PeerSharingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerSharingSheet.swift; sourceTree = "<group>"; };
@@ -1903,6 +1920,7 @@
 		F10000000000000000000004 /* ConversationProfileEditorVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationProfileEditorVM.swift; sourceTree = "<group>"; };
 		F10000000000000000000006 /* ConversationProfileEditorAvatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationProfileEditorAvatar.swift; sourceTree = "<group>"; };
 		F10000000000000000000008 /* ConversationProfileEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationProfileEditorView.swift; sourceTree = "<group>"; };
+		FBA4C17461501A6AF40339E6 /* 04_ElectricGuitar.caf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = 04_ElectricGuitar.caf; sourceTree = "<group>"; };
 		FDFEB4CB31604F75894DCEE5 /* ExpandableAvatar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ExpandableAvatar.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -3332,6 +3350,7 @@
 				1ABE07DA1F0D915100D36361 /* Localizable.strings */,
 				04399A021D1C2D9D00E99CD9 /* Images.xcassets */,
 				BB0AB9922A8FC4340033061F /* Colors.xcassets */,
+				ACF30ED670AA0C721E3D0932 /* Ringtones */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -3878,6 +3897,22 @@
 			path = TestSupport;
 			sourceTree = "<group>";
 		};
+		ACF30ED670AA0C721E3D0932 /* Ringtones */ = {
+			isa = PBXGroup;
+			children = (
+				4C493C07981D405DEA06D3DB /* 01_AfroNigeria.caf */,
+				317BDD3AE979CE4578DF1C90 /* 03_AcousticGuitar.caf */,
+				FBA4C17461501A6AF40339E6 /* 04_ElectricGuitar.caf */,
+				CE9C3F55E8B1F212E7E33C52 /* 05_AcousticIndia.caf */,
+				C2235CB64EC822589DA8751D /* 06_RingSoft.caf */,
+				5EAA27024E25DC5625D0EBB2 /* 07_RingTribal.caf */,
+				5937502B60F07B9BEF73F3FF /* 08_RingFirefly.caf */,
+				63D8E133520808A914CE0C0E /* 09_ElectroCloud.caf */,
+				7A3864DA51126D3723B49B7B /* 10_UrbanTrap.caf */,
+			);
+			path = Ringtones;
+			sourceTree = "<group>";
+		};
 		BB1E8C6B29159DDE005AE1D6 /* SwarmInfo */ = {
 			isa = PBXGroup;
 			children = (
@@ -4209,6 +4244,15 @@
 				0E72374A20460320006B0C7D /* ProfileHeaderView.xib in Resources */,
 				BB0AB9932A8FC4340033061F /* Colors.xcassets in Resources */,
 				1DE93594291B119900E426CF /* SwarmCreationViewController.storyboard in Resources */,
+				774EBFDAC8C0F3A01107D6D1 /* 01_AfroNigeria.caf in Resources */,
+				A4DA35C87922F6F5D1DE9E43 /* 03_AcousticGuitar.caf in Resources */,
+				8E713D08D11C4988E21803D4 /* 04_ElectricGuitar.caf in Resources */,
+				31A743C8E43B7A59173304FE /* 05_AcousticIndia.caf in Resources */,
+				323E52944277CB2723B91DC1 /* 06_RingSoft.caf in Resources */,
+				07069C652EDFB09C4B223325 /* 07_RingTribal.caf in Resources */,
+				B0132DC2845C62545E655B83 /* 08_RingFirefly.caf in Resources */,
+				9AF3D839E12359C8E547E4D6 /* 09_ElectroCloud.caf in Resources */,
+				B222F79B3B81B5F419E429A1 /* 10_UrbanTrap.caf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -76,4 +76,47 @@ final class SoundSettingsTests: XCTestCase {
 
         XCTAssertEqual(settings.effectiveMessageSound(accountId: otherAccountId), .systemDefault)
     }
+
+    // MARK: - Ringtone
+
+    func testRingtoneDefaultsToStandard() {
+        XCTAssertEqual(settings.effectiveRingtone(accountId: accountId), .standard)
+        XCTAssertEqual(Ringtone.standard.fileName, "default.wav")
+    }
+
+    func testAccountUsesAppRingtone() {
+        let appRingtone = Ringtone.all[3]
+        settings.setRingtone(appRingtone, in: .app)
+
+        XCTAssertNil(settings.ringtone(in: .account(accountId)))
+        XCTAssertEqual(settings.effectiveRingtone(accountId: accountId), appRingtone)
+    }
+
+    func testAccountRingtoneOverridesApp() {
+        settings.setRingtone(Ringtone.all[3], in: .app)
+        settings.setRingtone(Ringtone.all[5], in: .account(accountId))
+
+        XCTAssertEqual(settings.effectiveRingtone(accountId: accountId), Ringtone.all[5])
+        XCTAssertEqual(settings.effectiveRingtone(accountId: otherAccountId), Ringtone.all[3])
+    }
+
+    func testClearingAccountRingtoneFallsBackToApp() {
+        settings.setRingtone(Ringtone.all[3], in: .app)
+        settings.setRingtone(Ringtone.all[5], in: .account(accountId))
+
+        settings.setRingtone(nil, in: .account(accountId))
+
+        XCTAssertEqual(settings.effectiveRingtone(accountId: accountId), Ringtone.all[3])
+    }
+
+    func testUnknownRingtoneIsNotAccepted() {
+        XCTAssertNil(Ringtone(storageValue: "unknown"))
+        XCTAssertEqual(Ringtone(storageValue: Ringtone.all[2].id), Ringtone.all[2])
+    }
+
+    func testEveryRingtoneIsBundled() {
+        for ringtone in Ringtone.all {
+            XCTAssertNotNil(Bundle.main.url(forResource: ringtone.fileName, withExtension: nil), ringtone.fileName)
+        }
+    }
 }
