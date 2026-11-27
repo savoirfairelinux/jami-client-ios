@@ -29,9 +29,41 @@ enum MessageSound: String, Equatable {
     case silent = "none"
 }
 
+struct Ringtone: Equatable, Identifiable {
+    let id: String
+
+    static let standard = Ringtone(id: "default")
+
+    static let all: [Ringtone] = [standard] + [
+        "01_AfroNigeria",
+        "03_AcousticGuitar",
+        "04_ElectricGuitar",
+        "05_AcousticIndia",
+        "06_RingSoft",
+        "07_RingTribal",
+        "08_RingFirefly",
+        "09_ElectroCloud",
+        "10_UrbanTrap"
+    ].map { Ringtone(id: $0) }
+
+    init?(storageValue: String) {
+        guard let ringtone = Self.all.first(where: { $0.id == storageValue }) else { return nil }
+        self = ringtone
+    }
+
+    private init(id: String) {
+        self.id = id
+    }
+
+    var fileName: String {
+        return self == .standard ? "default.wav" : id + ".caf"
+    }
+}
+
 final class SoundSettings {
     private enum StorageKey {
         static let messageSound = "messageSound"
+        static let ringtone = "ringtone"
     }
 
     private let defaults: UserDefaults?
@@ -61,6 +93,20 @@ final class SoundSettings {
         case .silent:
             return nil
         }
+    }
+
+    // MARK: - Ringtone
+
+    func ringtone(in scope: SoundScope) -> Ringtone? {
+        return defaults?.string(forKey: key(StorageKey.ringtone, scope)).flatMap(Ringtone.init(storageValue:))
+    }
+
+    func setRingtone(_ ringtone: Ringtone?, in scope: SoundScope) {
+        set(ringtone?.id, forKey: key(StorageKey.ringtone, scope))
+    }
+
+    func effectiveRingtone(accountId: String?) -> Ringtone {
+        return accountId.flatMap { ringtone(in: .account($0)) } ?? ringtone(in: .app) ?? .standard
     }
 
     // MARK: - Private

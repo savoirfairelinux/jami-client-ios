@@ -26,7 +26,7 @@ class CallsHelpers {
         let providerConfiguration = CXProviderConfiguration()
         providerConfiguration.supportsVideo = true
         providerConfiguration.supportedHandleTypes = [.generic, .phoneNumber]
-        providerConfiguration.ringtoneSound = "default.wav"
+        providerConfiguration.ringtoneSound = SoundSettings().effectiveRingtone(accountId: nil).fileName
         providerConfiguration.iconTemplateImageData = UIImage(asset: Asset.jamiLogo)?.pngData()
         providerConfiguration.maximumCallGroups = 1
         providerConfiguration.maximumCallsPerCallGroup = 1

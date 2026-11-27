@@ -78,7 +78,7 @@ final class CallKitService: NSObject {
         let update = CXCallUpdate()
         update.remoteHandle = CXHandle(type: .phoneNumber, value: peerId)
         configure(update, callerName: displayName, hasVideo: hasVideo)
-        reapplyProviderConfiguration()
+        reapplyProviderConfiguration(ringtoneFor: accountId)
         provider.reportNewIncomingCall(with: uuid, update: update) { [weak self] error in
             if error != nil, let self = self {
                 switch self.directory.recordCallAction(uuid: uuid, .declined) {
@@ -129,7 +129,7 @@ final class CallKitService: NSObject {
         update.remoteHandle = CXHandle(type: handle.isPhoneNumber ? .phoneNumber : .generic,
                                        value: handle.value)
         configure(update, callerName: handle.displayName, hasVideo: !call.isAudioOnly)
-        reapplyProviderConfiguration()
+        reapplyProviderConfiguration(ringtoneFor: call.accountId)
         provider.reportNewIncomingCall(with: uuid, update: update) { [weak self] error in
             if error != nil {
                 self?.directory.remove(uuid: uuid)
@@ -217,8 +217,12 @@ final class CallKitService: NSObject {
 
     // MARK: - Private
 
-    private func reapplyProviderConfiguration() {
-        provider.configuration = provider.configuration
+    private func reapplyProviderConfiguration(ringtoneFor accountId: String? = nil) {
+        let configuration = provider.configuration
+        if let accountId = accountId {
+            configuration.ringtoneSound = SoundSettings().effectiveRingtone(accountId: accountId).fileName
+        }
+        provider.configuration = configuration
     }
 
     private func configure(_ update: CXCallUpdate, callerName: String, hasVideo: Bool) {
