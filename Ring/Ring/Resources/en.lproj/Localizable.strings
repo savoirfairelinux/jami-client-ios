@@ -583,6 +583,7 @@
 "notifications.contactRequestAccepted" = "Accepted your contact request";
 "notifications.groupInvitation" = "Invited you to “%@”";
 "notifications.groupInvitationUntitled" = "Invited you to a group";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Decline";
 "dataTransfer.readableStatusAccept" = "Accept";
 "dataTransfer.sendMessage" = "Send";
