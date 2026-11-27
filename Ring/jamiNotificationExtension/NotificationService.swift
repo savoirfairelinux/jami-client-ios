@@ -250,6 +250,7 @@ private enum ProcessMapExit: String {
     case gitMessageAll
     case fileRequest
     case clone
+    case invitation
     case unknown
 }
 
@@ -488,6 +489,9 @@ class NotificationService: UNNotificationServiceExtension {
             // Should start daemon and wait until clone completed
             self.taskPropertyQueue.sync { self.waitForCloning = true }
             self.handleGitMessage(convId: "", loadAll: false) // async
+        case .invitation:
+            logProcessMapExit(.invitation)
+            self.handleGitMessage(convId: "", loadAll: false)
         case .unknown:
             logProcessMapExit(.unknown)
         }

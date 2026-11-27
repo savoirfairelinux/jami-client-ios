@@ -86,6 +86,7 @@ class AdapterService {
         case gitMessage(convId: String)
         case fileRequest(convId: String)
         case clone
+        case invitation
         case unknown
     }
 
@@ -93,6 +94,7 @@ class AdapterService {
         case gitMessage = "application/im-gitmessage-id"
         case fileRequest = "application/file-request"
         case clone = "application/clone"
+        case invitation = "application/invite+json"
         case videoCall
         case audioCall
     }
@@ -140,6 +142,8 @@ class AdapterService {
             return convId.isEmpty ? .unknown : .fileRequest(convId: convId)
         case (.clone, false):
             return .clone
+        case (.invitation, false):
+            return .invitation
         case (.videoCall, false):
             return .call(peerId: peerId, isVideo: true)
         case (.audioCall, false):
