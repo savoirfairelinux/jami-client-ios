@@ -1737,14 +1737,30 @@ internal enum L10n {
   internal enum Sounds {
     /// Choose different sounds for this account. Otherwise, the app sounds are used.
     internal static let accountExplanation = L10n.tr("Localizable", "sounds.accountExplanation", fallback: "Choose different sounds for this account. Otherwise, the app sounds are used.")
+    /// Can't add this sound
+    internal static let addFailed = L10n.tr("Localizable", "sounds.addFailed", fallback: "Can't add this sound")
+    /// Choose sound
+    internal static let chooseSound = L10n.tr("Localizable", "sounds.chooseSound", fallback: "Choose sound")
+    /// The sound must be shorter than 30 seconds. It is only saved on this device.
+    internal static let customFooter = L10n.tr("Localizable", "sounds.customFooter", fallback: "The sound must be shorter than 30 seconds. It is only saved on this device.")
+    /// This file can't be used as a sound.
+    internal static let fileNotSound = L10n.tr("Localizable", "sounds.fileNotSound", fallback: "This file can't be used as a sound.")
+    /// This file is too big.
+    internal static let fileTooBig = L10n.tr("Localizable", "sounds.fileTooBig", fallback: "This file is too big.")
     /// Message sound
     internal static let messageSound = L10n.tr("Localizable", "sounds.messageSound", fallback: "Message sound")
     /// None
     internal static let `none` = L10n.tr("Localizable", "sounds.none", fallback: "None")
+    /// Replace sound
+    internal static let replaceSound = L10n.tr("Localizable", "sounds.replaceSound", fallback: "Replace sound")
     /// Ringtone
     internal static let ringtone = L10n.tr("Localizable", "sounds.ringtone", fallback: "Ringtone")
     /// Same as app
     internal static let sameAsApp = L10n.tr("Localizable", "sounds.sameAsApp", fallback: "Same as app")
+    /// Couldn't save the sound. Check that your device has free storage.
+    internal static let saveFailed = L10n.tr("Localizable", "sounds.saveFailed", fallback: "Couldn't save the sound. Check that your device has free storage.")
+    /// Choose a sound shorter than 30 seconds.
+    internal static let soundTooLong = L10n.tr("Localizable", "sounds.soundTooLong", fallback: "Choose a sound shorter than 30 seconds.")
     /// Default
     internal static let systemDefault = L10n.tr("Localizable", "sounds.systemDefault", fallback: "Default")
     /// Sounds

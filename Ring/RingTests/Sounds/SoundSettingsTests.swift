@@ -24,32 +24,38 @@ final class SoundSettingsTests: XCTestCase {
     private let otherAccountId = "otherAccount"
     private var suiteName: String!
     private var defaults: UserDefaults!
+    private var soundsDirectory: URL!
     private var settings: SoundSettings!
 
-    override func setUp() {
-        super.setUp()
+    override func setUpWithError() throws {
+        try super.setUpWithError()
         suiteName = "SoundSettingsTests." + UUID().uuidString
         defaults = UserDefaults(suiteName: suiteName)
-        settings = SoundSettings(defaults: defaults)
+        soundsDirectory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("SoundSettingsTests-" + UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: soundsDirectory, withIntermediateDirectories: true)
+        settings = SoundSettings(defaults: defaults, soundsDirectory: soundsDirectory)
     }
 
-    override func tearDown() {
+    override func tearDownWithError() throws {
         defaults.removePersistentDomain(forName: suiteName)
-        super.tearDown()
+        try? FileManager.default.removeItem(at: soundsDirectory)
+        try super.tearDownWithError()
     }
 
     // MARK: - Message sound
 
     func testMessageSoundDefaultsToSystemSound() {
         XCTAssertNil(settings.messageSound(in: .account(accountId)))
-        XCTAssertEqual(settings.effectiveMessageSound(accountId: accountId), .systemDefault)
+        XCTAssertEqual(settings.effectiveMessageSound(accountId: accountId).sound, .systemDefault)
         XCTAssertNotNil(settings.notificationSound(accountId: accountId))
     }
 
     func testAccountUsesAppMessageSound() {
         settings.setMessageSound(.silent, in: .app)
 
-        XCTAssertEqual(settings.effectiveMessageSound(accountId: accountId), .silent)
+        XCTAssertEqual(settings.effectiveMessageSound(accountId: accountId).sound, .silent)
+        XCTAssertEqual(settings.effectiveMessageSound(accountId: accountId).scope, .app)
         XCTAssertNil(settings.notificationSound(accountId: accountId))
     }
 
@@ -57,7 +63,8 @@ final class SoundSettingsTests: XCTestCase {
         settings.setMessageSound(.silent, in: .app)
         settings.setMessageSound(.systemDefault, in: .account(accountId))
 
-        XCTAssertEqual(settings.effectiveMessageSound(accountId: accountId), .systemDefault)
+        XCTAssertEqual(settings.effectiveMessageSound(accountId: accountId).sound, .systemDefault)
+        XCTAssertEqual(settings.effectiveMessageSound(accountId: accountId).scope, .account(accountId))
         XCTAssertNotNil(settings.notificationSound(accountId: accountId))
     }
 
@@ -68,13 +75,93 @@ final class SoundSettingsTests: XCTestCase {
         settings.setMessageSound(nil, in: .account(accountId))
 
         XCTAssertNil(settings.messageSound(in: .account(accountId)))
-        XCTAssertEqual(settings.effectiveMessageSound(accountId: accountId), .silent)
+        XCTAssertEqual(settings.effectiveMessageSound(accountId: accountId).sound, .silent)
     }
 
     func testAccountMessageSoundDoesNotAffectOtherAccounts() {
         settings.setMessageSound(.silent, in: .account(accountId))
 
-        XCTAssertEqual(settings.effectiveMessageSound(accountId: otherAccountId), .systemDefault)
+        XCTAssertEqual(settings.effectiveMessageSound(accountId: otherAccountId).sound, .systemDefault)
+    }
+
+    // MARK: - Custom message sound
+
+    func testSettingCustomSoundSelectsIt() throws {
+        let sound = try makeCustomSound(named: "Bell")
+
+        settings.setCustomSound(sound, in: .account(accountId))
+
+        XCTAssertEqual(settings.customSound(in: .account(accountId)), sound)
+        XCTAssertEqual(settings.messageSound(in: .account(accountId)), .custom)
+        XCTAssertNotNil(settings.notificationSound(accountId: accountId))
+    }
+
+    func testReplacingCustomSoundDeletesPreviousFile() throws {
+        let first = try makeCustomSound(named: "First")
+        let second = try makeCustomSound(named: "Second")
+        settings.setCustomSound(first, in: .account(accountId))
+
+        settings.setCustomSound(second, in: .account(accountId))
+
+        XCTAssertEqual(settings.customSound(in: .account(accountId)), second)
+        XCTAssertFalse(fileExists(first))
+        XCTAssertTrue(fileExists(second))
+    }
+
+    func testRemovingCustomSoundClearsSelectionAndFile() throws {
+        let sound = try makeCustomSound(named: "Bell")
+        settings.setCustomSound(sound, in: .account(accountId))
+
+        settings.removeCustomSound(in: .account(accountId))
+
+        XCTAssertNil(settings.customSound(in: .account(accountId)))
+        XCTAssertNil(settings.messageSound(in: .account(accountId)))
+        XCTAssertFalse(fileExists(sound))
+    }
+
+    func testRemovingCustomSoundKeepsOtherSelection() throws {
+        let sound = try makeCustomSound(named: "Bell")
+        settings.setCustomSound(sound, in: .account(accountId))
+        settings.setMessageSound(.silent, in: .account(accountId))
+
+        settings.removeCustomSound(in: .account(accountId))
+
+        XCTAssertEqual(settings.messageSound(in: .account(accountId)), .silent)
+    }
+
+    func testMissingCustomSoundFileFallsBack() throws {
+        let sound = try makeCustomSound(named: "Bell")
+        settings.setMessageSound(.silent, in: .app)
+        settings.setCustomSound(sound, in: .account(accountId))
+
+        try FileManager.default.removeItem(at: XCTUnwrap(settings.url(for: sound)))
+
+        XCTAssertNil(settings.customSound(in: .account(accountId)))
+        XCTAssertNil(settings.messageSound(in: .account(accountId)))
+        XCTAssertEqual(settings.effectiveMessageSound(accountId: accountId).sound, .silent)
+    }
+
+    func testAccountUsesAppCustomSound() throws {
+        let sound = try makeCustomSound(named: "Bell")
+        settings.setCustomSound(sound, in: .app)
+
+        let effective = settings.effectiveMessageSound(accountId: accountId)
+
+        XCTAssertEqual(effective.sound, .custom)
+        XCTAssertEqual(effective.scope, .app)
+        XCTAssertNotNil(settings.notificationSound(accountId: accountId))
+    }
+
+    func testCustomSoundsAreSeparatePerScope() throws {
+        let appSound = try makeCustomSound(named: "App")
+        let accountSound = try makeCustomSound(named: "Account")
+
+        settings.setCustomSound(appSound, in: .app)
+        settings.setCustomSound(accountSound, in: .account(accountId))
+
+        XCTAssertEqual(settings.customSound(in: .app), appSound)
+        XCTAssertEqual(settings.customSound(in: .account(accountId)), accountSound)
+        XCTAssertTrue(fileExists(appSound))
     }
 
     // MARK: - Ringtone
@@ -136,5 +223,31 @@ final class SoundSettingsTests: XCTestCase {
         XCTAssertEqual(settings.messageSound(in: .app), .silent)
         XCTAssertEqual(settings.ringtone(in: .app), Ringtone.all[3])
         XCTAssertEqual(settings.messageSound(in: .account(otherAccountId)), .systemDefault)
+    }
+
+    func testRemovingAccountDeletesItsCustomSound() throws {
+        let appSound = try makeCustomSound(named: "App")
+        let accountSound = try makeCustomSound(named: "Account")
+        settings.setCustomSound(appSound, in: .app)
+        settings.setCustomSound(accountSound, in: .account(accountId))
+
+        settings.removeAccount(accountId)
+
+        XCTAssertNil(settings.customSound(in: .account(accountId)))
+        XCTAssertFalse(fileExists(accountSound))
+        XCTAssertEqual(settings.customSound(in: .app), appSound)
+    }
+
+    // MARK: - Helpers
+
+    private func makeCustomSound(named name: String) throws -> CustomSound {
+        let sound = CustomSound(id: UUID(), name: name)
+        try Data([0]).write(to: XCTUnwrap(settings.url(for: sound)))
+        return sound
+    }
+
+    private func fileExists(_ sound: CustomSound) -> Bool {
+        guard let url = settings.url(for: sound) else { return false }
+        return FileManager.default.fileExists(atPath: url.path)
     }
 }
