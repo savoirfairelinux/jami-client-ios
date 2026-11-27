@@ -597,13 +597,10 @@ class NotificationService: UNNotificationServiceExtension {
                 self.configureAndPresentCallNotification(config: notifConfig, calls: calls, accountId: eventData.accountId)
             case .documentShared, .documentReplicated:
                 self.handleDocumentEvent(event, eventData: eventData, accountJamiId: accountJamiId)
-            case .fileUploadStarted:
-                self.taskPropertyQueue.sync { self.fileUploads.started(conversationId: eventData.conversationId) }
-            case .fileUploadEnded:
-                self.taskPropertyQueue.sync { self.fileUploads.ended() }
-                self.verifyTasksStatus()
-            case .conversationUpdated:
-                CommonHelpers.setUpdatedConversations(accountId: self.accountId, conversationId: eventData.conversationId)
+            case .fileUploadStarted, .fileUploadEnded:
+                self.handleFileUploadEvent(event, eventData: eventData)
+            case .conversationUpdated, .memberJoined:
+                self.handleConversationUpdate(event, eventData: eventData, accountJamiId: accountJamiId)
             }
         }
     }
@@ -1257,6 +1254,42 @@ extension NotificationService {
         }
     }
 
+}
+
+// MARK: File uploads
+extension NotificationService {
+    private func handleFileUploadEvent(_ event: AdapterService.EventType, eventData: EventData) {
+        switch event {
+        case .fileUploadStarted:
+            self.taskPropertyQueue.sync { self.fileUploads.started(conversationId: eventData.conversationId) }
+        case .fileUploadEnded:
+            self.taskPropertyQueue.sync { self.fileUploads.ended() }
+            self.verifyTasksStatus()
+        default:
+            break
+        }
+    }
+}
+
+// MARK: Conversation updates
+extension NotificationService {
+    private func handleConversationUpdate(_ event: AdapterService.EventType, eventData: EventData, accountJamiId: String?) {
+        CommonHelpers.setUpdatedConversations(accountId: self.accountId, conversationId: eventData.conversationId)
+        guard event == .memberJoined,
+              accountJamiId != eventData.jamiId,
+              self.isOneToOne(accountId: eventData.accountId, conversationId: eventData.conversationId) else {
+            return
+        }
+        let acceptedConfig = NotificationConfig(from: eventData.jamiId, url: nil, body: L10n.Notifications.contactRequestAccepted,
+                                                conversationId: eventData.conversationId, groupTitle: "")
+        self.taskPropertyQueue.sync { self.itemsToPresent += 1 }
+        self.configureAndPresentNotification(config: acceptedConfig, type: LocalNotificationType.message)
+    }
+
+    private func isOneToOne(accountId: String, conversationId: String) -> Bool {
+        let info = adapterService.getConversationInfo(accountId: accountId, conversationId: conversationId)
+        return info?[ConversationAttributes.mode.rawValue] == "0"
+    }
 }
 
 // MARK: Collaborative documents

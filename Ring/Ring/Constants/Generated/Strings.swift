@@ -1519,6 +1519,8 @@ internal enum L10n {
     internal static let title = L10n.tr("Localizable", "migrateAccount.title", fallback: "Account migration")
   }
   internal enum Notifications {
+    /// Accepted your contact request
+    internal static let contactRequestAccepted = L10n.tr("Localizable", "notifications.contactRequestAccepted", fallback: "Accepted your contact request")
     /// Incoming location sharing started
     internal static let locationSharingStarted = L10n.tr("Localizable", "notifications.locationSharingStarted", fallback: "Incoming location sharing started")
     /// Incoming location sharing stopped

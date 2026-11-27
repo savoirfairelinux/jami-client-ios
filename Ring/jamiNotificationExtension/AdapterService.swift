@@ -58,12 +58,14 @@ class AdapterService {
         case parent = "linearizedParent"
         case action = "action"
         case duration = "duration"
+        case uri = "uri"
     }
 
     enum InteractionType: String {
         case message = "text/plain"
         case fileTransfer = "application/data-transfer+json"
         case collabDocument = "application/collab-doc+json"
+        case member = "member"
     }
 
     enum EventType: Int {
@@ -79,6 +81,7 @@ class AdapterService {
         case fileUploadStarted
         case fileUploadEnded
         case conversationUpdated
+        case memberJoined
     }
 
     enum PeerConnectionRequestType {
@@ -286,6 +289,10 @@ extension AdapterService: AdapterDelegate {
             guard let announcement = CollabDocumentAnnouncement(message: message) else { return }
             handler(.documentShared, EventData(accountId: accountId, jamiId: from, conversationId: conversationId,
                                                content: announcement.name, groupTitle: "", documentId: announcement.documentId))
+        case .member:
+            let event: EventType = message[InteractionAttributes.action.rawValue] == "join" ? .memberJoined : .conversationUpdated
+            let memberId = message[InteractionAttributes.uri.rawValue] ?? ""
+            handler(event, EventData(accountId: accountId, jamiId: memberId, conversationId: conversationId))
         }
     }
 
