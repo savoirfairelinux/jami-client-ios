@@ -602,6 +602,8 @@ class NotificationService: UNNotificationServiceExtension {
             case .fileUploadEnded:
                 self.taskPropertyQueue.sync { self.fileUploads.ended() }
                 self.verifyTasksStatus()
+            case .conversationUpdated:
+                CommonHelpers.setUpdatedConversations(accountId: self.accountId, conversationId: eventData.conversationId)
             }
         }
     }

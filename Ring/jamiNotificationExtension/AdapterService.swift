@@ -78,6 +78,7 @@ class AdapterService {
         case documentReplicated
         case fileUploadStarted
         case fileUploadEnded
+        case conversationUpdated
     }
 
     enum PeerConnectionRequestType {
@@ -255,6 +256,7 @@ extension AdapterService: AdapterDelegate {
         }
         guard let type = message[InteractionAttributes.type.rawValue],
               let interactionType = InteractionType(rawValue: type) else {
+            handler(.conversationUpdated, EventData(accountId: accountId, conversationId: conversationId))
             return
         }
         let from = message[InteractionAttributes.author.rawValue] ?? ""
