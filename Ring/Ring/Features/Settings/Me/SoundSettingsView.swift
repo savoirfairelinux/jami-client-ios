@@ -17,6 +17,7 @@
  */
 
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct SoundSettingsView: View {
     @StateObject var model: SoundSettingsVM
@@ -52,6 +53,7 @@ struct SoundSettingsView: View {
 
 struct MessageSoundPickerView: View {
     @ObservedObject var model: SoundSettingsVM
+    @State private var isChoosingFile = false
 
     var body: some View {
         List {
@@ -69,11 +71,38 @@ struct MessageSoundPickerView: View {
                     }
                 }
             }
+            Section(footer: Text(L10n.Sounds.customFooter)) {
+                ForEach(model.customSounds) { sound in
+                    SoundOptionRow(title: sound.name, isSelected: model.isSelected(.custom)) {
+                        model.selectMessageSound(.custom)
+                    }
+                }
+                .onDelete { _ in model.deleteCustomSound() }
+                Button {
+                    isChoosingFile = true
+                } label: {
+                    HStack {
+                        Text(model.chooseSoundTitle)
+                            .foregroundColor(.jami)
+                        Spacer()
+                        if model.isAddingSound {
+                            ProgressView()
+                        }
+                    }
+                }
+                .disabled(model.isAddingSound)
+            }
         }
         .listStyle(InsetGroupedListStyle())
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitle(L10n.Sounds.messageSound)
         .onDisappear { model.stopPreview() }
+        .fileImporter(isPresented: $isChoosingFile, allowedContentTypes: [.audio]) { model.addSound($0) }
+        .alert(isPresented: $model.isShowingAddSoundError) {
+            Alert(title: Text(L10n.Sounds.addFailed),
+                  message: Text(model.addSoundError ?? ""),
+                  dismissButton: .default(Text(L10n.Global.ok)))
+        }
     }
 }
 
