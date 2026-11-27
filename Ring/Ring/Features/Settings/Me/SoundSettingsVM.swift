@@ -24,6 +24,9 @@ import SwiftUI
 final class SoundSettingsVM: ObservableObject {
     @Published private(set) var messageSound: MessageSound?
     @Published private(set) var ringtone: Ringtone?
+    @Published private(set) var customSound: CustomSound?
+    @Published private(set) var isAddingSound = false
+    @Published var addSoundError: String?
 
     let scope: SoundScope
     let showsMessageSound: Bool
@@ -56,6 +59,19 @@ final class SoundSettingsVM: ObservableObject {
             .disposed(by: disposeBag)
     }
 
+    var isShowingAddSoundError: Bool {
+        get { addSoundError != nil }
+        set { if !newValue { addSoundError = nil } }
+    }
+
+    var customSounds: [CustomSound] {
+        return customSound.map { [$0] } ?? []
+    }
+
+    var chooseSoundTitle: String {
+        return customSound == nil ? L10n.Sounds.chooseSound : L10n.Sounds.replaceSound
+    }
+
     var followsApp: Bool {
         return scope != .app
     }
@@ -70,7 +86,9 @@ final class SoundSettingsVM: ObservableObject {
     }
 
     var appMessageSoundName: String {
-        return title(for: settings.effectiveMessageSound(accountId: nil))
+        let appSound = settings.effectiveMessageSound(accountId: nil).sound
+        guard appSound == .custom else { return title(for: appSound) }
+        return settings.customSound(in: .app)?.name ?? L10n.Sounds.systemDefault
     }
 
     var appRingtoneName: String {
@@ -91,6 +109,8 @@ final class SoundSettingsVM: ObservableObject {
             return L10n.Sounds.systemDefault
         case .silent:
             return L10n.Sounds.none
+        case .custom:
+            return customSound?.name ?? L10n.Sounds.systemDefault
         }
     }
 
@@ -112,7 +132,11 @@ final class SoundSettingsVM: ObservableObject {
     func selectMessageSound(_ sound: MessageSound?) {
         settings.setMessageSound(sound, in: scope)
         messageSound = sound
-        stopPreview()
+        if sound == .custom {
+            preview(customSound.flatMap(settings.url(for:)))
+        } else {
+            stopPreview()
+        }
     }
 
     func selectRingtone(_ ringtone: Ringtone?) {
@@ -120,6 +144,35 @@ final class SoundSettingsVM: ObservableObject {
         self.ringtone = ringtone
         let previewed = ringtone ?? settings.effectiveRingtone(accountId: nil)
         preview(Bundle.main.url(forResource: previewed.fileName, withExtension: nil))
+    }
+
+    func addSound(_ result: Result<URL, Error>) {
+        guard case .success(let url) = result, !isAddingSound else { return }
+        isAddingSound = true
+        let settings = self.settings
+        let scope = self.scope
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            let outcome = Result {
+                try settings.importCustomSound(from: url, fallbackName: L10n.Sounds.messageSound, in: scope)
+            }
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                self.isAddingSound = false
+                switch outcome {
+                case .success:
+                    self.reload()
+                    self.selectMessageSound(.custom)
+                case .failure(let error):
+                    self.addSoundError = Self.message(for: error)
+                }
+            }
+        }
+    }
+
+    func deleteCustomSound() {
+        stopPreview()
+        settings.removeCustomSound(in: scope)
+        reload()
     }
 
     func stopPreview() {
@@ -130,6 +183,7 @@ final class SoundSettingsVM: ObservableObject {
     private static let legacyRingtonePrefix = "Ring"
 
     private func reload() {
+        customSound = settings.customSound(in: scope)
         messageSound = settings.messageSound(in: scope)
         ringtone = settings.ringtone(in: scope)
     }
@@ -140,5 +194,18 @@ final class SoundSettingsVM: ObservableObject {
         try? AVAudioSession.sharedInstance().setCategory(.playback, options: .mixWithOthers)
         previewPlayer = try? AVAudioPlayer(contentsOf: url)
         previewPlayer?.play()
+    }
+
+    private static func message(for error: Error) -> String {
+        switch error as? SoundImportError {
+        case .tooLarge:
+            return L10n.Sounds.fileTooBig
+        case .tooLong:
+            return L10n.Sounds.soundTooLong
+        case .saveFailed:
+            return L10n.Sounds.saveFailed
+        case .unsupported, .none:
+            return L10n.Sounds.fileNotSound
+        }
     }
 }

@@ -504,6 +504,7 @@
 		44DFB3AC288704900023878C /* GSKStretchyHeaderView.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 44DFB393288704710023878C /* GSKStretchyHeaderView.xcframework */; };
 		44DFB3AD288704900023878C /* GSKStretchyHeaderView.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 44DFB393288704710023878C /* GSKStretchyHeaderView.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		4BBBB1331755983154A90E71 /* SoundSettingsVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1760E4BB70325E812639DF49 /* SoundSettingsVM.swift */; };
+		5D1A0C0DE000000000000002 /* SoundImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D1A0C0DE000000000000001 /* SoundImporter.swift */; };
 		501BD34220906BB4ED10657C /* ConversationRowVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16E28423D964515DF1212415 /* ConversationRowVM.swift */; };
 		5516C29F1E71CEFF009D3D2D /* AccountModelHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5516C29E1E71CEFF009D3D2D /* AccountModelHelper.swift */; };
 		5557FD4A1E81AE850043E394 /* AccountModelHelperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5557FD491E81AE850043E394 /* AccountModelHelperTests.swift */; };
@@ -805,6 +806,7 @@
 		0EF78DE21FD0AE3000FC6966 /* ConversationsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationsManager.swift; sourceTree = "<group>"; };
 		16E28423D964515DF1212415 /* ConversationRowVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ConversationRowVM.swift; path = Ring/Features/Conversations/SmartList/SwiftUI/Models/ConversationRowVM.swift; sourceTree = SOURCE_ROOT; };
 		1760E4BB70325E812639DF49 /* SoundSettingsVM.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SoundSettingsVM.swift; sourceTree = "<group>"; };
+		5D1A0C0DE000000000000001 /* SoundImporter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SoundImporter.swift; sourceTree = "<group>"; };
 		1A0C4EE21F1D673600550433 /* InjectionBag.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InjectionBag.swift; sourceTree = "<group>"; };
 		1A0C4EE41F1D67DF00550433 /* WalkthroughCoordinator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WalkthroughCoordinator.swift; sourceTree = "<group>"; };
 		1A1E476C1F0E808500EA9A36 /* Reusable.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Reusable.framework; path = Carthage/Build/iOS/Reusable.framework; sourceTree = "<group>"; };
@@ -3737,6 +3739,7 @@
 			children = (
 				268C87F92C1E6BE300593D7C /* SettingsSummary */,
 				268C88022C1E718D00593D7C /* AccountSummary */,
+				5D1A0C0DE000000000000001 /* SoundImporter.swift */,
 				1760E4BB70325E812639DF49 /* SoundSettingsVM.swift */,
 				7A44C177B5FCE57F27E145A4 /* SoundSettingsView.swift */,
 			);
@@ -4682,6 +4685,7 @@
 				AA0001020000000000000001 /* PhotoLibrarySaving.swift in Sources */,
 				3CEA336174A72703F1F7193B /* SoundSettings.swift in Sources */,
 				4BBBB1331755983154A90E71 /* SoundSettingsVM.swift in Sources */,
+				5D1A0C0DE000000000000002 /* SoundImporter.swift in Sources */,
 				5DA074E1B4781941CAB44495 /* SoundSettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

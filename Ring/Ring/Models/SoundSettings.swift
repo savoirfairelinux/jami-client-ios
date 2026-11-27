@@ -27,6 +27,16 @@ enum SoundScope: Equatable {
 enum MessageSound: String, Equatable {
     case systemDefault = "default"
     case silent = "none"
+    case custom
+}
+
+struct CustomSound: Codable, Equatable, Identifiable {
+    let id: UUID
+    let name: String
+
+    var fileName: String {
+        return id.uuidString + ".caf"
+    }
 }
 
 struct Ringtone: Equatable, Identifiable {
@@ -63,35 +73,85 @@ struct Ringtone: Equatable, Identifiable {
 final class SoundSettings {
     private enum StorageKey {
         static let messageSound = "messageSound"
+        static let customMessageSound = "customMessageSound"
         static let ringtone = "ringtone"
     }
 
+    static var appGroupSoundsDirectory: URL? {
+        return FileManager.default
+            .containerURL(forSecurityApplicationGroupIdentifier: Constants.appGroupIdentifier)?
+            .appendingPathComponent("Library", isDirectory: true)
+            .appendingPathComponent("Sounds", isDirectory: true)
+    }
+
+    let soundsDirectory: URL?
     private let defaults: UserDefaults?
 
-    init(defaults: UserDefaults? = UserDefaults(suiteName: Constants.appGroupIdentifier)) {
+    init(defaults: UserDefaults? = UserDefaults(suiteName: Constants.appGroupIdentifier),
+         soundsDirectory: URL? = SoundSettings.appGroupSoundsDirectory) {
         self.defaults = defaults
+        self.soundsDirectory = soundsDirectory
     }
 
     // MARK: - Message sound
 
     func messageSound(in scope: SoundScope) -> MessageSound? {
-        return defaults?.string(forKey: key(StorageKey.messageSound, scope)).flatMap(MessageSound.init(rawValue:))
+        guard let sound = defaults?.string(forKey: key(StorageKey.messageSound, scope)).flatMap(MessageSound.init(rawValue:)) else {
+            return nil
+        }
+        return sound == .custom && customSound(in: scope) == nil ? nil : sound
     }
 
     func setMessageSound(_ sound: MessageSound?, in scope: SoundScope) {
         set(sound?.rawValue, forKey: key(StorageKey.messageSound, scope))
     }
 
-    func effectiveMessageSound(accountId: String?) -> MessageSound {
-        return accountId.flatMap { messageSound(in: .account($0)) } ?? messageSound(in: .app) ?? .systemDefault
+    func effectiveMessageSound(accountId: String?) -> (sound: MessageSound, scope: SoundScope) {
+        if let accountId = accountId, let sound = messageSound(in: .account(accountId)) {
+            return (sound, .account(accountId))
+        }
+        return (messageSound(in: .app) ?? .systemDefault, .app)
     }
 
     func notificationSound(accountId: String) -> UNNotificationSound? {
-        switch effectiveMessageSound(accountId: accountId) {
+        let effective = effectiveMessageSound(accountId: accountId)
+        switch effective.sound {
         case .systemDefault:
             return .default
         case .silent:
             return nil
+        case .custom:
+            guard let customSound = customSound(in: effective.scope) else { return .default }
+            return UNNotificationSound(named: UNNotificationSoundName(customSound.fileName))
+        }
+    }
+
+    // MARK: - Custom message sound
+
+    func customSound(in scope: SoundScope) -> CustomSound? {
+        guard let data = defaults?.data(forKey: key(StorageKey.customMessageSound, scope)),
+              let sound = try? JSONDecoder().decode(CustomSound.self, from: data),
+              let fileURL = url(for: sound), FileManager.default.fileExists(atPath: fileURL.path) else {
+            return nil
+        }
+        return sound
+    }
+
+    func url(for sound: CustomSound) -> URL? {
+        return soundsDirectory?.appendingPathComponent(sound.fileName)
+    }
+
+    func setCustomSound(_ sound: CustomSound, in scope: SoundScope) {
+        deleteCustomSoundFile(in: scope)
+        set(try? JSONEncoder().encode(sound), forKey: key(StorageKey.customMessageSound, scope))
+        setMessageSound(.custom, in: scope)
+    }
+
+    func removeCustomSound(in scope: SoundScope) {
+        deleteCustomSoundFile(in: scope)
+        defaults?.removeObject(forKey: key(StorageKey.customMessageSound, scope))
+        if defaults?.string(forKey: key(StorageKey.messageSound, scope)) == MessageSound.custom.rawValue {
+            setMessageSound(nil, in: scope)
         }
     }
 
@@ -112,11 +172,21 @@ final class SoundSettings {
     // MARK: - Accounts
 
     func removeAccount(_ accountId: String) {
+        removeCustomSound(in: .account(accountId))
         defaults?.removeObject(forKey: key(StorageKey.messageSound, .account(accountId)))
         defaults?.removeObject(forKey: key(StorageKey.ringtone, .account(accountId)))
     }
 
     // MARK: - Private
+
+    private func deleteCustomSoundFile(in scope: SoundScope) {
+        guard let data = defaults?.data(forKey: key(StorageKey.customMessageSound, scope)),
+              let sound = try? JSONDecoder().decode(CustomSound.self, from: data),
+              let fileURL = url(for: sound) else {
+            return
+        }
+        try? FileManager.default.removeItem(at: fileURL)
+    }
 
     private func set(_ value: Any?, forKey key: String) {
         if let value = value {
