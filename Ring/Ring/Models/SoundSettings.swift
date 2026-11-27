@@ -109,6 +109,13 @@ final class SoundSettings {
         return accountId.flatMap { ringtone(in: .account($0)) } ?? ringtone(in: .app) ?? .standard
     }
 
+    // MARK: - Accounts
+
+    func removeAccount(_ accountId: String) {
+        defaults?.removeObject(forKey: key(StorageKey.messageSound, .account(accountId)))
+        defaults?.removeObject(forKey: key(StorageKey.ringtone, .account(accountId)))
+    }
+
     // MARK: - Private
 
     private func set(_ value: Any?, forKey key: String) {
