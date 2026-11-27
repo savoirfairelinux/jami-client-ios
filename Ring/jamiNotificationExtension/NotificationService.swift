@@ -1023,7 +1023,7 @@ extension NotificationService {
     // A generic function that configures a notification with the given content and type, and returns the notification
     private func configureNotification(config: NotificationConfig, type: LocalNotificationType) -> LocalNotification {
         let content = UNMutableNotificationContent()
-        content.sound = UNNotificationSound.default
+        content.sound = SoundSettings().notificationSound(accountId: self.accountId)
         var data = [String: String]()
         data[Constants.NotificationUserInfoKeys.participantID.rawValue] = config.from
         data[Constants.NotificationUserInfoKeys.accountID.rawValue] = self.accountId
