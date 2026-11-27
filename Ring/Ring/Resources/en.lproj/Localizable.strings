@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ and %3@ other are typing";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ and %3@ others are typing";
 "conversation.lastMessageDeleted" = "(deleted message)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "No invitations";
@@ -684,6 +686,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ unread messages.";
 "accessibility.conversationRowBlocked" = "Conversation blocked";
 "accessibility.conversationRowSyncing" = "Synchronization in progress";

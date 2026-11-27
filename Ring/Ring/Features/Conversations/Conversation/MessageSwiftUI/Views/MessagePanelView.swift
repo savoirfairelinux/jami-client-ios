@@ -75,24 +75,16 @@ struct ComposerQuoteView: View {
     }
 }
 
-struct DraftAttachmentView: View {
+struct DraftAttachmentTile: View {
     let attachment: DraftAttachment
-    let remove: () -> Void
-    let size = DraftAttachment.thumbnailSize
-    let cornerRadius: CGFloat = 10
-    let removeIconSize: CGFloat = 20
-    let removeTargetSize: CGFloat = 44
+    static let cornerRadius: CGFloat = 10
 
     var body: some View {
-        content
-            .frame(width: size, height: size)
-            .background(Color(UIColor.secondarySystemBackground))
-            .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
-            .overlay(statusOverlay)
-            .overlay(removeButton, alignment: .topTrailing)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(accessibilityLabel)
-            .accessibilityAction(named: L10n.Global.remove, remove)
+        Color(UIColor.secondarySystemBackground)
+            .aspectRatio(1, contentMode: .fit)
+            .overlay(content)
+            .clipShape(RoundedRectangle(cornerRadius: Self.cornerRadius))
+            .contentShape(RoundedRectangle(cornerRadius: Self.cornerRadius))
     }
 
     @ViewBuilder private var content: some View {
@@ -100,6 +92,8 @@ struct DraftAttachmentView: View {
             Image(uiImage: thumbnail)
                 .resizable()
                 .scaledToFill()
+                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+                .clipped()
         } else {
             VStack(spacing: 4) {
                 Image(systemName: attachment.kind == .video ? "film" : "doc")
@@ -113,15 +107,37 @@ struct DraftAttachmentView: View {
             .padding(4)
         }
     }
+}
+
+struct DraftAttachmentView: View {
+    static let removeIconSize: CGFloat = 20
+    static let compactRemoveTargetSize: CGFloat = 40
+    static let removeTargetSize: CGFloat = 44
+    static let removeOutset: CGFloat = 16
+
+    let attachment: DraftAttachment
+    var removeTargetSize = Self.removeTargetSize
+    let remove: () -> Void
+
+    private var removeInset: CGFloat {
+        removeTargetSize - Self.removeIconSize - Self.removeOutset
+    }
+
+    var body: some View {
+        DraftAttachmentTile(attachment: attachment)
+            .overlay(statusOverlay)
+            .overlay(removeButton, alignment: .topTrailing)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(accessibilityLabel)
+            .accessibilityAction(named: L10n.Global.remove, remove)
+    }
 
     @ViewBuilder private var statusOverlay: some View {
         switch attachment.status {
         case .loading:
             ProgressView()
         case .failed:
-            Image(systemName: "exclamationmark.triangle.fill")
-                .font(.title3)
-                .foregroundColor(Color(UIColor.systemRed))
+            DraftAttachmentFailureIcon()
         case .ready:
             EmptyView()
         }
@@ -130,13 +146,17 @@ struct DraftAttachmentView: View {
     private var removeButton: some View {
         Button(action: remove, label: {
             Image(systemName: "xmark.circle.fill")
-                .font(.system(size: removeIconSize))
+                .font(.system(size: Self.removeIconSize))
                 .foregroundStyle(Color(UIColor.systemBackground), Color(UIColor.label))
-                .frame(width: removeTargetSize, height: removeTargetSize)
+                .frame(width: Self.removeIconSize, height: Self.removeIconSize)
+                .padding(EdgeInsets(top: Self.removeOutset, leading: removeInset,
+                                    bottom: removeInset, trailing: Self.removeOutset))
                 .contentShape(Rectangle())
         })
         .buttonStyle(.plain)
-        .offset(x: (removeTargetSize - removeIconSize) / 2, y: -(removeTargetSize - removeIconSize) / 2)
+        .accessibilityLabel(L10n.Global.remove)
+        .padding(.top, -Self.removeOutset)
+        .padding(.trailing, -Self.removeOutset)
     }
 
     private var accessibilityLabel: String {
@@ -151,24 +171,164 @@ struct DraftAttachmentView: View {
     }
 }
 
-struct DraftAttachmentsView: View {
-    @ObservedObject var model: MessagePanelVM
-    let spacing: CGFloat = 10
-    let badgeInset: CGFloat = 12
+struct DraftAttachmentFailureIcon: View {
+    var body: some View {
+        Image(systemName: "exclamationmark.triangle.fill")
+            .font(.title3)
+            .foregroundColor(Color(UIColor.systemRed))
+    }
+}
+
+struct DraftAttachmentOverflowView: View {
+    let overflow: DraftAttachmentOverflow
+    @Environment(\.colorSchemeContrast)
+    private var contrast
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: spacing) {
-                ForEach(model.attachments) { attachment in
-                    DraftAttachmentView(attachment: attachment) {
-                        model.removeAttachment(attachment)
+        DraftAttachmentTile(attachment: overflow.cover)
+            .overlay(
+                RoundedRectangle(cornerRadius: DraftAttachmentTile.cornerRadius)
+                    .fill(Color(UIColor.black).opacity(contrast == .increased ? 0.7 : 0.5))
+            )
+            .overlay(label)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(accessibilityLabel)
+    }
+
+    private var label: some View {
+        VStack(spacing: 2) {
+            Text(L10n.Conversation.draftAttachmentsMore(overflow.count))
+                .font(.title3.weight(.semibold))
+                .foregroundColor(Color(UIColor.white))
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+            if overflow.isLoading {
+                ProgressView()
+                    .progressViewStyle(CircularProgressViewStyle(tint: Color(UIColor.white)))
+            } else if overflow.hasFailure {
+                DraftAttachmentFailureIcon()
+            }
+        }
+        .padding(4)
+    }
+
+    private var accessibilityLabel: String {
+        let count = L10n.Accessibility.draftAttachmentsMore(overflow.count)
+        if overflow.isLoading {
+            return L10n.Accessibility.draftAttachmentLoading(count)
+        }
+        if overflow.hasFailure {
+            return L10n.Accessibility.draftAttachmentFailed(count)
+        }
+        return count
+    }
+}
+
+struct DraftAttachmentsView: View {
+    @ObservedObject var model: MessagePanelVM
+    let tileSize = DraftAttachment.thumbnailSize
+    let spacing = DraftAttachmentView.removeOutset
+
+    var body: some View {
+        GeometryReader { proxy in
+            strip(DraftAttachmentStrip(attachments: model.attachments,
+                                       availableWidth: proxy.size.width - spacing,
+                                       tileSize: tileSize,
+                                       spacing: spacing))
+                .padding(.top, spacing)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(height: tileSize + spacing)
+    }
+
+    private func strip(_ strip: DraftAttachmentStrip) -> some View {
+        HStack(spacing: spacing) {
+            ForEach(strip.visible) { attachment in
+                DraftAttachmentView(attachment: attachment,
+                                    removeTargetSize: DraftAttachmentView.compactRemoveTargetSize) {
+                    model.removeAttachment(attachment)
+                }
+                .frame(width: tileSize, height: tileSize)
+                .modifier(OpensAttachmentsReview { model.reviewAttachments(from: attachment) })
+            }
+            if let overflow = strip.overflow {
+                DraftAttachmentOverflowView(overflow: overflow)
+                    .frame(width: tileSize, height: tileSize)
+                    .modifier(OpensAttachmentsReview { model.reviewAttachments(from: overflow.cover) })
+            }
+        }
+    }
+}
+
+private struct OpensAttachmentsReview: ViewModifier {
+    let open: () -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .contentShape(Rectangle())
+            .onTapGesture(perform: open)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction(.default, open)
+    }
+}
+
+struct DraftAttachmentsReviewView: View {
+    @ObservedObject var model: MessagePanelVM
+    let minimumTileSize: CGFloat = 96
+    let spacing = DraftAttachmentView.removeOutset
+    let inset: CGFloat = 20
+
+    var body: some View {
+        NavigationView {
+            ScrollViewReader { reader in
+                ScrollView {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: minimumTileSize, maximum: DraftAttachment.previewSize),
+                                                 spacing: spacing)],
+                              spacing: spacing) {
+                        ForEach(model.attachments) { attachment in
+                            DraftAttachmentView(attachment: attachment) {
+                                model.removeAttachment(attachment)
+                            }
+                            .id(attachment.id)
+                        }
+                    }
+                    .padding(inset)
+                }
+                .onAppear {
+                    if let id = model.reviewedAttachmentId {
+                        reader.scrollTo(id, anchor: .center)
                     }
                 }
             }
-            .padding(.top, badgeInset)
-            .padding(.trailing, badgeInset)
+            .navigationTitle(L10n.Conversation.draftAttachmentsTitle)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    closeButton
+                }
+            }
         }
-        .fixedSize(horizontal: false, vertical: true)
+        .navigationViewStyle(.stack)
+        .modifier(ResizableSheetDetents())
+    }
+
+    @ViewBuilder private var closeButton: some View {
+        if #available(iOS 26.0, *) {
+            Button(role: .close, action: model.endAttachmentsReview)
+        } else {
+            Button(L10n.Global.close, action: model.endAttachmentsReview)
+        }
+    }
+}
+
+private struct ResizableSheetDetents: ViewModifier {
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if #available(iOS 16.0, *) {
+            content.presentationDetents([.medium, .large])
+        } else {
+            content
+        }
     }
 }
 
@@ -244,6 +404,9 @@ struct MessagePanelView: View {
             }
         }
         .messagePanelGlass(in: RoundedRectangle(cornerRadius: defaultControlSize / 2))
+        .sheet(isPresented: $model.isReviewingAttachments) {
+            DraftAttachmentsReviewView(model: model)
+        }
     }
 
     @ViewBuilder

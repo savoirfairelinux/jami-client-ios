@@ -109,6 +109,10 @@ internal enum L10n {
     }
     /// Attachments removed
     internal static let draftAttachmentsDiscarded = L10n.tr("Localizable", "accessibility.draftAttachmentsDiscarded", fallback: "Attachments removed")
+    /// %d more attachments
+    internal static func draftAttachmentsMore(_ p1: Int) -> String {
+      return L10n.tr("Localizable", "accessibility.draftAttachmentsMore", p1, fallback: "%d more attachments")
+    }
     /// Added: %@
     internal static func editHistoryAdded(_ p1: Any) -> String {
       return L10n.tr("Localizable", "accessibility.editHistoryAdded", String(describing: p1), fallback: "Added: %@")
@@ -1023,6 +1027,12 @@ internal enum L10n {
     internal static func deletedMessage(_ p1: Any) -> String {
       return L10n.tr("Localizable", "conversation.deletedMessage", String(describing: p1), fallback: "%@ deleted a message")
     }
+    /// +%d
+    internal static func draftAttachmentsMore(_ p1: Int) -> String {
+      return L10n.tr("Localizable", "conversation.draftAttachmentsMore", p1, fallback: "+%d")
+    }
+    /// Attachments
+    internal static let draftAttachmentsTitle = L10n.tr("Localizable", "conversation.draftAttachmentsTitle", fallback: "Attachments")
     /// Edited
     internal static let edited = L10n.tr("Localizable", "conversation.edited", fallback: "Edited")
     /// Edit history

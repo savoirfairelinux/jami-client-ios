@@ -47,6 +47,7 @@ struct DraftAttachment: Identifiable {
     }
 
     static let thumbnailSize: CGFloat = 64
+    static let previewSize: CGFloat = 120
 
     let id = UUID()
     let displayName: String
@@ -63,6 +64,46 @@ struct DraftAttachment: Identifiable {
         if case .ready(let content) = status { return content }
         return nil
     }
+
+    var isFailed: Bool {
+        if case .failed = status { return true }
+        return false
+    }
+}
+
+struct DraftAttachmentOverflow {
+    let cover: DraftAttachment
+    let count: Int
+    let isLoading: Bool
+    let hasFailure: Bool
+}
+
+struct DraftAttachmentStrip {
+    static let minimumSlots = 2
+
+    let visible: [DraftAttachment]
+    let overflow: DraftAttachmentOverflow?
+
+    init(attachments: [DraftAttachment], availableWidth: CGFloat, tileSize: CGFloat, spacing: CGFloat) {
+        let slots = max(Self.minimumSlots, Self.fittingTiles(width: availableWidth, tileSize: tileSize, spacing: spacing))
+        guard attachments.count > slots else {
+            visible = attachments
+            overflow = nil
+            return
+        }
+        visible = Array(attachments.prefix(slots - 1))
+        let hidden = attachments.dropFirst(slots - 1)
+        overflow = DraftAttachmentOverflow(cover: hidden[hidden.startIndex],
+                                           count: hidden.count,
+                                           isLoading: hidden.contains(where: { $0.isLoading }),
+                                           hasFailure: hidden.contains(where: { $0.isFailed }))
+    }
+
+    private static func fittingTiles(width: CGFloat, tileSize: CGFloat, spacing: CGFloat) -> Int {
+        let step = tileSize + spacing
+        guard width.isFinite, width > 0, step > 0 else { return 0 }
+        return Int(((width + spacing) / step).rounded(.down))
+    }
 }
 
 class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
@@ -76,7 +117,15 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
     @Published var inReplyTo = ""
     @Published private(set) var quote: MessageReplyTargetVM?
     @Published private(set) var quoteAccent: Color = .clear
-    @Published private(set) var attachments: [DraftAttachment] = []
+    @Published private(set) var attachments: [DraftAttachment] = [] {
+        didSet {
+            if attachments.isEmpty {
+                isReviewingAttachments = false
+            }
+        }
+    }
+    @Published var isReviewingAttachments = false
+    @Published private(set) var reviewedAttachmentId: DraftAttachment.ID?
     /// A collaborative document is a commit in the conversation's repository,
     /// so it can only be started where there is one.
     @Published var canWriteDocuments = false
@@ -184,22 +233,6 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
     }
 
     func attach(displayName: String, kind: DraftAttachment.Kind, load: (@escaping (OutgoingMessage.Content?) -> Void) -> Void) {
-        guard messageToReply != nil else {
-            load { [weak self] content in
-                DispatchQueue.main.async {
-                    guard let self = self else {
-                        content.map(Self.discardFile)
-                        return
-                    }
-                    guard let content = content else {
-                        self.messagePanelState.onNext(MessagePanelState.attachmentFailed)
-                        return
-                    }
-                    self.messagePanelState.onNext(MessagePanelState.send(messages: [OutgoingMessage(content: content, parentId: "")]))
-                }
-            }
-            return
-        }
         let attachment = DraftAttachment(displayName: displayName, kind: kind)
         attachments.append(attachment)
         load { [weak self] content in
@@ -227,13 +260,22 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
         attachments.remove(at: index).readyContent.map(Self.discardFile)
     }
 
+    func reviewAttachments(from attachment: DraftAttachment) {
+        reviewedAttachmentId = attachment.id
+        isReviewingAttachments = true
+    }
+
+    func endAttachmentsReview() {
+        isReviewingAttachments = false
+    }
+
     private static func thumbnail(for content: OutgoingMessage.Content, kind: DraftAttachment.Kind) -> UIImage? {
         switch content {
         case .data(_, let data):
-            return data.convertToImage(size: DraftAttachment.thumbnailSize)
+            return data.convertToImage(size: DraftAttachment.previewSize)
         case .file(let path, _, _):
             guard kind == .image else { return nil }
-            return UIImage.getImagefromURL(fileURL: URL(fileURLWithPath: path), maxSize: DraftAttachment.thumbnailSize * UIScreen.main.scale)
+            return UIImage.getImagefromURL(fileURL: URL(fileURLWithPath: path), maxSize: DraftAttachment.previewSize * UIScreen.main.scale)
         case .text:
             return nil
         }
@@ -275,7 +317,9 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
     func configureReplyTo(message: MessageContentVM, quote: MessageReplyTargetVM) {
         cancelEdit()
         if messageToReply?.message.id != message.message.id {
-            discardDraftAttachments()
+            if messageToReply != nil || !permissions.allowsFiles(replying: true) {
+                discardDraftAttachments()
+            }
             inReplyTo = ""
         }
         messageToReply = message

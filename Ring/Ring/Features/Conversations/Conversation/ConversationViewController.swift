@@ -221,8 +221,6 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
                     self.recordVideo()
                 case .sendFile:
                     self.importDocument()
-                case .attachmentFailed:
-                    self.showMessageAlert(title: L10n.DataTransfer.sendingFailed)
                 case .newCollabDocument:
                     self.promptNewCollabDocument()
                 case .registerTypingIndicator(let typingStatus):

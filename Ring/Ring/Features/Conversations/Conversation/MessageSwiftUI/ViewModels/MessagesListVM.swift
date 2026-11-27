@@ -37,7 +37,6 @@ enum MessagePanelState: State {
     case shareLocation
     case recordVido
     case sendFile
-    case attachmentFailed
     case newCollabDocument
     case joinActiveCall(call: ActiveCall, withVideo: Bool)
     case microphonePermissionDenied
