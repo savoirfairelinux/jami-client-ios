@@ -119,4 +119,22 @@ final class SoundSettingsTests: XCTestCase {
             XCTAssertNotNil(Bundle.main.url(forResource: ringtone.fileName, withExtension: nil), ringtone.fileName)
         }
     }
+
+    // MARK: - Accounts
+
+    func testRemovingAccountClearsOnlyItsSounds() {
+        settings.setMessageSound(.silent, in: .app)
+        settings.setRingtone(Ringtone.all[3], in: .app)
+        settings.setMessageSound(.systemDefault, in: .account(accountId))
+        settings.setRingtone(Ringtone.all[5], in: .account(accountId))
+        settings.setMessageSound(.systemDefault, in: .account(otherAccountId))
+
+        settings.removeAccount(accountId)
+
+        XCTAssertNil(settings.messageSound(in: .account(accountId)))
+        XCTAssertNil(settings.ringtone(in: .account(accountId)))
+        XCTAssertEqual(settings.messageSound(in: .app), .silent)
+        XCTAssertEqual(settings.ringtone(in: .app), Ringtone.all[3])
+        XCTAssertEqual(settings.messageSound(in: .account(otherAccountId)), .systemDefault)
+    }
 }
