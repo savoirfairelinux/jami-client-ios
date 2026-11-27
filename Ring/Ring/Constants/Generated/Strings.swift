@@ -1734,6 +1734,22 @@ internal enum L10n {
     /// Share your Jami ID
     internal static let shareJamiId = L10n.tr("Localizable", "smartlist.shareJamiId", fallback: "Share your Jami ID")
   }
+  internal enum Sounds {
+    /// Choose different sounds for this account. Otherwise, the app sounds are used.
+    internal static let accountExplanation = L10n.tr("Localizable", "sounds.accountExplanation", fallback: "Choose different sounds for this account. Otherwise, the app sounds are used.")
+    /// Message sound
+    internal static let messageSound = L10n.tr("Localizable", "sounds.messageSound", fallback: "Message sound")
+    /// None
+    internal static let `none` = L10n.tr("Localizable", "sounds.none", fallback: "None")
+    /// Ringtone
+    internal static let ringtone = L10n.tr("Localizable", "sounds.ringtone", fallback: "Ringtone")
+    /// Same as app
+    internal static let sameAsApp = L10n.tr("Localizable", "sounds.sameAsApp", fallback: "Same as app")
+    /// Default
+    internal static let systemDefault = L10n.tr("Localizable", "sounds.systemDefault", fallback: "Default")
+    /// Sounds
+    internal static let title = L10n.tr("Localizable", "sounds.title", fallback: "Sounds")
+  }
   internal enum Swarm {
     /// Conversation color picker
     internal static let accessibilityColorPicker = L10n.tr("Localizable", "swarm.accessibilityColorPicker", fallback: "Conversation color picker")

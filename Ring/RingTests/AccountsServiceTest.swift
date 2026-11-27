@@ -66,6 +66,24 @@ final class AccountsServiceTest: XCTestCase {
         account.devices = initialDevices
     }
 
+    func testAccountsChanged_ClearsSoundsOfRemovedAccounts() {
+        let suiteName = "AccountsServiceTest." + UUID().uuidString
+        let defaults = UserDefaults(suiteName: suiteName)
+        defer { defaults?.removePersistentDomain(forName: suiteName) }
+        let sounds = SoundSettings(defaults: defaults)
+        accountService = MockAccountsService(withAccountAdapter: AccountAdapter(), dbManager: dBManager,
+                                             soundSettings: sounds)
+        setupInitialAccounts(initialAccountIds: [account1, account2])
+        sounds.setMessageSound(.silent, in: .account(account1))
+        sounds.setMessageSound(.silent, in: .account(account2))
+        accountService.mockAccountsId = [account2]
+
+        accountService.handleAccountsChanged()
+
+        XCTAssertNil(sounds.messageSound(in: .account(account1)))
+        XCTAssertEqual(sounds.messageSound(in: .account(account2)), .silent)
+    }
+
     func testAccountsChanged_RemovesAccountsCorrectly() throws {
         var initialAccountIds: [String] { [account1, account2, account3] }
         var newAccountIds: [String] { [account2, account3] }

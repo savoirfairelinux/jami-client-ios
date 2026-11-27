@@ -105,6 +105,7 @@ class AccountsService: AccountAdapterDelegate {
      */
     private let responseStream = PublishSubject<ServiceEvent>()
     let dbManager: DBManager
+    private let soundSettings: SoundSettings
     let needMigrateCurrentAccount = PublishSubject<String>()
 
     // MARK: - Public members
@@ -206,8 +207,10 @@ class AccountsService: AccountAdapterDelegate {
         return info
     }
 
-    init(withAccountAdapter accountAdapter: AccountAdapter, dbManager: DBManager) {
+    init(withAccountAdapter accountAdapter: AccountAdapter, dbManager: DBManager,
+         soundSettings: SoundSettings = SoundSettings()) {
         self.accountList = []
+        self.soundSettings = soundSettings
 
         self.responseStream.disposed(by: disposeBag)
 
@@ -587,6 +590,7 @@ class AccountsService: AccountAdapterDelegate {
         let addedAccounts = newAccounts.filter { !currentAccounts.contains($0) }
 
         updateAccountList(removedAccounts: removedAccounts, addedAccounts: addedAccounts)
+        removedAccounts.forEach(soundSettings.removeAccount)
         notifyAccountsChanged()
     }
 
