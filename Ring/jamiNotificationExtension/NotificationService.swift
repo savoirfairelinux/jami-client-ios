@@ -608,6 +608,16 @@ class NotificationService: UNNotificationServiceExtension {
                 self.verifyTasksStatus()
             case .conversationUpdated:
                 CommonHelpers.setUpdatedConversations(accountId: self.accountId, conversationId: eventData.conversationId)
+            case .memberJoined:
+                CommonHelpers.setUpdatedConversations(accountId: self.accountId, conversationId: eventData.conversationId)
+                guard accountJamiId != eventData.jamiId,
+                      self.isOneToOne(accountId: eventData.accountId, conversationId: eventData.conversationId) else {
+                    return
+                }
+                let acceptedConfig = NotificationConfig(from: eventData.jamiId, url: nil, body: L10n.Notifications.contactRequestAccepted,
+                                                        conversationId: eventData.conversationId, groupTitle: "")
+                self.taskPropertyQueue.sync { self.itemsToPresent += 1 }
+                self.configureAndPresentNotification(config: acceptedConfig, type: LocalNotificationType.message)
             }
         }
     }
@@ -1137,6 +1147,11 @@ extension NotificationService {
         } else {
             handlePresentationWithoutconverationTitle(notification: notification, accountId: accountId, conversationId: config.conversationId)
         }
+    }
+
+    private func isOneToOne(accountId: String, conversationId: String) -> Bool {
+        let info = adapterService.getConversationInfo(accountId: accountId, conversationId: conversationId)
+        return info?[ConversationAttributes.mode.rawValue] == "0"
     }
 
     private func getConversationTitle(accountId: String, conversationId: String) -> String? {

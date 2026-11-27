@@ -580,6 +580,7 @@
 "notifications.locationSharingStarted" = "Incoming location sharing started";
 "notifications.locationSharingStopped" = "Incoming location sharing stopped";
 "notifications.contactRequest" = "Sent you a contact request";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
 "notifications.groupInvitation" = "Invited you to “%@”";
 "notifications.groupInvitationUntitled" = "Invited you to a group";
 "dataTransfer.readableStatusDecline" = "Decline";
