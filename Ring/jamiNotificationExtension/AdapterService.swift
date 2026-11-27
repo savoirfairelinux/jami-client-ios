@@ -240,18 +240,21 @@ extension AdapterService: AdapterDelegate {
         guard let handler = self.eventHandler else {
             return
         }
-        let contentMessage = L10n.Conversation.incomingRequest
-        var groupTitle = ""
-        var peerId = ""
-        if let title = metadata["title"], !title.isEmpty {
-            groupTitle = title
+        guard let peerId = metadata["from"], !peerId.isEmpty else {
+            return
         }
-        if let from = metadata["from"] {
-            peerId = from
+        let title = metadata["title"] ?? ""
+        let isOneToOne = (metadata["mode"] ?? "0") == "0"
+        let content: String
+        let senderName: String
+        if isOneToOne {
+            content = L10n.Notifications.contactRequest
+            senderName = title
+        } else {
+            content = title.isEmpty ? L10n.Notifications.groupInvitationUntitled : L10n.Notifications.groupInvitation(title)
+            senderName = ""
         }
-        if !peerId.isEmpty || !groupTitle.isEmpty {
-            handler(.invitation, EventData(accountId: accountId, jamiId: peerId, conversationId: conversationId, content: contentMessage, groupTitle: groupTitle))
-        }
+        handler(.invitation, EventData(accountId: accountId, jamiId: peerId, conversationId: conversationId, content: content, groupTitle: senderName))
     }
 
     func newInteraction(conversationId: String, accountId: String, message: [String: String]) {

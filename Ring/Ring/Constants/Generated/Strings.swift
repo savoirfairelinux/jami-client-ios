@@ -1519,6 +1519,14 @@ internal enum L10n {
     internal static let title = L10n.tr("Localizable", "migrateAccount.title", fallback: "Account migration")
   }
   internal enum Notifications {
+    /// Sent you a contact request
+    internal static let contactRequest = L10n.tr("Localizable", "notifications.contactRequest", fallback: "Sent you a contact request")
+    /// Invited you to “%@”
+    internal static func groupInvitation(_ p1: Any) -> String {
+      return L10n.tr("Localizable", "notifications.groupInvitation", String(describing: p1), fallback: "Invited you to “%@”")
+    }
+    /// Invited you to a group
+    internal static let groupInvitationUntitled = L10n.tr("Localizable", "notifications.groupInvitationUntitled", fallback: "Invited you to a group")
     /// Incoming location sharing started
     internal static let locationSharingStarted = L10n.tr("Localizable", "notifications.locationSharingStarted", fallback: "Incoming location sharing started")
     /// Incoming location sharing stopped
