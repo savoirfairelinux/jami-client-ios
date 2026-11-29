@@ -27,6 +27,8 @@ struct LibJamiAudioOutputs: Sendable {
 protocol LibJamiAudioAPI: AnyObject {
     func outputs() -> LibJamiAudioOutputs
     func setCallAudioRoute(_ output: String)
+    func setCallAudioSessionManaged(_ managed: Bool)
+    func setCallAudioSessionActive(_ active: Bool)
     func setAudioInputDevice(_ index: Int)
 }
 
@@ -48,6 +50,14 @@ final class LibJamiAudioClient: LibJamiAudioAPI {
 
     func setCallAudioRoute(_ output: String) {
         adapter.setCallAudioRoute(output)
+    }
+
+    func setCallAudioSessionManaged(_ managed: Bool) {
+        adapter.setCallAudioSessionManaged(managed)
+    }
+
+    func setCallAudioSessionActive(_ active: Bool) {
+        adapter.setCallAudioSessionActive(active)
     }
 
     func setAudioInputDevice(_ index: Int) {

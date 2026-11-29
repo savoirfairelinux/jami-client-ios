@@ -44,6 +44,10 @@ static id <AudioAdapterDelegate> _delegate;
         handlers.insert(exportable_callback<AudioSignal::DeviceEvent>([] {
             [AudioAdapter.delegate audioDevicesChanged];
         }));
+        handlers.insert(exportable_callback<ConfigurationSignal::Error>([](int error) {
+            if (error == ConfigurationSignal::Error::CALL_AUDIO_START_FAILED)
+                NSLog(@"Call audio could not start after retrying");
+        }));
         registerSignalHandlers(handlers);
     }
     return self;
@@ -51,6 +55,14 @@ static id <AudioAdapterDelegate> _delegate;
 
 - (void)setCallAudioRoute:(NSString*)output {
     setCallAudioRoute(std::string([output UTF8String]));
+}
+
+- (void)setCallAudioSessionManaged:(BOOL)managed {
+    libjami::setCallAudioSessionManaged(managed);
+}
+
+- (void)setCallAudioSessionActive:(BOOL)active {
+    libjami::setCallAudioSessionActive(active);
 }
 
 - (NSArray<NSString*>*)audioOutputDevices {

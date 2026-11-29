@@ -50,6 +50,7 @@ final class AudioServiceTests: XCTestCase {
 
     private final class FakeAudioAPI: LibJamiAudioAPI {
         var outputDevices: [String] = []
+        var session: [String] = []
         var names: [String] = []
         var currentIndex: Int?
 
@@ -59,6 +60,14 @@ final class AudioServiceTests: XCTestCase {
 
         func setCallAudioRoute(_ output: String) {
             outputDevices.append(output)
+        }
+
+        func setCallAudioSessionManaged(_ managed: Bool) {
+            session.append(managed ? "managed" : "unmanaged")
+        }
+
+        func setCallAudioSessionActive(_ active: Bool) {
+            session.append(active ? "active" : "inactive")
         }
 
         func setAudioInputDevice(_ index: Int) {}
@@ -94,12 +103,41 @@ final class AudioServiceTests: XCTestCase {
         queue.sync {}
     }
 
+    private func startCall() {
+        service.prepareForCall()
+        service.callKitActivated()
+    }
+
+    func testManagedSessionLifecycle() {
+        service.prepareForCall()
+        startCall()
+        service.callKitActivated()
+        service.callKitDeactivated()
+        service.callKitActivated()
+        service.callsEnded()
+        service.callsEnded()
+
+        XCTAssertEqual(api.session, ["managed", "active", "inactive", "active", "inactive", "unmanaged"])
+    }
+
+    func testEndBeforeActivation() {
+        service.prepareForCall()
+        service.callVideoChanged(true)
+        service.callsEnded()
+        service.callKitActivated()
+        routeChanged()
+
+        XCTAssertEqual(api.session, ["managed", "unmanaged"])
+        XCTAssertTrue(api.outputDevices.isEmpty)
+        XCTAssertEqual(state, .idle)
+    }
+
     func testOutputsAreListedAsLibJamiReportsThem() {
         api.names = ["receiver", "speaker", "usb", "bluetooth:aa"]
         api.currentIndex = 3
         makeService(hasReceiver: false)
 
-        service.callKitActivated()
+        startCall()
 
         let airPods = AudioOutput.bluetooth(id: "aa", name: "AirPods")
         XCTAssertEqual(state.available, [.speaker, airPods],
@@ -108,6 +146,7 @@ final class AudioServiceTests: XCTestCase {
     }
 
     func testSelectingAnOutputSendsItsLibJamiName() {
+        startCall()
         service.select(.speaker)
         service.select(.bluetooth(id: "aa", name: "AirPods"))
 
@@ -115,10 +154,37 @@ final class AudioServiceTests: XCTestCase {
     }
 
     func testAudioCallLeavesTheRouteToTheSystem() {
-        service.callKitActivated()
+        startCall()
 
         XCTAssertEqual(api.outputDevices, [],
                        "iOS settings such as Call Audio Routing must not be overridden")
+    }
+
+    func testInterruptionKeepsTheSelectedHeadset() {
+        startCall()
+        service.select(.bluetooth(id: "aa", name: "AirPods"))
+        service.callKitDeactivated()
+        XCTAssertEqual(state, .idle)
+        service.callKitActivated()
+
+        XCTAssertEqual(api.outputDevices, ["bluetooth:aa"])
+        XCTAssertFalse(state.isDefault)
+    }
+
+    func testRedialAfterBluetoothDoesNotReuseTheHeadset() {
+        route.state = AudioRouteState(speakerActive: false, bluetoothConnected: true,
+                                      headphonesConnected: false, callAudio: true)
+        startCall()
+        service.select(.bluetooth(id: "aa", name: "AirPods"))
+        service.callsEnded()
+
+        // No route notification while the app was suspended.
+        route.state = AudioRouteState(speakerActive: false, bluetoothConnected: false,
+                                      headphonesConnected: false, callAudio: true)
+        startCall()
+
+        XCTAssertEqual(api.outputDevices, ["bluetooth:aa", AudioRoute.system.rawValue])
+        XCTAssertTrue(state.isDefault)
     }
 
     func testVideoCallKeepsConnectedHeadset() {
@@ -126,15 +192,16 @@ final class AudioServiceTests: XCTestCase {
                                       headphonesConnected: false, callAudio: true)
 
         service.callVideoChanged(true)
-        service.callKitActivated()
+        startCall()
 
         XCTAssertEqual(api.outputDevices, [])
     }
 
     func testVideoCallWithoutHeadsetUsesSpeakerUntilTheCallEnds() {
         service.callVideoChanged(true)
-        service.callKitActivated()
+        startCall()
         service.callKitDeactivated()
+        service.callsEnded()
 
         XCTAssertEqual(api.outputDevices, [AudioRoute.builtinSpeaker.rawValue,
                                            AudioRoute.system.rawValue],
@@ -145,7 +212,7 @@ final class AudioServiceTests: XCTestCase {
         route.state = AudioRouteState(speakerActive: false, bluetoothConnected: true,
                                       headphonesConnected: false, callAudio: true)
         service.callVideoChanged(true)
-        service.callKitActivated()
+        startCall()
 
         route.state = AudioRouteState(speakerActive: false, bluetoothConnected: false,
                                       headphonesConnected: false, callAudio: true)
@@ -156,7 +223,7 @@ final class AudioServiceTests: XCTestCase {
 
     func testVideoEndingReturnsToSystemRoute() {
         service.callVideoChanged(true)
-        service.callKitActivated()
+        startCall()
 
         service.callVideoChanged(false)
 
@@ -168,7 +235,7 @@ final class AudioServiceTests: XCTestCase {
         api.names = ["receiver", "speaker"]
         route.state = AudioRouteState(speakerActive: false, bluetoothConnected: false,
                                       headphonesConnected: false, callAudio: false)
-        service.callKitActivated()
+        startCall()
         XCTAssertEqual(state, .idle, "the ringback's session does not list the call's outputs")
 
         route.state = AudioRouteState(speakerActive: false, bluetoothConnected: false,
@@ -182,7 +249,7 @@ final class AudioServiceTests: XCTestCase {
 
     func testUserChoiceIsKeptUntilADeviceChanges() {
         service.callVideoChanged(true)
-        service.callKitActivated()
+        startCall()
         service.select(.iPhone)
 
         routeChanged()

@@ -330,7 +330,7 @@ actor CallStore { // swiftlint:disable:this type_body_length
     /// call replaces it on arrival.
     @discardableResult
     func acceptPendingCall(peerId: String, accountId: String, withVideo: Bool,
-                           timeout: TimeInterval = 15) -> CallState {
+                           callKitUUID: UUID, timeout: TimeInterval = 15) -> CallState {
         let key = PendingCallKey(accountId: accountId, peerHash: peerId.filterOutHost())
         if let existing = awaitingMatch[key], let call = state.calls[existing] {
             return call
@@ -342,7 +342,8 @@ actor CallStore { // swiftlint:disable:this type_body_length
                              status: .connecting,
                              media: MediaNegotiator.defaultMediaList(audioOnly: !withVideo,
                                                                      videoSource: ""),
-                             isAudioOnly: !withVideo)
+                             isAudioOnly: !withVideo,
+                             callKitUUID: callKitUUID)
         awaitingMatch[key] = call.id
         state.calls[call.id] = call
         broadcaster.send(.callAdded(call))

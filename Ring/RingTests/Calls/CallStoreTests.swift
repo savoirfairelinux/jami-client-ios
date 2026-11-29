@@ -84,7 +84,7 @@ final class CallStoreTests: XCTestCase {
 
     func testAcceptingPendingCallAddsAConnectingCallWithNoLibJamiId() async {
         let call = await store.acceptPendingCall(peerId: CallTestFixtures.peerUri, accountId: accountId1,
-                                                 withVideo: true)
+                                                 withVideo: true, callKitUUID: UUID())
         flushCommands()
 
         XCTAssertTrue(call.id.isLocal, "no libjami id exists yet")
@@ -97,8 +97,10 @@ final class CallStoreTests: XCTestCase {
     }
 
     func testLibJamiIncomingCallReplacesTheAcceptedPlaceholder() async {
+        let uuid = UUID()
         let placeholder = await store.acceptPendingCall(peerId: CallTestFixtures.peerUri, accountId: accountId1,
-                                                        withVideo: true)
+                                                        withVideo: true, callKitUUID: uuid)
+        XCTAssertEqual(placeholder.callKitUUID, uuid)
         await expectEvent { if case .callAdded = $0 { return true }; return false }
 
         sendEvent(.incomingCall(accountId: accountId1, callId: CallTestFixtures.callId.raw, peerUri: CallTestFixtures.peerUri,
@@ -110,6 +112,7 @@ final class CallStoreTests: XCTestCase {
         }
         XCTAssertEqual(replaced, placeholder.id)
         XCTAssertEqual(matched.id, CallTestFixtures.callId)
+        XCTAssertEqual(matched.callKitUUID, uuid)
 
         let state = await store.snapshot()
         XCTAssertEqual(state.calls.count, 1, "the placeholder is replaced, not duplicated")
@@ -118,7 +121,7 @@ final class CallStoreTests: XCTestCase {
 
     func testAcceptedPlaceholderEndsWhenLibJamiNeverReportsTheCall() async {
         _ = await store.acceptPendingCall(peerId: CallTestFixtures.peerUri, accountId: accountId1,
-                                          withVideo: true, timeout: 0.1)
+                                          withVideo: true, callKitUUID: UUID(), timeout: 0.1)
         await expectEvent { if case .callAdded = $0 { return true }; return false }
 
         let ended = await expectEvent { if case .callEnded = $0 { return true }; return false }
@@ -129,7 +132,7 @@ final class CallStoreTests: XCTestCase {
 
     func testCancellingAnAcceptedPlaceholderSendsNoLibJamiCommand() async {
         let placeholder = await store.acceptPendingCall(peerId: CallTestFixtures.peerUri, accountId: accountId1,
-                                                        withVideo: true)
+                                                        withVideo: true, callKitUUID: UUID())
         await expectEvent { if case .callAdded = $0 { return true }; return false }
 
         await store.hangUp(placeholder.id)

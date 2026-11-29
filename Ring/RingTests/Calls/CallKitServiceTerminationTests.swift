@@ -16,6 +16,7 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301 USA.
  */
 
+import AVFoundation
 import CallKit
 import XCTest
 @testable import Ring
@@ -145,11 +146,89 @@ final class CallKitServiceTerminationTests: XCTestCase {
                                    isPhoneNumber: false)
 
         service.reportOutgoingCallStarted(call, handle: handle)
-        service.reportCallEnded(call.id, isRemoteEnd: false)
+        service.reportCallEnded(call, isRemoteEnd: false)
         callController.completeRequest(at: 0)
 
         XCTAssertTrue(provider.outgoingCallUUIDs.isEmpty,
                       "a completed start transaction must not revive an ended call")
         XCTAssertEqual(provider.endedCalls.map(\.reason), [.failed])
+    }
+
+    func testFailedStartReleasesAudio() {
+        let controller = MockCXCallController()
+        service = CallKitService(provider: provider, callController: controller)
+        let call = CallTestFixtures.call(direction: .outgoing, status: .connecting)
+        let handle = CallKitHandle(value: call.peerUri, displayName: profileName1, isPhoneNumber: false)
+        var ended: [CallId] = []
+        service.onAction = { action in
+            if case let .end(id) = action { ended.append(id) }
+        }
+        service.reportOutgoingCallStarted(call, handle: handle)
+        controller.completeRequest(at: 0, error: NSError(domain: "CallKit", code: 1))
+
+        XCTAssertEqual(ended, [call.id], "CallKit cannot activate audio for a rejected call")
+        XCTAssertTrue(service.directory.isEmpty)
+    }
+
+    func testAnswerPendingPreparesAudio() throws {
+        let call = CallTestFixtures.call(direction: .incoming, status: .incoming)
+        var actions: [String] = []
+        service.onAction = { action in
+            switch action {
+            case .prepareAudioSession: actions.append("prepare")
+            case .answerPending: actions.append("pending")
+            case .answer: actions.append("answer")
+            default: XCTFail("unexpected action")
+            }
+        }
+        service.previewPendingCall(peerId: call.peerHash, accountId: call.accountId,
+                                   displayName: profileName1, hasVideo: false, completion: nil)
+        drainMainQueue()
+        let uuid = try XCTUnwrap(service.directory.placeholderUUID(peerId: call.peerHash, accountId: call.accountId))
+        service.provider(provider, perform: CXAnswerCallAction(call: uuid))
+        XCTAssertEqual(actions, ["prepare", "pending"])
+
+        let handle = CallKitHandle(value: call.peerUri, displayName: profileName1, isPhoneNumber: false)
+        service.reportIncomingCall(call, handle: handle)
+        XCTAssertEqual(actions, ["prepare", "pending", "answer"])
+    }
+
+    func testLocalEndBeforeMatchDoesNotReplayAnswer() throws {
+        service = CallKitService(provider: provider, callController: MockCXCallController())
+        let incoming = CallTestFixtures.call(direction: .incoming, status: .incoming)
+        var local = CallTestFixtures.call(id: .local(), direction: .incoming, status: .connecting)
+        service.previewPendingCall(peerId: incoming.peerHash, accountId: incoming.accountId,
+                                   displayName: profileName1, hasVideo: false, completion: nil)
+        drainMainQueue()
+        let uuid = try XCTUnwrap(service.directory.placeholderUUID(peerId: incoming.peerHash,
+                                                                   accountId: incoming.accountId))
+        service.provider(provider, perform: CXAnswerCallAction(call: uuid))
+        local.callKitUUID = uuid
+        service.reportCallEnded(local, isRemoteEnd: false)
+
+        var ended: [CallId] = []
+        service.onAction = { action in
+            guard case let .end(id) = action else { return XCTFail("must not accept a cancelled call") }
+            ended.append(id)
+        }
+        let handle = CallKitHandle(value: incoming.peerUri, displayName: profileName1, isPhoneNumber: false)
+        service.reportIncomingCall(incoming, handle: handle)
+        XCTAssertEqual(ended, [incoming.id])
+    }
+
+    func testProviderResetReleasesAudio() {
+        let call = CallTestFixtures.call(direction: .incoming, status: .incoming)
+        let handle = CallKitHandle(value: call.peerUri, displayName: profileName1, isPhoneNumber: false)
+        var reset = false
+        service.onAction = { action in
+            if case .providerReset = action { reset = true }
+        }
+        service.reportIncomingCall(call, handle: handle)
+        service.providerDidReset(provider)
+
+        XCTAssertTrue(reset)
+        XCTAssertTrue(service.directory.isEmpty)
+        service.onAction = { _ in XCTFail("a late activation cannot restart a reset provider") }
+        service.provider(provider, didActivate: AVAudioSession.sharedInstance())
     }
 }

@@ -25,8 +25,7 @@ struct AudioRouteState: Sendable, Equatable {
     let speakerActive: Bool
     let bluetoothConnected: Bool
     let headphonesConnected: Bool
-    /// Whether the session is set up for call audio. Before that, it only
-    /// plays the ringback, and its route is not the call's.
+    /// Whether the session is configured for call audio rather than playback alone.
     let callAudio: Bool
 }
 
@@ -48,8 +47,9 @@ final class AudioService {
     private let stateSubject = CurrentValueSubject<AudioOutputState, Never>(.idle)
     private let routeQueue: DispatchQueue
 
-    // Confined to `routeQueue`.
-    private var inCall = false
+    // Confined to `routeQueue`. An interruption returns to prepared, not idle.
+    private enum Session { case idle, prepared, active }
+    private var session = Session.idle
     private var callHasVideo = false
     /// The user's choice of output, kept until a device connects or disconnects.
     private var userRoute: String?
@@ -84,20 +84,50 @@ final class AudioService {
         headsets = currentRoute()
     }
 
+    func prepareForCall() {
+        routeQueue.sync {
+            guard session == .idle else { return }
+            session = .prepared
+            audio.setCallAudioSessionManaged(true)
+            headsets = currentRoute()
+        }
+    }
+
     func callKitActivated() {
         routeQueue.sync {
-            inCall = true
+            guard session == .prepared else { return }
+            session = .active
             applyDefaultRoute()
+            audio.setCallAudioSessionActive(true)
             publish(currentRoute())
         }
     }
 
-    /// libjami keeps the route across calls until it is cleared.
     func callKitDeactivated() {
         routeQueue.sync {
-            inCall = false
+            guard session == .active else { return }
+            session = .prepared
+            audio.setCallAudioSessionActive(false)
+            stateSubject.send(.idle)
+        }
+    }
+
+    /// Calls can end before activation, or without a matching didDeactivate.
+    func callsEnded() {
+        routeQueue.sync {
+            guard session != .idle else { return }
+            if sentRoute != AudioRoute.system.rawValue {
+                sentRoute = AudioRoute.system.rawValue
+                audio.setCallAudioRoute(sentRoute)
+            }
+            if session == .active {
+                audio.setCallAudioSessionActive(false)
+            }
+            session = .idle
+            callHasVideo = false
             userRoute = nil
-            send(AudioRoute.system.rawValue)
+            audio.setCallAudioSessionManaged(false)
+            stateSubject.send(.idle)
         }
     }
 
@@ -112,6 +142,7 @@ final class AudioService {
 
     func select(_ output: AudioOutput) {
         routeQueue.sync {
+            guard session == .active else { return }
             userRoute = output.outputKey
             send(output.outputKey)
         }
@@ -137,7 +168,7 @@ final class AudioService {
 
     /// Calls with video use the speaker unless a headset takes them.
     private func applyDefaultRoute() {
-        guard inCall, userRoute == nil else { return }
+        guard session == .active, userRoute == nil else { return }
         let current = currentRoute()
         let route = AudioRoutePolicy.route(bluetoothConnected: current.bluetoothConnected,
                                            headphonesConnected: current.headphonesConnected,
@@ -148,8 +179,7 @@ final class AudioService {
     }
 
     private func publish(_ route: AudioRouteState) {
-        // The ringback's session lists neither the call's headsets nor its route.
-        guard inCall, route.callAudio else {
+        guard session == .active, route.callAudio else {
             stateSubject.send(.idle)
             return
         }

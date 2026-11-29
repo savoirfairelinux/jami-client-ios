@@ -29,12 +29,14 @@ struct CallKitHandle {
 enum CallKitAction {
     case answer(callId: CallId, withVideo: Bool)
     /// Accepted from the lock screen before libjami reported the call.
-    case answerPending(peerId: String, accountId: String, hasVideo: Bool)
+    case answerPending(uuid: UUID, peerId: String, accountId: String, hasVideo: Bool)
     case end(callId: CallId)
-    case declinePending(peerId: String, accountId: String)
+    case declinePending(uuid: UUID)
     case setMuted(callId: CallId, muted: Bool)
+    case prepareAudioSession
     case audioSessionActivated(AVAudioSession)
     case audioSessionDeactivated(AVAudioSession)
+    case providerReset(CallKitDirectory)
 }
 
 final class CallKitService: NSObject {
@@ -96,7 +98,11 @@ final class CallKitService: NSObject {
     private func scheduleExpiry(uuid: UUID) {
         let timeout = placeholderTimeout
         DispatchQueue.main.asyncAfter(deadline: .now() + timeout) { [weak self] in
-            guard let self = self, self.directory.expirePlaceholder(uuid: uuid) else { return }
+            guard let self = self, let pending = self.directory.placeholder(uuid: uuid),
+                  self.directory.expirePlaceholder(uuid: uuid), pending.decision != .declined else { return }
+            if case .accepted = pending.decision {
+                self.onAction?(.declinePending(uuid: uuid))
+            }
             self.provider.reportCall(with: uuid, endedAt: Date(), reason: .failed)
         }
     }
@@ -152,7 +158,10 @@ final class CallKitService: NSObject {
             guard let self = self else { return }
             if let error = error {
                 NSLog("CallKit start-call transaction failed: %@", error.localizedDescription)
+                guard let callId = self.directory.callId(for: uuid) else { return }
                 self.directory.remove(uuid: uuid)
+                // No activation will follow a rejected transaction.
+                self.onAction?(.end(callId: callId))
             } else if self.directory.isTracked(uuid) {
                 self.provider.reportOutgoingCall(with: uuid, startedConnectingAt: Date())
             } else {
@@ -172,8 +181,17 @@ final class CallKitService: NSObject {
     }
 
     /// The call ended (locally or remotely) — tear down its CallKit call.
-    func reportCallEnded(_ callId: CallId, isRemoteEnd: Bool) {
-        guard let uuid = directory.uuid(for: callId) else { return }
+    func reportCallEnded(_ call: CallState, isRemoteEnd: Bool) {
+        if call.id.isLocal {
+            // Keep a decline until match or expiry. A delayed daemon call must
+            // not replay the lock-screen answer after the user hung up.
+            guard let uuid = call.callKitUUID,
+                  case .accepted = directory.placeholder(uuid: uuid)?.decision else { return }
+            _ = directory.recordCallAction(uuid: uuid, .declined)
+            endCallKitCall(uuid: uuid, isRemoteEnd: isRemoteEnd)
+            return
+        }
+        guard let uuid = directory.uuid(for: call.id) else { return }
         directory.remove(uuid: uuid)
         endCallKitCall(uuid: uuid, isRemoteEnd: isRemoteEnd)
     }
@@ -252,16 +270,23 @@ final class CallKitService: NSObject {
 
 extension CallKitService: CXProviderDelegate {
 
-    func providerDidReset(_ provider: CXProvider) {}
+    func providerDidReset(_ provider: CXProvider) {
+        let previous = directory
+        directory = CallKitDirectory()
+        onAction?(.providerReset(previous))
+    }
 
     func provider(_ provider: CXProvider, perform action: CXAnswerCallAction) {
         defer { action.fulfill() }
+        guard directory.isTracked(action.callUUID),
+              directory.placeholder(uuid: action.callUUID)?.decision != .declined else { return }
+        onAction?(.prepareAudioSession)
         switch directory.recordCallAction(uuid: action.callUUID, .accepted(withVideo: true)) {
         case .applyToCall(let callId):
             onAction?(.answer(callId: callId, withVideo: true))
         case .storedOnPlaceholder:
             if let placeholder = directory.placeholder(uuid: action.callUUID) {
-                onAction?(.answerPending(peerId: placeholder.peerId,
+                onAction?(.answerPending(uuid: action.callUUID, peerId: placeholder.peerId,
                                          accountId: placeholder.accountId,
                                          hasVideo: placeholder.hasVideo))
             }
@@ -277,10 +302,7 @@ extension CallKitService: CXProviderDelegate {
             directory.remove(uuid: action.callUUID)
             onAction?(.end(callId: callId))
         case .storedOnPlaceholder:
-            if let placeholder = directory.placeholder(uuid: action.callUUID) {
-                onAction?(.declinePending(peerId: placeholder.peerId,
-                                          accountId: placeholder.accountId))
-            }
+            onAction?(.declinePending(uuid: action.callUUID))
         case .unknownCall:
             break
         }
@@ -288,6 +310,8 @@ extension CallKitService: CXProviderDelegate {
 
     func provider(_ provider: CXProvider, perform action: CXStartCallAction) {
         defer { action.fulfill() }
+        guard directory.isTracked(action.callUUID) else { return }
+        onAction?(.prepareAudioSession)
         // Report the display name so call history shows it correctly.
         let update = CXCallUpdate()
         update.remoteHandle = action.handle
@@ -303,11 +327,11 @@ extension CallKitService: CXProviderDelegate {
     }
 
     func provider(_ provider: CXProvider, didActivate audioSession: AVAudioSession) {
+        guard !directory.isEmpty else { return }
         onAction?(.audioSessionActivated(audioSession))
     }
 
     func provider(_ provider: CXProvider, didDeactivate audioSession: AVAudioSession) {
         onAction?(.audioSessionDeactivated(audioSession))
-        try? audioSession.setActive(false, options: .notifyOthersOnDeactivation)
     }
 }

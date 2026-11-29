@@ -23,7 +23,7 @@ import RxSwift
 /// reporting, camera capture, the audio session, and account/contact
 /// lookups. Every rule that spans two services lives here; each service
 /// stays independently constructible and testable.
-final class CallsManager: CallCameraCoordinating {
+final class CallsManager: CallMediaCoordinating {
 
     let callToPresent = PublishSubject<CallState>()
 
@@ -59,7 +59,7 @@ final class CallsManager: CallCameraCoordinating {
     }
 
     private func subscribeCallEvents() {
-        callService.camera = self
+        callService.mediaCoordinator = self
         callService.onSystemEvent = { [weak self] event in
             // CallKit reporting and capture teardown are main-thread work.
             DispatchQueue.main.async { self?.handle(event) }
@@ -81,8 +81,12 @@ final class CallsManager: CallCameraCoordinating {
             reportIncoming(call)
         case let .callAdded(call):
             if call.id.isLocal {
-                // Answered on the CallKit screen: CallKit already knows this
-                // call, so only the screen is missing.
+                // CallKit may have ended the call while the store was creating it.
+                guard let uuid = call.callKitUUID,
+                      case .accepted = callKit.directory.placeholder(uuid: uuid)?.decision else {
+                    Task { await callService.hangUp(call.id) }
+                    return
+                }
                 callToPresent.onNext(call)
             } else if call.direction == .incoming {
                 reportIncoming(call)
@@ -101,14 +105,8 @@ final class CallsManager: CallCameraCoordinating {
                 break
             }
         case let .callEnded(call, _):
-            if !callService.stateMirror.calls.contains(where: { !$0.value.status.isTerminal }) {
-                // No call left to take the capture over — stop a warm-up
-                // libjami never claimed (normal ends go through
-                // libjami's StopCapture signal as well; stop is idempotent).
-                videoService.stopPreviewCapture()
-                Task { await videoService.resetCameraPosition() }
-            }
-            callKit.reportCallEnded(call.id,
+            cancelMediaPreparation()
+            callKit.reportCallEnded(call,
                                     isRemoteEnd: call.status != .terminated(.endedLocally))
             performBoothModeCleanup(accountId: call.accountId)
         default:
@@ -171,17 +169,19 @@ final class CallsManager: CallCameraCoordinating {
                     self.callToPresent.onNext(call)
                 }
             }
-        case let .answerPending(peerId, accountId, hasVideo):
+        case let .answerPending(uuid, peerId, accountId, hasVideo):
             // The decision replays on match; the call it creates presents
             // through `.callAdded` like any other.
             Task { [weak self] in
                 await self?.callService.acceptPendingCall(
-                    peerId: peerId, accountId: accountId, withVideo: hasVideo)
+                    peerId: peerId, accountId: accountId, withVideo: hasVideo, callKitUUID: uuid)
             }
         case let .end(callId):
             Task { await callService.hangUp(callId) }
-        case .declinePending:
-            break
+        case let .declinePending(uuid):
+            if let call = callService.stateMirror.calls.values.first(where: { $0.id.isLocal && $0.callKitUUID == uuid }) {
+                Task { await callService.hangUp(call.id) }
+            }
         case let .setMuted(callId, muted):
             Task { [weak self] in
                 guard let self = self else { return }
@@ -191,20 +191,39 @@ final class CallsManager: CallCameraCoordinating {
                 guard call.effectiveAudioMuted(in: conference) != muted else { return }
                 await self.callService.toggleMute(callId, label: .defaultAudio)
             }
+        case .prepareAudioSession:
+            audioService.prepareForCall()
         case .audioSessionActivated:
             audioService.callKitActivated()
         case .audioSessionDeactivated:
             audioService.callKitDeactivated()
+        case let .providerReset(previous):
+            // Suspend now, but keep CallKit ownership until the last call ends.
+            audioService.callKitDeactivated()
+            let calls = callService.stateMirror.calls.values.filter { call in
+                previous.uuid(for: call.id) != nil || call.callKitUUID.map(previous.isTracked) == true
+            }
+            guard !calls.isEmpty else {
+                cancelMediaPreparation()
+                return
+            }
+            Task {
+                for call in calls where !call.status.isTerminal {
+                    await callService.hangUp(call.id)
+                }
+            }
         }
     }
 
-    // MARK: - Camera
+    // MARK: - Call media
 
     func currentCameraSource() -> String {
         return videoService.videoSource()
     }
 
-    func prepareCameraForOutgoingCall(audioOnly: Bool) {
+    func prepareMediaForOutgoingCall(audioOnly: Bool) {
+        // libjami can start ringback while placing the call, before CXStartCallAction.
+        audioService.prepareForCall()
         guard !audioOnly else { return }
         videoService.startPreviewCapture()
     }
@@ -213,9 +232,10 @@ final class CallsManager: CallCameraCoordinating {
         videoService.startPreviewCapture()
     }
 
-    func cancelCameraPreparation() {
+    func cancelMediaPreparation() {
         let hasLiveCall = callService.stateMirror.calls.contains { !$0.value.status.isTerminal }
         guard !hasLiveCall else { return }
+        audioService.callsEnded()
         videoService.stopPreviewCapture()
         Task { await videoService.resetCameraPosition() }
     }

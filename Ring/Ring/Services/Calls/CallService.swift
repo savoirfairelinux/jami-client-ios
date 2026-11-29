@@ -26,11 +26,11 @@ enum CallType: Int {
     case missed
 }
 
-protocol CallCameraCoordinating: AnyObject {
+protocol CallMediaCoordinating: AnyObject {
     func currentCameraSource() -> String
-    func prepareCameraForOutgoingCall(audioOnly: Bool)
+    func prepareMediaForOutgoingCall(audioOnly: Bool)
     func prepareCameraForAnswerWithVideo()
-    func cancelCameraPreparation()
+    func cancelMediaPreparation()
 }
 
 final class CallService {
@@ -77,7 +77,7 @@ final class CallService {
 
     /// Every store event, after `stateMirror` has been updated.
     var onSystemEvent: ((CallSystemEvent) -> Void)?
-    weak var camera: CallCameraCoordinating?
+    weak var mediaCoordinator: CallMediaCoordinating?
 
     // MARK: - Init / wiring
 
@@ -147,11 +147,11 @@ final class CallService {
     // MARK: - Outgoing calls
 
     func startOutgoingCall(uri: String, account: AccountModel, isAudioOnly: Bool) {
-        camera?.prepareCameraForOutgoingCall(audioOnly: isAudioOnly)
+        mediaCoordinator?.prepareMediaForOutgoingCall(audioOnly: isAudioOnly)
         Task { [weak self] in
             guard let self = self else { return }
             do {
-                let videoSource = self.camera?.currentCameraSource() ?? ""
+                let videoSource = self.mediaCoordinator?.currentCameraSource() ?? ""
                 if uri.hasPrefix("swarm:") {
                     let conversationId = String(uri.dropFirst("swarm:".count))
                     _ = try await self.store.placeSwarmCall(
@@ -167,7 +167,7 @@ final class CallService {
                 }
             } catch {
                 NSLog("CallService: placing call failed: %@", error.localizedDescription)
-                self.camera?.cancelCameraPreparation()
+                self.mediaCoordinator?.cancelMediaPreparation()
             }
         }
     }
@@ -176,7 +176,7 @@ final class CallService {
                    audioOnly: Bool) async throws -> CallState {
         return try await store.placeCall(accountId: accountId, to: peerUri,
                                          audioOnly: audioOnly,
-                                         videoSource: camera?.currentCameraSource() ?? "")
+                                         videoSource: mediaCoordinator?.currentCameraSource() ?? "")
     }
 
     // MARK: - Synchronous queries
@@ -232,7 +232,7 @@ final class CallService {
                 try await self.store.addParticipant(
                     peerUri: uri, toCall: callId, requestedBy: localJamiId,
                     localDeviceId: localDeviceId,
-                    videoSource: self.camera?.currentCameraSource() ?? "")
+                    videoSource: self.mediaCoordinator?.currentCameraSource() ?? "")
             } catch {
                 NSLog("Failed to add call participant: %@", String(describing: error))
             }
@@ -285,19 +285,19 @@ final class CallService {
 
     /// Answers on the user's action, before libjami has reported the call.
     func acceptPendingCall(peerId: String, accountId: String,
-                           withVideo: Bool) async -> CallState {
+                           withVideo: Bool, callKitUUID: UUID) async -> CallState {
         if withVideo {
-            camera?.prepareCameraForAnswerWithVideo()
+            mediaCoordinator?.prepareCameraForAnswerWithVideo()
         }
         return await store.acceptPendingCall(peerId: peerId, accountId: accountId,
-                                             withVideo: withVideo)
+                                             withVideo: withVideo, callKitUUID: callKitUUID)
     }
 
     /// CallKit answers with video allowed; the camera warms up only when the
     /// call offers video, since an audio-only answer never claims it.
     func accept(_ id: CallId, withVideo: Bool) async {
         if withVideo, await offersVideo(id) {
-            camera?.prepareCameraForAnswerWithVideo()
+            mediaCoordinator?.prepareCameraForAnswerWithVideo()
         }
         await store.accept(id, withVideo: withVideo)
     }
@@ -328,7 +328,7 @@ final class CallService {
 
     func toggleMute(_ id: CallId, label: MediaLabel) async {
         await store.toggleMute(id, label: label,
-                               cameraSource: camera?.currentCameraSource() ?? "")
+                               cameraSource: mediaCoordinator?.currentCameraSource() ?? "")
     }
 
     func playDTMF(code: String) {
