@@ -23,7 +23,7 @@ import RxSwift
 /// reporting, camera capture, the audio session, and account/contact
 /// lookups. Every rule that spans two services lives here; each service
 /// stays independently constructible and testable.
-final class CallsManager: CallCameraCoordinating {
+final class CallsManager: CallCameraCoordinating, CallAudioCoordinating {
 
     let callToPresent = PublishSubject<CallState>()
 
@@ -61,6 +61,7 @@ final class CallsManager: CallCameraCoordinating {
 
     private func subscribeCallEvents() {
         callService.camera = self
+        callService.audio = self
         callService.onSystemEvent = { [weak self] event in
             // CallKit reporting and capture teardown are main-thread work.
             DispatchQueue.main.async { self?.handle(event) }
@@ -114,6 +115,7 @@ final class CallsManager: CallCameraCoordinating {
                 // libjami's StopCapture signal as well; stop is idempotent).
                 videoService.stopPreviewCapture()
                 Task { await videoService.resetCameraPosition() }
+                audioService.callsEnded()
             }
             callKit.reportCallEnded(call.id,
                                     isRemoteEnd: call.status != .terminated(.endedLocally))
@@ -228,6 +230,17 @@ final class CallsManager: CallCameraCoordinating {
         guard !hasLiveCall else { return }
         videoService.stopPreviewCapture()
         Task { await videoService.resetCameraPosition() }
+    }
+
+    // MARK: - Audio
+
+    func prepareAudioForOutgoingCall(hasVideo: Bool) {
+        audioService.prepareForCall(hasVideo: hasVideo)
+    }
+
+    func cancelAudioPreparation() {
+        guard !callService.stateMirror.calls.contains(where: { !$0.value.status.isTerminal }) else { return }
+        audioService.callsEnded()
     }
 
     // MARK: - Capture quality

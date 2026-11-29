@@ -53,6 +53,10 @@ private final class FakeCallAudioRoute: CallAudioRoute {
         selections.append(output)
         chosen = output
     }
+
+    private(set) var session: [String] = []
+    func setSessionManaged(_ managed: Bool) { session.append(managed ? "managed" : "unmanaged") }
+    func setSessionActive(_ active: Bool) { session.append(active ? "active" : "inactive") }
 }
 
 final class AudioServiceTests: XCTestCase {
@@ -188,6 +192,14 @@ final class AudioServiceTests: XCTestCase {
 
         XCTAssertEqual(route.selections, [nil, "speaker"])
         XCTAssertEqual(state.current, .speaker)
+    }
+
+    func testCallKitDrivesTheSessionUntilCallsEnd() {
+        startCall(video: false)
+        perform { $0.callKitDeactivated() }
+        perform { $0.callsEnded() }
+
+        XCTAssertEqual(route.session, ["managed", "active", "inactive", "unmanaged"])
     }
 
     func testEndingTheCallDropsTheChoice() {

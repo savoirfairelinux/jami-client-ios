@@ -33,6 +33,12 @@ protocol CallCameraCoordinating: AnyObject {
     func cancelCameraPreparation()
 }
 
+protocol CallAudioCoordinating: AnyObject {
+    /// Before libjami starts any call audio, so CallKit activates the session.
+    func prepareAudioForOutgoingCall(hasVideo: Bool)
+    func cancelAudioPreparation()
+}
+
 final class CallService {
 
     // MARK: - Core
@@ -78,6 +84,7 @@ final class CallService {
     /// Every store event, after `stateMirror` has been updated.
     var onSystemEvent: ((CallSystemEvent) -> Void)?
     weak var camera: CallCameraCoordinating?
+    weak var audio: CallAudioCoordinating?
 
     // MARK: - Init / wiring
 
@@ -147,6 +154,7 @@ final class CallService {
     // MARK: - Outgoing calls
 
     func startOutgoingCall(uri: String, account: AccountModel, isAudioOnly: Bool) {
+        audio?.prepareAudioForOutgoingCall(hasVideo: !isAudioOnly)
         camera?.prepareCameraForOutgoingCall(audioOnly: isAudioOnly)
         Task { [weak self] in
             guard let self = self else { return }
@@ -168,6 +176,7 @@ final class CallService {
             } catch {
                 NSLog("CallService: placing call failed: %@", error.localizedDescription)
                 self.camera?.cancelCameraPreparation()
+                self.audio?.cancelAudioPreparation()
             }
         }
     }

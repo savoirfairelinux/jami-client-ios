@@ -24,6 +24,8 @@
 
 - (void)setAudioOutputDevice:(NSInteger)index;
 - (void)setCallAudioRoute:(NSString* _Nonnull)output;
+- (void)setCallAudioSessionManaged:(BOOL)managed;
+- (void)setCallAudioSessionActive:(BOOL)active;
 - (NSArray<NSString*>* _Nonnull)audioOutputDevices;
 - (NSInteger)currentAudioOutputIndex;
 - (void)setAudioInputDevice:(NSInteger)index;

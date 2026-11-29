@@ -35,6 +35,14 @@ using namespace libjami;
     setCallAudioRoute(std::string([output UTF8String]));
 }
 
+- (void)setCallAudioSessionManaged:(BOOL)managed {
+    setCallAudioSessionManaged(managed);
+}
+
+- (void)setCallAudioSessionActive:(BOOL)active {
+    setCallAudioSessionActive(active);
+}
+
 - (NSArray<NSString*>*)audioOutputDevices {
     NSMutableArray<NSString*>* devices = [NSMutableArray array];
     for (const auto& device : getAudioOutputDeviceList())

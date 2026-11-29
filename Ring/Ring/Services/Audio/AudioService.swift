@@ -38,6 +38,9 @@ protocol CallAudioRoute: AnyObject {
     /// Routes call audio to an output until changed; nil leaves the route
     /// to the system.
     func select(_ output: String?)
+    /// Whether CallKit activates the audio session for calls.
+    func setSessionManaged(_ managed: Bool)
+    func setSessionActive(_ active: Bool)
 }
 
 final class AudioService {
@@ -84,6 +87,7 @@ final class AudioService {
     /// honoring connected headsets and the Call Audio Routing setting.
     func prepareForCall(hasVideo: Bool) {
         queue.sync {
+            route.setSessionManaged(true)
             guard !inCall else { return }
             callHasVideo = hasVideo
             let headset = route.outputs().contains { AudioOutput(daemonName: $0).isHeadset }
@@ -93,6 +97,7 @@ final class AudioService {
 
     func callKitActivated(callHasVideo: Bool) {
         queue.async { [self] in
+            route.setSessionActive(true)
             inCall = true
             self.callHasVideo = callHasVideo
             refresh()
@@ -101,10 +106,17 @@ final class AudioService {
 
     func callKitDeactivated() {
         queue.async { [self] in
+            route.setSessionActive(false)
             inCall = false
             route.select(nil)
             stateSubject.send(.idle)
         }
+    }
+
+    /// No call is left, including calls that ended before CallKit
+    /// activated their audio.
+    func callsEnded() {
+        queue.async { [self] in route.setSessionManaged(false) }
     }
 
     /// An audio call turned its camera on: it now defaults to the speaker
@@ -168,5 +180,13 @@ final class DaemonCallAudioRoute: CallAudioRoute {
 
     func select(_ output: String?) {
         adapter.setCallAudioRoute(output ?? "")
+    }
+
+    func setSessionManaged(_ managed: Bool) {
+        adapter.setCallAudioSessionManaged(managed)
+    }
+
+    func setSessionActive(_ active: Bool) {
+        adapter.setCallAudioSessionActive(active)
     }
 }
