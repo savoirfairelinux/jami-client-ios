@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a2f07e_5fe5a956",
+        "filename": "Ring/Ring/Bridging/AudioAdapter.mm",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T15:29:14Z",
+      "side": 1,
+      "message": "[error] Line 40: 🔴 `std::stoi(indexes[0])` can throw (`invalid_argument` / `out_of_range`) if libjami returns a non-numeric or malformed index, which will terminate the process from ObjC++ without recovery. Parse defensively (e.g., `std::from_chars` or guarded conversion with fallback `-1`) and avoid throwing across this boundary.",
+      "revId": "c6660cdf2896a7ef9681451fa7168a19f3470a3b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
