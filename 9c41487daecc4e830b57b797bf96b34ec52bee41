@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6533bd63_0ed5c590",
+        "filename": "Ring/jamiNotificationExtension/AdapterService.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T16:46:01Z",
+      "side": 1,
+      "message": "[warning] Line 247: 🟡 `mode` is defaulted to `\"0\"` when missing, which silently classifies unknown/legacy payloads as contact requests. That can mislabel group invitations. Parse `mode` explicitly and use a neutral fallback message (e.g. existing generic invitation text) when the value is absent or unrecognized.",
+      "revId": "9c41487daecc4e830b57b797bf96b34ec52bee41",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47153abf_209d9c6a",
+        "filename": "Ring/jamiNotificationExtension/AdapterService.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T16:46:01Z",
+      "side": 1,
+      "message": "[warning] Line 252: 🟡 For one-to-one requests, `senderName` is taken only from `title`. If `title` is empty, the inviter name is lost, which conflicts with the feature goal. Add a fallback (e.g. resolved name from `peerId`, then `peerId` itself) so the inviter is always identifiable.",
+      "revId": "9c41487daecc4e830b57b797bf96b34ec52bee41",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
