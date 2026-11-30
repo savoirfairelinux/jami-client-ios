@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d90f91d_43ba60d1",
+        "filename": "Ring/Ring/Resources/ast_ES.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T08:24:36Z",
+      "side": 1,
+      "message": "[error] Line 367: 🔴 `calls.hold` was changed to \"El so nome ye John.\", which is unrelated content and a clear mistranslation for a call-control action. Replace it with a correct \"hold/on-hold\" translation (consistent with the locale style) to avoid shipping a broken primary call action label.",
+      "revId": "f41cc95426ccd7246d3bd8a9066c87dcce469f64",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ded785_135e00aa",
+        "filename": "Ring/Ring/Resources/es.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T08:24:36Z",
+      "side": 1,
+      "message": "[warning] Line 358: 🟡 `calls.returnToCall` is translated as \"Volver a llamar\" (call again), which changes the meaning from \"return to ongoing call\". Use wording equivalent to \"Volver a la llamada\". The same semantic regression appears in other Spanish variants in this patch.",
+      "revId": "f41cc95426ccd7246d3bd8a9066c87dcce469f64",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c5f9153_d3d09b53",
+        "filename": "Ring/Ring/Resources/es.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T08:24:36Z",
+      "side": 1,
+      "message": "[warning] Line 908: 🟡 `mediaPreview.replyTo` is \"Responder a%@\" (missing space before placeholder), producing malformed UI text like \"Responder aJuan\". Change to \"Responder a %@\". This same placeholder-spacing issue appears in multiple Spanish locale files in this patch.",
+      "revId": "f41cc95426ccd7246d3bd8a9066c87dcce469f64",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc748ef_80c48014",
+        "filename": "Ring/Ring/Resources/es_CO.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T08:24:36Z",
+      "side": 1,
+      "message": "[warning] Line 905: 🟡 `mediaPreview.moreActions` contains a typo: \"Maś\". This should be \"Más\". The same typo is also present in `es_MX.lproj`.",
+      "revId": "f41cc95426ccd7246d3bd8a9066c87dcce469f64",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
