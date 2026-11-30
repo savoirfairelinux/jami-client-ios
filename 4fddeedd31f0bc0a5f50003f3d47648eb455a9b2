@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "998d7c71_fc38a050",
+        "filename": "Ring/jamiNotificationExtension/AdapterService.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T16:47:01Z",
+      "side": 1,
+      "message": "[error] Line 300: 🔴 `memberId` falls back to an empty string when `uri` is missing, but `.memberJoined` is still emitted for `action \u003d\u003d \"join\"`. That allows malformed/unexpected member payloads to produce a false “accepted contact request” notification (`accountJamiId !\u003d \"\"` passes). Validate `uri` before emitting `.memberJoined` (e.g., `guard let memberId \u003d ..., !memberId.isEmpty else { return }`) and only dispatch join events with a valid peer id.",
+      "revId": "4fddeedd31f0bc0a5f50003f3d47648eb455a9b2",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe3a3e0_1ab43181",
+        "filename": "Ring/jamiNotificationExtension/NotificationService.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T16:47:01Z",
+      "side": 1,
+      "message": "[warning] Line 1150: 🟡 `isOneToOne` compares conversation mode to hard-coded string `\"0\"`. This is brittle and obscures intent; if mode encoding changes, acceptance notifications silently break. Reuse an existing typed constant/enum for conversation mode (or introduce one in shared constants) instead of magic values.",
+      "revId": "4fddeedd31f0bc0a5f50003f3d47648eb455a9b2",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
