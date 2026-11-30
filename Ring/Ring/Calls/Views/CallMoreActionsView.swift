@@ -24,18 +24,17 @@ struct CallMoreActionsView: View {
         static let margin: CGFloat = 20
         static let rowHeight: CGFloat = 52
         static let glyphSpacing: CGFloat = 14
-        static let grabberClearance: CGFloat = 10
         static let verticalInset: CGFloat = 8
         static let sectionTitleSpacing: CGFloat = 8
-
-        static let topPadding = grabberClearance + verticalInset
-        static let bottomPadding = verticalInset
     }
 
     @ObservedObject var model: CallViewModel
     /// Opened from the audio button: only the outputs, closing after a pick.
     var showsOnlyAudioOutputs = false
     @SwiftUI.State private var contentHeight: CGFloat?
+    @SwiftUI.State private var barHeight: CGFloat = 0
+    @Environment(\.presentationMode)
+    private var presentationMode
     @ScaledMetric(relativeTo: .body)
     private var glyph: CGFloat = 24
 
@@ -44,6 +43,29 @@ struct CallMoreActionsView: View {
     var body: some View {
         let actions = showsOnlyAudioOutputs ? [] : model.controlsPlan?.more ?? []
         let outputs = model.audioOutputs
+        PlatformAdaptiveNavView {
+            content(actions: actions, outputs: outputs)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        closeButton
+                    }
+                }
+        }
+        .fittedSheetHeight(barHeight + (contentHeight ?? 2 * Metrics.verticalInset
+                                        + CGFloat(actions.count) * Metrics.rowHeight),
+                           systemGlass: showsOnlyAudioOutputs)
+    }
+
+    @ViewBuilder private var closeButton: some View {
+        if #available(iOS 26.0, *) {
+            Button(role: .close) { presentationMode.wrappedValue.dismiss() }
+        } else {
+            Button(L10n.Global.close) { presentationMode.wrappedValue.dismiss() }
+        }
+    }
+
+    private func content(actions: [ControlAction], outputs: AudioOutputState) -> some View {
         ScrollView {
             VStack(spacing: 0) {
                 if outputs.available.count > 1 {
@@ -60,18 +82,20 @@ struct CallMoreActionsView: View {
                     }
                 }
             }
-            .padding(.top, Metrics.topPadding)
-            .padding(.bottom, Metrics.bottomPadding)
+            .padding(.vertical, Metrics.verticalInset)
             .background(GeometryReader { proxy in
                 Color.clear.preference(key: ContentHeightKey.self, value: proxy.size.height)
             })
         }
+        .background(GeometryReader { proxy in
+            Color.clear.preference(key: BarHeightKey.self, value: proxy.safeAreaInsets.top)
+        })
         .onPreferenceChange(ContentHeightKey.self) { height in
             if height > 0, height != contentHeight { contentHeight = height }
         }
-        .fittedSheetHeight(contentHeight ?? Metrics.topPadding + Metrics.bottomPadding
-                            + CGFloat(actions.count) * Metrics.rowHeight,
-                           systemGlass: showsOnlyAudioOutputs)
+        .onPreferenceChange(BarHeightKey.self) { height in
+            if height != barHeight { barHeight = height }
+        }
     }
 
     @ViewBuilder
@@ -127,6 +151,14 @@ struct CallMoreActionsView: View {
                 .font(.body)
         }
         .foregroundColor(.primary)
+    }
+}
+
+private struct BarHeightKey: PreferenceKey {
+    static var defaultValue: CGFloat { 0 }
+
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
     }
 }
 
