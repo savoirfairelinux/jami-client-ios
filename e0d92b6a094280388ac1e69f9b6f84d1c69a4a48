@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8817649b_1c9769bc",
+        "filename": "Ring/Ring/Resources/en.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T16:47:49Z",
+      "side": 1,
+      "message": "[warning] Line 588: 🟡 `notifications.reply` is only added in `en.lproj`; add this key in the other shipped localizations too (or the project’s central string catalog flow). Otherwise users on non-English locales will see an English fallback (`Replied: %@`) and get mixed-language notifications.",
+      "revId": "e0d92b6a094280388ac1e69f9b6f84d1c69a4a48",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ea119e_7dd67cb7",
+        "filename": "Ring/jamiNotificationExtension/AdapterService.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T16:47:49Z",
+      "side": 1,
+      "message": "[warning] Line 275: 🟡 Please add/extend tests for this path (reply and non-reply payloads). The behavior now depends on a raw payload key (`reply-to`), which is easy to regress silently without fixture coverage in the notification extension.",
+      "revId": "e0d92b6a094280388ac1e69f9b6f84d1c69a4a48",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
