@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df8e614_9303b5f0",
+        "filename": "Ring/jamiNotificationExtension/NotificationService.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T16:43:37Z",
+      "side": 1,
+      "message": "[warning] Line 605: 🟡 Use `eventData.accountId` instead of `self.accountId` when marking updated conversations. This callback already carries the originating account, while `self.accountId` is mutable state on the extension and can change before this event is handled, especially with multi-account notifications. Using the mutable property can attribute the update to the wrong account and prevent the intended foreground reload for the correct one.",
+      "revId": "91104cb7fec09c98c38beb9d23e5d0f06cb63857",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
