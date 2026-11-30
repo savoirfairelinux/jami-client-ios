@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891e6a15_0cd0567b",
+        "filename": "Ring/Ring/Calls/Views/CallMoreActionsView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T15:36:04Z",
+      "side": 1,
+      "message": "[warning] Line 91: 🟡 Using `proxy.safeAreaInsets.top` as a proxy for navigation bar height is fragile and can under/over-estimate total sheet height across presentation contexts (e.g., compact landscape, split view, future nav bar behavior), which risks clipped or excessive sheet sizing. Prefer measuring the actual container height delta (nav wrapper minus content) or using a dedicated measured header/container view so the fitted height reflects real rendered chrome.",
+      "revId": "6355bcfb8c2bc8dbd96daa6b7c296d522a7f0d10",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
