@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f275a4_07cc1477",
+        "filename": "Ring/jamiNotificationExtension/NotificationService.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T16:44:56Z",
+      "side": 1,
+      "message": "[error] Line 494: 🔴 For invitation pushes, `handleGitMessage(convId: \"\", loadAll: false)` can leave the extension alive until system expiry when there is no new event to consume (e.g., invitation already present / already joined), and it can re-store an already-joined request. This path needs a deterministic completion signal: either run invitation sync with `loadAll: true` (same pattern as empty-conversation git messages) so completion/known-state checks can happen, or add explicit invitation-state checks and call `verifyTasksStatus()`/finish when nothing new is produced.",
+      "revId": "3934ccb226dd4030b5da7950814e5680acc0fd43",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
