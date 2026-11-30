@@ -99,7 +99,7 @@
 "swarm.conversationEnded" = "Unterhaltung beendet";
 "swarm.conversationEndedMessage" = "Sie können in dieser Unterhaltung keine Nachrichten mehr senden.";
 "swarm.chooseColor" = "Farbe der Unterhaltung";
-"swarm.quickSendEmoji" = "Quick send emoji";
+"swarm.quickSendEmoji" = "Emoji schnell senden";
 "swarm.typeOfSwarm" = "Unterhaltungstyp";
 "swarm.identifier" = "Identifikator";
 "swarm.conversationId" = "Unterhaltungs-ID";
@@ -128,8 +128,8 @@
 "swarm.invite" = "Einladen";
 "swarm.inviteMembers" = "Mitglieder einladen";
 "swarm.inviteSelectedMembers" = "Ausgewählte Kontakte einladen";
-"swarm.inviteOneMember" = "Invite 1 member";
-"swarm.inviteMemberCount" = "Invite %d members";
+"swarm.inviteOneMember" = "1 Mitglied einladen";
+"swarm.inviteMemberCount" = "%d Mitglieder einladen";
 "swarm.inviteMembersSelected" = "Ausgewählt";
 "swarm.inviteMembersNotSelected" = "Nicht ausgewählt";
 "swarm.confirmLeaveConversation" = "Möchten Sie diese Unterhaltung verlassen?";
@@ -355,17 +355,17 @@
 "calls.currentCallWith" = "Anrufen mit";
 "calls.maximize" = "Maximieren";
 "calls.minimize" = "Minimieren";
-"calls.returnToCall" = "Return to call";
+"calls.returnToCall" = "Zurück zum Anruf";
 "calls.startPictureInPicture" = "Bild-in-Bild starten";
 "calls.setModerator" = "Moderator festlegen";
 "calls.removeModerator" = "Moderator entfernen";
 "calls.muteAudio" = "Mikrofon stummschalten";
 "calls.unmuteAudio" = "Mikrofon-Stummschaltung aufheben";
 "calls.raiseHand" = "Hand heben";
-"calls.moreOptions" = "More options";
-"calls.speaker" = "Speaker";
-"calls.hold" = "Hold";
-"calls.showFullVideo" = "Show full video";
+"calls.moreOptions" = "Weitere Optionen";
+"calls.speaker" = "Lautsprecher";
+"calls.hold" = "Halten";
+"calls.showFullVideo" = "Vollständiges Video anzeigen";
 "calls.lowerHand" = "Hand senken";
 "calls.inThisCall" = "In diesem Anruf (%@)";
 "calls.participantsInCall" = "%@ im Anruf";
@@ -901,13 +901,13 @@
 
 // Media preview
 "mediaPreview.dateTime" = "%1$@, %2$@";
-"mediaPreview.react" = "React";
-"mediaPreview.moreActions" = "More";
-"mediaPreview.moreEmoji" = "More emoji";
-"mediaPreview.liveText" = "Live Text";
-"mediaPreview.replyTo" = "Reply to %@";
-"mediaPreview.voice" = "Voice";
+"mediaPreview.react" = "Reagieren";
+"mediaPreview.moreActions" = "Mehr";
+"mediaPreview.moreEmoji" = "Weitere Emojis";
+"mediaPreview.liveText" = "Live-Text";
+"mediaPreview.replyTo" = "An %@ antworten";
+"mediaPreview.voice" = "Sprache";
 "mediaPreview.video" = "Video";
-"mediaPreview.photos" = "Photos";
-"mediaPreview.file" = "File";
-"mediaPreview.message" = "Message";
+"mediaPreview.photos" = "Fotos";
+"mediaPreview.file" = "Datei";
+"mediaPreview.message" = "Nachricht";
