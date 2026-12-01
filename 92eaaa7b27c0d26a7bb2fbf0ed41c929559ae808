@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a7545b_d4f73517",
+        "filename": "Ring/Ring/Bridging/AudioAdapter.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-01T23:02:41Z",
+      "side": 1,
+      "message": "[warning] Line 36: 🟡 `AudioAdapter.init` registers a `DeviceEvent` handler every time an instance is created, with no corresponding unregister path. Because handlers are process-global, multiple `AudioAdapter` instances will stack callbacks and fire `audioDevicesChanged` multiple times per event. Register once (e.g., static one-time registration) or keep/remove a registration token on deinit.",
+      "revId": "92eaaa7b27c0d26a7bb2fbf0ed41c929559ae808",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386a2be9_42caeeb5",
+        "filename": "Ring/Ring/Services/CallsManager.swift",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-01T23:02:41Z",
+      "side": 1,
+      "message": "[warning] Line 214: 🟡 `callKitCallHasVideo(_:)` infers video only from `!isAudioOnly`, but `audioSessionActivated` uses `!isAudioOnly || hasVideo`. That inconsistency can classify a video-capable call as audio-only during `prepareForCall`, so default routing may go to receiver instead of speaker. Use the same predicate in both places.",
+      "revId": "92eaaa7b27c0d26a7bb2fbf0ed41c929559ae808",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
