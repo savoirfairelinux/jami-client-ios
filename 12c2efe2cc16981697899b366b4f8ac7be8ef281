@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe7284c_e87d6956",
+        "filename": "Ring/Ring/Features/Settings/Me/SoundSettingsVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-01T16:16:40Z",
+      "side": 1,
+      "message": "[warning] Line 126: 🟡 `preview(_:)` changes the global `AVAudioSession` category to `.playback` for ringtone previews and never restores the previous session state. That can leave the app in an unintended audio mode after leaving this screen (routing/silent-switch behavior may differ from the rest of the app). Save the prior session configuration (or use a scoped activate/deactivate flow) and restore it in `stopPreview()` after playback ends.",
+      "revId": "12c2efe2cc16981697899b366b4f8ac7be8ef281",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
