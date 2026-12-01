@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c9ae4b_bf1bf31e",
+        "filename": "Ring/Ring/Features/Settings/Me/SoundSettingsVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-01T16:18:22Z",
+      "side": 1,
+      "message": "[warning] Line 100: 🟡 `title(for: .custom)` always reads `customSound` from the current scope. For account scope following app settings, effective sound can be `.custom` from `.app` while `customSound(in: .account)` is nil, so UI shows “Default” instead of the app custom sound name. Resolve the name from `effectiveMessageSound(...).scope` (or pass scope into `title(for:)`) when rendering effective values.",
+      "revId": "a90a2704a1d6bb5e954224396d2ca66929e4f71b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9733bac_94eca534",
+        "filename": "Ring/Ring/Models/SoundSettings.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-01T16:18:22Z",
+      "side": 1,
+      "message": "[error] Line 77: 🔴 Custom notification sounds are stored in the **app group** container (`containerURL(...)/Library/Sounds`), but `UNNotificationSound(named:)` resolves sounds from the app/extension bundle or that target’s own `Library/Sounds`, not the shared app-group container. In practice this can make custom message sounds fall back to default at delivery time. Save/copy the CAF into the notifying target’s `Library/Sounds` directory (or bundle-managed location) before selecting it.",
+      "revId": "a90a2704a1d6bb5e954224396d2ca66929e4f71b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
