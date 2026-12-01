@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504988fe_7efa0134",
+        "filename": "Ring/Ring/Services/Audio/AudioService.swift",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-01T22:27:10Z",
+      "side": 1,
+      "message": "[warning] Line 151: 🟡 On devices without a receiver, `available` correctly filters out `.iPhone`, but `current` is still built from the unfiltered libjami route and can remain `.iPhone`. That creates an inconsistent state (`current` not in `available`) and can misreport `isDefault` / UI speaker state on iPad-class devices. Build `current` from the same filtered set (or coerce `.iPhone` to `.speaker` when `hasReceiver \u003d\u003d false`) so state stays coherent.",
+      "revId": "79629181b8d7c10800d9455a24240f3e33dfcd69",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
