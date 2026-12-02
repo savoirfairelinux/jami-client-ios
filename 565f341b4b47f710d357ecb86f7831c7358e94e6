@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59d1208_2d052bf6",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessagesListVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T16:46:18Z",
+      "side": 1,
+      "message": "[warning] Line 671: 🟡 The temporary target is only consumed when `getMessage(...) !\u003d nil`; otherwise no additional fetch is triggered in this path. If a focused message is outside the initial thread page, the new thread view can open without ever auto-focusing that message. Reuse `scrollToReplyTarget(messageId:)` (or equivalent load-until logic) when `temporaryReplyTarget` exists but is not yet loaded, so history continues loading until focus is possible.",
+      "revId": "565f341b4b47f710d357ecb86f7831c7358e94e6",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a05c145_560ca2d1",
+        "filename": "Ring/Ring/Protocols/ConversationNavigation.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T16:46:18Z",
+      "side": 1,
+      "message": "[warning] Line 217: 🟡 `openThread` reaches into `viewModel.swiftUIModel.temporaryReplyTarget` directly, coupling coordinator code to an internal UI-model detail. Add a dedicated API on `ConversationViewModel` (for example an initializer parameter or `setInitialFocusMessage(_:)`) and keep the coordinator interacting only with the view model boundary.",
+      "revId": "565f341b4b47f710d357ecb86f7831c7358e94e6",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
