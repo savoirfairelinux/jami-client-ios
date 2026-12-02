@@ -1100,6 +1100,18 @@ internal enum L10n {
     internal static let synchronizationTitle = L10n.tr("Localizable", "conversation.synchronizationTitle", fallback: "You have accepted the conversation invitation.")
     /// Syncing conversation
     internal static let syncingTitle = L10n.tr("Localizable", "conversation.syncingTitle", fallback: "Syncing conversation")
+    /// Last reply: %@
+    internal static func threadLastReply(_ p1: Any) -> String {
+      return L10n.tr("Localizable", "conversation.threadLastReply", String(describing: p1), fallback: "Last reply: %@")
+    }
+    /// 1 reply
+    internal static let threadOneReply = L10n.tr("Localizable", "conversation.threadOneReply", fallback: "1 reply")
+    /// Opens the thread
+    internal static let threadOpenHint = L10n.tr("Localizable", "conversation.threadOpenHint", fallback: "Opens the thread")
+    /// %d replies
+    internal static func threadReplies(_ p1: Int) -> String {
+      return L10n.tr("Localizable", "conversation.threadReplies", p1, fallback: "%d replies")
+    }
     /// %@ is typing
     internal static func typingIndicatorOneUser(_ p1: Any) -> String {
       return L10n.tr("Localizable", "conversation.typingIndicatorOneUser", String(describing: p1), fallback: "%@ is typing")
