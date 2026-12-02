@@ -418,7 +418,7 @@ class ConversationModel: Equatable {
         return streams.info.map { $0.isSynchronizing }.distinctUntilChanged()
     }
 
-    private var type: ConversationType {
+    var type: ConversationType {
         return info.type
     }
 
