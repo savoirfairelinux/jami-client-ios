@@ -128,7 +128,8 @@ final class CallsManager: CallCameraCoordinating {
     private func updateCallVideo() {
         let state = callService.stateMirror
         let call = state.ongoingCalls.first ?? state.calls.values.first { !$0.status.isTerminal }
-        audioService.callVideoChanged(call?.hasNegotiatedVideo ?? false)
+        let media = call.map { $0.effectiveMedia(in: $0.conferenceId.flatMap { state.conferences[$0] }) } ?? []
+        audioService.callVideoChanged(media.hasNegotiatedVideo)
     }
 
     private func reportIncoming(_ call: CallState) {
