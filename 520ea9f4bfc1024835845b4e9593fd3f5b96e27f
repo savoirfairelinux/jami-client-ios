@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ed2089_941642f4",
+        "filename": "Ring/Ring/Features/Conversations/SmartList/SwiftUI/Models/ConversationsViewModel.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T21:57:32Z",
+      "side": 1,
+      "message": "[warning] Line 216: 🟡 `select(_:)` saves the preference with `currentAccountId`, but `currentAccountId` is only assigned in `observeAccountChange()`. If selection happens before that stream emits (first render / timing edge), the value is stored under the empty-account key and won’t be restored per account. Initialize `currentAccountId` from `accountsService.currentAccount` during init (before UI interaction), or persist with the current account id passed directly to avoid this race.",
+      "revId": "520ea9f4bfc1024835845b4e9593fd3f5b96e27f",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
