@@ -53,6 +53,13 @@ struct SmartListContentView: View {
                 noConversationsView()
             }
         }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if showsCategories {
+                ConversationCategoryBar(categories: model.categories,
+                                        selected: model.category,
+                                        select: { [weak model] category in model?.select(category) })
+            }
+        }
         .id(model.currentAccountId)
         .onAppear { [weak model] in
             guard let model = model else { return }
@@ -63,6 +70,10 @@ struct SmartListContentView: View {
         .sheet(isPresented: $requestsModel.requestViewOpened) {
             RequestsView(model: requestsModel)
         }
+    }
+
+    private var showsCategories: Bool {
+        !model.searchFlow.isActive && !model.categories.isEmpty
     }
 
     private var showsNoConversations: Bool {
