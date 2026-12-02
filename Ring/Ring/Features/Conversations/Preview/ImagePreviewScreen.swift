@@ -27,7 +27,6 @@ struct ImagePreviewScreen: View {
 
     @SwiftUI.State private var chromeVisible = false
     @SwiftUI.State private var isZoomed = false
-    @SwiftUI.State private var analyzesText = false
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
 
     var body: some View {
@@ -36,12 +35,13 @@ struct ImagePreviewScreen: View {
                           size: size,
                           chromeVisible: $chromeVisible,
                           allowsDismissDrag: !isZoomed && !model.isShowingText,
-                          menuActions: model.menuActions(onDelete: { overlayState.deleteAndDismiss(model) }),
+                          menuActions: model.menuActions(includesLiveText: supportsLiveText && !voiceOverEnabled,
+                                                         onDelete: { overlayState.deleteAndDismiss(model) }),
                           media: { onTap in
                               ZoomableImageView(image: image,
                                                 collapsedSize: overlayState.hasSourceFrame ? overlayState.sourceFrame.size : nil,
                                                 expandedSize: size,
-                                                analyzesText: analyzesText,
+                                                analyzesText: model.isLiveTextRequested && !overlayState.isDismissing,
                                                 showsText: model.isShowingText,
                                                 isZoomed: $isZoomed,
                                                 onTextAvailable: textAvailabilityChanged,
@@ -59,18 +59,19 @@ struct ImagePreviewScreen: View {
                                       .transition(.opacity)
                               }
                           })
-            .onChange(of: chromeVisible) { visible in
-                if visible && !overlayState.isDismissing {
-                    analyzesText = true
-                }
-            }
             .onChange(of: overlayState.isDismissing) { dismissing in
                 if dismissing {
                     isZoomed = false
-                    analyzesText = false
                     model.isShowingText = false
                 }
             }
+    }
+
+    private var supportsLiveText: Bool {
+        if #available(iOS 16.0, *) {
+            return ImageAnalyzer.isSupported
+        }
+        return false
     }
 
     private func textAvailabilityChanged(_ available: Bool) {

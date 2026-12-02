@@ -81,8 +81,10 @@ class MediaPreviewModel: ObservableObject {
     @Published var needsPhotoPermission: Bool = false
     @Published var isReplying = false
     @Published var isReacting = false
+    @Published private(set) var isLiveTextRequested = false
     @Published private(set) var canShowText = false
     @Published var isShowingText = false
+    @Published var noTextFound = false
 
     var isImagePreview: Bool {
         if case .image = content { return true }
@@ -179,9 +181,20 @@ class MediaPreviewModel: ObservableObject {
         isReacting = true
     }
 
+    func requestLiveText() {
+        guard !isLiveTextRequested else { return }
+        isReacting = false
+        isLiveTextRequested = true
+    }
+
     func updateTextAvailability(_ available: Bool) {
-        guard canShowText != available else { return }
-        canShowText = available
+        guard isLiveTextRequested, !canShowText, !noTextFound else { return }
+        if available {
+            canShowText = true
+            isShowingText = !isReacting && !isReplying
+        } else {
+            noTextFound = true
+        }
     }
 
     func toggleShowingText() {

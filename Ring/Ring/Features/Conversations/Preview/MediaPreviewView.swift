@@ -117,9 +117,11 @@ struct MediaPreviewShell<Media: View, Controls: View>: View {
         .animation(MediaPreviewLayout.chromeAnimation, value: showsBottomChrome)
         .animation(.spring(response: 0.35, dampingFraction: 0.86), value: model.isReplying)
         .animation(.spring(response: 0.3, dampingFraction: 0.82), value: model.isReacting)
-        .overlay(savedToast)
+        .overlay(toast)
         .onChange(of: model.saveSuccess, perform: savedStateChanged)
+        .onChange(of: model.noTextFound, perform: noTextStateChanged)
         .animation(.spring(response: 0.35, dampingFraction: 0.8), value: model.saveSuccess)
+        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: model.noTextFound)
         .alert(isPresented: Binding<Bool>(
             get: { model.saveError != nil },
             set: { if !$0 { model.saveError = nil } }
@@ -308,21 +310,33 @@ struct MediaPreviewShell<Media: View, Controls: View>: View {
         overlayState.dismiss()
     }
 
-    // MARK: - Saved toast
+    // MARK: - Toast
 
-    @ViewBuilder private var savedToast: some View {
+    @ViewBuilder private var toast: some View {
         if model.saveSuccess {
-            SavedToast()
+            MediaPreviewToast(systemName: "checkmark", text: L10n.Conversation.imageSaved)
+                .transition(.scale.combined(with: .opacity))
+        } else if model.noTextFound {
+            MediaPreviewToast(systemName: "text.viewfinder", text: L10n.MediaPreview.noTextFound)
                 .transition(.scale.combined(with: .opacity))
         }
     }
 
     private func savedStateChanged(_ success: Bool) {
         guard success else { return }
-        UIAccessibility.post(notification: .announcement, argument: L10n.Conversation.imageSaved)
+        showToast(L10n.Conversation.imageSaved) { model.saveSuccess = false }
+    }
+
+    private func noTextStateChanged(_ noText: Bool) {
+        guard noText else { return }
+        showToast(L10n.MediaPreview.noTextFound) { model.noTextFound = false }
+    }
+
+    private func showToast(_ announcement: String, hide: @escaping @MainActor () -> Void) {
+        UIAccessibility.post(notification: .announcement, argument: announcement)
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 2_000_000_000)
-            model.saveSuccess = false
+            hide()
         }
     }
 }
@@ -330,13 +344,16 @@ struct MediaPreviewShell<Media: View, Controls: View>: View {
 // MARK: - Menu actions
 
 extension MediaPreviewModel {
-    func menuActions(onDelete: @escaping () -> Void) -> [MediaPreviewMenuAction] {
+    func menuActions(includesLiveText: Bool = false, onDelete: @escaping () -> Void) -> [MediaPreviewMenuAction] {
         var actions = [MediaPreviewMenuAction]()
         if canSave {
             actions.append(MediaPreviewMenuAction(title: L10n.Global.save, systemName: "square.and.arrow.down", handler: save))
         }
         if isImagePreview {
             actions.append(MediaPreviewMenuAction(title: L10n.Global.copy, systemName: "doc.on.doc", handler: copy))
+        }
+        if includesLiveText && isImagePreview && !isLiveTextRequested {
+            actions.append(MediaPreviewMenuAction(title: L10n.MediaPreview.liveText, systemName: "text.viewfinder", handler: requestLiveText))
         }
         if canDelete {
             actions.append(MediaPreviewMenuAction(title: L10n.Actions.deleteAction, systemName: "trash", isDestructive: true, handler: onDelete))
@@ -425,14 +442,17 @@ final class KeyboardFrameObserver: ObservableObject {
     }
 }
 
-// MARK: - Saved Toast
+// MARK: - Toast
 
-private struct SavedToast: View {
+private struct MediaPreviewToast: View {
+    let systemName: String
+    let text: String
+
     var body: some View {
         HStack(spacing: 8) {
-            Image(systemName: "checkmark")
+            Image(systemName: systemName)
                 .font(.subheadline.weight(.semibold))
-            Text(L10n.Conversation.imageSaved)
+            Text(text)
                 .font(.subheadline.weight(.medium))
         }
         .foregroundColor(.white)
