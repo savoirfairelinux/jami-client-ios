@@ -53,6 +53,13 @@ struct SmartListContentView: View {
                 noConversationsView()
             }
         }
+        .pinnedTopBar {
+            if !model.categories.isEmpty {
+                ConversationCategoryBar(categories: model.categories,
+                                        selected: model.category,
+                                        select: { [weak model] category in model?.select(category) })
+            }
+        }
         .id(model.currentAccountId)
         .onAppear { [weak model] in
             guard let model = model else { return }

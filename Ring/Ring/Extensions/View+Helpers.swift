@@ -290,6 +290,27 @@ extension View {
             self
         }
     }
+
+    @ViewBuilder
+    func optionalScrollBounceBasedOnSize() -> some View {
+        if #available(iOS 16.4, *) {
+            self.scrollBounceBehavior(.basedOnSize)
+        } else {
+            self
+        }
+    }
+
+    @ViewBuilder
+    func pinnedTopBar<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        if #available(iOS 26.0, *) {
+            self.safeAreaBar(edge: .top, spacing: 0, content: content)
+        } else {
+            self.safeAreaInset(edge: .top, spacing: 0) {
+                content()
+                    .background(.bar)
+            }
+        }
+    }
 }
 
 struct VisualEffect: UIViewRepresentable {
