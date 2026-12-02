@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ and %3@ other are typing";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ and %3@ others are typing";
 "conversation.lastMessageDeleted" = "(ջնջված հաղորդագրություն)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Ոչ մի հրավիրում";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "Բարձրացրեք ձեռքը";
 "calls.moreOptions" = "Ավելի շատ տարբերակներ";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "Պահպանեք";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Նվազագույն ձեռքը";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Նոր ֆայլ";
 "notifications.locationSharingStarted" = "Սկսվել է տեղակայման փոխանակումը";
 "notifications.locationSharingStopped" = "Ներբեռնված տեղամասի փոխանակումը դադարեցվել է";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Հասնում է";
 "dataTransfer.readableStatusAccept" = "Ընդունիր";
 "dataTransfer.sendMessage" = "Գտիր";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Պաշտոնային բաժնետոմսերի տեւողությունը";
 "generalSettings.donationCampaign" = "Donation campaign";
 "generalSettings.enableDonationCampaign" = "Միացնել նվիրատվության արշավը";
+
+// Sounds
+"sounds.title" = "Sounds";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Զանգահարություն";
+"sounds.systemDefault" = "Անշարժ գույք";
+"sounds.none" = "Ոչ մի";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Վիրահատականներ";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ unread messages.";
 "accessibility.conversationRowBlocked" = "Conversation blocked";
 "accessibility.conversationRowSyncing" = "Synchronization in progress";
@@ -905,6 +929,7 @@
 "mediaPreview.moreActions" = "Ավելի շատ";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "Տեսանյութ";

@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ and %3@ other are typing";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ and %3@ others are typing";
 "conversation.lastMessageDeleted" = "(ozi ehichapụrụ)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Enweghị akwụkwọ ịkpọ òkù";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "Welie aka gị";
 "calls.moreOptions" = "Ihe ndị ọzọ ị ga-eme";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "Nọrọ na nche";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Aka ala";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Ihe ndekọ ọhụrụ";
 "notifications.locationSharingStarted" = "Ịkekọrịta ebe na-abata amalitela";
 "notifications.locationSharingStopped" = "Ịkekọrịta ebe na-abata akwụsịla";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Ọdịda";
 "dataTransfer.readableStatusAccept" = "Nabata Ya";
 "dataTransfer.sendMessage" = "Zie";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Oge nke òkè ọnọdụ";
 "generalSettings.donationCampaign" = "Donation campaign";
 "generalSettings.enableDonationCampaign" = "Gbanye mgbasa onyinye";
+
+// Sounds
+"sounds.title" = "Sounds";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Ụda ụdaolu";
+"sounds.systemDefault" = "Eburupụta";
+"sounds.none" = "Ọ dịghị nke ọ bụla";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Ihe ndị e ji amata ọrịa";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ unread messages.";
 "accessibility.conversationRowBlocked" = "Conversation blocked";
 "accessibility.conversationRowSyncing" = "Synchronization in progress";
@@ -905,6 +929,7 @@
 "mediaPreview.moreActions" = "Ọzọ";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "Vidio";

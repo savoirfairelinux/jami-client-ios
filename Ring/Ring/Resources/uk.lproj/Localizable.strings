@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ та ще %3@ пишуть";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ та ще %3@ пишуть";
 "conversation.lastMessageDeleted" = "(видалене повідомлення)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Ніяких запрошень";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "Підняти руку";
 "calls.moreOptions" = "Більше параметрів";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "Режим очікування";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Нижня рука";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Новий файл";
 "notifications.locationSharingStarted" = "Розпочалося обмін місцем розташування";
 "notifications.locationSharingStopped" = "Дохідний обмін місцем розташування припинено";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Відхилити";
 "dataTransfer.readableStatusAccept" = "Прийняти";
 "dataTransfer.sendMessage" = "Відправити";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Тривалість позиційних акцій";
 "generalSettings.donationCampaign" = "Кампанія збору пожертв";
 "generalSettings.enableDonationCampaign" = "Увімкнути кампанію збору пожертв";
+
+// Sounds
+"sounds.title" = "Звуки";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Рингтон";
+"sounds.systemDefault" = "За замовченням";
+"sounds.none" = "Нічого";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Діагностика";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ непрочитаних повідомлень.";
 "accessibility.conversationRowBlocked" = "Розмову заблоковано";
 "accessibility.conversationRowSyncing" = "Триває синхронізація";
@@ -905,6 +929,7 @@
 "mediaPreview.moreActions" = "Більше";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "Відео";

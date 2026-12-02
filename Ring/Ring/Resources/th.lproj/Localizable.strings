@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ and %3@ other are typing";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ and %3@ others are typing";
 "conversation.lastMessageDeleted" = "(ข้อความที่ถูกลบ)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "ไม่มีการเชิญ";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "ยกมือ";
 "calls.moreOptions" = "ช่องทางเพิ่มเติม";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "ถือ";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "มือต่ํา";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "ไฟล์ใหม่";
 "notifications.locationSharingStarted" = "การแบ่งปันสถานที่ที่เข้ามาเริ่ม";
 "notifications.locationSharingStopped" = "การแบ่งปันสถานที่ที่เข้าหยุด";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "ปฏิเสธ";
 "dataTransfer.readableStatusAccept" = "ยอมรับ";
 "dataTransfer.sendMessage" = "ส่ง";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "ระยะเวลาส่วนแบ่งตําแหน่ง";
 "generalSettings.donationCampaign" = "Donation campaign";
 "generalSettings.enableDonationCampaign" = "เปิดใช้งานแคมเปญบริจาค";
+
+// Sounds
+"sounds.title" = "เสียง";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "เสียงเสียง";
+"sounds.systemDefault" = "ค่าเริ่มต้น";
+"sounds.none" = "ไม่มี";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "การวินิจฉัย";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ unread messages.";
 "accessibility.conversationRowBlocked" = "Conversation blocked";
 "accessibility.conversationRowSyncing" = "Synchronization in progress";
@@ -905,6 +929,7 @@
 "mediaPreview.moreActions" = "มากกว่า";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "วีดีโอ";

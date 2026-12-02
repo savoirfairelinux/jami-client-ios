@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ and %3@ other are typing";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ and %3@ others are typing";
 "conversation.lastMessageDeleted" = "(deleted message)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "निमन्त्रणा छैन";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "हात उठाउनुहोस्";
 "calls.moreOptions" = "थप विकल्पहरू";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "प्रतीक्षा गर्नुहोस्";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "तलको हात";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "नयाँ फाइल";
 "notifications.locationSharingStarted" = "स्थान साझेदारी सुरु भयो";
 "notifications.locationSharingStopped" = "आगमन स्थान साझेदारी रोकियो";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "घट्दो";
 "dataTransfer.readableStatusAccept" = "स्वीकार गर्नुहोस्";
 "dataTransfer.sendMessage" = "पठाउनुहोस्";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "स्थिति शेयर अवधि";
 "generalSettings.donationCampaign" = "Donation campaign";
 "generalSettings.enableDonationCampaign" = "Enable donation campaign";
+
+// Sounds
+"sounds.title" = "आवाजहरू";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "रिंगटोन";
+"sounds.systemDefault" = "पूर्वनिर्धारित";
+"sounds.none" = "कुनै पनि";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "निदान";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ unread messages.";
 "accessibility.conversationRowBlocked" = "Conversation blocked";
 "accessibility.conversationRowSyncing" = "Synchronization in progress";
@@ -905,6 +929,7 @@
 "mediaPreview.moreActions" = "थप";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "भिडियो";

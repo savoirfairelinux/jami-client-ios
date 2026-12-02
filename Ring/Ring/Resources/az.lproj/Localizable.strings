@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ and %3@ other are typing";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ and %3@ others are typing";
 "conversation.lastMessageDeleted" = "(deleted message)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "دعوتلر یوخدور";
@@ -362,9 +364,11 @@
 "calls.muteAudio" = "Mikrofonu səssiz et";
 "calls.unmuteAudio" = "Unmute microphone";
 "calls.raiseHand" = "ال قالديريب";
-"calls.moreOptions" = "More options";
+"calls.moreOptions" = "داها چوخ سئچیش";
 "calls.speaker" = "Speaker";
-"calls.hold" = "Hold";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
+"calls.hold" = "صبر کن";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "آلتی ال";
 "calls.inThisCall" = "In this call (%@)";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "یئنی فایل";
 "notifications.locationSharingStarted" = "یئرلشمه یه باشلادی";
 "notifications.locationSharingStopped" = "یئرلشمه یه داوام ائتدی";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "آشاغی صفحه";
 "dataTransfer.readableStatusAccept" = "قبول ائدیر";
 "dataTransfer.sendMessage" = "گؤنده ر";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "موقف پايين مودّتي";
 "generalSettings.donationCampaign" = "Donation campaign";
 "generalSettings.enableDonationCampaign" = "Enable donation campaign";
+
+// Sounds
+"sounds.title" = "Sounds";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Ringtone";
+"sounds.systemDefault" = "Default";
+"sounds.none" = "None";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "دیآگنوستکس";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ unread messages.";
 "accessibility.conversationRowBlocked" = "Conversation blocked";
 "accessibility.conversationRowSyncing" = "Synchronization in progress";
@@ -902,12 +926,13 @@
 // Media preview
 "mediaPreview.dateTime" = "%1$@, %2$@";
 "mediaPreview.react" = "React";
-"mediaPreview.moreActions" = "More";
+"mediaPreview.moreActions" = "داها چوخ";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
-"mediaPreview.video" = "Video";
+"mediaPreview.video" = "ویدئو";
 "mediaPreview.photos" = "Photos";
 "mediaPreview.file" = "File";
 "mediaPreview.message" = "Message";

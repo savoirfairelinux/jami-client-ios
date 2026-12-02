@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ and %3@ other are typing";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ and %3@ others are typing";
 "conversation.lastMessageDeleted" = "(মুছে ফেলা বার্তা)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "আমন্ত্রণ নেই";
@@ -355,16 +357,18 @@
 "calls.currentCallWith" = "কল করুন ";
 "calls.maximize" = "সর্বাধিক";
 "calls.minimize" = "কমিয়ে আনুন";
-"calls.returnToCall" = "Return to call";
+"calls.returnToCall" = "কলে ফিরে যান";
 "calls.startPictureInPicture" = "Start Picture in Picture";
 "calls.setModerator" = "সেট মডারেটর";
 "calls.removeModerator" = "অপসারণকারী";
 "calls.muteAudio" = "নিঃশব্দ মাইক্রোফোন";
 "calls.unmuteAudio" = "মাইক্রোফোনের শব্দ চালু করুন";
 "calls.raiseHand" = "হাত বাড়াও";
-"calls.moreOptions" = "More options";
+"calls.moreOptions" = "আরও বিকল্প";
 "calls.speaker" = "Speaker";
-"calls.hold" = "Hold";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
+"calls.hold" = "থেকো";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "নীচের হাত";
 "calls.inThisCall" = "In this call (%@)";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "নতুন ফাইল";
 "notifications.locationSharingStarted" = "ইনকামিং অবস্থান ভাগ শুরু";
 "notifications.locationSharingStopped" = "ইনকামিং অবস্থান ভাগ বন্ধ";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "হ্রাস";
 "dataTransfer.readableStatusAccept" = "গ্রহণ করুন";
 "dataTransfer.sendMessage" = "পাঠান";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "পজিশন শেয়ারের সময়কাল";
 "generalSettings.donationCampaign" = "Donation campaign";
 "generalSettings.enableDonationCampaign" = "দান অভিযান সক্ষম করুন";
+
+// Sounds
+"sounds.title" = "Sounds";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Ringtone";
+"sounds.systemDefault" = "Default";
+"sounds.none" = "None";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "রোগ নির্ণয়";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ unread messages.";
 "accessibility.conversationRowBlocked" = "Conversation blocked";
 "accessibility.conversationRowSyncing" = "Synchronization in progress";
@@ -902,12 +926,13 @@
 // Media preview
 "mediaPreview.dateTime" = "%1$@, %2$@";
 "mediaPreview.react" = "React";
-"mediaPreview.moreActions" = "More";
+"mediaPreview.moreActions" = "আরো";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
-"mediaPreview.video" = "Video";
+"mediaPreview.video" = "ভিডিও";
 "mediaPreview.photos" = "Photos";
 "mediaPreview.file" = "File";
 "mediaPreview.message" = "Message";

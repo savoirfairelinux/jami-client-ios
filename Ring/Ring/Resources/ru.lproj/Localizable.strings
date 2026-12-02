@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ и ещё %3@ печатают";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ и ещё %3@ печатают";
 "conversation.lastMessageDeleted" = "(удалённое сообщение)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Приглашений нет";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "Поднять руку";
 "calls.moreOptions" = "Дополнительные опции";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "Удерживать";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Опущенная рука";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Новый файл";
 "notifications.locationSharingStarted" = "Начался обмен местоположениями";
 "notifications.locationSharingStopped" = "Входящий обмен местоположением остановился";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Отклонить";
 "dataTransfer.readableStatusAccept" = "Принять";
 "dataTransfer.sendMessage" = "Отправить";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Продолжительность трансляции местоположения";
 "generalSettings.donationCampaign" = "Кампания по пожертвованиям";
 "generalSettings.enableDonationCampaign" = "Включить кампанию по пожертвованиям";
+
+// Sounds
+"sounds.title" = "Звуки";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Мелодия звонка";
+"sounds.systemDefault" = "По умолчанию";
+"sounds.none" = "Нет";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Диагностика";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@непрочитанных сообщений.";
 "accessibility.conversationRowBlocked" = "Беседа заблокирована";
 "accessibility.conversationRowSyncing" = "Выполняется синхронизация";
@@ -905,6 +929,7 @@
 "mediaPreview.moreActions" = "Подробнее";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "Видео";

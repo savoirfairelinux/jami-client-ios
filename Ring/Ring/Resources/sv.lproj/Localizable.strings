@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ och %3@ till skriver";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ och %3@ till skriver";
 "conversation.lastMessageDeleted" = "(borttaget meddelande)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Inga inbjudningar";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "Räck upp handen";
 "calls.moreOptions" = "Fler alternativ";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "Parkera";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Ta ned handen ";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Ny fil";
 "notifications.locationSharingStarted" = "Inkommande platsdelning startad";
 "notifications.locationSharingStopped" = "Inkommande platsdelning avslutad";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Avslå";
 "dataTransfer.readableStatusAccept" = "Acceptera";
 "dataTransfer.sendMessage" = "Skicka";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Uppdragsdelstid";
 "generalSettings.donationCampaign" = "Donationskampanj";
 "generalSettings.enableDonationCampaign" = "Aktivera donationskampanj";
+
+// Sounds
+"sounds.title" = "Ljud";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Ringsignal";
+"sounds.systemDefault" = "Standard";
+"sounds.none" = "Ingen";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Diagnostik";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ olästa meddelanden.";
 "accessibility.conversationRowBlocked" = "Konversation blockerad";
 "accessibility.conversationRowSyncing" = "Synkronisering pågår";
@@ -905,6 +929,7 @@
 "mediaPreview.moreActions" = "Mer";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "Video";

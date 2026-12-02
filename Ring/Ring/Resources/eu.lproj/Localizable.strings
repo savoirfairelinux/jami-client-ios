@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ and %3@ other are typing";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ and %3@ others are typing";
 "conversation.lastMessageDeleted" = "(ezabatutako mezua)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Ez dago gonbidapenik.";
@@ -355,7 +357,7 @@
 "calls.currentCallWith" = "Deitu.";
 "calls.maximize" = "Maximizatu";
 "calls.minimize" = "Minimizatu";
-"calls.returnToCall" = "Return to call";
+"calls.returnToCall" = "Itzuli deira";
 "calls.startPictureInPicture" = "Start Picture in Picture";
 "calls.setModerator" = "Moderatzailea ezarri";
 "calls.removeModerator" = "Moderatzailea desfinkatu";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "Altxa eskua.";
 "calls.moreOptions" = "Aukera gehiago";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "Esperoan";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Beheko eskua";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Artxibo berria";
 "notifications.locationSharingStarted" = "Kokapen-banaketa hasi da.";
 "notifications.locationSharingStopped" = "Helmuga-partekatzea gelditu da.";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Ukatu";
 "dataTransfer.readableStatusAccept" = "Onartu";
 "dataTransfer.sendMessage" = "Bidali";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Postuak partekatzeko iraupena";
 "generalSettings.donationCampaign" = "Donation campaign";
 "generalSettings.enableDonationCampaign" = "Gaitu dohaintza-kanpaina";
+
+// Sounds
+"sounds.title" = "Sounds";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Tonuak";
+"sounds.systemDefault" = "Default";
+"sounds.none" = "Bat ere ez";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Diagnostikoak";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ unread messages.";
 "accessibility.conversationRowBlocked" = "Conversation blocked";
 "accessibility.conversationRowSyncing" = "Synchronization in progress";
@@ -902,12 +926,13 @@
 // Media preview
 "mediaPreview.dateTime" = "%1$@, %2$@";
 "mediaPreview.react" = "React";
-"mediaPreview.moreActions" = "More";
+"mediaPreview.moreActions" = "Gehiago";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
-"mediaPreview.video" = "Video";
+"mediaPreview.video" = "Bideoa";
 "mediaPreview.photos" = "Photos";
 "mediaPreview.file" = "File";
 "mediaPreview.message" = "Message";

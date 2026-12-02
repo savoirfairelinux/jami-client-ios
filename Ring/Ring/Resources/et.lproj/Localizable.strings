@@ -99,7 +99,7 @@
 "swarm.conversationEnded" = "Vestlus on lõppenud";
 "swarm.conversationEndedMessage" = "Sa ei saa enam saata sõnumeid siia vestlusesse.";
 "swarm.chooseColor" = "Vestluse värv";
-"swarm.quickSendEmoji" = "Quick send emoji";
+"swarm.quickSendEmoji" = "Emoji kiirsaatmine";
 "swarm.typeOfSwarm" = "Vestluse tüüp";
 "swarm.identifier" = "Tunnus";
 "swarm.conversationId" = "Vestluse tunnus";
@@ -128,8 +128,8 @@
 "swarm.invite" = "Kutsu";
 "swarm.inviteMembers" = "Kutsu osalejaid";
 "swarm.inviteSelectedMembers" = "Saada kutse valitud kontaktidele";
-"swarm.inviteOneMember" = "Invite 1 member";
-"swarm.inviteMemberCount" = "Invite %d members";
+"swarm.inviteOneMember" = "Kutsu üht osalejat";
+"swarm.inviteMemberCount" = "Kutsu %d osalejat";
 "swarm.inviteMembersSelected" = "Valitud";
 "swarm.inviteMembersNotSelected" = "Pole valitud";
 "swarm.confirmLeaveConversation" = "Kas soovid sellest vestlusest lahkuda?";
@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ ja %3@ muu kasutaja kirjutavad";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ ja %3@ muud kasutajat kirjutavad";
 "conversation.lastMessageDeleted" = "(kustutatud sõnum)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Pole kutseid";
@@ -355,7 +357,7 @@
 "calls.currentCallWith" = "Helista kasutajale";
 "calls.maximize" = "Maksimeeri";
 "calls.minimize" = "Minimeeri";
-"calls.returnToCall" = "Return to call";
+"calls.returnToCall" = "Tagasi kõne juurde";
 "calls.startPictureInPicture" = "Käivita pilt-pildis režiim";
 "calls.setModerator" = "Määra moderaator";
 "calls.removeModerator" = "Eemalda moderaator";
@@ -363,9 +365,11 @@
 "calls.unmuteAudio" = "Lõpeta mikrofoni summutamine";
 "calls.raiseHand" = "Anna käega märku";
 "calls.moreOptions" = "Lisavõimalused";
-"calls.speaker" = "Speaker";
+"calls.speaker" = "Kõlar";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "Pane ootele";
-"calls.showFullVideo" = "Show full video";
+"calls.showFullVideo" = "Näita täiskaadris videot";
 "calls.lowerHand" = "Lase käsi alla";
 "calls.inThisCall" = "Selles kõnes (%@)";
 "calls.participantsInCall" = "%@ on helistamas";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Uus fail";
 "notifications.locationSharingStarted" = "Algab teise osapoole asukoha jagamine";
 "notifications.locationSharingStopped" = "Lõppes teise osapoole asukoha jagamine";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Keeldu";
 "dataTransfer.readableStatusAccept" = "Võta vastu";
 "dataTransfer.sendMessage" = "Saada";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Asukoha jagamise kestus";
 "generalSettings.donationCampaign" = "Toeta meie tegevust";
 "generalSettings.enableDonationCampaign" = "Luba kuvada rahalise toetuse meeldetuletust";
+
+// Sounds
+"sounds.title" = "Sounds";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Helin";
+"sounds.systemDefault" = "Default";
+"sounds.none" = "Puudub";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Diagnostika";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, laadimine on töös";
 "accessibility.draftAttachmentFailed" = "%@, laadimine ei õnnestu";
 "accessibility.draftAttachmentsDiscarded" = "Manused on eemaldatud";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ lugemata sõnumit.";
 "accessibility.conversationRowBlocked" = "Vestlus on blokeeritud";
 "accessibility.conversationRowSyncing" = "Sünkroniseerimine on pooleli";
@@ -901,13 +925,14 @@
 
 // Media preview
 "mediaPreview.dateTime" = "%1$@, %2$@";
-"mediaPreview.react" = "React";
-"mediaPreview.moreActions" = "More";
-"mediaPreview.moreEmoji" = "More emoji";
-"mediaPreview.liveText" = "Live Text";
-"mediaPreview.replyTo" = "Reply to %@";
-"mediaPreview.voice" = "Voice";
+"mediaPreview.react" = "Reageeri";
+"mediaPreview.moreActions" = "Rohkem";
+"mediaPreview.moreEmoji" = "Rohkem emojisid";
+"mediaPreview.liveText" = "Sõnumid reaalajas";
+"mediaPreview.noTextFound" = "No text found";
+"mediaPreview.replyTo" = "Vasta kasutajale %@";
+"mediaPreview.voice" = "Häälsõnum";
 "mediaPreview.video" = "Video";
-"mediaPreview.photos" = "Photos";
-"mediaPreview.file" = "File";
-"mediaPreview.message" = "Message";
+"mediaPreview.photos" = "Fotod";
+"mediaPreview.file" = "Fail";
+"mediaPreview.message" = "Sõnum";

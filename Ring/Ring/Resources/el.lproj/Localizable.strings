@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "Οι %1@, %2@ και %3@ ακόμη πληκτρολογούν";
 "conversation.typingIndicatorOthersUsers" = "Οι %1@, %2@ και %3@ ακόμη πληκτρολογούν";
 "conversation.lastMessageDeleted" = "(διαγραμμένο μήνυμα)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Δεν υπάρχουν προσκλήσεις.";
@@ -355,16 +357,18 @@
 "calls.currentCallWith" = "Τηλεφώνησε με";
 "calls.maximize" = "Μεγιστοποίηση";
 "calls.minimize" = "Ελαχιστοποίηση";
-"calls.returnToCall" = "Return to call";
+"calls.returnToCall" = "Επιστροφή στην κλήση";
 "calls.startPictureInPicture" = "Start Picture in Picture";
 "calls.setModerator" = "Ρυθμίστε τον διαχειριστή";
 "calls.removeModerator" = "Ανακατάσταση διαχειριστή";
 "calls.muteAudio" = "Σίγαση μικροφώνου";
 "calls.unmuteAudio" = "Κατάργηση σίγασης μικροφώνου";
 "calls.raiseHand" = "Σηκώστε το χέρι σας";
-"calls.moreOptions" = "More options";
+"calls.moreOptions" = "Περισσότερες επιλογές";
 "calls.speaker" = "Speaker";
-"calls.hold" = "Hold";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
+"calls.hold" = "Αναμονή";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Κάτω χέρι";
 "calls.inThisCall" = "In this call (%@)";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Νέο αρχείο";
 "notifications.locationSharingStarted" = "Η συμμετοχή αρχίζει";
 "notifications.locationSharingStopped" = "Η συμμετοχή των εισερχόμενων τοποθεσιών σταμάτησε";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Απόρριψη κλήσης";
 "dataTransfer.readableStatusAccept" = "Αποδοχή";
 "dataTransfer.sendMessage" = "Αποστολή";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Διάρκεια των μετοχών θέσης";
 "generalSettings.donationCampaign" = "Εκστρατεία δωρεών";
 "generalSettings.enableDonationCampaign" = "Ενεργοποίηση εκστρατείας δωρεών";
+
+// Sounds
+"sounds.title" = "Sounds";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Ringtone";
+"sounds.systemDefault" = "Default";
+"sounds.none" = "None";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Διαγνωστικά";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ μη αναγνωσμένα μηνύματα.";
 "accessibility.conversationRowBlocked" = "Η συνομιλία αποκλείστηκε";
 "accessibility.conversationRowSyncing" = "Συγχρονισμός σε εξέλιξη";
@@ -902,12 +926,13 @@
 // Media preview
 "mediaPreview.dateTime" = "%1$@, %2$@";
 "mediaPreview.react" = "React";
-"mediaPreview.moreActions" = "More";
+"mediaPreview.moreActions" = "Περισσότερα";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
-"mediaPreview.video" = "Video";
+"mediaPreview.video" = "Βίντεο";
 "mediaPreview.photos" = "Photos";
 "mediaPreview.file" = "File";
-"mediaPreview.message" = "Message";
+"mediaPreview.message" = "Μήνυμα";

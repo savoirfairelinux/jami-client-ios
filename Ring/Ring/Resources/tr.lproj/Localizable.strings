@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ ve %3@ diğer kişi yazıyor";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ ve %3@ diğer kişi yazıyor";
 "conversation.lastMessageDeleted" = "(silinmiş ileti)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Davetiye yok";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "El kaldır";
 "calls.moreOptions" = "Daha fazla seçenek";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "Beklet";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Elini indir";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Yeni dosya";
 "notifications.locationSharingStarted" = "Gelen konum paylaşımı başlatıldı";
 "notifications.locationSharingStopped" = "Gelen konum paylaşımı durduruldu";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Reddet";
 "dataTransfer.readableStatusAccept" = "Kabul et";
 "dataTransfer.sendMessage" = "Gönder";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Konum paylaşım süresi";
 "generalSettings.donationCampaign" = "Bağış kampanyası";
 "generalSettings.enableDonationCampaign" = "Bağış kampanyasını etkinleştir";
+
+// Sounds
+"sounds.title" = "Sesler";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Zil sesi";
+"sounds.systemDefault" = "Varsayılan";
+"sounds.none" = "Hiçbiri";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Tanılama";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ okunmamış ileti";
 "accessibility.conversationRowBlocked" = "Görüşme engellendi";
 "accessibility.conversationRowSyncing" = "Eşitleme sürüyor";
@@ -905,6 +929,7 @@
 "mediaPreview.moreActions" = "Daha fazla";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "Görüntü";
