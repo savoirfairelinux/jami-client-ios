@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37671e76_7f8d9e84",
+        "filename": "Ring/Ring/Models/Calls/AudioRoute.swift",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T16:31:07Z",
+      "side": 1,
+      "message": "[error] Line 41: 🔴 `AudioOutput.init(outputKey:)` now unconditionally strips `bluetooth:` in the default branch (`dropFirst(Self.bluetoothPrefix.count)`), so any non-Bluetooth unknown key is mangled into an empty/wrong id and later sent back as `bluetooth:\u003cid\u003e`. This breaks route round-tripping and can send invalid route names to libjami. Restore prefix validation (`hasPrefix`) and preserve unknown keys verbatim when not prefixed.",
+      "revId": "1cc0cc3bd0e11ce67cf830991b8fc18e6ffa0e3d",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68efb7b6_85c64147",
+        "filename": "Ring/Ring/Services/Audio/AudioService.swift",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T16:31:07Z",
+      "side": 1,
+      "message": "[error] Line 124: 🔴 Operator precedence bug in the headset-change detection resets `userRoute` when `headphonesConnected` changes even if `speakerActive` is true: `if !current.speakerActive, current.bluetoothConnected !\u003d ... || current.headphonesConnected !\u003d ...`. In Swift this is parsed as `((!speakerActive \u0026\u0026 bluetoothChanged) || headphonesChanged)`. That can immediately clear the user’s explicit output choice and re-apply default routing. Fix by parenthesizing the headset-change clause so both checks are gated by `!speakerActive`, e.g. `if !current.speakerActive \u0026\u0026 (bluetoothChanged || headphonesChanged) { ... }`.",
+      "revId": "1cc0cc3bd0e11ce67cf830991b8fc18e6ffa0e3d",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
