@@ -53,7 +53,7 @@ struct SoundSettingsView: View {
 
 struct MessageSoundPickerView: View {
     @ObservedObject var model: SoundSettingsVM
-    @State private var isChoosingFile = false
+    @SwiftUI.State private var isChoosingFile = false
 
     var body: some View {
         List {
