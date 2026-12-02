@@ -73,6 +73,8 @@ protocol ConversationNavigation: AnyObject {
     func pushOntoDetail(_ viewController: UIViewController, animated: Bool)
 
     func revealConversationIfShown(_ conversation: ConversationModel) -> Bool
+
+    func showThreadBeside(_ thread: ConversationViewController) -> Bool
 }
 
 extension ConversationNavigation where Self: Coordinator, Self: StateableResponsive {
@@ -218,6 +220,14 @@ extension ConversationNavigation where Self: Coordinator, Self: StateableRespons
         let viewModel = ConversationViewModel(with: self.injectionBag, row: row, threadRootId: rootId)
         viewModel.swiftUIModel.temporaryReplyTarget = focusMessageId
         let controller = ConversationViewController(viewModel: viewModel)
+        if self.showThreadBeside(controller) {
+            viewModel.state.take(until: controller.rx.deallocated)
+                .subscribe(onNext: { [weak self] state in
+                    self?.stateSubject.onNext(state)
+                })
+                .disposed(by: self.disposeBag)
+            return
+        }
         self.navigate(to: controller, in: .detailStack, animated: true, stateable: viewModel)
     }
 

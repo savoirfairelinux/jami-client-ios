@@ -47,6 +47,8 @@ class ConversationViewModel: Stateable, ObservableObject {
 
     let row: ConversationRowVM
     let threadRootId: String?
+    var closeThread: (() -> Void)?
+    @Published var threadColumnWidth: CGFloat = 0
     private(set) var conversation: ConversationModel
     let swiftUIModel: MessagesListVM
     let peerSharing: PeerSharingTracker
