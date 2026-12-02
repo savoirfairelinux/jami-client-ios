@@ -18,6 +18,24 @@
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a793cf_5f6f0c78",
+        "filename": "Ring/Ring/Calls/Views/CallMoreActionsView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 225
+      },
+      "writtenOn": "2026-12-02T16:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b565bc76_03f73395",
+      "revId": "360aa144deae3d9a3efbbb26b526cd689d3748ce",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46429c51_c3d17931",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-11-23T21:26:42Z",
       "side": 1,
       "message": "[warning] Line 223: 🟡 For `.bluetooth(_, name)`, returning `name` directly can surface an empty/whitespace label from route metadata, producing blank tile text and poor accessibility labels. Add a fallback to `L10n.Calls.headphones` when `name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty`.",
+      "revId": "360aa144deae3d9a3efbbb26b526cd689d3748ce",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f635e96_34235a92",
+        "filename": "Ring/Ring/Calls/Views/CallMoreActionsView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 225
+      },
+      "writtenOn": "2026-12-02T16:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46429c51_c3d17931",
       "revId": "360aa144deae3d9a3efbbb26b526cd689d3748ce",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
