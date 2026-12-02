@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e361d6eb_a2e3e886",
+        "filename": "Ring/Ring/Services/Audio/AudioService.swift",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T00:26:26Z",
+      "side": 1,
+      "message": "[warning] Line 92: 🟡 `routeChanged()` clears `userRoute` only when `!current.speakerActive`. If the user forced speaker and a headset connects/disconnects while speaker stays active, device changes are ignored and the explicit route is never reset, contradicting the documented ‘kept until a device connects or disconnects’ behavior. Track headset presence independently of the active output (e.g., via `availableInputs`/session-level device inventory) and clear `userRoute` on actual device topology changes regardless of speaker-active state.",
+      "revId": "ae1c12283f0571de390985d76d38804de65b84e7",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d89ee82_169e5e5b",
+        "filename": "Ring/Ring/Services/CallsManager.swift",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T00:26:26Z",
+      "side": 1,
+      "message": "[warning] Line 126: 🟡 `updateCallVideo()` now derives video state from `hasNegotiatedVideo` only. During CallKit activation (especially lock-screen answer / placeholder flows), negotiation may still be false even for a video call, so `callKitActivated()` applies audio-call defaults and can start on receiver instead of speaker. Derive this from call capability (`!isAudioOnly || hasVideo`) and keep the placeholder `hasVideo` fallback for pre-match calls to preserve correct initial routing.",
+      "revId": "ae1c12283f0571de390985d76d38804de65b84e7",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
