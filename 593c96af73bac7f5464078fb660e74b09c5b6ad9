@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa61bc87_d69b39cb",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessageThreads.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T16:39:55Z",
+      "side": 1,
+      "message": "[warning] 🟡 This behavior change ships without targeted tests for thread resolution and summary derivation. Add tests for at least: nested replies resolving to the root, orphan replies staying unthreaded, `recentAuthors` dedup/limit behavior, and `lastReplyDate` selection across non-monotonic input.",
+      "revId": "593c96af73bac7f5464078fb660e74b09c5b6ad9",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a11d23e_539b7f2b",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessageThreads.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T16:39:55Z",
+      "side": 1,
+      "message": "[error] Line 85: 🔴 `lastReplyDate` is never updated after the first reply seen for a thread, so the summary can become incorrect whenever `messages` is not perfectly date-sorted (for example after mixed pagination/merge ordering). Compute it as the max date on each insert (`max(summary.lastReplyDate, message.receivedDate)`) so `lastReplyDate` always reflects the real latest reply.",
+      "revId": "593c96af73bac7f5464078fb660e74b09c5b6ad9",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
