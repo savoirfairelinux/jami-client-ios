@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40bcfee7_1f271e84",
+        "filename": "Ring/Ring/Protocols/ConversationNavigation.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T16:43:52Z",
+      "side": 1,
+      "message": "[warning] Line 218: 🟡 `openThread` pushes a new conversation controller without the presentation lock used by `openConversation`, so rapid repeated taps can stack duplicate thread screens. Route this through `navigate(..., lockWhilePresenting: ...)` with an appropriate key (same pattern as conversation opening) to debounce duplicate pushes.",
+      "revId": "95547c9c411a80a359d2b2a2fc11c24d44e8407a",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
