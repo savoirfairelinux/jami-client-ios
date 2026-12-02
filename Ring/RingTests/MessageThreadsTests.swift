@@ -20,17 +20,13 @@ import XCTest
 @testable import Ring
 
 final class MessageThreadsTests: XCTestCase {
-    private let start = Date(timeIntervalSince1970: 1_800_000_000)
-
-    private func message(_ id: String, replyTo: String = "", minute: Double = 0,
-                         author: String = jamiId2, incoming: Bool = true) -> MessageModel {
-        return MessageModel(withId: id, receivedDate: start.addingTimeInterval(minute * 60),
-                            content: "hello", authorURI: author, incoming: incoming)
+    private func message(_ id: String, replyTo: String = "") -> MessageModel {
+        return MessageModel(withId: id, receivedDate: Date(), content: "hello", authorURI: jamiId2, incoming: true)
             .updating { $0.reply = replyTo }
     }
 
     private func threads(_ oldestFirst: [MessageModel]) -> MessageThreads {
-        return MessageThreads(newestFirst: oldestFirst.reversed(), localJamiId: jamiId1)
+        return MessageThreads(newestFirst: oldestFirst.reversed())
     }
 
     func testNestedRepliesJoinTheRootThread() {
@@ -55,21 +51,5 @@ final class MessageThreadsTests: XCTestCase {
 
         XCTAssertFalse(result.isReplyInThread("a"))
         XCTAssertFalse(result.isReplyInThread("b"))
-    }
-
-    func testSummaryUsesNewestReplyAndDistinctRecentAuthors() {
-        let result = threads([
-            message("root"),
-            message("r1", replyTo: "root", minute: 1, author: jamiId2),
-            message("r2", replyTo: "root", minute: 2, author: jamiId3),
-            message("r3", replyTo: "root", minute: 3, author: jamiId4),
-            message("r4", replyTo: "root", minute: 4, author: "", incoming: false),
-            message("r5", replyTo: "root", minute: 5, author: jamiId4)
-        ])
-
-        XCTAssertEqual(result.summary(of: "root"),
-                       ThreadSummary(replyCount: 5,
-                                     lastReplyDate: start.addingTimeInterval(5 * 60),
-                                     recentAuthors: [jamiId4, jamiId1, jamiId3]))
     }
 }
