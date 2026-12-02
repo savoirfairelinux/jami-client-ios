@@ -82,6 +82,8 @@ class ConversationsViewModel: ObservableObject {
     private let conversationsSource: ConversationDataSource
 
     @Published var filteredConversations: [ConversationRowVM] = []
+    @Published private(set) var categories: [ConversationCategory] = []
+    @Published private(set) var category: ConversationCategory = .all
     @Published private(set) var conversationsLoaded = false
     @Published var selectedConversationId: String?
 
@@ -137,15 +139,17 @@ class ConversationsViewModel: ObservableObject {
         self.observeAccountChange()
         self.setupFilteredConversations()
         self.updateDirectoryCopy(for: self.accountsService.currentAccount)
+        self.restoreCategory(for: self.accountsService.currentAccount)
     }
 
     private func setupFilteredConversations() {
-        Publishers.CombineLatest($searchQuery, conversationsSource.$rows)
-            .map { searchQuery, rows in
+        Publishers.CombineLatest3($searchQuery, conversationsSource.$rows, $category)
+            .map { searchQuery, rows, category in
+                let categorized = rows.filter { category.includes($0.conversation.type) }
                 if searchQuery.isEmpty {
-                    return rows
+                    return categorized
                 } else {
-                    return rows.filter { $0.matches(searchQuery) }
+                    return categorized.filter { $0.matches(searchQuery) }
                 }
             }
             .assign(to: &$filteredConversations)
@@ -201,8 +205,21 @@ class ConversationsViewModel: ObservableObject {
                 guard let self = self else { return }
                 self.currentAccountId = account?.id ?? ""
                 self.updateDirectoryCopy(for: account)
+                self.restoreCategory(for: account)
             })
             .disposed(by: disposeBag)
+    }
+
+    func select(_ category: ConversationCategory) {
+        guard self.category != category, categories.contains(category) else { return }
+        self.category = category
+        PreferenceManager.setConversationCategory(category, accountId: currentAccountId)
+    }
+
+    private func restoreCategory(for account: AccountModel?) {
+        let isSipAccount = account?.type == .sip
+        categories = ConversationCategory.available(isSipAccount: isSipAccount)
+        category = PreferenceManager.conversationCategory(accountId: account?.id ?? "", isSipAccount: isSipAccount)
     }
 
     private func updateDirectoryCopy(for account: AccountModel?) {

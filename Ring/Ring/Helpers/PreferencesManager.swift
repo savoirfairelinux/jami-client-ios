@@ -28,6 +28,10 @@ struct DefaultsKeys {
     static func threadedView(accountId: String) -> String {
         return "THREADED_VIEW_" + accountId
     }
+
+    static func conversationCategory(accountId: String) -> String {
+        return "CONVERSATION_CATEGORY_" + accountId
+    }
 }
 
 struct DefaultValues {
@@ -109,6 +113,24 @@ class PreferenceManager {
 
     static func setThreadedViewEnabled(_ isEnabled: Bool, accountId: String) {
         UserDefaults.standard.set(isEnabled, forKey: DefaultsKeys.threadedView(accountId: accountId))
+    }
+
+    static func conversationCategory(accountId: String,
+                                     isSipAccount: Bool,
+                                     defaults: UserDefaults = .standard) -> ConversationCategory {
+        let stored = defaults.string(forKey: DefaultsKeys.conversationCategory(accountId: accountId))
+            .flatMap(ConversationCategory.init(rawValue:))
+        guard let category = stored,
+              ConversationCategory.available(isSipAccount: isSipAccount).contains(category) else {
+            return .all
+        }
+        return category
+    }
+
+    static func setConversationCategory(_ category: ConversationCategory,
+                                        accountId: String,
+                                        defaults: UserDefaults = .standard) {
+        defaults.set(category.rawValue, forKey: DefaultsKeys.conversationCategory(accountId: accountId))
     }
 
     static func isDateWithinCampaignPeriod() -> Bool {
