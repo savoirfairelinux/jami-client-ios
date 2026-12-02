@@ -20,13 +20,10 @@ import Foundation
 
 struct ThreadSummary: Equatable {
     let replyCount: Int
-    let lastReplyDate: Date
-    let recentAuthors: [String]
 }
 
 struct MessageThreads: Equatable {
     static let empty = MessageThreads(rootIds: [:], summaries: [:])
-    private static let recentAuthorsLimit = 3
 
     private let rootIds: [String: String]
     private let summaries: [String: ThreadSummary]
@@ -36,7 +33,7 @@ struct MessageThreads: Equatable {
         self.summaries = summaries
     }
 
-    init(newestFirst messages: [MessageModel], localJamiId: String) {
+    init(newestFirst messages: [MessageModel]) {
         let byId = Dictionary(messages.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         var resolved = [String: String?]()
 
@@ -64,26 +61,11 @@ struct MessageThreads: Equatable {
 
         var rootIds = [String: String]()
         var summaries = [String: ThreadSummary]()
-        var recentAuthors = [String: [String]]()
 
         for message in messages where message.isReply() {
             guard let root = resolveRoot(of: message.id) else { continue }
             rootIds[message.id] = root
-            let author = message.incoming ? (message.uri.isEmpty ? message.authorId : message.uri) : localJamiId
-            var authors = recentAuthors[root, default: []]
-            if authors.count < Self.recentAuthorsLimit, !authors.contains(author) {
-                authors.append(author)
-                recentAuthors[root] = authors
-            }
-            if let summary = summaries[root] {
-                summaries[root] = ThreadSummary(replyCount: summary.replyCount + 1,
-                                                lastReplyDate: summary.lastReplyDate,
-                                                recentAuthors: authors)
-            } else {
-                summaries[root] = ThreadSummary(replyCount: 1,
-                                                lastReplyDate: message.receivedDate,
-                                                recentAuthors: authors)
-            }
+            summaries[root] = ThreadSummary(replyCount: (summaries[root]?.replyCount ?? 0) + 1)
         }
 
         self.init(rootIds: rootIds, summaries: summaries)
