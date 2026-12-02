@@ -54,6 +54,7 @@ enum ConversationState: State {
                             conversationId: String,
                             documentId: String,
                             name: String?)
+    case openThread(row: ConversationRowVM, rootId: String)
 }
 
 enum ConversationDestination {
@@ -133,6 +134,8 @@ extension ConversationNavigation where Self: Coordinator, Self: StateableRespons
                                             conversationId: conversationId,
                                             documentId: documentId,
                                             name: name)
+                case .openThread(let row, let rootId):
+                    self.openThread(row: row, rootId: rootId)
                 default:
                     break
                 }
@@ -209,6 +212,16 @@ extension ConversationNavigation where Self: Coordinator, Self: StateableRespons
                       animated: withAnimation,
                       stateable: conversationViewModel,
                       lockWhilePresenting: VCType.conversation.rawValue)
+    }
+
+    func openThread(row: ConversationRowVM, rootId: String) {
+        let lockKey = VCType.thread.rawValue
+        if self.presentingVC[lockKey] == true { return }
+        self.presentingVC[lockKey] = true
+        let viewModel = ConversationViewModel(with: self.injectionBag, row: row, threadRootId: rootId)
+        let controller = ConversationViewController(viewModel: viewModel)
+        self.navigate(to: controller, in: .detailStack, animated: true, stateable: viewModel,
+                      lockWhilePresenting: lockKey)
     }
 
     /**

@@ -46,6 +46,7 @@ class ConversationViewModel: Stateable, ObservableObject {
     @Published private(set) var navBarAvatarProvider: AvatarProvider
 
     let row: ConversationRowVM
+    let threadRootId: String?
     private(set) var conversation: ConversationModel
     let swiftUIModel: MessagesListVM
     let peerSharing: PeerSharingTracker
@@ -53,6 +54,10 @@ class ConversationViewModel: Stateable, ObservableObject {
 
     var isAccountSip: Bool {
         row.isAccountSip
+    }
+
+    var isThread: Bool {
+        threadRootId != nil
     }
 
     var lastMessageObservable: Observable<String> {
@@ -79,7 +84,7 @@ class ConversationViewModel: Stateable, ObservableObject {
         return self.stateSubject.asObservable()
     }()
 
-    init(with injectionBag: InjectionBag, row: ConversationRowVM) {
+    init(with injectionBag: InjectionBag, row: ConversationRowVM, threadRootId: String? = nil) {
         self.conversationsService = injectionBag.conversationsService
         self.accountService = injectionBag.accountService
         self.profileService = injectionBag.profileService
@@ -89,9 +94,11 @@ class ConversationViewModel: Stateable, ObservableObject {
         self.collaborationService = injectionBag.collaborationService
         self.dataTransferService = injectionBag.dataTransferService
         self.row = row
+        self.threadRootId = threadRootId
         self.conversation = row.conversation
         self.swiftUIModel = MessagesListVM(injectionBag: injectionBag,
                                            transferHelper: TransferHelper(injectionBag: injectionBag))
+        self.swiftUIModel.threadRootId = threadRootId
         self.navBarAvatarProvider = Self.makeNavBarAvatarProvider(row: row,
                                                                   swarmInfo: row.swarmInfo,
                                                                   profileService: injectionBag.profileService)
@@ -203,7 +210,7 @@ class ConversationViewModel: Stateable, ObservableObject {
         self.conversation = conversation
         swiftUIModel.conversation = conversation
         subscribePermissions(of: conversation)
-        guard !row.isAccountSip else { return }
+        guard !row.isAccountSip, !isThread else { return }
         peerSharing.track(conversation, isBlocked: row.isConversationForBlockedContact())
     }
 
@@ -217,6 +224,7 @@ class ConversationViewModel: Stateable, ObservableObject {
     }
 
     private func subscribeTrailingButtons() {
+        guard !isThread else { return }
         let isAccountSip = self.isAccountSip
         Publishers.CombineLatest4($isBlocked, $isConversationEnded, $canStartCalls, peerSharing.$hasPeerSharing)
             .map { isBlocked, isConversationEnded, canStartCalls, hasPeerSharing in
@@ -473,6 +481,10 @@ extension ConversationViewModel {
                 failed()
             })
             .disposed(by: self.disposeBag)
+    }
+
+    func openThread(rootId: String) {
+        self.stateSubject.onNext(ConversationState.openThread(row: row, rootId: rootId))
     }
 
     func openCollabDocument(documentId: String, name: String) {
