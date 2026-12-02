@@ -310,12 +310,12 @@ struct MessagesListView: View {
                         .transition(.opacity)
                     }
                     // messages
-                    ForEach(model.messagesModels) { message in
+                    ForEach(model.listedMessages) { message in
                         createMessageRowView(for: message)
                             .id(message.id)
                             // lazy loading
                             .onAppear(perform: {
-                                if message == self.model.messagesModels.last {
+                                if message == self.model.listedMessages.last {
                                     DispatchQueue.global(qos: .background).async {
                                         self.model.loadMore()
                                     }
