@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ i %3@ més estan escrivint";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ i %3@ més estan escrivint";
 "conversation.lastMessageDeleted" = "(missatge suprimit)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "No hi ha invitacions";
@@ -355,16 +357,18 @@
 "calls.currentCallWith" = "Llamem amb ";
 "calls.maximize" = "Maximitza";
 "calls.minimize" = "Minimitza";
-"calls.returnToCall" = "Return to call";
+"calls.returnToCall" = "Torna a la trucada";
 "calls.startPictureInPicture" = "Start Picture in Picture";
 "calls.setModerator" = "Configuració de moderador";
 "calls.removeModerator" = "Moderador desactivat";
 "calls.muteAudio" = "Silencia el micròfon";
 "calls.unmuteAudio" = "Activa el so del micròfon";
 "calls.raiseHand" = "Aixeca la mà";
-"calls.moreOptions" = "More options";
+"calls.moreOptions" = "Més opcions";
 "calls.speaker" = "Speaker";
-"calls.hold" = "Hold";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
+"calls.hold" = "En espera";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Man baixa";
 "calls.inThisCall" = "In this call (%@)";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Nou fitxer";
 "notifications.locationSharingStarted" = "Començament del partil·lació de localització";
 "notifications.locationSharingStopped" = "Partil·lació de localització entrant va ser interromput";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Rebutja";
 "dataTransfer.readableStatusAccept" = "Accepta";
 "dataTransfer.sendMessage" = "Envia";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Durada de la quota de posicions";
 "generalSettings.donationCampaign" = "Campanya de donacions";
 "generalSettings.enableDonationCampaign" = "Activa la campanya de donacions";
+
+// Sounds
+"sounds.title" = "Sons";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Tòn de la part";
+"sounds.systemDefault" = "Per defecte";
+"sounds.none" = "Ningú";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Diagnòstics";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ missatges sense llegir.";
 "accessibility.conversationRowBlocked" = "Conversa blocada";
 "accessibility.conversationRowSyncing" = "Sincronització en curs";
@@ -902,12 +926,13 @@
 // Media preview
 "mediaPreview.dateTime" = "%1$@, %2$@";
 "mediaPreview.react" = "React";
-"mediaPreview.moreActions" = "More";
+"mediaPreview.moreActions" = "Més";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
-"mediaPreview.video" = "Video";
+"mediaPreview.video" = "Vídeo";
 "mediaPreview.photos" = "Photos";
 "mediaPreview.file" = "File";
 "mediaPreview.message" = "Message";

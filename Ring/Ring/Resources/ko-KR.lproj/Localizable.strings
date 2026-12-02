@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@님 외 %3@명이 입력 중";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@님 외 %3@명이 입력 중";
 "conversation.lastMessageDeleted" = "(삭제된 메시지)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "초대도 없습니다";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "손 들기";
 "calls.moreOptions" = "더 많은 선택 사항";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "대기";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "하위 손";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "새로운 파일";
 "notifications.locationSharingStarted" = "입국 위치 공유가 시작되었습니다";
 "notifications.locationSharingStopped" = "유입 위치 공유가 중단";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "감소";
 "dataTransfer.readableStatusAccept" = "수락";
 "dataTransfer.sendMessage" = "보내기";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "위치 공유 기간";
 "generalSettings.donationCampaign" = "기부 캠페인";
 "generalSettings.enableDonationCampaign" = "기부 캠페인 활성화";
+
+// Sounds
+"sounds.title" = "소리";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "음향";
+"sounds.systemDefault" = "기본값";
+"sounds.none" = "없음";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "진단";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "읽지 않은 메시지 %@개.";
 "accessibility.conversationRowBlocked" = "대화 차단됨";
 "accessibility.conversationRowSyncing" = "동기화 진행 중";
@@ -905,6 +929,7 @@
 "mediaPreview.moreActions" = "더 보기";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "영상";

@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ ja %3@ kirjoittavat";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@, %3@ ja muut kirjoittaa";
 "conversation.lastMessageDeleted" = "(poistettu viesti)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Ei kutsuja";
@@ -355,7 +357,7 @@
 "calls.currentCallWith" = "Soita";
 "calls.maximize" = "Suurenna";
 "calls.minimize" = "Pienennä";
-"calls.returnToCall" = "Return to call";
+"calls.returnToCall" = "Palaa puheluun";
 "calls.startPictureInPicture" = "Aloita kuva kuvassa";
 "calls.setModerator" = "Aseta valvoja";
 "calls.removeModerator" = "Poista valvoja";
@@ -363,9 +365,11 @@
 "calls.unmuteAudio" = "Poista mikrofonin mykistys";
 "calls.raiseHand" = "Nosta käsi";
 "calls.moreOptions" = "Lisää vaihtoehtoja";
-"calls.speaker" = "Speaker";
+"calls.speaker" = "Kaiutin";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Äänilähtö";
 "calls.hold" = "Pidossa";
-"calls.showFullVideo" = "Show full video";
+"calls.showFullVideo" = "Näytä koko video";
 "calls.lowerHand" = "Käsi alas";
 "calls.inThisCall" = "Tässä puhelussa (%@)";
 "calls.participantsInCall" = "%@ puhelussa";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Uusi tiedosto";
 "notifications.locationSharingStarted" = "Saapuvan sijainnin jakaminen alkoi";
 "notifications.locationSharingStopped" = "Saapuvan sijainnin jakaminen loppui";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Kieltäydy";
 "dataTransfer.readableStatusAccept" = "Hyväksy";
 "dataTransfer.sendMessage" = "Lähetä";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Sijainnin jakamisen kesto";
 "generalSettings.donationCampaign" = "Lahjoituskampanja";
 "generalSettings.enableDonationCampaign" = "Lahjoituskampanja käyttöön";
+
+// Sounds
+"sounds.title" = "Äänet";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Soittoääni";
+"sounds.systemDefault" = "Oletus";
+"sounds.none" = "Ei mitään";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Diagnostiikka";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ lukematonta.";
 "accessibility.conversationRowBlocked" = "Keskustelu estetty";
 "accessibility.conversationRowSyncing" = "Synkronointi käynnissä";
@@ -902,12 +926,13 @@
 // Media preview
 "mediaPreview.dateTime" = "%1$@, %2$@";
 "mediaPreview.react" = "React";
-"mediaPreview.moreActions" = "More";
+"mediaPreview.moreActions" = "Lisää";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "Video";
 "mediaPreview.photos" = "Photos";
 "mediaPreview.file" = "File";
-"mediaPreview.message" = "Message";
+"mediaPreview.message" = "Viesti";

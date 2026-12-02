@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@ さん、%2@ さん、他 %3@ 人が入力中";
 "conversation.typingIndicatorOthersUsers" = "%1@ さん、%2@ さん、他 %3@ 人が入力中";
 "conversation.lastMessageDeleted" = "(削除されたメッセージ)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "招待はありません";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "手を挙げる";
 "calls.moreOptions" = "詳細な設定";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "保留";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "手を下げる";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "新しいファイル";
 "notifications.locationSharingStarted" = "位置共有開始";
 "notifications.locationSharingStopped" = "到着する場所共有停止";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "辞退";
 "dataTransfer.readableStatusAccept" = "受け入れ";
 "dataTransfer.sendMessage" = "送信";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "ポジションシェア期間";
 "generalSettings.donationCampaign" = "寄付キャンペーン";
 "generalSettings.enableDonationCampaign" = "寄付キャンペーンを有効にする";
+
+// Sounds
+"sounds.title" = "Sounds";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "着信音";
+"sounds.systemDefault" = "既定";
+"sounds.none" = "なし";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "診断";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "未読メッセージ %@ 件。";
 "accessibility.conversationRowBlocked" = "会話がブロックされています";
 "accessibility.conversationRowSyncing" = "同期中";
@@ -905,9 +929,10 @@
 "mediaPreview.moreActions" = "更に";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "動画";
 "mediaPreview.photos" = "Photos";
 "mediaPreview.file" = "File";
-"mediaPreview.message" = "Message";
+"mediaPreview.message" = "メッセージ";

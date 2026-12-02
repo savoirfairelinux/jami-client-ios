@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ és %3@ további kapcsolattartó éppen gépel";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ és %3@ további kapcsolattartó éppen gépel";
 "conversation.lastMessageDeleted" = "(törölt üzenet)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Nincs meghívás";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "Kéz felemelése";
 "calls.moreOptions" = "További lehetőségek";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "Tartás";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Kéz leengedése";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Új fájl";
 "notifications.locationSharingStarted" = "Bejövő tartózkodási hely megosztása elindítva";
 "notifications.locationSharingStopped" = "Bejövő tartózkodási hely megosztása leállítva";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Elutasítás";
 "dataTransfer.readableStatusAccept" = "Elfogadás";
 "dataTransfer.sendMessage" = "Küldés";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Helymegosztás időtartama";
 "generalSettings.donationCampaign" = "Adományozási kampány";
 "generalSettings.enableDonationCampaign" = "Adományozási kampány engedélyezése";
+
+// Sounds
+"sounds.title" = "Sounds";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Csengőhang";
+"sounds.systemDefault" = "Alapértelmezett";
+"sounds.none" = "Nincs";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Diagnosztika";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ olvasatlan üzenet.";
 "accessibility.conversationRowBlocked" = "Beszélgetés letiltva";
 "accessibility.conversationRowSyncing" = "Összehangolás folyamatban";
@@ -902,12 +926,13 @@
 // Media preview
 "mediaPreview.dateTime" = "%1$@, %2$@";
 "mediaPreview.react" = "React";
-"mediaPreview.moreActions" = "More";
+"mediaPreview.moreActions" = "Több";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "Videó";
 "mediaPreview.photos" = "Photos";
 "mediaPreview.file" = "File";
-"mediaPreview.message" = "Message";
+"mediaPreview.message" = "Üzenet";

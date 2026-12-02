@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ og %3@ mere skriver";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ og %3@ mere skriver";
 "conversation.lastMessageDeleted" = "(slettet besked)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Ingen invitationer";
@@ -355,16 +357,18 @@
 "calls.currentCallWith" = "Opkald med";
 "calls.maximize" = "Maksimer";
 "calls.minimize" = "Minimer";
-"calls.returnToCall" = "Return to call";
+"calls.returnToCall" = "Vend tilbage til opkald";
 "calls.startPictureInPicture" = "Start Picture in Picture";
 "calls.setModerator" = "Indstilling af moderator";
 "calls.removeModerator" = "Moderator";
 "calls.muteAudio" = "Sluk mikrofon";
 "calls.unmuteAudio" = "Slå mikrofon til";
 "calls.raiseHand" = "Løft hånden.";
-"calls.moreOptions" = "More options";
+"calls.moreOptions" = "Flere muligheder";
 "calls.speaker" = "Speaker";
-"calls.hold" = "Hold";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
+"calls.hold" = "I kø";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Nedre hånd";
 "calls.inThisCall" = "In this call (%@)";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Ny fil";
 "notifications.locationSharingStarted" = "Indgående placeringsholding startet";
 "notifications.locationSharingStopped" = "Indkommende placeringsholding stoppet";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Afvis";
 "dataTransfer.readableStatusAccept" = "Accepter";
 "dataTransfer.sendMessage" = "Send";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Varighed af positionaktier";
 "generalSettings.donationCampaign" = "Donationskampagne";
 "generalSettings.enableDonationCampaign" = "Aktivér donationskampagne";
+
+// Sounds
+"sounds.title" = "Lyder";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Ringetone";
+"sounds.systemDefault" = "Standard";
+"sounds.none" = "Ingen";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Diagnostik";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ ulæste beskeder.";
 "accessibility.conversationRowBlocked" = "Samtale blokeret";
 "accessibility.conversationRowSyncing" = "Synkronisering i gang";
@@ -902,12 +926,13 @@
 // Media preview
 "mediaPreview.dateTime" = "%1$@, %2$@";
 "mediaPreview.react" = "React";
-"mediaPreview.moreActions" = "More";
+"mediaPreview.moreActions" = "Mere";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "Video";
 "mediaPreview.photos" = "Photos";
 "mediaPreview.file" = "File";
-"mediaPreview.message" = "Message";
+"mediaPreview.message" = "Besked";

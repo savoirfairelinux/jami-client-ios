@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ and %3@ other are typing";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ and %3@ others are typing";
 "conversation.lastMessageDeleted" = "(ഡിലീറ്റുചെയ്ത സന്ദേശം)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "ക്ഷണങ്ങളില്ല";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "കൈ ഉയര് ത്തുക";
 "calls.moreOptions" = "കൂടുതൽ ഓപ്ഷനുകൾ";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "കാത്തിരിക്കുക";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "താഴത്തെ കൈ";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "പുതിയ ഫയൽ";
 "notifications.locationSharingStarted" = "ലൊക്കേഷൻ പങ്കിടൽ ആരംഭിച്ചു";
 "notifications.locationSharingStopped" = "വരുന്ന സ്ഥല പങ്കിടൽ തടഞ്ഞു";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "കുറവ്";
 "dataTransfer.readableStatusAccept" = "അംഗീകരിക്കുക";
 "dataTransfer.sendMessage" = "അയയ്ക്കുക";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "പോസിഷൻ ഓഹരി കാലാവധി";
 "generalSettings.donationCampaign" = "Donation campaign";
 "generalSettings.enableDonationCampaign" = "സംഭാവന കാമ്പെയിൻ സാധ്യമാക്കുക";
+
+// Sounds
+"sounds.title" = "ശബ്ദങ്ങൾ";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "റിംഗ്ടോൺ";
+"sounds.systemDefault" = "ഡിഫോൾട്ട്";
+"sounds.none" = "ഒന്നും";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "രോഗനിർണയം";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ unread messages.";
 "accessibility.conversationRowBlocked" = "Conversation blocked";
 "accessibility.conversationRowSyncing" = "Synchronization in progress";
@@ -905,6 +929,7 @@
 "mediaPreview.moreActions" = "കൂടുതൽ";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "വീഡിയോ";

@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ a ďalší %3@ píšu";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ a ďalší %3@ píšu";
 "conversation.lastMessageDeleted" = "(odstránená správa)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Žiadne pozvánky";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "Zdvihnite ruku";
 "calls.moreOptions" = "Viac možností";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "Podržať";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Dolná ruka";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Nový súbor";
 "notifications.locationSharingStarted" = "Začalo sa zdieľanie miest";
 "notifications.locationSharingStopped" = "Príchodné zdieľanie lokality sa zastavilo";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Odmietnuť";
 "dataTransfer.readableStatusAccept" = "Prijať";
 "dataTransfer.sendMessage" = "Poslať";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Dĺžka trvania podielu pozícií";
 "generalSettings.donationCampaign" = "Darcovská kampaň";
 "generalSettings.enableDonationCampaign" = "Povoliť darcovskú kampaň";
+
+// Sounds
+"sounds.title" = "Znie to";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Zvonenie";
+"sounds.systemDefault" = "Predvolený";
+"sounds.none" = "Žiadny";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Diagnostika";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ neprečítaných správ.";
 "accessibility.conversationRowBlocked" = "Konverzácia zablokovaná";
 "accessibility.conversationRowSyncing" = "Prebieha synchronizácia";
@@ -905,6 +929,7 @@
 "mediaPreview.moreActions" = "Viac";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "Video";

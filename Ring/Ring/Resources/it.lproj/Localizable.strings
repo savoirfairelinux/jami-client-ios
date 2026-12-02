@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ e %3@ altro stanno scrivendo";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ e altri %3@ stanno scrivendo";
 "conversation.lastMessageDeleted" = "(messaggio cancellato)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "Nessun invito";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "Alza mano";
 "calls.moreOptions" = "Più opzioni";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "Pausa";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "Abbassa la mano";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "Nuovo file";
 "notifications.locationSharingStarted" = "È iniziata la condivisione della posizione in arrivo";
 "notifications.locationSharingStopped" = "Condivisione della posizione in arrivo terminata";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Rifiuta";
 "dataTransfer.readableStatusAccept" = "Accetta";
 "dataTransfer.sendMessage" = "Invia";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "Durata posizione condivisa";
 "generalSettings.donationCampaign" = "Campagna di donazione";
 "generalSettings.enableDonationCampaign" = "Attiva la campagna di donazione";
+
+// Sounds
+"sounds.title" = "Sounds";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "Suoneria";
+"sounds.systemDefault" = "Predefinito";
+"sounds.none" = "Nessuno";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "Diagnostica";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ messaggi non letti.";
 "accessibility.conversationRowBlocked" = "Conversazione bloccata";
 "accessibility.conversationRowSyncing" = "Sincronizzazione in corso";
@@ -905,9 +929,10 @@
 "mediaPreview.moreActions" = "Di più";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "Video";
 "mediaPreview.photos" = "Photos";
 "mediaPreview.file" = "File";
-"mediaPreview.message" = "Message";
+"mediaPreview.message" = "Messaggio";

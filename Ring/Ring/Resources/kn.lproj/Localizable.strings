@@ -222,6 +222,8 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ and %3@ other are typing";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ and %3@ others are typing";
 "conversation.lastMessageDeleted" = "(ಅಳಿಸಲಾದ ಸಂದೇಶ)";
+"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "ಆಹ್ವಾನಗಳಿಲ್ಲ";
@@ -364,6 +366,8 @@
 "calls.raiseHand" = "ಕೈ ಎತ್ತಿ";
 "calls.moreOptions" = "ಹೆಚ್ಚಿನ ಆಯ್ಕೆಗಳು";
 "calls.speaker" = "Speaker";
+"calls.headphones" = "Headphones";
+"calls.audioOutput" = "Audio output";
 "calls.hold" = "ಕಾಯಿರಿ";
 "calls.showFullVideo" = "Show full video";
 "calls.lowerHand" = "ಕೆಳ ಕೈ";
@@ -579,6 +583,8 @@
 "notifications.newFile" = "ಹೊಸ ಫೈಲ್";
 "notifications.locationSharingStarted" = "ಒಳಬರುವ ಸ್ಥಳ ಹಂಚಿಕೆ ಪ್ರಾರಂಭವಾಯಿತು";
 "notifications.locationSharingStopped" = "ಒಳಬರುವ ಸ್ಥಳ ಹಂಚಿಕೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ";
+"notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "ಕುಸಿತ";
 "dataTransfer.readableStatusAccept" = "ಒಪ್ಪಿಕೊಳ್ಳು";
 "dataTransfer.sendMessage" = "ಕಳುಹಿಸು";
@@ -613,6 +619,23 @@
 "generalSettings.locationSharingDuration" = "ಸ್ಥಾನದ ಪಾಲಿನ ಅವಧಿ";
 "generalSettings.donationCampaign" = "Donation campaign";
 "generalSettings.enableDonationCampaign" = "ದಾನ ಅಭಿಯಾನ ಸಕ್ರಿಯಗೊಳಿಸಿ";
+
+// Sounds
+"sounds.title" = "ಧ್ವನಿಸುತ್ತದೆ";
+"sounds.messageSound" = "Message sound";
+"sounds.ringtone" = "ರಿಂಗ್ಟೋನ್";
+"sounds.systemDefault" = "ಡೀಫಾಲ್ಟ್";
+"sounds.none" = "ಯಾವುದೂ ಇಲ್ಲ";
+"sounds.sameAsApp" = "Same as app";
+"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
+"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
+"sounds.chooseSound" = "Choose sound";
+"sounds.replaceSound" = "Replace sound";
+"sounds.addFailed" = "Can't add this sound";
+"sounds.fileTooBig" = "This file is too big.";
+"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
+"sounds.fileNotSound" = "This file can't be used as a sound.";
+"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
 
 // Log View
 "logView.title" = "ರೋಗನಿರ್ಣಯ";
@@ -683,6 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, loading";
 "accessibility.draftAttachmentFailed" = "%@, unable to load";
 "accessibility.draftAttachmentsDiscarded" = "Attachments removed";
+"accessibility.draftAttachmentsMore" = "%d more attachments";
 "accessibility.conversationRowUnreadCount" = "%@ unread messages.";
 "accessibility.conversationRowBlocked" = "Conversation blocked";
 "accessibility.conversationRowSyncing" = "Synchronization in progress";
@@ -905,6 +929,7 @@
 "mediaPreview.moreActions" = "ಇನ್ನಷ್ಟು";
 "mediaPreview.moreEmoji" = "More emoji";
 "mediaPreview.liveText" = "Live Text";
+"mediaPreview.noTextFound" = "No text found";
 "mediaPreview.replyTo" = "Reply to %@";
 "mediaPreview.voice" = "Voice";
 "mediaPreview.video" = "ವಿಡಿಯೋ";
