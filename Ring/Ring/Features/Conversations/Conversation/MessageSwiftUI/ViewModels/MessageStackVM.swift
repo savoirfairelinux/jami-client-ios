@@ -31,6 +31,7 @@ class MessageStackVM: ObservableObject, MessageAppearanceProtocol, NameObserver 
         self.message.incoming ? Alignment.leading : Alignment.trailing
     }
     @Published private(set) var isEmojiOnly: Bool
+    @Published var threadSummary: ThreadSummary?
 
     var message: MessageModel {
         didSet {
@@ -61,6 +62,10 @@ class MessageStackVM: ObservableObject, MessageAppearanceProtocol, NameObserver 
     init(message: MessageModel) {
         self.message = message
         self.isEmojiOnly = message.isEmojiOnly()
+    }
+
+    func openThread() {
+        self.infoState?.onNext(MessageInfo.openThread(messageId: self.message.id))
     }
 
     func setInfoState(state: PublishSubject<State>) {

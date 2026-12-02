@@ -25,6 +25,10 @@ struct MessageStackView: View {
     @ObservedObject var model: MessageStackVM
     var onLongPress: (_ frame: CGRect, _ message: MessageBubbleView, _ mode: ContextMenuMode) -> Void
 
+    private var replyAccent: Color {
+        Color(UIColor.MessageBubblePalette.palette(for: messageModel.messageContent.preferencesColor).unbubbledReplyQuoteAccent)
+    }
+
     var body: some View {
         VStack(alignment: model.horizontalAllignment, spacing: model.isEmojiOnly ? 0 : nil) {
             if model.shouldDisplayName {
@@ -40,11 +44,20 @@ struct MessageStackView: View {
                         .frame(height: 4)
                 }
             }
-            MessageContentView(messageModel: messageModel,
-                               model: messageModel.messageContent,
-                               reactionsModel: messageModel.reactionsModel,
-                               onLongPress: onLongPress)
-                .frame(maxWidth: .infinity, alignment: model.alignment)
+            VStack(alignment: model.horizontalAllignment, spacing: 0) {
+                MessageContentView(messageModel: messageModel,
+                                   model: messageModel.messageContent,
+                                   reactionsModel: messageModel.reactionsModel,
+                                   onLongPress: onLongPress)
+                    .frame(maxWidth: .infinity, alignment: model.alignment)
+                if let summary = model.threadSummary {
+                    ThreadSummaryView(summary: summary, color: replyAccent) {
+                        model.openThread()
+                    }
+                    .padding(.horizontal, messageModel.messageContent.textInset)
+                    .frame(maxWidth: .infinity, alignment: model.alignment)
+                }
+            }
         }
     }
 }
