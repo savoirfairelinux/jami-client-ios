@@ -91,7 +91,15 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     // view properties
     let contextMenuModel: ContextMenuVM
     private let reactionActions: ReactionActions
-    @Published var messagesModels = [MessageContainerModel]()
+    @Published var messagesModels = [MessageContainerModel]() {
+        didSet {
+            self.refreshListedMessages()
+        }
+    }
+    @Published private(set) var listedMessages = [MessageContainerModel]()
+    private(set) var threads = MessageThreads.empty
+    private var isThreadedView = false
+    private var threadedViewDisposeBag = DisposeBag()
     @Published var scrollToId: String?
     @Published var scrollToReplyTarget: String? // message id of a reply target that we should scroll
     var temporaryReplyTarget: String? // used to keep a message id of a reply target that we should scroll if this message not loaded yet. ScrollToReplyTarget should be updated after messages loaded
@@ -114,7 +122,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     }
     @Published var atTheBottom = true {
         didSet {
-            lastMessageBeforeScroll = atTheBottom ? nil : self.messagesModels.first?.message.id
+            lastMessageBeforeScroll = atTheBottom ? nil : self.listedMessages.first?.message.id
             if atTheBottom {
                 withAnimation { [weak self] in
                     guard let self = self else { return }
@@ -243,7 +251,44 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
             self.voiceRecording.conversation = self.conversation
             let localJamiId = self.accountService.getAccount(fromAccountId: self.conversation.accountId)?.jamiId
             self.reactionActions.configure(conversation: self.conversation, localJamiId: localJamiId)
+            self.subscribeThreadedView(conversation: self.conversation)
         }
+    }
+
+    private func subscribeThreadedView(conversation: ConversationModel) {
+        self.threadedViewDisposeBag = DisposeBag()
+        guard conversation.isSwarm() else {
+            self.applyThreadedView(false)
+            return
+        }
+        UserDefaults.standard.rx
+            .observe(Bool.self, DefaultsKeys.threadedView(accountId: conversation.accountId))
+            .map { $0 ?? false }
+            .distinctUntilChanged()
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] enabled in
+                self?.applyThreadedView(enabled)
+            })
+            .disposed(by: self.threadedViewDisposeBag)
+    }
+
+    private func applyThreadedView(_ enabled: Bool) {
+        guard self.isThreadedView != enabled else { return }
+        self.isThreadedView = enabled
+        self.refreshListedMessages()
+        self.computeSequencing()
+    }
+
+    private func refreshListedMessages() {
+        guard self.isThreadedView else {
+            self.threads = .empty
+            self.listedMessages = self.messagesModels
+            return
+        }
+        let localJamiId = self.accountService.getAccount(fromAccountId: self.conversation.accountId)?.jamiId ?? ""
+        let threads = MessageThreads(newestFirst: self.messagesModels.map { $0.message }, localJamiId: localJamiId)
+        self.threads = threads
+        self.listedMessages = self.messagesModels.filter { !threads.isReplyInThread($0.id) }
     }
 
     // MARK: - Avatar/Name relay accessors for SwiftUI views
@@ -1062,12 +1107,12 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     }
 
     func scrollToTheBottom() {
-        self.scrollToId = self.messagesModels.first?.message.id
+        self.scrollToId = self.listedMessages.first?.message.id
     }
 
     private func updateNumberOfNewMessages() {
         guard let lastSeenMessage = self.lastMessageBeforeScroll else { return }
-        if let index = self.messagesModels.firstIndex(where: { messageModel in
+        if let index = self.listedMessages.firstIndex(where: { messageModel in
             messageModel.id == lastSeenMessage
         }), index != self.numberOfNewMessages {
             withAnimation { [weak self] in
@@ -1082,9 +1127,9 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     private func computeSequencing() {
         assert(Thread.isMainThread)
         let isGroupConversation = shouldDisplayContactInfoForConversation()
-        let groupings = MessageGrouping.groupings(newestFirst: self.messagesModels.map { $0.message },
+        let groupings = MessageGrouping.groupings(newestFirst: self.listedMessages.map { $0.message },
                                                   isGroupConversation: isGroupConversation)
-        for (model, grouping) in zip(self.messagesModels, groupings) {
+        for (model, grouping) in zip(self.listedMessages, groupings) {
             model.startsNewDay = grouping.startsNewDay
             model.sequencing = grouping.sequencing
             model.bubbleSequencing = grouping.bubbleSequencing
