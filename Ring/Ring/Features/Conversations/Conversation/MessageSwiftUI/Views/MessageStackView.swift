@@ -45,6 +45,12 @@ struct MessageStackView: View {
                                reactionsModel: messageModel.reactionsModel,
                                onLongPress: onLongPress)
                 .frame(maxWidth: .infinity, alignment: model.alignment)
+            if let summary = model.threadSummary {
+                ThreadSummaryView(summary: summary) {
+                    model.openThread()
+                }
+                .frame(maxWidth: .infinity, alignment: model.alignment)
+            }
         }
     }
 }
