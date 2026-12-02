@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5921d78d_9eccdebd",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/Views/MessagesListView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T16:41:08Z",
+      "side": 1,
+      "message": "[warning] Line 319: 🟡 Pagination now keys off `listedMessages.last`, which is a filtered list in threaded mode. If the tail of `messagesModels` contains only replies, the last visible root appears earlier and `onAppear` can keep retriggering `loadMore()` before truly reaching the raw-list boundary, causing redundant fetches/work. Use an unfiltered pagination sentinel (e.g., compare against `messagesModels.last` via message id) and/or guard with a strict loading/hasMore gate to avoid repeated loads.",
+      "revId": "d4c670c82348483628530aca6976dc212b237d23",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
