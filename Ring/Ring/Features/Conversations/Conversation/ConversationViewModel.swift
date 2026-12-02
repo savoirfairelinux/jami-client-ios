@@ -483,8 +483,8 @@ extension ConversationViewModel {
             .disposed(by: self.disposeBag)
     }
 
-    func openThread(rootId: String) {
-        self.stateSubject.onNext(ConversationState.openThread(row: row, rootId: rootId))
+    func openThread(rootId: String, focusMessageId: String?) {
+        self.stateSubject.onNext(ConversationState.openThread(row: row, rootId: rootId, focusMessageId: focusMessageId))
     }
 
     func openCollabDocument(documentId: String, name: String) {

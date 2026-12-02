@@ -75,7 +75,7 @@ enum ContextMenu: State {
     case edit(message: MessageContentVM)
     case scrollToReplyTarget(messageId: String)
     case openCollabDocument(documentId: String, name: String)
-    case openThread(messageId: String)
+    case openThread(rootId: String, focusMessageId: String?)
 }
 
 // swiftlint:disable type_body_length
@@ -257,8 +257,8 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
                     self.openDocument(url: url)
                 case .openCollabDocument(let documentId, let name):
                     self.viewModel.openCollabDocument(documentId: documentId, name: name)
-                case .openThread(let messageId):
-                    self.viewModel.openThread(rootId: messageId)
+                case .openThread(let rootId, let focusMessageId):
+                    self.viewModel.openThread(rootId: rootId, focusMessageId: focusMessageId)
                 default:
                     break
                 }

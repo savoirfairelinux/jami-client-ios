@@ -669,8 +669,8 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
                     // check if we have reply target to scroll to.
                     if let tempTarget = self.temporaryReplyTarget,
                        self.getMessage(messageId: tempTarget) != nil {
-                        self.scrollToReplyTarget = tempTarget
                         self.temporaryReplyTarget = nil
+                        self.revealReplyTarget(messageId: tempTarget)
                     }
                 }
             } onError: { _ in
@@ -941,7 +941,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
             case .updateDisplayname(let jamiId, let message):
                 self.getName(jamiId: jamiId, message: message, messageId: container.id)
             case .openThread(let messageId):
-                self.contextStateSubject.onNext(ContextMenu.openThread(messageId: messageId))
+                self.contextStateSubject.onNext(ContextMenu.openThread(rootId: messageId, focusMessageId: nil))
             }
         } onError: { _ in
         }
@@ -1081,11 +1081,19 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
          otherwise, load conversation until the required message.
          */
         if self.getMessage(messageId: messageId) != nil {
-            self.scrollToReplyTarget = messageId
+            self.revealReplyTarget(messageId: messageId)
         } else if let from = self.messagesModels.last?.id {
             self.temporaryReplyTarget = messageId
             self.conversationService.loadMessagesUntil(messageId: messageId, conversationId: self.conversation.id, accountId: self.conversation.accountId, from: from)
             self.loading = true
+        }
+    }
+
+    private func revealReplyTarget(messageId: String) {
+        if self.threadRootId == nil, self.isThreadedView, let rootId = self.threads.rootId(of: messageId) {
+            self.contextStateSubject.onNext(ContextMenu.openThread(rootId: rootId, focusMessageId: messageId))
+        } else {
+            self.scrollToReplyTarget = messageId
         }
     }
 
