@@ -290,6 +290,15 @@ extension View {
             self
         }
     }
+
+    @ViewBuilder
+    func optionalScrollBounceBasedOnSize() -> some View {
+        if #available(iOS 16.4, *) {
+            self.scrollBounceBehavior(.basedOnSize)
+        } else {
+            self
+        }
+    }
 }
 
 struct VisualEffect: UIViewRepresentable {

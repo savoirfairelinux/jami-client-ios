@@ -143,13 +143,16 @@ class ConversationsViewModel: ObservableObject {
     }
 
     private func setupFilteredConversations() {
-        Publishers.CombineLatest3($searchQuery, conversationsSource.$rows, $category)
-            .map { searchQuery, rows, category in
-                let categorized = rows.filter { category.includes($0.conversation.type) }
+        Publishers.CombineLatest4($searchQuery,
+                                  conversationsSource.$rows,
+                                  $category,
+                                  $searchFlow.map(\.isActive).removeDuplicates())
+            .map { searchQuery, rows, category, isSearching in
+                let scoped = isSearching ? rows : rows.filter { category.includes($0.conversation.type) }
                 if searchQuery.isEmpty {
-                    return categorized
+                    return scoped
                 } else {
-                    return categorized.filter { $0.matches(searchQuery) }
+                    return scoped.filter { $0.matches(searchQuery) }
                 }
             }
             .assign(to: &$filteredConversations)

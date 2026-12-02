@@ -294,6 +294,7 @@
 		26625BB52BA9DF67009D2DDB /* ConversationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26625BB42BA9DF67009D2DDB /* ConversationsView.swift */; };
 		26625BB72BA9DF81009D2DDB /* ConversationsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26625BB62BA9DF81009D2DDB /* ConversationsViewModel.swift */; };
 		26625BB92BA9FEFC009D2DDB /* SmartListContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26625BB82BA9FEFC009D2DDB /* SmartListContentView.swift */; };
+		A7CC00102F20000100000008 /* ConversationCategoryBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CC00102F20000100000007 /* ConversationCategoryBar.swift */; };
 		26625BBB2BAA0749009D2DDB /* SmartListContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26625BBA2BAA0749009D2DDB /* SmartListContainer.swift */; };
 		26625BBD2F5C9000009D2DDB /* SmartListSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26625BBC2F5C9000009D2DDB /* SmartListSearchResultsView.swift */; };
 		2662FC7B246B216B00FA7782 /* JamiSearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2662FC7A246B216B00FA7782 /* JamiSearchViewModel.swift */; };
@@ -544,6 +545,7 @@
 		5D11A000000000000000000A /* SmartListNavigationItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A0000000000000000009 /* SmartListNavigationItems.swift */; };
 		5D11A000000000000000000C /* SmartListMenuActionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A000000000000000000B /* SmartListMenuActionTests.swift */; };
 		A7CC00102F20000100000004 /* ConversationCategoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CC00102F20000100000003 /* ConversationCategoryTests.swift */; };
+		A7CC00102F20000100000012 /* ConversationsViewModelCategoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CC00102F20000100000011 /* ConversationsViewModelCategoryTests.swift */; };
 		5D11A0000000000000000011 /* NavigationBarItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A0000000000000000010 /* NavigationBarItems.swift */; };
 		5D11A0000000000000000013 /* ConversationTrailingButtonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A0000000000000000012 /* ConversationTrailingButtonTests.swift */; };
 		5D1A0C0DE000000000000002 /* SoundImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D1A0C0DE000000000000001 /* SoundImporter.swift */; };
@@ -987,6 +989,7 @@
 		26625BB42BA9DF67009D2DDB /* ConversationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ConversationsView.swift; path = Ring/Features/Conversations/SmartList/SwiftUI/Views/ConversationsView.swift; sourceTree = SOURCE_ROOT; };
 		26625BB62BA9DF81009D2DDB /* ConversationsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ConversationsViewModel.swift; path = Ring/Features/Conversations/SmartList/SwiftUI/Models/ConversationsViewModel.swift; sourceTree = SOURCE_ROOT; };
 		26625BB82BA9FEFC009D2DDB /* SmartListContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SmartListContentView.swift; path = Ring/Features/Conversations/SmartList/SwiftUI/Views/SmartListContentView.swift; sourceTree = SOURCE_ROOT; };
+		A7CC00102F20000100000007 /* ConversationCategoryBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationCategoryBar.swift; sourceTree = "<group>"; };
 		26625BBA2BAA0749009D2DDB /* SmartListContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SmartListContainer.swift; path = Ring/Features/Conversations/SmartList/SwiftUI/Views/SmartListContainer.swift; sourceTree = SOURCE_ROOT; };
 		26625BBC2F5C9000009D2DDB /* SmartListSearchResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SmartListSearchResultsView.swift; path = Ring/Features/Conversations/SmartList/SwiftUI/Views/SmartListSearchResultsView.swift; sourceTree = SOURCE_ROOT; };
 		2662FC7A246B216B00FA7782 /* JamiSearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JamiSearchViewModel.swift; sourceTree = "<group>"; };
@@ -1779,6 +1782,7 @@
 		5D11A0000000000000000009 /* SmartListNavigationItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartListNavigationItems.swift; sourceTree = "<group>"; };
 		5D11A000000000000000000B /* SmartListMenuActionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartListMenuActionTests.swift; sourceTree = "<group>"; };
 		A7CC00102F20000100000003 /* ConversationCategoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationCategoryTests.swift; sourceTree = "<group>"; };
+		A7CC00102F20000100000011 /* ConversationsViewModelCategoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationsViewModelCategoryTests.swift; sourceTree = "<group>"; };
 		5D11A0000000000000000010 /* NavigationBarItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationBarItems.swift; sourceTree = "<group>"; };
 		5D11A0000000000000000012 /* ConversationTrailingButtonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationTrailingButtonTests.swift; sourceTree = "<group>"; };
 		5D1A0C0DE000000000000001 /* SoundImporter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SoundImporter.swift; sourceTree = "<group>"; };
@@ -3450,6 +3454,7 @@
 				5D11A0000000000000000007 /* ConversationSplitNavigatorTests.swift */,
 				5D11A000000000000000000B /* SmartListMenuActionTests.swift */,
 				A7CC00102F20000100000003 /* ConversationCategoryTests.swift */,
+				A7CC00102F20000100000011 /* ConversationsViewModelCategoryTests.swift */,
 				5D11A0000000000000000012 /* ConversationTrailingButtonTests.swift */,
 				260AE62E29BA3B6900D66D5E /* ConversationModelTests.swift */,
 				0EDA00050000000000001005 /* ConversationDestructiveActionTests.swift */,
@@ -3649,6 +3654,7 @@
 				0EDA00030000000000001003 /* SmartListRowModifiers.swift */,
 				5D11A0000000000000000005 /* NoConversationSelectedView.swift */,
 				26625BB82BA9FEFC009D2DDB /* SmartListContentView.swift */,
+				A7CC00102F20000100000007 /* ConversationCategoryBar.swift */,
 				26625BBA2BAA0749009D2DDB /* SmartListContainer.swift */,
 				26625BBC2F5C9000009D2DDB /* SmartListSearchResultsView.swift */,
 				26E081212BC03AB3001B4C18 /* AccountLists.swift */,
@@ -4645,6 +4651,7 @@
 				265DFB0B292FD41100834B97 /* MessageSwiftUIViews.swift in Sources */,
 				564C445B1E8EA44E000F92B1 /* Durations.swift in Sources */,
 				26625BB92BA9FEFC009D2DDB /* SmartListContentView.swift in Sources */,
+				A7CC00102F20000100000008 /* ConversationCategoryBar.swift in Sources */,
 				26625BBD2F5C9000009D2DDB /* SmartListSearchResultsView.swift in Sources */,
 				26F5442D2C5815770069A7A4 /* WelcomeView.swift in Sources */,
 				268C87FD2C1E6C7600593D7C /* SettingsSummaryView.swift in Sources */,
@@ -4823,6 +4830,7 @@
 				5D11A0000000000000000008 /* ConversationSplitNavigatorTests.swift in Sources */,
 				5D11A000000000000000000C /* SmartListMenuActionTests.swift in Sources */,
 				A7CC00102F20000100000004 /* ConversationCategoryTests.swift in Sources */,
+				A7CC00102F20000100000012 /* ConversationsViewModelCategoryTests.swift in Sources */,
 				5D11A0000000000000000013 /* ConversationTrailingButtonTests.swift in Sources */,
 				024B612C1DF7654F00C4F9DE /* DaemonServiceTests.swift in Sources */,
 				024B61321DF7656A00C4F9DE /* FixtureFailStartDRingAdapter.mm in Sources */,
