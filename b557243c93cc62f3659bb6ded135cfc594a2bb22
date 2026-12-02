@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2cbabd_ab6672c3",
+        "filename": "Ring/Ring/Services/AccountsService.swift",
+        "patchSetId": 3
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T20:08:26Z",
+      "side": 1,
+      "message": "[warning] Line 591: 🟡 Sound cleanup now only happens from `handleAccountsChanged` (`removedAccounts.forEach(soundSettings.removeAccount)`), while the direct `removeAccount(_:)` path no longer clears sound settings itself. If the daemon callback is delayed/missed (or app exits before it), account-specific sound keys can be left behind. Please clear sounds in `removeAccount(_:)` as well (idempotent), and keep the callback cleanup as a safety net.",
+      "revId": "b557243c93cc62f3659bb6ded135cfc594a2bb22",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
