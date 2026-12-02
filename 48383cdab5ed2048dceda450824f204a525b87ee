@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853f590a_1416c2c5",
+        "filename": "Ring/Ring/Features/Settings/Me/SoundSettingsView.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T20:51:29Z",
+      "side": 1,
+      "message": "[warning] Line 71: 🟡 The custom sound is rendered twice when one exists: once via `MessageSound.allCases` (which now includes `.custom`) and again in the custom-sounds section (`ForEach(model.customSounds)`). This creates duplicate selectable rows with the same label and inconsistent affordances (only one is deletable). Exclude `.custom` from the first section and keep custom sound selection/management in the dedicated custom section.",
+      "revId": "48383cdab5ed2048dceda450824f204a525b87ee",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
