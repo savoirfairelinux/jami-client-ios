@@ -1503,6 +1503,8 @@ internal enum L10n {
     internal static let moreActions = L10n.tr("Localizable", "mediaPreview.moreActions", fallback: "More")
     /// More emoji
     internal static let moreEmoji = L10n.tr("Localizable", "mediaPreview.moreEmoji", fallback: "More emoji")
+    /// No text found
+    internal static let noTextFound = L10n.tr("Localizable", "mediaPreview.noTextFound", fallback: "No text found")
     /// Photos
     internal static let photos = L10n.tr("Localizable", "mediaPreview.photos", fallback: "Photos")
     /// React

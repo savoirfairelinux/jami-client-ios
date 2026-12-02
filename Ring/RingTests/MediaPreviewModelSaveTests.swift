@@ -175,3 +175,46 @@ class MediaPreviewModelSaveTests: XCTestCase {
         XCTAssertFalse(model.saveSuccess)
     }
 }
+
+class MediaPreviewModelLiveTextTests: XCTestCase {
+
+    private let delegate = MockPreviewDelegate()
+
+    private func makeModel() -> MediaPreviewModel {
+        MediaPreviewModel(content: .image(UIImage()), delegate: delegate)
+    }
+
+    func test_menuActions_offersLiveTextUntilRequested() {
+        let model = makeModel()
+        let title = L10n.MediaPreview.liveText
+
+        XCTAssertFalse(model.menuActions(onDelete: {}).contains { $0.title == title })
+        XCTAssertTrue(model.menuActions(includesLiveText: true, onDelete: {}).contains { $0.title == title })
+
+        model.requestLiveText()
+
+        XCTAssertFalse(model.menuActions(includesLiveText: true, onDelete: {}).contains { $0.title == title })
+    }
+
+    func test_textFound_afterRequest_showsText() {
+        let model = makeModel()
+
+        model.requestLiveText()
+        model.updateTextAvailability(true)
+
+        XCTAssertTrue(model.canShowText)
+        XCTAssertTrue(model.isShowingText)
+        XCTAssertFalse(model.noTextFound)
+    }
+
+    func test_noText_afterRequest_reportsNoTextFound() {
+        let model = makeModel()
+
+        model.requestLiveText()
+        model.updateTextAvailability(false)
+
+        XCTAssertFalse(model.canShowText)
+        XCTAssertFalse(model.isShowingText)
+        XCTAssertTrue(model.noTextFound)
+    }
+}
