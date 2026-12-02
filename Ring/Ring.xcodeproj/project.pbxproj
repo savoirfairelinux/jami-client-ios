@@ -64,6 +64,7 @@
 		0E72374A20460320006B0C7D /* ProfileHeaderView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0E72374920460320006B0C7D /* ProfileHeaderView.xib */; };
 		0E8E9A0520483E1200DA8E8B /* TitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E8E9A0420483E1200DA8E8B /* TitleView.swift */; };
 		0E983E6E1FC77C3E0082103E /* ConversationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E983E6D1FC77C3E0082103E /* ConversationModel.swift */; };
+		A7CC00102F20000100000002 /* ConversationCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CC00102F20000100000001 /* ConversationCategory.swift */; };
 		0E99F1A022417A0400CF8BD6 /* JamiURI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E99F19F22417A0400CF8BD6 /* JamiURI.swift */; };
 		0EABD3852303600B00DE7ACF /* default.wav in Resources */ = {isa = PBXBuildFile; fileRef = 0EABD3842303600B00DE7ACF /* default.wav */; };
 		0EBB72A92034F44200D88F46 /* ProfilesService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EBB72A82034F44200D88F46 /* ProfilesService.swift */; };
@@ -530,6 +531,7 @@
 		5D11A0000000000000000008 /* ConversationSplitNavigatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A0000000000000000007 /* ConversationSplitNavigatorTests.swift */; };
 		5D11A000000000000000000A /* SmartListNavigationItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A0000000000000000009 /* SmartListNavigationItems.swift */; };
 		5D11A000000000000000000C /* SmartListMenuActionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A000000000000000000B /* SmartListMenuActionTests.swift */; };
+		A7CC00102F20000100000004 /* ConversationCategoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CC00102F20000100000003 /* ConversationCategoryTests.swift */; };
 		5D11A0000000000000000011 /* NavigationBarItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A0000000000000000010 /* NavigationBarItems.swift */; };
 		5D11A0000000000000000013 /* ConversationTrailingButtonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A0000000000000000012 /* ConversationTrailingButtonTests.swift */; };
 		5F155B7C688A2B472956FDC0 /* AvatarHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFD989EC28085426384411E8 /* AvatarHelpers.swift */; };
@@ -790,6 +792,7 @@
 		0E72374920460320006B0C7D /* ProfileHeaderView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileHeaderView.xib; sourceTree = "<group>"; };
 		0E8E9A0420483E1200DA8E8B /* TitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleView.swift; sourceTree = "<group>"; };
 		0E983E6D1FC77C3E0082103E /* ConversationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationModel.swift; sourceTree = "<group>"; };
+		A7CC00102F20000100000001 /* ConversationCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationCategory.swift; sourceTree = "<group>"; };
 		0E99F19F22417A0400CF8BD6 /* JamiURI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JamiURI.swift; sourceTree = "<group>"; };
 		0EABD3842303600B00DE7ACF /* default.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = default.wav; sourceTree = "<group>"; };
 		0EB12451224AB1030025F8CA /* ContactsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ContactsUI.framework; path = System/Library/Frameworks/ContactsUI.framework; sourceTree = SDKROOT; };
@@ -1745,6 +1748,7 @@
 		5D11A0000000000000000007 /* ConversationSplitNavigatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationSplitNavigatorTests.swift; sourceTree = "<group>"; };
 		5D11A0000000000000000009 /* SmartListNavigationItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartListNavigationItems.swift; sourceTree = "<group>"; };
 		5D11A000000000000000000B /* SmartListMenuActionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartListMenuActionTests.swift; sourceTree = "<group>"; };
+		A7CC00102F20000100000003 /* ConversationCategoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationCategoryTests.swift; sourceTree = "<group>"; };
 		5D11A0000000000000000010 /* NavigationBarItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationBarItems.swift; sourceTree = "<group>"; };
 		5D11A0000000000000000012 /* ConversationTrailingButtonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationTrailingButtonTests.swift; sourceTree = "<group>"; };
 		5EAA27024E25DC5625D0EBB2 /* 07_RingTribal.caf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = 07_RingTribal.caf; sourceTree = "<group>"; };
@@ -3329,6 +3333,7 @@
 				1A2D18BD1F29180700B2C785 /* ContactModel.swift */,
 				1A2D18BF1F29180700B2C785 /* DeviceModel.swift */,
 				0E983E6D1FC77C3E0082103E /* ConversationModel.swift */,
+				A7CC00102F20000100000001 /* ConversationCategory.swift */,
 				0701DF66E84019629D7EFF42 /* Calls */,
 				8F659AB505937FA6E6D2F294 /* SoundSettings.swift */,
 			);
@@ -3398,6 +3403,7 @@
 				260AE62629B8E89300D66D5E /* JamiSearchViewModelTests.swift */,
 				5D11A0000000000000000007 /* ConversationSplitNavigatorTests.swift */,
 				5D11A000000000000000000B /* SmartListMenuActionTests.swift */,
+				A7CC00102F20000100000003 /* ConversationCategoryTests.swift */,
 				5D11A0000000000000000012 /* ConversationTrailingButtonTests.swift */,
 				260AE62E29BA3B6900D66D5E /* ConversationModelTests.swift */,
 				0EDA00050000000000001005 /* ConversationDestructiveActionTests.swift */,
@@ -4465,6 +4471,7 @@
 				1A20418B1F1EA58A00C08435 /* ViewModelBased.swift in Sources */,
 				1A5DC01E1F355DA70075E8EF /* ContactsAdapterDelegate.swift in Sources */,
 				0E983E6E1FC77C3E0082103E /* ConversationModel.swift in Sources */,
+				A7CC00102F20000100000002 /* ConversationCategory.swift in Sources */,
 				0EDA00020000000000001002 /* ConversationDestructiveAction.swift in Sources */,
 				26EF35EB28E38DA200D97E14 /* MessageContentVM.swift in Sources */,
 				26B37342263C4B3700E2EE28 /* CustomSearchBar.swift in Sources */,
@@ -4743,6 +4750,7 @@
 				260AE62729B8E89300D66D5E /* JamiSearchViewModelTests.swift in Sources */,
 				5D11A0000000000000000008 /* ConversationSplitNavigatorTests.swift in Sources */,
 				5D11A000000000000000000C /* SmartListMenuActionTests.swift in Sources */,
+				A7CC00102F20000100000004 /* ConversationCategoryTests.swift in Sources */,
 				5D11A0000000000000000013 /* ConversationTrailingButtonTests.swift in Sources */,
 				024B612C1DF7654F00C4F9DE /* DaemonServiceTests.swift in Sources */,
 				024B61321DF7656A00C4F9DE /* FixtureFailStartDRingAdapter.mm in Sources */,
