@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9ffbc2_18d463a1",
+        "filename": "daemon",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T21:14:17Z",
+      "side": 1,
+      "message": "[warning] Line 1: 🟡 This bumps the daemon submodule SHA without any change summary or link to the daemon-side review range. Please include a short note of the functional/security-impacting changes between `72af96b` and `793a38d` (or a direct comparison/review link) so iOS reviewers can audit risk and regression surface without manually reconstructing provenance.",
+      "revId": "ac2181f99b88c371440d6bd304d25cd8878e020b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
