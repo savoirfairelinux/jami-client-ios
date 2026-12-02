@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1db560_ba943468",
+        "filename": "Ring/Ring/Constants/Generated/Strings.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T16:42:23Z",
+      "side": 1,
+      "message": "[warning] Line 1104: 🟡 Reply count localization is split into only singular vs plural (`threadOneReply` / `%d replies`), which does not scale to languages with multiple plural forms. Move this to a `.stringsdict` pluralized key and generate a single API for count-based localization to keep translations correct across locales.",
+      "revId": "c8b030aa9fed7d9937c8fc215b84c4c5b04c4625",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d9c28e_8bcaf42b",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/Views/ThreadSummaryView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T16:42:23Z",
+      "side": 1,
+      "message": "[warning] Line 64: 🟡 `ForEach(..., id: \\.element)` uses the author Jami ID as identity, which can duplicate when the same person appears multiple times in `recentAuthors`. Duplicate IDs make SwiftUI diffing unstable (view reuse glitches and runtime warnings). Use a stable unique id per position (for example `id: \\.offset`) or deduplicate `recentAuthors` before rendering.",
+      "revId": "c8b030aa9fed7d9937c8fc215b84c4c5b04c4625",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
