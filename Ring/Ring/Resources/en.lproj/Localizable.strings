@@ -219,6 +219,7 @@
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
 "conversation.threadOneReply" = "1 reply";
 "conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
 "conversation.threadTitle" = "Thread";
 "conversation.threadLastReply" = "Last reply %@";
 "conversation.threadOpenHint" = "Opens the thread";

@@ -100,7 +100,11 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     @Published private(set) var listedMessages = [MessageContainerModel]()
     private(set) var threads = MessageThreads.empty
     private var isThreadedView = false
-    var threadRootId: String?
+    var threadRootId: String? {
+        didSet {
+            self.messagePanel.threadRootId = threadRootId
+        }
+    }
     private var threadedViewDisposeBag = DisposeBag()
     @Published var scrollToId: String?
     @Published var scrollToReplyTarget: String? // message id of a reply target that we should scroll
