@@ -23,6 +23,7 @@ import SwiftUI
 class MessageRowVM: ObservableObject, MessageAppearanceProtocol, MessageReadObserver {
     @Published var readIds: [String]?
     @Published var daySeparatorText: String?
+    @Published var threadDividerText: String?
     @Published var eventGroupTimeText: String?
     @Published var eventGroupAccessibilityText: String?
     @Published var topSpace: CGFloat = 0

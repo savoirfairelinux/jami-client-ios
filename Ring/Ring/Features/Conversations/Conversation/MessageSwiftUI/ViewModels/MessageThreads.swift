@@ -82,4 +82,8 @@ struct MessageThreads: Equatable {
     func summary(of rootId: String) -> ThreadSummary? {
         return summaries[rootId]
     }
+
+    func messages(inThread rootId: String, from messages: [MessageModel]) -> [MessageModel] {
+        return messages.filter { $0.id == rootId || rootIds[$0.id] == rootId }
+    }
 }

@@ -84,6 +84,9 @@ struct MessageRowView: View {
                 }
             }
             .padding(.top, model.topSpace)
+            if let threadDividerText = model.threadDividerText {
+                daySeparator(threadDividerText)
+            }
             if let readIds = model.readIds, !readIds.isEmpty {
                 HStack(alignment: .top, spacing: -3) {
                     Spacer()

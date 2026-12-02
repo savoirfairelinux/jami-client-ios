@@ -1108,6 +1108,8 @@ internal enum L10n {
     internal static func threadReplies(_ p1: Int) -> String {
       return L10n.tr("Localizable", "conversation.threadReplies", p1, fallback: "%d replies")
     }
+    /// Thread
+    internal static let threadTitle = L10n.tr("Localizable", "conversation.threadTitle", fallback: "Thread")
     /// %@ is typing
     internal static func typingIndicatorOneUser(_ p1: Any) -> String {
       return L10n.tr("Localizable", "conversation.typingIndicatorOneUser", String(describing: p1), fallback: "%@ is typing")
