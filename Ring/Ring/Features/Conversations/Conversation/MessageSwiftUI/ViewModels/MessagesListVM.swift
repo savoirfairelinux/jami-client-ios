@@ -26,6 +26,7 @@ import SwiftyBeaver
 enum MessageInfo: State {
     case updateRead(messageId: String, message: MessageReadObserver)
     case updateDisplayname(jamiId: String, message: NameObserver)
+    case openThread(messageId: String)
 }
 
 enum MessagePanelState: State {
@@ -283,12 +284,22 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
         guard self.isThreadedView else {
             self.threads = .empty
             self.listedMessages = self.messagesModels
+            self.updateThreadSummaries()
             return
         }
-        let localJamiId = self.accountService.getAccount(fromAccountId: self.conversation.accountId)?.jamiId ?? ""
-        let threads = MessageThreads(newestFirst: self.messagesModels.map { $0.message }, localJamiId: localJamiId)
+        let threads = MessageThreads(newestFirst: self.messagesModels.map { $0.message })
         self.threads = threads
         self.listedMessages = self.messagesModels.filter { !threads.isReplyInThread($0.id) }
+        self.updateThreadSummaries()
+    }
+
+    private func updateThreadSummaries() {
+        for container in self.messagesModels {
+            let summary = self.threads.summary(of: container.id)
+            if container.stackViewModel.threadSummary != summary {
+                container.stackViewModel.threadSummary = summary
+            }
+        }
     }
 
     // MARK: - Avatar/Name relay accessors for SwiftUI views
@@ -910,6 +921,8 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
                 self.getLastRead(message: message, messageId: messageId)
             case .updateDisplayname(let jamiId, let message):
                 self.getName(jamiId: jamiId, message: message, messageId: container.id)
+            case .openThread(let messageId):
+                self.contextStateSubject.onNext(ContextMenu.openThread(messageId: messageId))
             }
         } onError: { _ in
         }

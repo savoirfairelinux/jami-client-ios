@@ -75,6 +75,7 @@ enum ContextMenu: State {
     case edit(message: MessageContentVM)
     case scrollToReplyTarget(messageId: String)
     case openCollabDocument(documentId: String, name: String)
+    case openThread(messageId: String)
 }
 
 // swiftlint:disable type_body_length
