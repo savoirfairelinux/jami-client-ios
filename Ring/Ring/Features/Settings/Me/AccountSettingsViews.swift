@@ -61,6 +61,16 @@ struct ChatSettingsView: View {
                     .font(.footnote)
                     .foregroundColor(Color(UIColor.secondaryLabel))
             }
+            VStack(alignment: .leading) {
+                ToggleCell(
+                    toggleText: L10n.AccountPage.threadedView,
+                    getAction: { model.threadedView },
+                    setAction: { newValue in model.enableThreadedView(enable: newValue) }
+                )
+                Text(L10n.AccountPage.threadedViewExplanation)
+                    .font(.footnote)
+                    .foregroundColor(Color(UIColor.secondaryLabel))
+            }
         }
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitle(L10n.AccountPage.chats)

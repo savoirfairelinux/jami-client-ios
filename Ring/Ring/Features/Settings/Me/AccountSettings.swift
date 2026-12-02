@@ -32,6 +32,7 @@ class AccountSettings: ObservableObject {
     @Published var upnpEnabled: Bool = false
     @Published var turnEnabled: Bool = false
     @Published var typingIndicator: Bool = true
+    @Published var threadedView: Bool = false
 
     @Published var autoRegistrationEnabled: Bool = false
     @Published var autoRegistrationExpirationTime = ""
@@ -139,6 +140,7 @@ extension AccountSettings {
         self.callsFromUnknownContacts = self.getBoolState(for: ConfigKey.dhtPublicIn)
         self.peerDiscovery = self.getBoolState(for: ConfigKey.dhtPeerDiscovery)
         self.typingIndicator = self.getBoolState(for: ConfigKey.typingIndicator)
+        self.threadedView = PreferenceManager.isThreadedViewEnabled(accountId: self.account.id)
         self.verifyNotificationPermissionStatus()
         observeNotificationPermissionChanges()
         observeCurrentProxy()
@@ -160,6 +162,14 @@ extension AccountSettings {
         let property = ConfigKeyModel(withKey: ConfigKey.typingIndicator)
         self.accountService.switchAccountPropertyTo(state: enable, accountId: account.id, property: property)
         self.typingIndicator = enable
+    }
+
+    func enableThreadedView(enable: Bool) {
+        if self.threadedView == enable {
+            return
+        }
+        PreferenceManager.setThreadedViewEnabled(enable, accountId: self.account.id)
+        self.threadedView = enable
     }
 
     func enableProxyList(enable: Bool) {

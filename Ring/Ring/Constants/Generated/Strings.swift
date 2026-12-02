@@ -571,6 +571,10 @@ internal enum L10n {
     internal static let stunServer = L10n.tr("Localizable", "accountPage.stunServer", fallback: "STUN address")
     /// This device
     internal static let thisDevice = L10n.tr("Localizable", "accountPage.thisDevice", fallback: "This device")
+    /// Threaded view
+    internal static let threadedView = L10n.tr("Localizable", "accountPage.threadedView", fallback: "Threaded view")
+    /// Show replies in threads. Open a thread to read it and reply to it.
+    internal static let threadedViewExplanation = L10n.tr("Localizable", "accountPage.threadedViewExplanation", fallback: "Show replies in threads. Open a thread to read it and reply to it.")
     /// Disable secure dialog check for incoming TLS data
     internal static let tlsDisableSecureDlgCheck = L10n.tr("Localizable", "accountPage.tlsDisableSecureDlgCheck", fallback: "Disable secure dialog check for incoming TLS data")
     /// Require a certificate for incoming TLS connections

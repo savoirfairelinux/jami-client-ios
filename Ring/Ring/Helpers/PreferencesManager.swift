@@ -24,6 +24,10 @@ struct DefaultsKeys {
     static let donationStartDateKey = "DONATION_START_DATE_KEY"
     static let donationEndDateKey = "DONATION_END_DATE_KEY"
     static let donationCampaignEnabled = "DONATION_COMPAIGN_ENABLED"
+
+    static func threadedView(accountId: String) -> String {
+        return "THREADED_VIEW_" + accountId
+    }
 }
 
 struct DefaultValues {
@@ -97,6 +101,14 @@ class PreferenceManager {
         if let date7DaysAhead = Calendar.current.date(byAdding: .day, value: 7, to: currentDate) {
             UserDefaults.standard.set(date7DaysAhead, forKey: DefaultsKeys.donationStartDateKey)
         }
+    }
+
+    static func isThreadedViewEnabled(accountId: String) -> Bool {
+        return UserDefaults.standard.bool(forKey: DefaultsKeys.threadedView(accountId: accountId))
+    }
+
+    static func setThreadedViewEnabled(_ isEnabled: Bool, accountId: String) {
+        UserDefaults.standard.set(isEnabled, forKey: DefaultsKeys.threadedView(accountId: accountId))
     }
 
     static func isDateWithinCampaignPeriod() -> Bool {
