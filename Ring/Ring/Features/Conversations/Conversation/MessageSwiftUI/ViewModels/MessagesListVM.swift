@@ -100,6 +100,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     @Published private(set) var listedMessages = [MessageContainerModel]()
     private(set) var threads = MessageThreads.empty
     private var isThreadedView = false
+    var threadRootId: String?
     private var threadedViewDisposeBag = DisposeBag()
     @Published var scrollToId: String?
     @Published var scrollToReplyTarget: String? // message id of a reply target that we should scroll
@@ -281,7 +282,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     }
 
     private func refreshListedMessages() {
-        guard self.isThreadedView else {
+        guard self.isThreadedView || self.threadRootId != nil else {
             self.threads = .empty
             self.listedMessages = self.messagesModels
             self.updateThreadSummaries()
@@ -290,11 +291,24 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
         let localJamiId = self.accountService.getAccount(fromAccountId: self.conversation.accountId)?.jamiId ?? ""
         let threads = MessageThreads(newestFirst: self.messagesModels.map { $0.message }, localJamiId: localJamiId)
         self.threads = threads
-        self.listedMessages = self.messagesModels.filter { !threads.isReplyInThread($0.id) }
+        if let rootId = self.threadRootId {
+            self.listedMessages = self.messagesModels.filter { $0.id == rootId || threads.rootId(of: $0.id) == rootId }
+        } else {
+            self.listedMessages = self.messagesModels.filter { !threads.isReplyInThread($0.id) }
+        }
         self.updateThreadSummaries()
     }
 
     private func updateThreadSummaries() {
+        if let rootId = self.threadRootId {
+            let dividerText = self.threads.summary(of: rootId).map { summary in
+                summary.replyCount == 1 ? L10n.Conversation.threadOneReply : L10n.Conversation.threadReplies(summary.replyCount)
+            }
+            if let root = self.getMessage(messageId: rootId), root.messageRow.threadDividerText != dividerText {
+                root.messageRow.threadDividerText = dividerText
+            }
+            return
+        }
         for container in self.messagesModels {
             let summary = self.threads.summary(of: container.id)
             if container.stackViewModel.threadSummary != summary {
@@ -725,7 +739,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
 
         let newContainers = newMessages.map { newMessage -> MessageContainerModel in
 
-            let isHistory = newMessage.isReply()
+            let isHistory = newMessage.isReply() && newMessage.reply != self.threadRootId
             let container = MessageContainerModel(
                 message: newMessage,
                 contextMenuState: self.contextStateSubject,
@@ -1109,6 +1123,15 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
 
     func loadMore() {
         if self.loading || allLoaded() {
+            return
+        }
+        if let rootId = self.threadRootId {
+            guard self.getMessage(messageId: rootId) == nil, let from = self.messagesModels.last?.id else { return }
+            self.conversationService.loadMessagesUntil(messageId: rootId,
+                                                       conversationId: self.conversation.id,
+                                                       accountId: self.conversation.accountId,
+                                                       from: from)
+            self.loading = true
             return
         }
         if let messageId = self.messagesModels.last?.id {
