@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220be653_075c8bd8",
+        "filename": "Ring/Ring/Resources/en.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T21:56:18Z",
+      "side": 1,
+      "message": "[warning] Line 151: 🟡 Add `smartlist.categoryAll`, `smartlist.categoryContacts`, and `smartlist.categoryGroups` to the other shipped locale files (or run them through the localization pipeline) so category labels don’t silently regress to English for non-English users.",
+      "revId": "15a2daff82730f19a24236b0d296932dc737e020",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
