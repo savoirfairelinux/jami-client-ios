@@ -257,6 +257,8 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
                     self.openDocument(url: url)
                 case .openCollabDocument(let documentId, let name):
                     self.viewModel.openCollabDocument(documentId: documentId, name: name)
+                case .openThread(let messageId):
+                    self.viewModel.openThread(rootId: messageId)
                 default:
                     break
                 }

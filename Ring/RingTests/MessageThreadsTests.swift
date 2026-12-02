@@ -52,4 +52,19 @@ final class MessageThreadsTests: XCTestCase {
         XCTAssertFalse(result.isReplyInThread("a"))
         XCTAssertFalse(result.isReplyInThread("b"))
     }
+
+    func testThreadMessagesAppearOnceRootLoadsInLoadOrder() {
+        var newestFirst = [message("y", replyTo: "x"), message("x"),
+                           message("c", replyTo: "b"), message("b", replyTo: "a")]
+        func threadIds() -> [String] {
+            return MessageThreads(newestFirst: newestFirst)
+                .messages(inThread: "a", from: newestFirst).map { $0.id }
+        }
+
+        XCTAssertEqual(threadIds(), [])
+
+        newestFirst.append(message("a"))
+
+        XCTAssertEqual(threadIds(), ["c", "b", "a"])
+    }
 }

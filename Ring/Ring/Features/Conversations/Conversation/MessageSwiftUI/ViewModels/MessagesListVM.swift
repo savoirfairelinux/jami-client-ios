@@ -99,7 +99,10 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     }
     @Published private(set) var listedMessages = [MessageContainerModel]()
     private(set) var threads = MessageThreads.empty
+    // In a thread, every loaded message, newest first; only the thread's own get containers.
+    private var threadLoadedMessages = [MessageModel]()
     private var isThreadedView = false
+    var threadRootId: String?
     private var threadedViewDisposeBag = DisposeBag()
     @Published var scrollToId: String?
     @Published var scrollToReplyTarget: String? // message id of a reply target that we should scroll
@@ -281,7 +284,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     }
 
     private func refreshListedMessages() {
-        guard self.isThreadedView else {
+        guard self.isThreadedView || self.threadRootId != nil else {
             self.threads = .empty
             self.listedMessages = self.messagesModels
             self.updateThreadSummaries()
@@ -289,11 +292,24 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
         }
         let threads = MessageThreads(newestFirst: self.messagesModels.map { $0.message })
         self.threads = threads
-        self.listedMessages = self.messagesModels.filter { !threads.isReplyInThread($0.id) }
+        if let rootId = self.threadRootId {
+            self.listedMessages = self.messagesModels.filter { $0.id == rootId || threads.rootId(of: $0.id) == rootId }
+        } else {
+            self.listedMessages = self.messagesModels.filter { !threads.isReplyInThread($0.id) }
+        }
         self.updateThreadSummaries()
     }
 
     private func updateThreadSummaries() {
+        if let rootId = self.threadRootId {
+            let dividerText = self.threads.summary(of: rootId).map { summary in
+                summary.replyCount == 1 ? L10n.Conversation.threadOneReply : L10n.Conversation.threadReplies(summary.replyCount)
+            }
+            if let root = self.getMessage(messageId: rootId), root.messageRow.threadDividerText != dividerText {
+                root.messageRow.threadDividerText = dividerText
+            }
+            return
+        }
         for container in self.messagesModels {
             let summary = self.threads.summary(of: container.id)
             if container.stackViewModel.threadSummary != summary {
@@ -632,6 +648,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
                     self.loading = false
                 }
                 if messages.reset {
+                    self.threadLoadedMessages = []
                     self.messagesModels = [MessageContainerModel]()
                     return
                 }
@@ -664,6 +681,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
         assert(Thread.isMainThread)
         var groupingChanged = false
         for message in messages {
+            self.updateThreadLoadedMessage(message)
             guard let container = self.getMessage(messageId: message.id) else { continue }
             groupingChanged = groupingChanged || MessageGrouping.changesGrouping(from: container.message, to: message)
             container.messageUpdated(message)
@@ -677,12 +695,19 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
 
     func reactionsUpdated(_ message: MessageModel) {
         reactionActions.reactionsUpdated(message)
+        self.updateThreadLoadedMessage(message)
         guard let container = self.getMessage(messageId: message.id) else { return }
         let groupingChanged = MessageGrouping.changesGrouping(from: container.message, to: message)
         container.reactionsUpdated(message)
         if groupingChanged {
             self.computeSequencing()
         }
+    }
+
+    private func updateThreadLoadedMessage(_ message: MessageModel) {
+        guard self.threadRootId != nil,
+              let index = self.threadLoadedMessages.firstIndex(where: { $0.id == message.id }) else { return }
+        self.threadLoadedMessages[index] = message
     }
 
     func scrolledToTargetReply() {
@@ -715,6 +740,10 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
             return 0
         }
 
+        if let rootId = self.threadRootId {
+            return self.insertInThread(rootId: rootId, messages: messages, fromHistory: fromHistory, localJamiId: localJamiId)
+        }
+
         // Filter out messages that already exist in messagesModels to avoid duplicates
         let newMessages = messages.filter { newMessage in
             !self.messagesModels.contains(where: { messageModel in
@@ -722,32 +751,8 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
             })
         }
 
-        let newContainers = newMessages.map { newMessage -> MessageContainerModel in
-
-            let isHistory = newMessage.isReply()
-            let container = MessageContainerModel(
-                message: newMessage,
-                contextMenuState: self.contextStateSubject,
-                isHistory: isHistory,
-                localJamiId: localJamiId,
-                preferencesColor: self.conversation.preferences.getColor()
-            )
-            container.messageContent.actionHandler = self.actionHandler
-            container.messageContent.permissions = self.permissions
-            container.messageContent.isConversationEnded = self.isConversationEnded
-            container.collabDocViewModel?.follow(accountId: self.conversation.accountId,
-                                                 conversationId: self.conversation.id,
-                                                 service: self.injectionBag.collaborationService)
-
-            self.subscribeMessage(container: container)
-            self.updateLastRead(message: container)
-            self.updateLastDelivered(message: container)
-
-            if newMessage.isReply() {
-                self.receiveReply(newMessage: container, fromHistory: fromHistory, batch: messages)
-            }
-
-            return container
+        let newContainers = newMessages.map { newMessage in
+            self.makeContainer(for: newMessage, localJamiId: localJamiId, fromHistory: fromHistory, batch: messages)
         }
 
         newMessages.forEach { self.targetReplyReceived(target: $0) }
@@ -762,6 +767,60 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
                                   newContainers: newContainers)
 
         return newContainers.count
+    }
+
+    private func insertInThread(rootId: String, messages: [MessageModel], fromHistory: Bool, localJamiId: String) -> Int {
+        let loadedIds = Set(self.threadLoadedMessages.map { $0.id })
+        let newMessages = messages.filter { !loadedIds.contains($0.id) }
+        guard !newMessages.isEmpty else { return 0 }
+        if fromHistory {
+            self.threadLoadedMessages.append(contentsOf: newMessages)
+        } else {
+            self.threadLoadedMessages.insert(contentsOf: newMessages, at: 0)
+        }
+
+        let members = MessageThreads(newestFirst: self.threadLoadedMessages)
+            .messages(inThread: rootId, from: self.threadLoadedMessages)
+        var containers = Dictionary(self.messagesModels.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let newContainers = members.filter { containers[$0.id] == nil }.map { message in
+            self.makeContainer(for: message, localJamiId: localJamiId, fromHistory: fromHistory, batch: self.threadLoadedMessages)
+        }
+        newMessages.forEach { self.targetReplyReceived(target: $0) }
+        // Count every loaded message: a page without thread messages still ends loading.
+        guard !newContainers.isEmpty else { return newMessages.count }
+
+        newContainers.forEach { containers[$0.id] = $0 }
+        self.messagesModels = members.compactMap { containers[$0.id] }
+        updateLastMessageIfNeeded(fromHistory: fromHistory, newContainers: newContainers)
+        return newMessages.count
+    }
+
+    private func makeContainer(for message: MessageModel, localJamiId: String,
+                               fromHistory: Bool, batch: [MessageModel]) -> MessageContainerModel {
+        let isHistory = message.isReply() && message.reply != self.threadRootId
+        let container = MessageContainerModel(
+            message: message,
+            contextMenuState: self.contextStateSubject,
+            isHistory: isHistory,
+            localJamiId: localJamiId,
+            preferencesColor: self.conversation.preferences.getColor()
+        )
+        container.messageContent.actionHandler = self.actionHandler
+        container.messageContent.permissions = self.permissions
+        container.messageContent.isConversationEnded = self.isConversationEnded
+        container.collabDocViewModel?.follow(accountId: self.conversation.accountId,
+                                             conversationId: self.conversation.id,
+                                             service: self.injectionBag.collaborationService)
+
+        self.subscribeMessage(container: container)
+        self.updateLastRead(message: container)
+        self.updateLastDelivered(message: container)
+
+        if message.isReply() {
+            self.receiveReply(newMessage: container, fromHistory: fromHistory, batch: batch)
+        }
+
+        return container
     }
 
     private func updateLastMessageIfNeeded(fromHistory: Bool, newContainers: [MessageContainerModel]) {
@@ -854,6 +913,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     }
 
     func cleanMessages() {
+        self.threadLoadedMessages = []
         self.messagesModels = [MessageContainerModel]()
     }
 
@@ -1063,7 +1123,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
          */
         if self.getMessage(messageId: messageId) != nil {
             self.scrollToReplyTarget = messageId
-        } else if let from = self.messagesModels.last?.id {
+        } else if let from = self.oldestLoadedMessage?.id {
             self.temporaryReplyTarget = messageId
             self.conversationService.loadMessagesUntil(messageId: messageId, conversationId: self.conversation.id, accountId: self.conversation.accountId, from: from)
             self.loading = true
@@ -1101,13 +1161,26 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
         }
     }
 
+    private var oldestLoadedMessage: MessageModel? {
+        return self.threadRootId == nil ? self.messagesModels.last?.message : self.threadLoadedMessages.last
+    }
+
     private func allLoaded() -> Bool {
-        guard let firstMessage = self.messagesModels.last else { return false }
-        return firstMessage.message.parentId.isEmpty && firstMessage.message.parents.isEmpty
+        guard let firstMessage = self.oldestLoadedMessage else { return false }
+        return firstMessage.parentId.isEmpty && firstMessage.parents.isEmpty
     }
 
     func loadMore() {
         if self.loading || allLoaded() {
+            return
+        }
+        if let rootId = self.threadRootId {
+            guard self.getMessage(messageId: rootId) == nil, let from = self.oldestLoadedMessage?.id else { return }
+            self.conversationService.loadMessagesUntil(messageId: rootId,
+                                                       conversationId: self.conversation.id,
+                                                       accountId: self.conversation.accountId,
+                                                       from: from)
+            self.loading = true
             return
         }
         if let messageId = self.messagesModels.last?.id {
