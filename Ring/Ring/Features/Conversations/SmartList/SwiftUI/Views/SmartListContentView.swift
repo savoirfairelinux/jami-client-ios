@@ -41,9 +41,6 @@ struct SmartListContentView: View {
     private var listContent: some View {
         List {
             if !model.searchFlow.isActive {
-                smartListTopView
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
                 conversationsView
             }
         }
@@ -54,10 +51,8 @@ struct SmartListContentView: View {
             }
         }
         .safeAreaInset(edge: .top, spacing: 0) {
-            if showsCategories {
-                ConversationCategoryBar(categories: model.categories,
-                                        selected: model.category,
-                                        select: { [weak model] category in model?.select(category) })
+            if !model.searchFlow.isActive {
+                pinnedTopView
             }
         }
         .id(model.currentAccountId)
@@ -72,8 +67,18 @@ struct SmartListContentView: View {
         }
     }
 
-    private var showsCategories: Bool {
-        !model.searchFlow.isActive && !model.categories.isEmpty
+    private var pinnedTopView: some View {
+        VStack(spacing: 0) {
+            if !model.categories.isEmpty {
+                ConversationCategoryBar(categories: model.categories,
+                                        selected: model.category,
+                                        select: { [weak model] category in model?.select(category) })
+            }
+            smartListTopView
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .background(Color(UIColor.systemBackground))
     }
 
     private var showsNoConversations: Bool {
@@ -98,9 +103,8 @@ struct SmartListContentView: View {
                         }
                 }
             }
-            .padding(.bottom)
-            .listRowInsets(EdgeInsets(top: 0, leading: 15, bottom: 5, trailing: 15))
-            .hideRowSeparator()
+            .padding(.horizontal, 15)
+            .padding(.bottom, 10)
         }
     }
 
