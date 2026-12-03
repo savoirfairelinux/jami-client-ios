@@ -142,44 +142,43 @@ struct SmartListContentView: View {
         let emptyStateSpacing: CGFloat = 16
         let textSpacing: CGFloat = 7
         let iconSize: CGFloat = 40
-        let buttonIconSize: CGFloat = 18
-        let buttonSpacing: CGFloat = 8
         let textHorizontalPadding: CGFloat = sizeCategory.isAccessibilityCategory ? 16 : 48
         return VStack(spacing: emptyStateSpacing) {
             Spacer()
-            Image(systemName: "bubble.left.and.bubble.right")
+            Image(systemName: model.category.emptyStateSymbol)
                 .font(.system(size: iconSize))
                 .foregroundColor(Color.jami)
                 .accessibilityHidden(true)
             VStack(spacing: textSpacing) {
-                Text(L10n.Smartlist.noConversations)
+                Text(model.category.emptyStateTitle)
                     .font(.body.weight(.semibold))
                     .foregroundColor(Color(UIColor.label))
-                Text(model.isSipAccount() ? L10n.Smartlist.noConversationsSubtitleSip : L10n.Smartlist.noConversationsSubtitle)
+                Text(model.category.emptyStateSubtitle(isSipAccount: model.isSipAccount()))
                     .font(.footnote)
                     .foregroundColor(Color(UIColor.secondaryLabel))
                     .multilineTextAlignment(.center)
             }
             .padding(.horizontal, textHorizontalPadding)
-            HStack(spacing: buttonSpacing) {
-                Button(action: { onAddContact?() }) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "plus")
-                            .frame(width: buttonIconSize, height: buttonIconSize)
-                            .foregroundColor(.jami)
-                            .accessibilityHidden(true)
-                        Text(L10n.Smartlist.addContact)
-                            .font(.callout)
-                            .foregroundColor(Color(UIColor.label))
-                    }
-                    .padding(.horizontal)
-                    .padding(.vertical, 10)
-                    .background(Color.jamiTertiaryControl)
-                    .cornerRadius(12)
+            noConversationsActions()
+            Spacer()
+            Spacer()
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(UIColor.systemBackground))
+    }
+
+    private func noConversationsActions() -> some View {
+        let buttonIconSize: CGFloat = 18
+        let buttonSpacing: CGFloat = 8
+        return HStack(spacing: buttonSpacing) {
+            if model.category == .groups {
+                noConversationsButton(symbol: "person.2", title: L10n.Smartlist.newGroup, iconSize: buttonIconSize) { [weak stateEmitter] in
+                    stateEmitter?.createSwarm()
                 }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(L10n.Smartlist.addContact)
-                .accessibilityAddTraits(.isButton)
+            } else {
+                noConversationsButton(symbol: "plus", title: L10n.Smartlist.addContact, iconSize: buttonIconSize) {
+                    onAddContact?()
+                }
                 if !model.isSipAccount() {
                     ShareButtonView(infoToShare: model.accountInfoToShare) {
                         Image(systemName: "square.and.arrow.up")
@@ -193,11 +192,30 @@ struct SmartListContentView: View {
                     }
                 }
             }
-            .fixedSize(horizontal: false, vertical: true)
-            Spacer()
-            Spacer()
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(UIColor.systemBackground))
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func noConversationsButton(symbol: String, title: String, iconSize: CGFloat, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Image(systemName: symbol)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: iconSize, height: iconSize)
+                    .foregroundColor(.jami)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.callout)
+                    .foregroundColor(Color(UIColor.label))
+            }
+            .padding(.horizontal)
+            .padding(.vertical, 10)
+            .background(Color.jamiTertiaryControl)
+            .cornerRadius(12)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(.isButton)
     }
 }

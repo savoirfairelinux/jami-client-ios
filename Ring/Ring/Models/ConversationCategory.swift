@@ -38,6 +38,35 @@ enum ConversationCategory: String, CaseIterable {
         }
     }
 
+    var emptyStateSymbol: String {
+        switch self {
+        case .all:
+            return "bubble.left.and.bubble.right"
+        case .contacts:
+            return "person.badge.plus"
+        case .groups:
+            return "person.2"
+        }
+    }
+
+    var emptyStateTitle: String {
+        switch self {
+        case .all, .contacts:
+            return L10n.Smartlist.noConversations
+        case .groups:
+            return L10n.Smartlist.noGroupConversations
+        }
+    }
+
+    func emptyStateSubtitle(isSipAccount: Bool) -> String {
+        switch self {
+        case .all, .contacts:
+            return isSipAccount ? L10n.Smartlist.noConversationsSubtitleSip : L10n.Smartlist.noConversationsSubtitle
+        case .groups:
+            return L10n.Smartlist.noGroupConversationsSubtitle
+        }
+    }
+
     func includes(_ type: ConversationType) -> Bool {
         switch self {
         case .all:
