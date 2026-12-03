@@ -146,6 +146,39 @@ struct SmartListContentView: View {
         }
     }
 
+    private var emptyStateSymbol: String {
+        switch model.category {
+        case .all:
+            return "bubble.left.and.bubble.right"
+        case .contacts:
+            return "person"
+        case .groups:
+            return "person.2"
+        }
+    }
+
+    private var emptyStateTitle: String {
+        switch model.category {
+        case .all:
+            return L10n.Smartlist.noConversations
+        case .contacts:
+            return L10n.Smartlist.noContactConversations
+        case .groups:
+            return L10n.Smartlist.noGroupConversations
+        }
+    }
+
+    private var emptyStateSubtitle: String {
+        switch model.category {
+        case .all:
+            return model.isSipAccount() ? L10n.Smartlist.noConversationsSubtitleSip : L10n.Smartlist.noConversationsSubtitle
+        case .contacts:
+            return L10n.Smartlist.noContactConversationsSubtitle
+        case .groups:
+            return L10n.Smartlist.noGroupConversationsSubtitle
+        }
+    }
+
     private func noConversationsView() -> some View {
         let emptyStateSpacing: CGFloat = 16
         let textSpacing: CGFloat = 7
@@ -155,53 +188,55 @@ struct SmartListContentView: View {
         let textHorizontalPadding: CGFloat = sizeCategory.isAccessibilityCategory ? 16 : 48
         return VStack(spacing: emptyStateSpacing) {
             Spacer()
-            Image(systemName: "bubble.left.and.bubble.right")
+            Image(systemName: emptyStateSymbol)
                 .font(.system(size: iconSize))
                 .foregroundColor(Color.jami)
                 .accessibilityHidden(true)
             VStack(spacing: textSpacing) {
-                Text(L10n.Smartlist.noConversations)
+                Text(emptyStateTitle)
                     .font(.body.weight(.semibold))
                     .foregroundColor(Color(UIColor.label))
-                Text(model.isSipAccount() ? L10n.Smartlist.noConversationsSubtitleSip : L10n.Smartlist.noConversationsSubtitle)
+                Text(emptyStateSubtitle)
                     .font(.footnote)
                     .foregroundColor(Color(UIColor.secondaryLabel))
                     .multilineTextAlignment(.center)
             }
             .padding(.horizontal, textHorizontalPadding)
-            HStack(spacing: buttonSpacing) {
-                Button(action: { onAddContact?() }) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "plus")
-                            .frame(width: buttonIconSize, height: buttonIconSize)
-                            .foregroundColor(.jami)
-                            .accessibilityHidden(true)
-                        Text(L10n.Smartlist.addContact)
-                            .font(.callout)
-                            .foregroundColor(Color(UIColor.label))
+            if model.category != .groups {
+                HStack(spacing: buttonSpacing) {
+                    Button(action: { onAddContact?() }) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "plus")
+                                .frame(width: buttonIconSize, height: buttonIconSize)
+                                .foregroundColor(.jami)
+                                .accessibilityHidden(true)
+                            Text(L10n.Smartlist.addContact)
+                                .font(.callout)
+                                .foregroundColor(Color(UIColor.label))
+                        }
+                        .padding(.horizontal)
+                        .padding(.vertical, 10)
+                        .background(Color.jamiTertiaryControl)
+                        .cornerRadius(12)
                     }
-                    .padding(.horizontal)
-                    .padding(.vertical, 10)
-                    .background(Color.jamiTertiaryControl)
-                    .cornerRadius(12)
-                }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(L10n.Smartlist.addContact)
-                .accessibilityAddTraits(.isButton)
-                if !model.isSipAccount() {
-                    ShareButtonView(infoToShare: model.accountInfoToShare) {
-                        Image(systemName: "square.and.arrow.up")
-                            .frame(width: buttonIconSize, height: buttonIconSize)
-                            .foregroundColor(.jami)
-                            .padding(.horizontal, 12)
-                            .frame(maxHeight: .infinity)
-                            .background(Color.jamiTertiaryControl)
-                            .cornerRadius(12)
-                            .accessibilityLabel(L10n.Smartlist.shareJamiId)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(L10n.Smartlist.addContact)
+                    .accessibilityAddTraits(.isButton)
+                    if !model.isSipAccount() {
+                        ShareButtonView(infoToShare: model.accountInfoToShare) {
+                            Image(systemName: "square.and.arrow.up")
+                                .frame(width: buttonIconSize, height: buttonIconSize)
+                                .foregroundColor(.jami)
+                                .padding(.horizontal, 12)
+                                .frame(maxHeight: .infinity)
+                                .background(Color.jamiTertiaryControl)
+                                .cornerRadius(12)
+                                .accessibilityLabel(L10n.Smartlist.shareJamiId)
+                        }
                     }
                 }
+                .fixedSize(horizontal: false, vertical: true)
             }
-            .fixedSize(horizontal: false, vertical: true)
             Spacer()
             Spacer()
         }

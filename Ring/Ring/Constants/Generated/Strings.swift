@@ -1725,6 +1725,10 @@ internal enum L10n {
     internal static let newConversation = L10n.tr("Localizable", "smartlist.newConversation", fallback: "New conversation")
     /// New group
     internal static let newGroup = L10n.tr("Localizable", "smartlist.newGroup", fallback: "New group")
+    /// No contacts yet
+    internal static let noContactConversations = L10n.tr("Localizable", "smartlist.noContactConversations", fallback: "No contacts yet")
+    /// Conversations with one person will appear here.
+    internal static let noContactConversationsSubtitle = L10n.tr("Localizable", "smartlist.noContactConversationsSubtitle", fallback: "Conversations with one person will appear here.")
     /// No conversations
     internal static let noConversation = L10n.tr("Localizable", "smartlist.noConversation", fallback: "No conversations")
     /// No conversations yet
@@ -1737,6 +1741,10 @@ internal enum L10n {
     internal static let noConversationsSubtitle = L10n.tr("Localizable", "smartlist.noConversationsSubtitle", fallback: "Find someone to start a conversation, or share your Jami ID.")
     /// Find a number to start a conversation.
     internal static let noConversationsSubtitleSip = L10n.tr("Localizable", "smartlist.noConversationsSubtitleSip", fallback: "Find a number to start a conversation.")
+    /// No groups yet
+    internal static let noGroupConversations = L10n.tr("Localizable", "smartlist.noGroupConversations", fallback: "No groups yet")
+    /// Group conversations will appear here.
+    internal static let noGroupConversationsSubtitle = L10n.tr("Localizable", "smartlist.noGroupConversationsSubtitle", fallback: "Group conversations will appear here.")
     /// No network connectivity
     internal static let noNetworkConnectivity = L10n.tr("Localizable", "smartlist.noNetworkConnectivity", fallback: "No network connectivity")
     /// Selected contact does not have any number
