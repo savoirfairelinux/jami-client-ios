@@ -84,6 +84,7 @@ class ConversationsViewModel: ObservableObject {
     @Published var filteredConversations: [ConversationRowVM] = []
     @Published private(set) var categories: [ConversationCategory] = []
     @Published private(set) var category: ConversationCategory = .all
+    @Published private(set) var unreadCategories: Set<ConversationCategory> = []
     @Published private(set) var conversationsLoaded = false
     @Published var selectedConversationId: String?
 
@@ -156,6 +157,19 @@ class ConversationsViewModel: ObservableObject {
                 }
             }
             .assign(to: &$filteredConversations)
+
+        conversationsSource.$rows
+            .map { rows -> AnyPublisher<Set<ConversationCategory>, Never> in
+                Publishers.MergeMany(rows.map { $0.$unreadMessages.dropFirst().map { _ in () } })
+                    .prepend(())
+                    // @Published emits before the property is set; read the counts once it has been.
+                    .receive(on: DispatchQueue.main)
+                    .map { ConversationCategory.withUnread(rows.map { (type: $0.conversation.type, unreadMessages: $0.unreadMessages) }) }
+                    .eraseToAnyPublisher()
+            }
+            .switchToLatest()
+            .removeDuplicates()
+            .assign(to: &$unreadCategories)
 
         conversationsSource.$loadedAccountId
             .combineLatest($currentAccountId)

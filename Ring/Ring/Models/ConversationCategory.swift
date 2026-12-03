@@ -38,6 +38,17 @@ enum ConversationCategory: String, CaseIterable {
         }
     }
 
+    var chipSymbol: String {
+        switch self {
+        case .all:
+            return "bubble.left.and.bubble.right.fill"
+        case .contacts:
+            return "person.fill"
+        case .groups:
+            return "person.2.fill"
+        }
+    }
+
     var emptyStateSymbol: String {
         switch self {
         case .all:

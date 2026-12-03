@@ -153,6 +153,7 @@
 "smartlist.categoryAll" = "All";
 "smartlist.categoryContacts" = "Contacts";
 "smartlist.categoryGroups" = "Groups";
+"smartlist.categoryHasUnread" = "Unread conversations";
 "smartlist.noGroupConversations" = "No groups yet";
 "smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
