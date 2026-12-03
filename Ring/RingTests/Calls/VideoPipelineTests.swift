@@ -72,10 +72,10 @@ final class VideoPipelineTests: XCTestCase {
     func testAVideoMessageRecordsTheCameraFrames() throws {
         let video = TestLibJamiVideoAPI()
         let pipeline = VideoPipeline(video: video)
-        pipeline.setHardwareAccelerated(true)
+        pipeline.registerCamera(offered: [.preferred])
         let path = "/recordings/message.webm"
 
-        pipeline.openMediumCameraInput()
+        pipeline.openCameraInput()
         XCTAssertEqual(pipeline.startLocalRecorder(audioOnly: false, path: path), path)
         let sampleBuffer = try makeCaptureSampleBuffer()
         pipeline.capturer.onFrame?(try XCTUnwrap(CMSampleBufferGetImageBuffer(sampleBuffer)),
@@ -84,5 +84,42 @@ final class VideoPipelineTests: XCTestCase {
         XCTAssertEqual(video.framesRecorded(at: path), 1,
                        "captured frames must reach the recorder; libjami drops any frame "
                         + "addressed to a video input it has not opened")
+    }
+
+    // MARK: - Capture size
+
+    func testASavedSizeThatIsNoLongerOfferedIsReplacedBy720p() {
+        let video = TestLibJamiVideoAPI()
+        video.savedDeviceSettings[CameraDevice.id] = ["id": CameraDevice.id,
+                                                      "size": CaptureSize.fullHD.rawValue]
+        let pipeline = VideoPipeline(video: video)
+
+        pipeline.registerCamera(offered: [.vga, .preferred])
+
+        XCTAssertEqual(pipeline.captureSize, .preferred)
+    }
+
+    func testRegisteringTheCameraIgnoresThePresetDevicesOfOlderVersions() {
+        let video = TestLibJamiVideoAPI()
+        video.savedDeviceSettings["1280_720Camera"] = ["id": "1280_720Camera", "size": "1920x1080"]
+        video.setDefaultDevice("1280_720Camera")
+        let pipeline = VideoPipeline(video: video)
+
+        pipeline.registerCamera(offered: CaptureSize.allCases)
+
+        XCTAssertEqual(pipeline.captureSize, .preferred)
+        XCTAssertEqual(video.defaultDeviceName, CameraDevice.id)
+    }
+
+    func testAChosenSizeIsSavedInLibjamiAndKeptAtTheNextLaunch() {
+        let video = TestLibJamiVideoAPI()
+        let settings = VideoPipeline(video: video)
+        settings.registerCamera(offered: CaptureSize.allCases)
+
+        settings.setCaptureSize(.fullHD)
+        let relaunched = VideoPipeline(video: video)
+        relaunched.registerCamera(offered: CaptureSize.allCases)
+
+        XCTAssertEqual(relaunched.captureSize, .fullHD)
     }
 }

@@ -96,7 +96,7 @@ class MediaRecordViewModel: ObservableObject, Stateable, ViewModel {
         }
         guard !cameraStarted else { return }
         cameraStarted = true
-        videoService.startMediumCamera()
+        videoService.openCameraInput()
     }
 
     @MainActor

@@ -40,7 +40,7 @@ final class VideoPipeline: NSObject {
     private let stateLock = NSLock()
     private var orientationState = CameraOrientationState.make(orientation: .portrait,
                                                                cameraPosition: .front)
-    private var currentDeviceId = ""
+    private var offeredSizes: [CaptureSize] = []
 
     private func locked<T>(_ body: () -> T) -> T {
         stateLock.lock()
@@ -74,24 +74,54 @@ final class VideoPipeline: NSObject {
 
     // MARK: - Device setup
 
-    /// Requests camera permission and registers our capture devices with
-    /// libjami (medium + high presets of the front camera), then
-    /// applies the stored hardware-acceleration preference.
+    /// Requests camera permission and registers the camera with libjami,
+    /// one entry per offered size, then applies the stored
+    /// hardware-acceleration preference.
     func setupDevices() {
         Task {
             guard await capturer.ensurePermission() else { return }
             do {
                 try await capturer.configure()
-                let high = try await capturer.deviceInfo(quality: .high)
-                let medium = try await capturer.deviceInfo(quality: .medium)
-                video.addVideoDevice(name: CameraDevice.medium, info: medium)
-                video.addVideoDevice(name: CameraDevice.high, info: high)
+                registerCamera(offered: await capturer.offeredSizes())
                 applyStoredAccelerationPreference()
-                setCurrentDeviceId(video.defaultDevice())
             } catch {
                 NSLog("VideoPipeline: device setup failed: %@", error.localizedDescription)
             }
         }
+    }
+
+    /// libjami restores the saved size, or uses 720p for a new device. A saved
+    /// size this device does not offer is replaced.
+    func registerCamera(offered: [CaptureSize]) {
+        guard !offered.isEmpty else { return }
+        video.addVideoDevice(name: CameraDevice.id, infos: offered.map { option in
+            ["format": "BGRA",
+             "width": String(option.width),
+             "height": String(option.height),
+             "rate": String(Int(CameraCapturer.Framerate.high.rawValue))]
+        })
+        locked { offeredSizes = offered }
+        if !offered.contains(where: { $0 == captureSize }) {
+            setCaptureSize(.preferred)
+        }
+        video.setDefaultDevice(CameraDevice.id)
+    }
+
+    // MARK: - Capture size
+
+    var captureSizes: [CaptureSize] { locked { offeredSizes } }
+
+    var captureSize: CaptureSize? {
+        video.deviceSettings(CameraDevice.id)["size"].flatMap(CaptureSize.init(rawValue:))
+    }
+
+    /// Takes effect at the next capture start.
+    func setCaptureSize(_ size: CaptureSize) {
+        guard captureSizes.contains(size) else { return }
+        var settings = video.deviceSettings(CameraDevice.id)
+        guard settings["size"] != size.rawValue else { return }
+        settings["size"] = size.rawValue
+        video.applyDeviceSettings(settings, name: CameraDevice.id)
     }
 
     /// Hardware acceleration defaults to on unless the user disabled it.
@@ -104,28 +134,18 @@ final class VideoPipeline: NSObject {
     func setHardwareAccelerated(_ enabled: Bool) {
         video.setDecodingAccelerated(enabled)
         video.setEncodingAccelerated(enabled)
-        video.setDefaultDevice(enabled ? CameraDevice.high : CameraDevice.medium)
-        setCurrentDeviceId(video.defaultDevice())
     }
 
     // MARK: - Capture
 
-    /// Current video source URI for media lists ("camera://<device>").
+    /// Video source URI for media lists.
     func videoSource() -> String {
-        return locked { Self.cameraSourceURI(from: currentDeviceId) }
-    }
-
-    private func setCurrentDeviceId(_ identifier: String) {
-        locked { currentDeviceId = identifier }
-    }
-
-    static func cameraSourceURI(from source: String) -> String {
-        return source.hasPrefix("camera://") ? source : "camera://" + source
+        return "camera://" + CameraDevice.id
     }
 
     func startPreviewCapture() {
         localFrames.clearCachedFrame()
-        capturer.start()
+        capturer.start(size: captureSize)
     }
 
     func stopPreviewCapture() {
@@ -164,17 +184,15 @@ final class VideoPipeline: NSObject {
         sampleBuffer.markForImmediateDisplay()
         localFrames.distribute(VideoFrame(sampleBuffer: sampleBuffer, rotation: 0))
         if let imageBuffer = imageBuffer {
-            let (angle, source) = locked {
-                (orientationState.outgoingAngle, Self.cameraSourceURI(from: currentDeviceId))
-            }
-            video.writeOutgoingFrame(imageBuffer, angle: angle, videoInputId: source)
+            let angle = locked { orientationState.outgoingAngle }
+            video.writeOutgoingFrame(imageBuffer, angle: angle, videoInputId: videoSource())
         }
     }
 
     // MARK: - Local recorder / player passthroughs (media messages)
 
     func startLocalRecorder(audioOnly: Bool, path: String) -> String? {
-        let input = audioOnly ? "" : Self.cameraSourceURI(from: CameraDevice.medium)
+        let input = audioOnly ? "" : videoSource()
         return video.startLocalRecording(videoInputId: input, path: path)
     }
 
@@ -182,14 +200,12 @@ final class VideoPipeline: NSObject {
         video.stopLocalRecording(path: path)
     }
 
-    func openMediumCameraInput() {
-        video.openVideoInput(Self.cameraSourceURI(from: CameraDevice.medium))
-        setCurrentDeviceId(CameraDevice.medium)
+    func openCameraInput() {
+        video.openVideoInput(videoSource())
     }
 
-    func closeMediumCameraInput() {
-        video.closeVideoInput(Self.cameraSourceURI(from: CameraDevice.medium))
-        setCurrentDeviceId(video.defaultDevice())
+    func closeCameraInput() {
+        video.closeVideoInput(videoSource())
     }
 
     func createPlayer(path: String) -> String? {
@@ -223,14 +239,7 @@ extension VideoPipeline: VideoAdapterDelegate {
 
     func startCapture(withDevice device: String) {
         Task {
-            // The libjami names the device it wants; adjust preset quality.
-            let quality = await capturer.currentQuality()
-            if device == CameraDevice.high && quality == .medium {
-                capturer.setQuality(.high)
-            } else if device == CameraDevice.medium && quality == .high {
-                capturer.setQuality(.medium)
-            }
-            capturer.start()
+            capturer.start(size: captureSize)
         }
     }
 
