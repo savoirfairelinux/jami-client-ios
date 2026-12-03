@@ -72,6 +72,7 @@ struct SmartListContentView: View {
             if !model.categories.isEmpty {
                 ConversationCategoryBar(categories: model.categories,
                                         selected: model.category,
+                                        unread: model.unreadCategories,
                                         select: { [weak model] category in model?.select(category) })
             }
             smartListTopView

@@ -1695,6 +1695,8 @@ internal enum L10n {
     internal static let categoryContacts = L10n.tr("Localizable", "smartlist.categoryContacts", fallback: "Contacts")
     /// Groups
     internal static let categoryGroups = L10n.tr("Localizable", "smartlist.categoryGroups", fallback: "Groups")
+    /// Unread conversations
+    internal static let categoryHasUnread = L10n.tr("Localizable", "smartlist.categoryHasUnread", fallback: "Unread conversations")
     /// Ensure cellular access is granted in the settings.
     internal static let cellularAccess = L10n.tr("Localizable", "smartlist.cellularAccess", fallback: "Ensure cellular access is granted in the settings.")
     /// Conversations

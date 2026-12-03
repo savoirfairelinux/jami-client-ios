@@ -21,6 +21,7 @@ import SwiftUI
 struct ConversationCategoryBar: View {
     let categories: [ConversationCategory]
     let selected: ConversationCategory
+    let unread: Set<ConversationCategory>
     let select: (ConversationCategory) -> Void
 
     private let chipSpacing: CGFloat = 6
@@ -28,6 +29,8 @@ struct ConversationCategoryBar: View {
     private let chipHeight: CGFloat = 34
     private let rowHorizontalPadding: CGFloat = 16
     private let tapTargetPadding: CGFloat = 5
+    private let unreadDotSize: CGFloat = 7
+    private let labelSpacing: CGFloat = 5
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -42,20 +45,31 @@ struct ConversationCategoryBar: View {
 
     private func chip(_ category: ConversationCategory) -> some View {
         let isSelected = category == selected
+        let hasUnread = unread.contains(category)
         return Button {
             select(category)
         } label: {
-            Text(category.title)
-                .font(.subheadline.weight(.medium))
-                .lineLimit(1)
-                .foregroundColor(isSelected ? .white : Color(UIColor.label))
-                .padding(.horizontal, chipHorizontalPadding)
-                .frame(minHeight: chipHeight)
-                .background(Capsule().fill(isSelected ? Color.jami : Color(UIColor.tertiarySystemFill)))
-                .padding(.vertical, tapTargetPadding)
-                .contentShape(Rectangle())
+            HStack(spacing: labelSpacing) {
+                Text(category.title)
+                    .font(.subheadline.weight(.medium))
+                    .lineLimit(1)
+                if hasUnread {
+                    Circle()
+                        .fill(isSelected ? Color.white : Color.jami)
+                        .frame(width: unreadDotSize, height: unreadDotSize)
+                }
+            }
+            .foregroundColor(isSelected ? .white : Color(UIColor.label))
+            .padding(.horizontal, chipHorizontalPadding)
+            .frame(minHeight: chipHeight)
+            .background(Capsule().fill(isSelected ? Color.jami : Color(UIColor.tertiarySystemFill)))
+            .padding(.vertical, tapTargetPadding)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(category.title)
+        .accessibilityValue(hasUnread ? L10n.Smartlist.categoryHasUnread : "")
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
 }
