@@ -209,7 +209,7 @@ final class TestLibJamiVideoAPI: LibJamiVideoAPI {
     private var openInputs: Set<String> = []
     private var deliveredFrames: [String: Int] = [:]
     private var recordingInputs: [String: String] = [:]
-    private var defaultDeviceName = ""
+    private(set) var defaultDeviceName = ""
 
     func registerSink(_ sinkId: SinkId, width: Int, height: Int, hasListeners: Bool) {
         onSinkRegistrationStarted?(sinkId)
@@ -237,9 +237,27 @@ final class TestLibJamiVideoAPI: LibJamiVideoAPI {
         deliveredFrames[videoInputId, default: 0] += 1
     }
 
-    func addVideoDevice(name: String, info: [String: Any]) {}
+    /// Saved per-device settings, as libjami keeps them in its config.
+    var savedDeviceSettings: [String: [String: String]] = [:]
+
+    /// Like libjami, registering an unknown device saves its default size:
+    /// the largest one at most 720 lines high.
+    func addVideoDevice(name: String, infos: [[String: Any]]) {
+        guard savedDeviceSettings[name] == nil else { return }
+        let sizes = infos.compactMap { info -> CaptureSize? in
+            guard let width = info["width"] as? String,
+                  let height = info["height"] as? String else { return nil }
+            return CaptureSize(rawValue: "\(width)x\(height)")
+        }
+        let size = sizes.filter { $0.height <= 720 }.max { $0.height < $1.height }
+        savedDeviceSettings[name] = ["id": name, "name": name, "size": size?.rawValue ?? ""]
+    }
+
+    func deviceSettings(_ name: String) -> [String: String] { savedDeviceSettings[name] ?? [:] }
+    func applyDeviceSettings(_ settings: [String: String], name: String) {
+        savedDeviceSettings[name] = settings
+    }
     func setDefaultDevice(_ name: String) { defaultDeviceName = name }
-    func defaultDevice() -> String { defaultDeviceName }
     func openVideoInput(_ path: String) { openInputs.insert(path) }
     func closeVideoInput(_ path: String) { openInputs.remove(path) }
     func setDecodingAccelerated(_ state: Bool) {}

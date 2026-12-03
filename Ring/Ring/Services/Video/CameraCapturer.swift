@@ -26,8 +26,40 @@ enum CameraError: Error {
 }
 
 enum CameraDevice {
-    static let medium = "mediumCamera"
-    static let high = "1280_720Camera"
+    static let id = "camera"
+}
+
+/// A capture size, written as libjami's "<width>x<height>".
+enum CaptureSize: String, CaseIterable {
+    case vga = "640x480"
+    case hd = "1280x720"
+    case fullHD = "1920x1080"
+
+    static let preferred = CaptureSize.hd
+
+    var width: Int {
+        switch self {
+        case .vga: return 640
+        case .hd: return 1280
+        case .fullHD: return 1920
+        }
+    }
+
+    var height: Int {
+        switch self {
+        case .vga: return 480
+        case .hd: return 720
+        case .fullHD: return 1080
+        }
+    }
+
+    var preset: AVCaptureSession.Preset {
+        switch self {
+        case .vga: return .vga640x480
+        case .hd: return .hd1280x720
+        case .fullHD: return .hd1920x1080
+        }
+    }
 }
 
 /// Owns the AVCaptureSession. All session work runs asynchronously on one
@@ -42,7 +74,7 @@ final class CameraCapturer: NSObject, @unchecked Sendable {
     private let captureSession = AVCaptureSession()
     private var systemPressureObservation: NSKeyValueObservation?
 
-    private var quality = AVCaptureSession.Preset.high
+    private var targetSize = CaptureSize.preferred
     private var position = AVCaptureDevice.Position.front
     private let connectionOrientation = AVCaptureVideoOrientation.landscapeLeft
 
@@ -83,54 +115,33 @@ final class CameraCapturer: NSObject, @unchecked Sendable {
         }
     }
 
-    /// libjami device descriptors for registration (`addVideoDevice`).
-    func deviceInfo(quality: AVCaptureSession.Preset) async throws -> [String: String] {
-        try await withCheckedThrowingContinuation { continuation in
+    /// The sizes both cameras support, so switching cameras keeps the size
+    /// libjami encodes.
+    func offeredSizes() async -> [CaptureSize] {
+        await withCheckedContinuation { continuation in
             sessionQueue.async { [weak self] in
-                guard let self = self,
-                      let device = self.selectDevice(position: self.position) else {
-                    return continuation.resume(throwing: CameraError.deviceUnavailable)
-                }
-                self.captureSession.sessionPreset = quality
-                let dimensions = CMVideoFormatDescriptionGetDimensions(
-                    device.activeFormat.formatDescription)
-                continuation.resume(returning: [
-                    "format": "BGRA",
-                    "width": String(dimensions.width),
-                    "height": String(dimensions.height),
-                    "rate": String(Int(Framerate.high.rawValue))
-                ])
+                guard let self = self else { return continuation.resume(returning: []) }
+                let cameras = [.front, .back].compactMap(self.selectDevice(position:))
+                continuation.resume(returning: CaptureSize.allCases.filter { size in
+                    cameras.allSatisfy { $0.supportsSessionPreset(size.preset) }
+                })
             }
         }
     }
 
     // MARK: - Start / stop / switch
 
-    func setQuality(_ quality: AVCaptureSession.Preset) {
+    /// A running session keeps its size.
+    func start(size: CaptureSize?) {
         sessionQueue.async { [weak self] in
-            self?.quality = quality
-        }
-    }
-
-    func currentQuality() async -> AVCaptureSession.Preset {
-        await withCheckedContinuation { continuation in
-            sessionQueue.async { [weak self] in
-                continuation.resume(returning: self?.quality ?? .high)
+            guard let self = self, !self.captureSession.isRunning else { return }
+            if let size = size {
+                self.targetSize = size
             }
-        }
-    }
-
-    func start() {
-        sessionQueue.async { [weak self] in
-            guard let self = self else { return }
-            if self.captureSession.canSetSessionPreset(self.quality) {
-                self.captureSession.beginConfiguration()
-                self.captureSession.sessionPreset = self.quality
-                self.captureSession.commitConfiguration()
+            if self.applyPreset(), let device = self.currentDevice {
+                self.observeSystemPressure(device: device)
             }
-            if !self.captureSession.isRunning {
-                self.captureSession.startRunning()
-            }
+            self.captureSession.startRunning()
         }
     }
 
@@ -180,16 +191,14 @@ final class CameraCapturer: NSObject, @unchecked Sendable {
 
     private func performConfiguration() throws {
         captureSession.beginConfiguration()
-        defer { captureSession.commitConfiguration() }
+        defer { commitConfiguration() }
 
         captureSession.inputs.forEach(captureSession.removeInput)
         captureSession.outputs.forEach(captureSession.removeOutput)
-        captureSession.sessionPreset = quality
 
         guard let device = selectDevice(position: position) else {
             throw CameraError.deviceUnavailable
         }
-        observeSystemPressure(device: device)
 
         if #available(iOS 16.0, *), captureSession.isMultitaskingCameraAccessSupported {
             captureSession.isMultitaskingCameraAccessEnabled = true
@@ -200,6 +209,7 @@ final class CameraCapturer: NSObject, @unchecked Sendable {
             throw CameraError.configurationFailed
         }
         captureSession.addInput(input)
+        applyPreset()
 
         let output = AVCaptureVideoDataOutput()
         if output.availableVideoPixelFormatTypes
@@ -230,7 +240,7 @@ final class CameraCapturer: NSObject, @unchecked Sendable {
 
     private func performSelectCamera(position newPosition: AVCaptureDevice.Position) throws {
         captureSession.beginConfiguration()
-        defer { captureSession.commitConfiguration() }
+        defer { commitConfiguration() }
 
         guard let newDevice = selectDevice(position: newPosition) else {
             throw CameraError.deviceUnavailable
@@ -238,7 +248,6 @@ final class CameraCapturer: NSObject, @unchecked Sendable {
         if let currentInput = captureSession.inputs.first as? AVCaptureDeviceInput {
             captureSession.removeInput(currentInput)
         }
-        observeSystemPressure(device: newDevice)
 
         let newInput = try AVCaptureDeviceInput(device: newDevice)
         guard captureSession.canAddInput(newInput) else {
@@ -271,9 +280,31 @@ final class CameraCapturer: NSObject, @unchecked Sendable {
                                                 position: position).devices.first
     }
 
+    private var currentDevice: AVCaptureDevice? {
+        (captureSession.inputs.first as? AVCaptureDeviceInput)?.device
+    }
+
+    /// Returns whether the preset changed.
+    @discardableResult
+    private func applyPreset() -> Bool {
+        guard captureSession.sessionPreset != targetSize.preset,
+              captureSession.canSetSessionPreset(targetSize.preset) else { return false }
+        captureSession.sessionPreset = targetSize.preset
+        return true
+    }
+
+    /// Changing the preset or the input resets the frame rate, so it is set
+    /// after the commit.
+    private func commitConfiguration() {
+        captureSession.commitConfiguration()
+        if let device = currentDevice {
+            observeSystemPressure(device: device)
+        }
+    }
+
     // MARK: - Thermal pressure
 
-    private enum Framerate: CGFloat {
+    enum Framerate: CGFloat {
         case high = 30
         case medium = 20
         case low = 15
