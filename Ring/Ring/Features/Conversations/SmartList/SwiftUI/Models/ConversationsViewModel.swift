@@ -213,6 +213,7 @@ class ConversationsViewModel: ObservableObject {
     func select(_ category: ConversationCategory) {
         guard self.category != category, categories.contains(category) else { return }
         self.category = category
+        requestsModel.show(category)
         PreferenceManager.setConversationCategory(category, accountId: currentAccountId)
     }
 
@@ -220,6 +221,7 @@ class ConversationsViewModel: ObservableObject {
         let isSipAccount = account?.type == .sip
         categories = ConversationCategory.available(isSipAccount: isSipAccount)
         category = PreferenceManager.conversationCategory(accountId: account?.id ?? "", isSipAccount: isSipAccount)
+        requestsModel.show(category)
     }
 
     private func updateDirectoryCopy(for account: AccountModel?) {

@@ -355,6 +355,7 @@ class RequestsViewModel: ObservableObject {
     @Published var requestViewOpened = false
     var requestsNameResolvers = ThreadSafeArray<RequestNameResolver>(label: "com.requestsNameResolvers")// requests and resolved name
     var title = L10n.Smartlist.invitationReceived
+    private(set) var category: ConversationCategory = .all
 
     let requestsService: RequestsService
     let conversationService: ConversationsService
@@ -445,7 +446,7 @@ class RequestsViewModel: ObservableObject {
         self.sortRequestsByReceivedDate()
 
         self.updateUnreadCount()
-        if requestsNameResolvers.count() == 0 {
+        if visibleRequests().isEmpty {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
                 guard let self = self else { return }
                 self.requestViewOpened = false
@@ -500,7 +501,7 @@ class RequestsViewModel: ObservableObject {
         let newViewModels = newRequests.map { RequestNameResolver(request: $0, nameService: self.nameService) }
         self.requestsNameResolvers.append(contentsOf: newViewModels)
         if requestViewOpened {
-            for nameResolver in newViewModels {
+            for nameResolver in newViewModels where isVisible(nameResolver) {
                 requestsRow.append(makeRowViewModel(nameResolver: nameResolver))
             }
         }
@@ -510,15 +511,35 @@ class RequestsViewModel: ObservableObject {
         self.requestsNameResolvers.sort(by: { $0.request.receivedDate < $1.request.receivedDate })
     }
 
+    func show(_ category: ConversationCategory) {
+        guard self.category != category else { return }
+        self.category = category
+        self.updateUnreadCount()
+        self.observeRequestNames()
+    }
+
+    private func isVisible(_ nameResolver: RequestNameResolver) -> Bool {
+        return category.includes(nameResolver.request.conversationType)
+    }
+
+    private func visibleRequests() -> [RequestNameResolver] {
+        return self.requestsNameResolvers.filter { self.isVisible($0) }
+    }
+
     private func updateUnreadCount() {
-        self.unreadRequests = self.requestsNameResolvers.count()
+        self.unreadRequests = self.visibleRequests().count
     }
 
     private func observeRequestNames() {
         self.titleDisposeBag = DisposeBag()
+        let visible = visibleRequests()
+        guard !visible.isEmpty else {
+            self.requestNames = ""
+            return
+        }
 
         // Create a combined observable for request names
-        Observable.combineLatest(requestsNameResolvers.map { $0.requestName.asObservable() })
+        Observable.combineLatest(visible.map { $0.requestName.asObservable() })
             .map { names in names.joined(separator: ", ") }
             .subscribe(onNext: { combinedNames in
                 DispatchQueue.main.async { [weak self] in
@@ -539,7 +560,7 @@ class RequestsViewModel: ObservableObject {
 
     func generateRequestRows() {
         requestsRow = [RequestRowViewModel]()
-        for nameResolver in requestsNameResolvers {
+        for nameResolver in visibleRequests() {
             requestsRow.append(makeRowViewModel(nameResolver: nameResolver))
         }
     }
