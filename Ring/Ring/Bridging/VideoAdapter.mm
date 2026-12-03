@@ -44,6 +44,13 @@ struct Renderer
         , hasListeners_(hasListeners)
     {}
 
+    ~Renderer()
+    {
+        if (pool_) {
+            CVPixelBufferPoolRelease(pool_);
+        }
+    }
+
     void updateSize(int width, int height)
     {
         std::lock_guard<std::mutex> lock(sizeMutex_);
@@ -72,7 +79,7 @@ struct Renderer
             if (!delegate) {
                 return;
             }
-            PixelBufferInfo info = [MediaUtils getCVPixelBufferFromAVFrame:std::move(frame.get())];
+            PixelBufferInfo info = [MediaUtils getCVPixelBufferFromAVFrame:std::move(frame.get()) pool:&pool_];
             if (info.pixelBuffer == NULL) {
                 return;
             }
@@ -90,6 +97,7 @@ private:
     int width_;
     int height_;
     std::atomic_bool hasListeners_;
+    CVPixelBufferPoolRef pool_ {nullptr};
 };
 
 @interface VideoAdapter ()

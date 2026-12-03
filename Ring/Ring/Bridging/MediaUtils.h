@@ -27,7 +27,7 @@ typedef struct {
 
 @interface MediaUtils : NSObject
 
-+(PixelBufferInfo)getCVPixelBufferFromAVFrame:(const AVFrame *)frame;
++(PixelBufferInfo)getCVPixelBufferFromAVFrame:(const AVFrame *)frame pool:(CVPixelBufferPoolRef*)pool;
 + (AVFrame*)configureHardwareDecodedFrame:(AVFrame*)frame
                           fromImageBuffer: (CVImageBufferRef)image
                                     angle:(int) angle;

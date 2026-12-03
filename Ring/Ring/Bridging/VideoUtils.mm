@@ -21,6 +21,7 @@
 #import "MediaUtils.h"
 
 #import <Foundation/Foundation.h>
+#import <Accelerate/Accelerate.h>
 
 extern "C" {
 #include <libavutil/frame.h>
@@ -68,7 +69,7 @@ extern "C" {
     return orientation;
 }
 
-+(PixelBufferInfo)getCVPixelBufferFromAVFrame:(const AVFrame *)frame {
++(PixelBufferInfo)getCVPixelBufferFromAVFrame:(const AVFrame *)frame pool:(CVPixelBufferPoolRef*)pool {
     PixelBufferInfo info;
     info.rotation = 0;
 
@@ -76,7 +77,7 @@ extern "C" {
         info.pixelBuffer = (CVPixelBufferRef)frame->data[3];
         info.ownsMemory = false;
     } else {
-        info.pixelBuffer = [MediaUtils converCVPixelBufferRefFromAVFrame: frame];
+        info.pixelBuffer = [MediaUtils converCVPixelBufferRefFromAVFrame:frame pool:pool];
         info.ownsMemory = true;
     }
 
@@ -87,99 +88,77 @@ extern "C" {
     return info;
 }
 
-+(CVPixelBufferRef)converCVPixelBufferRefFromAVFrame:(const AVFrame *)frame {
-    if (!frame || !frame->data[0]) {
-        return NULL;
+static void copyPlane(const uint8_t* src, size_t srcStride, uint8_t* dest, size_t destStride,
+                      size_t rowBytes, size_t rows) {
+    if (srcStride == destStride) {
+        memcpy(dest, src, srcStride * rows);
+        return;
     }
-    if ((AVPixelFormat)frame->format != AV_PIX_FMT_YUV420P &&
-        (AVPixelFormat)frame->format != AV_PIX_FMT_NV12) {
-        return NULL;
+    for (size_t row = 0; row < rows; row++) {
+        memcpy(dest + row * destStride, src + row * srcStride, rowBytes);
     }
+}
 
++ (CVPixelBufferRef)converCVPixelBufferRefFromAVFrame:(const AVFrame*)frame
+                                                pool:(CVPixelBufferPoolRef*)pool {
+    if (!frame || !frame->data[0] || !pool) {
+        return NULL;
+    }
+    auto format = (AVPixelFormat)frame->format;
+    if (format != AV_PIX_FMT_YUV420P && format != AV_PIX_FMT_NV12) {
+        return NULL;
+    }
+    if (![MediaUtils preparePool:pool width:frame->width height:frame->height]) {
+        return NULL;
+    }
     CVPixelBufferRef pixelBuffer = NULL;
-
-    NSDictionary *options = [NSDictionary dictionaryWithObjectsAndKeys:
-                             @(frame->linesize[0]), kCVPixelBufferBytesPerRowAlignmentKey,
-                             [NSDictionary dictionary], kCVPixelBufferIOSurfacePropertiesKey,
-                             nil];
-    int ret = CVPixelBufferCreate(kCFAllocatorDefault,
-                                  frame->width,
-                                  frame->height,
-                                  kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange,
-                                  (__bridge CFDictionaryRef)(options),
-                                  &pixelBuffer);
-
-    if (ret < 0) {
-        return nil;
+    if (CVPixelBufferPoolCreatePixelBuffer(kCFAllocatorDefault, *pool, &pixelBuffer) != kCVReturnSuccess) {
+        return NULL;
     }
 
     CVPixelBufferLockBaseAddress(pixelBuffer, 0);
-    size_t bytePerRowY = CVPixelBufferGetBytesPerRowOfPlane(pixelBuffer, 0);
-    size_t bytesPerRowUV = CVPixelBufferGetBytesPerRowOfPlane(pixelBuffer, 1);
-    uint8_t*  base = static_cast<uint8_t*>(CVPixelBufferGetBaseAddressOfPlane(pixelBuffer, 0));
-    if (bytePerRowY == frame->linesize[0]) {
-        memcpy(base, frame->data[0], bytePerRowY * frame->height);
+    size_t chromaWidth = (frame->width + 1) / 2;
+    size_t chromaHeight = (frame->height + 1) / 2;
+    auto lumaDest = static_cast<uint8_t*>(CVPixelBufferGetBaseAddressOfPlane(pixelBuffer, 0));
+    auto chromaDest = static_cast<uint8_t*>(CVPixelBufferGetBaseAddressOfPlane(pixelBuffer, 1));
+    size_t lumaDestStride = CVPixelBufferGetBytesPerRowOfPlane(pixelBuffer, 0);
+    size_t chromaDestStride = CVPixelBufferGetBytesPerRowOfPlane(pixelBuffer, 1);
+
+    copyPlane(frame->data[0], frame->linesize[0], lumaDest, lumaDestStride, frame->width, frame->height);
+    if (format == AV_PIX_FMT_NV12) {
+        copyPlane(frame->data[1], frame->linesize[1], chromaDest, chromaDestStride,
+                  chromaWidth * 2, chromaHeight);
     } else {
-        [MediaUtils copyLineByLineSrc: frame->data[0]
-                          toDest: base
-                     srcLinesize: frame->linesize[0]
-                    destLinesize: bytePerRowY
-                          height: frame->height];
-    }
-    if ((AVPixelFormat)frame->format == AV_PIX_FMT_NV12) {
-        base = static_cast<uint8_t*>(CVPixelBufferGetBaseAddressOfPlane(pixelBuffer, 1));
-        if (bytesPerRowUV == frame->linesize[0]) {
-            memcpy(base, frame->data[1], bytesPerRowUV * frame->height/2);
-        } else {
-            [MediaUtils copyLineByLineSrc: frame->data[1]
-                              toDest: base
-                         srcLinesize: frame->linesize[0]
-                        destLinesize: bytesPerRowUV
-                              height: frame->height/2];
-        }
-        CVPixelBufferUnlockBaseAddress(pixelBuffer, 0);
-        return pixelBuffer;
-    }
-    base = static_cast<uint8_t*>(CVPixelBufferGetBaseAddressOfPlane(pixelBuffer, 1));
-    // pixelbuffer does not have a padding
-    if (bytesPerRowUV == frame->linesize[1] * 2) {
-        for(size_t i = 0; i < frame->height / 2 * bytesPerRowUV / 2; i++ ) {
-            *base++ = frame->data[1][i];
-            *base++ = frame->data[2][i];
-        }
-    } else {
-        uint32_t size = frame->linesize[1] * frame->height / 2;
-        uint8_t* dstData = new uint8_t[2 * size];
-        for (int i = 0; i < 2 * size; i++){
-            if (i % 2 == 0){
-                dstData[i] = frame->data[1][i/2];
-            }else {
-                dstData[i] = frame->data[2][i/2];
-            }
-        }
-        [MediaUtils copyLineByLineSrc: dstData
-                          toDest: base
-                     srcLinesize: frame->linesize[1] * 2
-                    destLinesize: bytesPerRowUV
-                          height: frame->height/2];
-        CVPixelBufferUnlockBaseAddress(pixelBuffer, 0);
-        free(dstData);
-        return pixelBuffer;
+        vImage_Buffer cb = {frame->data[1], chromaHeight, chromaWidth, (size_t)frame->linesize[1]};
+        vImage_Buffer cr = {frame->data[2], chromaHeight, chromaWidth, (size_t)frame->linesize[2]};
+        const vImage_Buffer* planes[] = {&cb, &cr};
+        void* channels[] = {chromaDest, chromaDest + 1};
+        vImageConvert_PlanarToChunky8(planes, channels, 2, 2, chromaWidth, chromaHeight,
+                                      chromaDestStride, kvImageNoFlags);
     }
     CVPixelBufferUnlockBaseAddress(pixelBuffer, 0);
     return pixelBuffer;
 }
 
-+ (void)copyLineByLineSrc:(uint8_t*)src
-                   toDest:(uint8_t*)dest
-              srcLinesize:(size_t)srcLinesize
-             destLinesize:(size_t)destLinesize
-                   height:(size_t)height {
-    for (size_t i = 0; i < height ; i++) {
-        memcpy(dest, src, srcLinesize);
-        dest = dest + destLinesize;
-        src = src + srcLinesize;
+/// Keeps one NV12 pool per sink, recreated when the frame size changes.
++ (BOOL)preparePool:(CVPixelBufferPoolRef*)pool width:(int)width height:(int)height {
+    if (*pool) {
+        NSDictionary* attributes = (__bridge NSDictionary*)CVPixelBufferPoolGetPixelBufferAttributes(*pool);
+        if ([attributes[(id)kCVPixelBufferWidthKey] intValue] == width
+            && [attributes[(id)kCVPixelBufferHeightKey] intValue] == height) {
+            return YES;
+        }
+        CVPixelBufferPoolRelease(*pool);
+        *pool = NULL;
     }
+    NSDictionary* attributes = @{
+        (id)kCVPixelBufferPixelFormatTypeKey: @(kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange),
+        (id)kCVPixelBufferWidthKey: @(width),
+        (id)kCVPixelBufferHeightKey: @(height),
+        (id)kCVPixelBufferIOSurfacePropertiesKey: @{}
+    };
+    return CVPixelBufferPoolCreate(kCFAllocatorDefault, NULL, (__bridge CFDictionaryRef)attributes, pool)
+           == kCVReturnSuccess;
 }
 
 + (AVFrame*)configureHardwareDecodedFrame:(AVFrame*)frame
