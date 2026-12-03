@@ -238,9 +238,7 @@ final class VideoPipeline: NSObject {
 extension VideoPipeline: VideoAdapterDelegate {
 
     func startCapture(withDevice device: String) {
-        Task {
-            capturer.start(size: captureSize)
-        }
+        capturer.start(size: captureSize)
     }
 
     func stopCapture(withDevice device: String) {
