@@ -32,15 +32,15 @@ enum CameraDevice {
 /// A capture size, written as libjami's "<width>x<height>".
 enum CaptureSize: String, CaseIterable {
     case vga = "640x480"
-    case hd = "1280x720"
+    case hd720 = "1280x720"
     case fullHD = "1920x1080"
 
-    static let preferred = CaptureSize.hd
+    static let preferred = CaptureSize.hd720
 
     var width: Int {
         switch self {
         case .vga: return 640
-        case .hd: return 1280
+        case .hd720: return 1280
         case .fullHD: return 1920
         }
     }
@@ -48,7 +48,7 @@ enum CaptureSize: String, CaseIterable {
     var height: Int {
         switch self {
         case .vga: return 480
-        case .hd: return 720
+        case .hd720: return 720
         case .fullHD: return 1080
         }
     }
@@ -56,7 +56,7 @@ enum CaptureSize: String, CaseIterable {
     var preset: AVCaptureSession.Preset {
         switch self {
         case .vga: return .vga640x480
-        case .hd: return .hd1280x720
+        case .hd720: return .hd1280x720
         case .fullHD: return .hd1920x1080
         }
     }
