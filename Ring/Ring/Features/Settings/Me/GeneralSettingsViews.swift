@@ -229,8 +229,21 @@ struct VideoSettingsView: View {
                     setAction: { newValue in model.enableVideoAcceleration(enable: newValue) }
                 )
             }
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle(L10n.Global.video)
+            if model.captureSizes.count > 1 {
+                Section(header: Text(L10n.GeneralSettings.videoResolution),
+                        footer: Text(L10n.GeneralSettings.videoResolutionExplanation)) {
+                    ForEach(model.captureSizes, id: \.self) { size in
+                        SoundOptionRow(title: model.title(for: size),
+                                       subtitle: model.dimensions(of: size),
+                                       isSelected: size == model.captureSize) {
+                            model.selectCaptureSize(size)
+                        }
+                        .accessibilityLabel(model.title(for: size) + ", " + model.spokenDimensions(of: size))
+                    }
+                }
+            }
         }
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(L10n.Global.video)
     }
 }

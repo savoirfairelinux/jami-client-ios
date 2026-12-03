@@ -1218,6 +1218,18 @@ internal enum L10n {
     internal static let locationSharingDuration = L10n.tr("Localizable", "generalSettings.locationSharingDuration", fallback: "Position share duration")
     /// Enable video acceleration
     internal static let videoAcceleration = L10n.tr("Localizable", "generalSettings.videoAcceleration", fallback: "Enable video acceleration")
+    /// Resolution
+    internal static let videoResolution = L10n.tr("Localizable", "generalSettings.videoResolution", fallback: "Resolution")
+    /// 1080p Full HD
+    internal static let videoResolution1080p = L10n.tr("Localizable", "generalSettings.videoResolution1080p", fallback: "1080p Full HD")
+    /// 720p HD
+    internal static let videoResolution720p = L10n.tr("Localizable", "generalSettings.videoResolution720p", fallback: "720p HD")
+    /// Applies to the video you send. Calls lower it automatically on slow connections, and higher resolutions use more battery.
+    internal static let videoResolutionExplanation = L10n.tr("Localizable", "generalSettings.videoResolutionExplanation", fallback: "Applies to the video you send. Calls lower it automatically on slow connections, and higher resolutions use more battery.")
+    /// %1$d by %2$d
+    internal static func videoResolutionSize(_ p1: Int, _ p2: Int) -> String {
+      return L10n.tr("Localizable", "generalSettings.videoResolutionSize", p1, p2, fallback: "%1$d by %2$d")
+    }
     /// Video settings
     internal static let videoSettings = L10n.tr("Localizable", "generalSettings.videoSettings", fallback: "Video settings")
   }

@@ -41,10 +41,15 @@ class GeneralSettings: ObservableObject {
         }
     }
 
+    @Published var captureSize: CaptureSize?
+    let captureSizes: [CaptureSize]
+
     let videoService: VideoService
 
     init(injectionBag: InjectionBag) {
         self.videoService = injectionBag.videoService
+        self.captureSizes = videoService.captureSizes
+        self.captureSize = videoService.captureSize
         self.locationSharingDurationString = convertMinutesToText(minutes: locationSharingDuration)
     }
 
@@ -63,6 +68,28 @@ class GeneralSettings: ObservableObject {
         self.videoService.setHardwareAccelerated(withState: enable)
         UserDefaults.standard.set(enable, forKey: hardareAccelerationKey)
         self.videoAccelerationEnabled = enable
+    }
+
+    func title(for size: CaptureSize) -> String {
+        switch size.height {
+        case 720: return L10n.GeneralSettings.videoResolution720p
+        case 1080: return L10n.GeneralSettings.videoResolution1080p
+        default: return "\(size.height)p"
+        }
+    }
+
+    func dimensions(of size: CaptureSize) -> String {
+        "\(size.width) × \(size.height)"
+    }
+
+    func spokenDimensions(of size: CaptureSize) -> String {
+        L10n.GeneralSettings.videoResolutionSize(Int(size.width), Int(size.height))
+    }
+
+    func selectCaptureSize(_ size: CaptureSize) {
+        guard size != captureSize else { return }
+        videoService.setCaptureSize(size)
+        captureSize = size
     }
 
     func enableLocationSharingLimit(enable: Bool) {

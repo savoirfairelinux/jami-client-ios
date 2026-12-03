@@ -610,6 +610,11 @@
 // General Settings
 "generalSettings.videoSettings" = "Video settings";
 "generalSettings.videoAcceleration" = "Enable video acceleration";
+"generalSettings.videoResolution" = "Resolution";
+"generalSettings.videoResolution720p" = "720p HD";
+"generalSettings.videoResolution1080p" = "1080p Full HD";
+"generalSettings.videoResolutionSize" = "%1$d by %2$d";
+"generalSettings.videoResolutionExplanation" = "Applies to the video you send. Calls lower it automatically on slow connections, and higher resolutions use more battery.";
 "generalSettings.fileTransfer" = "File transfer";
 "generalSettings.locationSharing" = "Location sharing";
 "generalSettings.automaticAcceptIncomingFiles" = "Automatically accept incoming files";
