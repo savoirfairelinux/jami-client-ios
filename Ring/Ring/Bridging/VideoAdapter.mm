@@ -257,11 +257,20 @@ static __weak id<DecodingAdapterDelegate> _decodingDelegate;
     publishFrame(std::string([videoInputId UTF8String]));
 }
 
-- (void)addVideoDeviceWithName:(NSString*)deviceName withDevInfo:(NSDictionary*)deviceInfoDict {
+- (void)addVideoDeviceWithName:(NSString*)deviceName withDevInfos:(NSArray<NSDictionary*>*)deviceInfos {
     std::vector<std::map<std::string, std::string>> devInfo;
-    auto setting = [Utils dictionaryToMap:deviceInfoDict];
-    devInfo.emplace_back(setting);
+    for (NSDictionary* info in deviceInfos) {
+        devInfo.emplace_back([Utils dictionaryToMap:info]);
+    }
     addVideoDevice(std::string([deviceName UTF8String]), devInfo);
+}
+
+- (NSDictionary<NSString*, NSString*>*)getSettingsForDevice:(NSString*)deviceName {
+    return [Utils mapToDictionary:getSettings(std::string([deviceName UTF8String]))];
+}
+
+- (void)applySettings:(NSDictionary<NSString*, NSString*>*)settings forDevice:(NSString*)deviceName {
+    applySettings(std::string([deviceName UTF8String]), [Utils dictionaryToMap:settings]);
 }
 
 - (void)setDefaultDevice:(NSString*)deviceName {

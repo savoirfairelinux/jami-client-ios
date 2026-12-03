@@ -415,11 +415,12 @@ extension UIImage {
         return result
     }
 
+    private static let sampleBufferContext = CIContext(options: [.cacheIntermediates: false])
+
     class func createFrom(sampleBuffer: CMSampleBuffer, orientation: UIImage.Orientation = .up) -> UIImage? {
         let imageBuffer = CMSampleBufferGetImageBuffer(sampleBuffer)!
         let ciimage = CIImage(cvPixelBuffer: imageBuffer)
-        let context = CIContext(options: nil)
-        guard let cgImage = context.createCGImage(ciimage, from: ciimage.extent) else { return nil }
+        guard let cgImage = sampleBufferContext.createCGImage(ciimage, from: ciimage.extent) else { return nil }
         let image = UIImage(cgImage: cgImage, scale: 1.0, orientation: orientation)
         return image
     }

@@ -237,7 +237,26 @@ final class TestLibJamiVideoAPI: LibJamiVideoAPI {
         deliveredFrames[videoInputId, default: 0] += 1
     }
 
-    func addVideoDevice(name: String, info: [String: Any]) {}
+    /// Saved per-device settings, as libjami keeps them in its config.
+    var savedDeviceSettings: [String: [String: String]] = [:]
+
+    /// Like libjami, registering an unknown device saves its default size:
+    /// the largest one at most 720 lines high.
+    func addVideoDevice(name: String, infos: [[String: Any]]) {
+        guard savedDeviceSettings[name] == nil else { return }
+        let sizes = infos.compactMap { info -> CaptureSize? in
+            guard let width = (info["width"] as? String).flatMap(Int32.init),
+                  let height = (info["height"] as? String).flatMap(Int32.init) else { return nil }
+            return CaptureSize(width: width, height: height)
+        }
+        let size = sizes.filter { $0.height <= 720 }.max { $0.height < $1.height }
+        savedDeviceSettings[name] = ["id": name, "name": name, "size": size?.name ?? ""]
+    }
+
+    func deviceSettings(_ name: String) -> [String: String] { savedDeviceSettings[name] ?? [:] }
+    func applyDeviceSettings(_ settings: [String: String], name: String) {
+        savedDeviceSettings[name] = settings
+    }
     func setDefaultDevice(_ name: String) { defaultDeviceName = name }
     func defaultDevice() -> String { defaultDeviceName }
     func openVideoInput(_ path: String) { openInputs.insert(path) }
