@@ -216,11 +216,13 @@ class ConversationsViewModel: ObservableObject {
     func select(_ category: ConversationCategory) {
         guard self.category != category, categories.contains(category) else { return }
         self.category = category
+        requestsModel.show(category)
     }
 
     private func resetCategory(for account: AccountModel?) {
         categories = ConversationCategory.available(isSipAccount: account?.type == .sip)
         category = .all
+        requestsModel.show(category)
     }
 
     private func updateDirectoryCopy(for account: AccountModel?) {
