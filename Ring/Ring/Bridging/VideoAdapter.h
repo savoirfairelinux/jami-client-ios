@@ -30,7 +30,9 @@
 @property (class, nonatomic, weak) id <VideoAdapterDelegate> videoDelegate;
 @property (class, nonatomic, weak) id <DecodingAdapterDelegate> decodingDelegate;
 
-- (void)addVideoDeviceWithName:(NSString*)deviceName withDevInfo:(NSDictionary*)deviceInfoDict;
+- (void)addVideoDeviceWithName:(NSString*)deviceName withDevInfos:(NSArray<NSDictionary*>*)deviceInfos;
+- (NSDictionary<NSString*, NSString*>*)getSettingsForDevice:(NSString*)deviceName;
+- (void)applySettings:(NSDictionary<NSString*, NSString*>*)settings forDevice:(NSString*)deviceName;
 - (void)setDefaultDevice:(NSString*)deviceName;
 - (NSString*)getDefaultDevice;
 - (void)registerSinkTargetWithSinkId:sinkId

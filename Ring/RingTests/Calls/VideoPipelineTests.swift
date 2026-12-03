@@ -72,10 +72,10 @@ final class VideoPipelineTests: XCTestCase {
     func testAVideoMessageRecordsTheCameraFrames() throws {
         let video = TestLibJamiVideoAPI()
         let pipeline = VideoPipeline(video: video)
-        pipeline.setHardwareAccelerated(true)
+        pipeline.registerCamera(offered: [.preferred])
         let path = "/recordings/message.webm"
 
-        pipeline.openMediumCameraInput()
+        pipeline.openCameraInput()
         XCTAssertEqual(pipeline.startLocalRecorder(audioOnly: false, path: path), path)
         let sampleBuffer = try makeCaptureSampleBuffer()
         pipeline.capturer.onFrame?(try XCTUnwrap(CMSampleBufferGetImageBuffer(sampleBuffer)),
@@ -84,5 +84,75 @@ final class VideoPipelineTests: XCTestCase {
         XCTAssertEqual(video.framesRecorded(at: path), 1,
                        "captured frames must reach the recorder; libjami drops any frame "
                         + "addressed to a video input it has not opened")
+    }
+
+    // MARK: - Capture size
+
+    private func format(_ width: Int32, _ height: Int32, fps: Double = 30,
+                        fov: Float = 70, videoRange: Bool = true) -> CameraFormatCandidate {
+        CameraFormatCandidate(size: CaptureSize(width: width, height: height),
+                              maxFrameRate: fps, fieldOfView: fov, isVideoRange: videoRange)
+    }
+
+    func testFormatSelectionPrefersTheExactSizeWithTheWidestView() {
+        let formats = [format(1920, 1080),
+                       format(1280, 720, fov: 50),
+                       format(1280, 720, fov: 70, videoRange: false),
+                       format(1280, 720, fov: 70)]
+
+        XCTAssertEqual(CaptureFormatSelection.closestFormat(to: .preferred, in: formats), 3)
+    }
+
+    func testFormatSelectionFallsBackToTheClosest30FpsSize() {
+        let formats = [format(640, 480), format(960, 540), format(1280, 720, fps: 15)]
+
+        XCTAssertEqual(CaptureFormatSelection.closestFormat(to: .preferred, in: formats), 1)
+    }
+
+    func testOfferedSizesAreTheChoicesBothCamerasCapture() {
+        let front = [format(640, 480), format(1280, 720), format(1920, 1080)]
+        let back = [format(640, 480), format(1280, 720)]
+
+        XCTAssertEqual(CaptureFormatSelection.offeredSizes(front: front, back: back),
+                       [CaptureSize(width: 640, height: 480), .preferred])
+    }
+
+    func testInitialSizeKeepsAnOfferedChoiceAndOtherwiseUses720p() {
+        let offered = CaptureSize.choices
+
+        XCTAssertEqual(CaptureFormatSelection.initialSize(saved: "1920x1080", offered: offered),
+                       CaptureSize(width: 1920, height: 1080))
+        XCTAssertEqual(CaptureFormatSelection.initialSize(saved: nil, offered: offered), .preferred)
+        XCTAssertEqual(CaptureFormatSelection.initialSize(saved: "4032x3024", offered: offered),
+                       .preferred, "a size this device does not offer must not survive")
+        XCTAssertEqual(CaptureFormatSelection.initialSize(saved: nil,
+                                                          offered: [CaptureSize(width: 960, height: 540),
+                                                                    CaptureSize(width: 1920, height: 1080)]),
+                       CaptureSize(width: 960, height: 540))
+    }
+
+    func testRegisteringTheCameraIgnoresThePresetDevicesOfOlderVersions() {
+        let video = TestLibJamiVideoAPI()
+        video.savedDeviceSettings["1280_720Camera"] = ["id": "1280_720Camera", "size": "1920x1080"]
+        video.setDefaultDevice("1280_720Camera")
+        let pipeline = VideoPipeline(video: video)
+
+        pipeline.registerCamera(offered: CaptureSize.choices)
+
+        XCTAssertEqual(pipeline.captureSize, .preferred)
+        XCTAssertEqual(video.defaultDevice(), CameraDevice.id)
+    }
+
+    func testAChosenSizeIsSavedInLibjamiAndKeptAtTheNextLaunch() {
+        let video = TestLibJamiVideoAPI()
+        let fullHD = CaptureSize(width: 1920, height: 1080)
+        let settings = VideoPipeline(video: video)
+        settings.registerCamera(offered: CaptureSize.choices)
+
+        settings.setCaptureSize(fullHD)
+        let relaunched = VideoPipeline(video: video)
+        relaunched.registerCamera(offered: CaptureSize.choices)
+
+        XCTAssertEqual(relaunched.captureSize, fullHD)
     }
 }

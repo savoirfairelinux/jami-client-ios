@@ -28,7 +28,9 @@ protocol LibJamiVideoAPI: AnyObject {
 
     // Outgoing frames / capture devices
     func writeOutgoingFrame(_ buffer: CVImageBuffer, angle: Int, videoInputId: String)
-    func addVideoDevice(name: String, info: [String: Any])
+    func addVideoDevice(name: String, infos: [[String: Any]])
+    func deviceSettings(_ name: String) -> [String: String]
+    func applyDeviceSettings(_ settings: [String: String], name: String)
     func setDefaultDevice(_ name: String)
     func defaultDevice() -> String
     func openVideoInput(_ path: String)
@@ -82,8 +84,16 @@ final class LibJamiVideoClient: LibJamiVideoAPI {
                                    videoInputId: videoInputId)
     }
 
-    func addVideoDevice(name: String, info: [String: Any]) {
-        adapter.addVideoDevice(withName: name, withDevInfo: info)
+    func addVideoDevice(name: String, infos: [[String: Any]]) {
+        adapter.addVideoDevice(withName: name, withDevInfos: infos)
+    }
+
+    func deviceSettings(_ name: String) -> [String: String] {
+        return adapter.getSettingsForDevice(name)
+    }
+
+    func applyDeviceSettings(_ settings: [String: String], name: String) {
+        adapter.applySettings(settings, forDevice: name)
     }
 
     func setDefaultDevice(_ name: String) {

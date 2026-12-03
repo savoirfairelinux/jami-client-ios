@@ -128,8 +128,8 @@ final class VideoService {
         }
     }
 
-    func startMediumCamera() {
-        pipeline.openMediumCameraInput()
+    func openCameraInput() {
+        pipeline.openCameraInput()
     }
 
     /// On return the local preview transform has been recomputed for the new
@@ -151,6 +151,16 @@ final class VideoService {
         pipeline.setHardwareAccelerated(state)
     }
 
+    // MARK: - Capture size
+
+    var captureSizes: [CaptureSize] { pipeline.captureSizes }
+
+    var captureSize: CaptureSize? { pipeline.captureSize }
+
+    func setCaptureSize(_ size: CaptureSize) {
+        pipeline.setCaptureSize(size)
+    }
+
     // MARK: - Local recorder (media messages)
 
     func startLocalRecorder(audioOnly: Bool, path: String) -> String? {
@@ -162,7 +172,7 @@ final class VideoService {
     }
 
     func videRecordingFinished() {
-        pipeline.closeMediumCameraInput()
+        pipeline.closeCameraInput()
         Task { await pipeline.resetCameraPosition() }
     }
 

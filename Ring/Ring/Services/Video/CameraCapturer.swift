@@ -26,8 +26,87 @@ enum CameraError: Error {
 }
 
 enum CameraDevice {
-    static let medium = "mediumCamera"
-    static let high = "1280_720Camera"
+    static let id = "camera"
+}
+
+/// A capture size, written as libjami's "<width>x<height>".
+struct CaptureSize: Hashable {
+    let width: Int32
+    let height: Int32
+
+    static let preferred = CaptureSize(width: 1280, height: 720)
+    static let choices = [CaptureSize(width: 640, height: 480),
+                          preferred,
+                          CaptureSize(width: 1920, height: 1080)]
+
+    init(width: Int32, height: Int32) {
+        self.width = width
+        self.height = height
+    }
+
+    init?(name: String) {
+        let parts = name.split(separator: "x")
+        guard parts.count == 2, let width = Int32(parts[0]), let height = Int32(parts[1]) else {
+            return nil
+        }
+        self.init(width: width, height: height)
+    }
+
+    var name: String { "\(width)x\(height)" }
+
+    func distance(to other: CaptureSize) -> Int32 {
+        abs(width - other.width) + abs(height - other.height)
+    }
+}
+
+struct CameraFormatCandidate: Equatable {
+    let size: CaptureSize
+    let maxFrameRate: Double
+    let fieldOfView: Float
+    let isVideoRange: Bool
+}
+
+enum CaptureFormatSelection {
+    static let frameRate: Double = 30
+
+    /// The 30 fps format closest to `target`; ties keep the widest view,
+    /// then the video-range pixel format the capture output delivers.
+    static func closestFormat(to target: CaptureSize, in candidates: [CameraFormatCandidate]) -> Int? {
+        candidates.indices
+            .filter { candidates[$0].maxFrameRate >= frameRate }
+            .min { lhs, rhs in
+                let left = candidates[lhs]
+                let right = candidates[rhs]
+                let leftDistance = left.size.distance(to: target)
+                let rightDistance = right.size.distance(to: target)
+                if leftDistance != rightDistance { return leftDistance < rightDistance }
+                if left.fieldOfView != right.fieldOfView { return left.fieldOfView > right.fieldOfView }
+                return left.isVideoRange && !right.isVideoRange
+            }
+    }
+
+    /// The choices both cameras capture exactly, so switching cameras keeps
+    /// the size libjami encodes.
+    static func offeredSizes(front: [CameraFormatCandidate],
+                             back: [CameraFormatCandidate]) -> [CaptureSize] {
+        let cameras = [front, back].filter { !$0.isEmpty }
+        let offered = CaptureSize.choices.filter { choice in
+            cameras.allSatisfy { formats in
+                formats.contains { $0.size == choice && $0.maxFrameRate >= frameRate }
+            }
+        }
+        if !offered.isEmpty || cameras.isEmpty { return offered }
+        return closestFormat(to: .preferred, in: cameras[0]).map { [cameras[0][$0].size] } ?? []
+    }
+
+    /// The saved size while it is still offered, otherwise the offered size
+    /// closest to 720p.
+    static func initialSize(saved: String?, offered: [CaptureSize]) -> CaptureSize? {
+        if let saved = saved.flatMap(CaptureSize.init(name:)), offered.contains(saved) {
+            return saved
+        }
+        return offered.min { $0.distance(to: .preferred) < $1.distance(to: .preferred) }
+    }
 }
 
 /// Owns the AVCaptureSession. All session work runs asynchronously on one
@@ -42,7 +121,7 @@ final class CameraCapturer: NSObject, @unchecked Sendable {
     private let captureSession = AVCaptureSession()
     private var systemPressureObservation: NSKeyValueObservation?
 
-    private var quality = AVCaptureSession.Preset.high
+    private var targetSize = CaptureSize.preferred
     private var position = AVCaptureDevice.Position.front
     private let connectionOrientation = AVCaptureVideoOrientation.landscapeLeft
 
@@ -83,50 +162,31 @@ final class CameraCapturer: NSObject, @unchecked Sendable {
         }
     }
 
-    /// libjami device descriptors for registration (`addVideoDevice`).
-    func deviceInfo(quality: AVCaptureSession.Preset) async throws -> [String: String] {
-        try await withCheckedThrowingContinuation { continuation in
+    func formatCandidates() async -> (front: [CameraFormatCandidate], back: [CameraFormatCandidate]) {
+        await withCheckedContinuation { continuation in
             sessionQueue.async { [weak self] in
-                guard let self = self,
-                      let device = self.selectDevice(position: self.position) else {
-                    return continuation.resume(throwing: CameraError.deviceUnavailable)
-                }
-                self.captureSession.sessionPreset = quality
-                let dimensions = CMVideoFormatDescriptionGetDimensions(
-                    device.activeFormat.formatDescription)
-                continuation.resume(returning: [
-                    "format": "BGRA",
-                    "width": String(dimensions.width),
-                    "height": String(dimensions.height),
-                    "rate": String(Int(Framerate.high.rawValue))
-                ])
+                guard let self = self else { return continuation.resume(returning: ([], [])) }
+                continuation.resume(returning: (
+                    self.selectDevice(position: .front).map(Self.candidates(of:)) ?? [],
+                    self.selectDevice(position: .back).map(Self.candidates(of:)) ?? []))
             }
         }
     }
 
     // MARK: - Start / stop / switch
 
-    func setQuality(_ quality: AVCaptureSession.Preset) {
+    func setTargetSize(_ size: CaptureSize) {
         sessionQueue.async { [weak self] in
-            self?.quality = quality
-        }
-    }
-
-    func currentQuality() async -> AVCaptureSession.Preset {
-        await withCheckedContinuation { continuation in
-            sessionQueue.async { [weak self] in
-                continuation.resume(returning: self?.quality ?? .high)
-            }
+            self?.targetSize = size
         }
     }
 
     func start() {
         sessionQueue.async { [weak self] in
             guard let self = self else { return }
-            if self.captureSession.canSetSessionPreset(self.quality) {
-                self.captureSession.beginConfiguration()
-                self.captureSession.sessionPreset = self.quality
-                self.captureSession.commitConfiguration()
+            if let device = (self.captureSession.inputs.first as? AVCaptureDeviceInput)?.device,
+               self.applyTargetFormat(device: device) {
+                self.observeSystemPressure(device: device)
             }
             if !self.captureSession.isRunning {
                 self.captureSession.startRunning()
@@ -184,11 +244,14 @@ final class CameraCapturer: NSObject, @unchecked Sendable {
 
         captureSession.inputs.forEach(captureSession.removeInput)
         captureSession.outputs.forEach(captureSession.removeOutput)
-        captureSession.sessionPreset = quality
+        if captureSession.canSetSessionPreset(.inputPriority) {
+            captureSession.sessionPreset = .inputPriority
+        }
 
         guard let device = selectDevice(position: position) else {
             throw CameraError.deviceUnavailable
         }
+        applyTargetFormat(device: device)
         observeSystemPressure(device: device)
 
         if #available(iOS 16.0, *), captureSession.isMultitaskingCameraAccessSupported {
@@ -238,6 +301,7 @@ final class CameraCapturer: NSObject, @unchecked Sendable {
         if let currentInput = captureSession.inputs.first as? AVCaptureDeviceInput {
             captureSession.removeInput(currentInput)
         }
+        applyTargetFormat(device: newDevice)
         observeSystemPressure(device: newDevice)
 
         let newInput = try AVCaptureDeviceInput(device: newDevice)
@@ -269,6 +333,36 @@ final class CameraCapturer: NSObject, @unchecked Sendable {
         return AVCaptureDevice.DiscoverySession(deviceTypes: [.builtInWideAngleCamera],
                                                 mediaType: .video,
                                                 position: position).devices.first
+    }
+
+    private static func candidates(of device: AVCaptureDevice) -> [CameraFormatCandidate] {
+        device.formats.map { format in
+            let dimensions = CMVideoFormatDescriptionGetDimensions(format.formatDescription)
+            return CameraFormatCandidate(
+                size: CaptureSize(width: dimensions.width, height: dimensions.height),
+                maxFrameRate: format.videoSupportedFrameRateRanges.map(\.maxFrameRate).max() ?? 0,
+                fieldOfView: format.videoFieldOfView,
+                isVideoRange: CMFormatDescriptionGetMediaSubType(format.formatDescription)
+                    == kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange)
+        }
+    }
+
+    /// Returns whether the active format changed; a new format resets the
+    /// frame duration, so callers re-apply the frame rate.
+    @discardableResult
+    private func applyTargetFormat(device: AVCaptureDevice) -> Bool {
+        guard let index = CaptureFormatSelection.closestFormat(to: targetSize,
+                                                               in: Self.candidates(of: device)),
+              device.formats[index] != device.activeFormat else { return false }
+        do {
+            try device.lockForConfiguration()
+            device.activeFormat = device.formats[index]
+            device.unlockForConfiguration()
+            return true
+        } catch {
+            NSLog("CameraCapturer: format configuration failed: %@", error.localizedDescription)
+            return false
+        }
     }
 
     // MARK: - Thermal pressure
