@@ -32,18 +32,43 @@ enum TimelineFilter: Equatable {
     case conversation
     /// Every message except replies in a thread, which show as a summary under their root.
     case threadedView
+    /// A feed's posts; comments show as a summary under their post.
+    case feed
     /// One thread: its root and its replies.
     case thread(rootId: String)
 
-    func lists(_ messageId: String, in threads: MessageThreads) -> Bool {
+    var summarizesThreads: Bool {
+        return self == .threadedView || self == .feed
+    }
+
+    func lists(_ message: MessageModel, in threads: MessageThreads) -> Bool {
         switch self {
         case .conversation:
             return true
         case .threadedView:
-            return !threads.isReplyInThread(messageId)
+            return !threads.isReplyInThread(message.id)
+        case .feed:
+            guard !message.isReply() else { return false }
+            switch message.type {
+            case .text, .fileTransfer, .call, .collabDocument:
+                return true
+            case .contact, .merge, .initial, .profile, .vote:
+                return false
+            }
         case .thread(let rootId):
-            return messageId == rootId || threads.rootId(of: messageId) == rootId
+            return message.id == rootId || threads.rootId(of: message.id) == rootId
         }
+    }
+
+    /// A conversation's main timeline: a feed always lists its posts only,
+    /// whatever the Threaded view setting says.
+    static func mainTimeline(types: Observable<ConversationType>, threadedView: Observable<Bool>) -> Observable<TimelineFilter> {
+        return Observable.combineLatest(types, threadedView)
+            .map { type, threaded -> TimelineFilter in
+                if type == .feed { return .feed }
+                return threaded ? .threadedView : .conversation
+            }
+            .distinctUntilChanged()
     }
 }
 
@@ -183,26 +208,29 @@ final class MessageTimelineVM: ObservableObject {
         self.threadedViewDisposeBag = DisposeBag()
         if case .thread = self.filter { return }
         guard conversation.isSwarm() else {
-            self.applyThreadedView(false)
+            self.apply(.conversation)
             return
         }
-        UserDefaults.standard.rx
+        let threadedView = UserDefaults.standard.rx
             .observe(Bool.self, DefaultsKeys.threadedView(accountId: conversation.accountId))
             .map { $0 ?? false }
-            .distinctUntilChanged()
+        TimelineFilter.mainTimeline(types: conversation.infoChanges.map(\.type), threadedView: threadedView)
             .observe(on: MainScheduler.instance)
-            .subscribe(onNext: { [weak self] enabled in
-                self?.applyThreadedView(enabled)
+            .subscribe(onNext: { [weak self] filter in
+                self?.apply(filter)
             })
             .disposed(by: self.threadedViewDisposeBag)
     }
 
-    private func applyThreadedView(_ enabled: Bool) {
-        let filter: TimelineFilter = enabled ? .threadedView : .conversation
+    private func apply(_ filter: TimelineFilter) {
         guard self.filter != filter else { return }
         self.filter = filter
         self.refreshListedMessages()
         self.computeSequencing()
+        // With no listed row, nothing appears to load older messages.
+        if self.listedMessages.isEmpty, !self.messagesModels.isEmpty {
+            self.loadMore()
+        }
     }
 
     private func subscribeThreads(conversation: ConversationModel) {
@@ -255,7 +283,7 @@ final class MessageTimelineVM: ObservableObject {
         let filter = self.filter
         self.listedMessages = filter == .conversation
             ? self.messagesModels
-            : self.messagesModels.filter { filter.lists($0.id, in: threads) }
+            : self.messagesModels.filter { filter.lists($0.message, in: threads) }
         self.updateThreadSummaries()
         self.placeReadReceipts()
     }
@@ -270,7 +298,7 @@ final class MessageTimelineVM: ObservableObject {
             }
         }
         for container in self.messagesModels {
-            let summary = self.filter == .threadedView ? self.threads.summary(of: container.id) : nil
+            let summary = self.filter.summarizesThreads ? self.threads.summary(of: container.id) : nil
             if container.stackViewModel.threadSummary != summary {
                 container.stackViewModel.threadSummary = summary
             }
@@ -403,10 +431,16 @@ final class MessageTimelineVM: ObservableObject {
                     self.messagesModels = [MessageContainerModel]()
                     return
                 }
+                let listedCount = self.listedMessages.count
                 let insertionCount: Int = self.insert(messages: messages.messages,
                                                       fromHistory: messages.fromHistory)
                 if insertionCount == 0 {
                     return
+                }
+                // Older messages load when the oldest listed row appears, so a page
+                // that lists nothing has to ask for the next one itself.
+                if messages.fromHistory, self.listedMessages.count == listedCount {
+                    self.loadMore()
                 }
                 self.computeSequencing()
                 self.updateNumberOfNewMessages()
@@ -573,7 +607,7 @@ final class MessageTimelineVM: ObservableObject {
 
     /// In the threaded view, a reply in a thread is shown in its thread instead.
     private func revealReplyTarget(messageId: String) {
-        if self.filter == .threadedView, let rootId = self.threads.rootId(of: messageId) {
+        if self.filter.summarizesThreads, let rootId = self.threads.rootId(of: messageId) {
             self.contextStateSubject.onNext(ContextMenu.openThread(rootId: rootId, focusMessageId: messageId))
         } else {
             self.scrollToReplyTarget = messageId
@@ -640,7 +674,7 @@ final class MessageTimelineVM: ObservableObject {
         // In a thread, the replies divider under the root ends its group.
         let dividedRoot = self.threadRootId.flatMap { self.threads.summary(of: $0) == nil ? nil : $0 }
         // In the threaded view, a root's replies summary sits under its bubble.
-        let summarizedRoots = self.filter == .threadedView
+        let summarizedRoots = self.filter.summarizesThreads
             ? Set(self.listedMessages.map(\.id).filter { self.threads.summary(of: $0) != nil })
             : []
         let groupings = MessageGrouping.groupings(newestFirst: self.listedMessages.map { $0.message },
