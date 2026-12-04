@@ -19,6 +19,7 @@
 import XCTest
 import RxRelay
 import RxSwift
+import SwiftUI
 @testable import Ring
 
 final class FeedTimelineTests: XCTestCase {
@@ -88,11 +89,40 @@ final class FeedTimelineTests: XCTestCase {
         XCTAssertEqual(result, [.feed])
     }
 
+    func testPostScreenListsThePostAndItsComments() {
+        let filter = TimelineFilter.thread(rootId: "post")
+
+        XCTAssertEqual(filter.presentation(for: "post", isFeed: true), .feedPost)
+        XCTAssertEqual(filter.presentation(for: "comment", isFeed: true), .feedComment(postId: "post"))
+        XCTAssertEqual(filter.presentation(for: "reply", isFeed: false), .bubble)
+    }
+
+    func testReaderOfACommentShowsUnderThePost() {
+        let filter = TimelineFilter.thread(rootId: "post")
+        let ids = ["comment", "post"]
+
+        let readers = MessageTimelineVM.readers(of: ["reader": "comment"], loadedNewestFirst: ids,
+                                                listed: Set(ids.filter { filter.presentation(for: $0, isFeed: true).showsReaders }))
+
+        XCTAssertEqual(readers, ["post": ["reader"]])
+    }
+
+    func testFormattedTextUsesTheRequestedFont() {
+        let post = FeedPostVM(message: message())
+
+        for font in [Font.body, .subheadline] {
+            guard case .rich(let text) = post.textBody(for: "**nice** work", font: font, linkColor: .blue) else {
+                return XCTFail("The text should be formatted")
+            }
+            XCTAssertTrue(text.runs.allSatisfy { $0.font == font })
+        }
+    }
+
     func testURLPostKeepsItsAddress() {
         let address = "https://example.com/_next_/page"
         let post = FeedPostVM(message: message())
 
-        guard case .rich(let text) = post.textBody(for: address, linkColor: .blue) else {
+        guard case .rich(let text) = post.textBody(for: address, font: .body, linkColor: .blue) else {
             return XCTFail("The address should be a link")
         }
 

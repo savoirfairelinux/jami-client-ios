@@ -50,6 +50,7 @@ struct FeedPostView: View {
             card
             if isInteractive {
                 ReadReceiptsView(model: container.messageRow, limit: Layout.shownReaders)
+                ThreadDividerView(model: container.messageRow)
             }
         }
         .onAppear {
@@ -151,7 +152,7 @@ struct FeedPostView: View {
             URLPreview(metadata: metadata, maxDimension: content.maxDimension)
                 .clipShape(RoundedRectangle(cornerRadius: Layout.mediaCornerRadius, style: .continuous))
         } else {
-            MessageBubbleTextRenderer(textBody: post.textBody(for: content.content, linkColor: content.receivedLinkColor),
+            MessageBubbleTextRenderer(textBody: post.textBody(for: content.content, font: .body, linkColor: content.receivedLinkColor),
                                       font: .body)
                 .foregroundColor(Color(UIColor.label))
                 .fixedSize(horizontal: false, vertical: true)
@@ -238,9 +239,7 @@ struct FeedPostView: View {
     }
 
     private var menuAccessibilityActions: MessageMenuAccessibilityActions {
-        // Commenting has its own button.
-        let items = isInteractive && !content.messageDeleted ? content.menuItems.filter { $0 != .reply } : []
-        return MessageMenuAccessibilityActions(items: items, message: content, requestMenu: requestMenu)
+        MessageMenuAccessibilityActions(besidesReplyOn: content, requestMenu: isInteractive ? requestMenu : nil)
     }
 
     private func requestMenu(_ mode: ContextMenuMode) {

@@ -175,9 +175,11 @@ struct ContextMenuView: View {
 
     @ViewBuilder
     private var presentedMessage: some View {
-        if let container = model.containerModel, model.presentsFeedPost {
+        if let container = model.containerModel, model.presentation == .feedPost {
             FeedPostView(container: container, isInteractive: false)
                 .environment(\.avatarProviderFactory, model.avatarFactory)
+        } else if let container = model.containerModel, case .feedComment(let postId) = model.presentation {
+            FeedCommentBubble(container: container, postId: postId)
         } else if let container = model.containerModel, let content = model.contentVM {
             MessageBubbleView(messageModel: container, model: content, menuRequest: .constant(nil), onLongPress: { _, _, _ in })
         }
