@@ -26,6 +26,19 @@ enum MessageInfo: State {
     case openThread(messageId: String)
 }
 
+/// How a listed message is drawn: as a bubble, or as a post or a comment in a feed.
+enum MessagePresentation: Equatable {
+    case bubble
+    case feedPost
+    case feedComment(postId: String)
+
+    /// A comment's readers are shown under its post, as in the feed.
+    var showsReaders: Bool {
+        if case .feedComment = self { return false }
+        return true
+    }
+}
+
 /// Which of the conversation's loaded messages a timeline lists.
 enum TimelineFilter: Equatable {
     /// Every message.
@@ -57,6 +70,17 @@ enum TimelineFilter: Equatable {
             }
         case .thread(let rootId):
             return message.id == rootId || threads.rootId(of: message.id) == rootId
+        }
+    }
+
+    func presentation(for messageId: String, isFeed: Bool) -> MessagePresentation {
+        switch self {
+        case .feed:
+            return .feedPost
+        case .thread(let rootId) where isFeed:
+            return messageId == rootId ? .feedPost : .feedComment(postId: rootId)
+        case .conversation, .threadedView, .thread:
+            return .bubble
         }
     }
 
@@ -199,8 +223,8 @@ final class MessageTimelineVM: ObservableObject {
         self.numberOfNewMessages = 0
     }
 
-    var listsPosts: Bool {
-        return self.filter == .feed
+    func presentation(for messageId: String) -> MessagePresentation {
+        return self.filter.presentation(for: messageId, isFeed: self.conversation?.type == .feed)
     }
 
     private var threadRootId: String? {
@@ -294,9 +318,7 @@ final class MessageTimelineVM: ObservableObject {
 
     private func updateThreadSummaries() {
         if let rootId = self.threadRootId, let root = self.getMessage(messageId: rootId) {
-            let dividerText = self.threads.summary(of: rootId).map { summary in
-                summary.replyCount == 1 ? L10n.Conversation.threadOneReply : L10n.Conversation.threadReplies(summary.replyCount)
-            }
+            let dividerText = self.threads.summary(of: rootId).map { self.dividerText(replyCount: $0.replyCount) }
             if root.messageRow.threadDividerText != dividerText {
                 root.messageRow.threadDividerText = dividerText
             }
@@ -307,6 +329,13 @@ final class MessageTimelineVM: ObservableObject {
                 container.stackViewModel.threadSummary = summary
             }
         }
+    }
+
+    private func dividerText(replyCount: Int) -> String {
+        if self.conversation?.type == .feed {
+            return replyCount == 1 ? L10n.Feed.oneComment : L10n.Feed.comments(replyCount)
+        }
+        return replyCount == 1 ? L10n.Conversation.threadOneReply : L10n.Conversation.threadReplies(replyCount)
     }
 
     func makeAvatarFactory() -> AvatarProviderFactory {
@@ -410,7 +439,7 @@ final class MessageTimelineVM: ObservableObject {
     func configureContextMenu(container: MessageContainerModel, frame: CGRect, mode: ContextMenuMode) {
         self.contextMenuModel.messageFrame = frame
         self.contextMenuModel.configure(container: container, mode: mode,
-                                        avatarFactory: makeAvatarFactory(), presentsFeedPost: listsPosts)
+                                        avatarFactory: makeAvatarFactory(), presentation: presentation(for: container.id))
     }
 
     private func subscribeMessageUpdates(conversation: ConversationModel) {
@@ -691,7 +720,7 @@ final class MessageTimelineVM: ObservableObject {
             model.sequencing = grouping.sequencing
             model.bubbleSequencing = grouping.bubbleSequencing
             model.endsEmojiRun = grouping.endsEmojiRun
-            model.shouldDisplayName = listsPosts || grouping.displaysName
+            model.shouldDisplayName = presentation(for: model.id) != .bubble || grouping.displaysName
             model.shouldDisplayAvatar = grouping.displaysAvatar
             model.shouldDisplayContactInfoForConversation = isGroupConversation
         }
@@ -735,7 +764,8 @@ final class MessageTimelineVM: ObservableObject {
     private func placeReadReceipts() {
         let listedIds = Set(self.listedMessages.map(\.id))
         let readers = Self.readers(of: self.readReceipts.readPositions,
-                                   loadedNewestFirst: self.messagesModels.map(\.id), listed: listedIds)
+                                   loadedNewestFirst: self.messagesModels.map(\.id),
+                                   listed: listedIds.filter { self.presentation(for: $0).showsReaders })
         let delivered = self.readReceipts.lastDelivered.flatMap { listedIds.contains($0) ? $0 : nil }
         for container in self.messagesModels {
             let readIds = readers[container.id]

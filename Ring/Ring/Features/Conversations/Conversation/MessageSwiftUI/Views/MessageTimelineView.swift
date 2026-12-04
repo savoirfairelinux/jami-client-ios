@@ -76,11 +76,15 @@ struct MessageTimelineView<Header: View>: View {
 
     @ViewBuilder
     private func messageView(for message: MessageContainerModel) -> some View {
-        if timeline.listsPosts {
+        switch timeline.presentation(for: message.id) {
+        case .feedPost:
             FeedPostView(container: message, onLongPress: onLongPress)
                 .padding(.horizontal, FeedPostView.Layout.listInset)
                 .padding(.vertical, FeedPostView.Layout.cardSpacing / 2)
-        } else {
+        case .feedComment(let postId):
+            FeedCommentView(container: message, postId: postId, onLongPress: onLongPress)
+                .padding(.vertical, FeedPostView.Layout.cardSpacing / 2)
+        case .bubble:
             MessageRowView(messageModel: message, onLongPress: onLongPress, model: message.messageRow)
         }
     }

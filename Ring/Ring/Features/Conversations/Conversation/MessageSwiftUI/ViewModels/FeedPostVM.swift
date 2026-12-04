@@ -21,12 +21,14 @@ import SwiftUI
 final class FeedPostVM: ObservableObject {
     private struct CachedTextBody {
         let content: String
+        let font: Font
         let linkColor: UIColor
         let body: MessageBubbleTextBody
     }
 
     let authorJamiId: String
     @Published private(set) var dateText: String
+    @Published private(set) var shortDateText: String
 
     private let date: Date
     private var cachedTextBody: CachedTextBody?
@@ -35,6 +37,7 @@ final class FeedPostVM: ObservableObject {
         self.authorJamiId = message.uri.isEmpty ? message.authorId : message.uri
         self.date = message.receivedDate
         self.dateText = message.receivedDate.relativeDayAndTimeString()
+        self.shortDateText = message.receivedDate.conversationTimestamp()
     }
 
     func refreshDates() {
@@ -42,18 +45,22 @@ final class FeedPostVM: ObservableObject {
         if dateText != text {
             dateText = text
         }
+        let shortText = date.conversationTimestamp()
+        if shortDateText != shortText {
+            shortDateText = shortText
+        }
     }
 
-    func textBody(for content: String, linkColor: UIColor) -> MessageBubbleTextBody {
-        if let cached = cachedTextBody, cached.content == content, cached.linkColor == linkColor {
+    func textBody(for content: String, font: Font, linkColor: UIColor) -> MessageBubbleTextBody {
+        if let cached = cachedTextBody, cached.content == content, cached.font == font, cached.linkColor == linkColor {
             return cached.body
         }
         let body = fullURLBody(for: content, linkColor: linkColor)
             ?? MessageMarkdown.resolveBubbleBody(content: content,
                                                  linkColor: Color(linkColor),
-                                                 baseFont: .body,
+                                                 baseFont: font,
                                                  hasInlineLinks: true)
-        cachedTextBody = CachedTextBody(content: content, linkColor: linkColor, body: body)
+        cachedTextBody = CachedTextBody(content: content, font: font, linkColor: linkColor, body: body)
         return body
     }
 

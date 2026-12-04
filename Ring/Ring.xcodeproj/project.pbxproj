@@ -619,6 +619,7 @@
 		A7TL00192F20000100000002 /* MessageActionPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00192F20000100000001 /* MessageActionPresenter.swift */; };
 		A7TS00102F20000100000002 /* ThreadSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TS00102F20000100000001 /* ThreadSummaryView.swift */; };
 		1F0EED0000000000000000C4 /* FeedPostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000C3 /* FeedPostView.swift */; };
+		1F0EED0000000000000000D2 /* FeedCommentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000D1 /* FeedCommentView.swift */; };
 		AA0001020000000000000001 /* PhotoLibrarySaving.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001010000000000000001 /* PhotoLibrarySaving.swift */; };
 		AA0002020000000000000002 /* MockPhotoLibrarySaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002010000000000000002 /* MockPhotoLibrarySaver.swift */; };
 		AA0003020000000000000003 /* MediaPreviewModelSaveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0003010000000000000003 /* MediaPreviewModelSaveTests.swift */; };
@@ -1916,6 +1917,7 @@
 		A7TL00192F20000100000001 /* MessageActionPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageActionPresenter.swift; sourceTree = "<group>"; };
 		A7TS00102F20000100000001 /* ThreadSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadSummaryView.swift; sourceTree = "<group>"; };
 		1F0EED0000000000000000C3 /* FeedPostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPostView.swift; sourceTree = "<group>"; };
+		1F0EED0000000000000000D1 /* FeedCommentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedCommentView.swift; sourceTree = "<group>"; };
 		AA0001010000000000000001 /* PhotoLibrarySaving.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibrarySaving.swift; sourceTree = "<group>"; };
 		AA0002010000000000000002 /* MockPhotoLibrarySaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPhotoLibrarySaver.swift; sourceTree = "<group>"; };
 		AA0003010000000000000003 /* MediaPreviewModelSaveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPreviewModelSaveTests.swift; sourceTree = "<group>"; };
@@ -3593,6 +3595,7 @@
 				26EF35EE29075A5300D97E14 /* MessageStackView.swift */,
 				A7TS00102F20000100000001 /* ThreadSummaryView.swift */,
 				1F0EED0000000000000000C3 /* FeedPostView.swift */,
+				1F0EED0000000000000000D1 /* FeedCommentView.swift */,
 				269DA09C28E23F57007D51D6 /* ConversationContentView.swift */,
 				A7CM00162F20000100000003 /* MessagePaneView.swift */,
 				A7TL00112F20000100000001 /* MessageTimelineView.swift */,
@@ -4740,6 +4743,7 @@
 				26EF35EF29075A5300D97E14 /* MessageStackView.swift in Sources */,
 				A7TS00102F20000100000002 /* ThreadSummaryView.swift in Sources */,
 				1F0EED0000000000000000C4 /* FeedPostView.swift in Sources */,
+				1F0EED0000000000000000D2 /* FeedCommentView.swift in Sources */,
 				BB1E8C7329159DFC005AE1D6 /* MembersList.swift in Sources */,
 				2632D2F32CA5AF9100E60096 /* ConnectToManagerVM.swift in Sources */,
 				66266FC4215C18F8002757A6 /* Emoji+Helpers.swift in Sources */,

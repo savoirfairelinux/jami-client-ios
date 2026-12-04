@@ -351,6 +351,15 @@ struct MessageMenuAccessibilityActions: ViewModifier {
     }
 }
 
+extension MessageMenuAccessibilityActions {
+    /// For posts and comments, which have their own reply button. Without a menu to open, there are no actions.
+    init(besidesReplyOn message: MessageContentVM, requestMenu: ((ContextMenuMode) -> Void)?) {
+        let hasActions = requestMenu != nil && !message.messageDeleted
+        self.init(items: hasActions ? message.menuItems.filter { $0 != .reply } : [],
+                  message: message, requestMenu: requestMenu ?? { _ in })
+    }
+}
+
 typealias MessageMenuPresenter = (_ frame: CGRect, _ message: MessageContainerModel, _ mode: ContextMenuMode) -> Void
 
 extension View {
