@@ -73,6 +73,11 @@
     return 0;
 }
 
+- (NSString *)startFeedConversation:(NSString *)accountId profile:(NSDictionary<NSString *, NSString *> *)profile
+                  inviteAllContacts:(BOOL)inviteAllContacts {
+    return self.onStartFeedConversation ? self.onStartFeedConversation(profile, inviteAllContacts) : @"";
+}
+
 - (uint32_t)countInteractions:(NSString *)accountId conversationId:(NSString *)conversationId
                         from:(NSString *)messageFrom to:(NSString *)messageTo authorUri:(NSString *)authorUri {
     return 0;

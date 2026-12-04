@@ -1227,6 +1227,28 @@ internal enum L10n {
     /// Send
     internal static let sendMessage = L10n.tr("Localizable", "dataTransfer.sendMessage", fallback: "Send")
   }
+  internal enum FeedCreation {
+    /// All my contacts
+    internal static let audienceAllContacts = L10n.tr("Localizable", "feedCreation.audienceAllContacts", fallback: "All my contacts")
+    /// Includes contacts you add later.
+    internal static let audienceAllContactsDetail = L10n.tr("Localizable", "feedCreation.audienceAllContactsDetail", fallback: "Includes contacts you add later.")
+    /// Nobody joins until they choose to subscribe.
+    internal static let audienceFooter = L10n.tr("Localizable", "feedCreation.audienceFooter", fallback: "Nobody joins until they choose to subscribe.")
+    /// Who gets an invitation
+    internal static let audienceHeader = L10n.tr("Localizable", "feedCreation.audienceHeader", fallback: "Who gets an invitation")
+    /// Only people I share with
+    internal static let audienceSharedOnly = L10n.tr("Localizable", "feedCreation.audienceSharedOnly", fallback: "Only people I share with")
+    /// Start quietly and share the feed yourself.
+    internal static let audienceSharedOnlyDetail = L10n.tr("Localizable", "feedCreation.audienceSharedOnlyDetail", fallback: "Start quietly and share the feed yourself.")
+    /// The feed could not be created. Please try again.
+    internal static let error = L10n.tr("Localizable", "feedCreation.error", fallback: "The feed could not be created. Please try again.")
+    /// Only you can post in a feed. Followers can reply and react.
+    internal static let explanation = L10n.tr("Localizable", "feedCreation.explanation", fallback: "Only you can post in a feed. Followers can reply and react.")
+    /// Feed name
+    internal static let namePlaceholder = L10n.tr("Localizable", "feedCreation.namePlaceholder", fallback: "Feed name")
+    /// New feed
+    internal static let title = L10n.tr("Localizable", "feedCreation.title", fallback: "New feed")
+  }
   internal enum GeneralSettings {
     /// Maximum automatic download size
     internal static let acceptTransferLimit = L10n.tr("Localizable", "generalSettings.acceptTransferLimit", fallback: "Maximum automatic download size")
@@ -1749,6 +1771,8 @@ internal enum L10n {
     internal static let newContact = L10n.tr("Localizable", "smartlist.newContact", fallback: "New contact")
     /// New conversation
     internal static let newConversation = L10n.tr("Localizable", "smartlist.newConversation", fallback: "New conversation")
+    /// New feed
+    internal static let newFeed = L10n.tr("Localizable", "smartlist.newFeed", fallback: "New feed")
     /// New group
     internal static let newGroup = L10n.tr("Localizable", "smartlist.newGroup", fallback: "New group")
     /// No conversations
@@ -1765,8 +1789,8 @@ internal enum L10n {
     internal static let noConversationsSubtitleSip = L10n.tr("Localizable", "smartlist.noConversationsSubtitleSip", fallback: "Find a number to start a conversation.")
     /// No feeds yet
     internal static let noFeedConversations = L10n.tr("Localizable", "smartlist.noFeedConversations", fallback: "No feeds yet")
-    /// Feeds you subscribe to will appear here.
-    internal static let noFeedConversationsSubtitle = L10n.tr("Localizable", "smartlist.noFeedConversationsSubtitle", fallback: "Feeds you subscribe to will appear here.")
+    /// Create a feed to share announcements, or subscribe to one.
+    internal static let noFeedConversationsSubtitle = L10n.tr("Localizable", "smartlist.noFeedConversationsSubtitle", fallback: "Create a feed to share announcements, or subscribe to one.")
     /// No groups yet
     internal static let noGroupConversations = L10n.tr("Localizable", "smartlist.noGroupConversations", fallback: "No groups yet")
     /// Create a group to chat with several people at once.
@@ -1895,6 +1919,8 @@ internal enum L10n {
     internal static let muteConversation = L10n.tr("Localizable", "swarm.muteConversation", fallback: "Mute conversation")
     /// Group name
     internal static let namePlaceholder = L10n.tr("Localizable", "swarm.namePlaceholder", fallback: "Group name")
+    /// Create new feed
+    internal static let newFeed = L10n.tr("Localizable", "swarm.newFeed", fallback: "Create new feed")
     /// Create new group
     internal static let newGroup = L10n.tr("Localizable", "swarm.newGroup", fallback: "Create new group")
     /// Private

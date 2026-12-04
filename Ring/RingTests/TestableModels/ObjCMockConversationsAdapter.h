@@ -32,6 +32,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy, nullable) void (^onSendSwarmMessage)(NSString *conversationId, NSString *message, NSString *parentId);
 /// Called for each SIP message sent, with its recipient and text.
 @property (nonatomic, copy, nullable) void (^onSendMessage)(NSString *to, NSString *text);
+/// Called for each feed created, with its profile and audience; returns the new feed's id.
+@property (nonatomic, copy, nullable) NSString * (^onStartFeedConversation)(NSDictionary<NSString *, NSString *> *profile, BOOL inviteAllContacts);
 @end
 
 NS_ASSUME_NONNULL_END

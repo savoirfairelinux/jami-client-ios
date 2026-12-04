@@ -311,6 +311,10 @@ static id <MessagesAdapterDelegate> _messagesDelegate;
     return [NSString stringWithUTF8String: startConversation(std::string([accountId UTF8String])).c_str()];
 }
 
+- (NSString*)startFeedConversation:(NSString*) accountId profile:(NSDictionary<NSString*,NSString*>*)profile inviteAllContacts:(BOOL)inviteAllContacts {
+    return [NSString stringWithUTF8String: startFeedConversation(std::string([accountId UTF8String]), [Utils dictionaryToMap: profile], inviteAllContacts).c_str()];
+}
+
 - (void)reloadConversationsAndRequests:(NSString*)accountId {
     reloadConversationsAndRequests(std::string([accountId UTF8String]));
 }

@@ -19,35 +19,55 @@
 import SwiftUI
 
 struct ConversationProfileEditorAvatar: View {
-    @ObservedObject var model: ConversationProfileEditorVM
+    let avatar: UIImage?
+    let placeholderSystemName: String
+    var metrics = Metrics.editor
     @Binding var showingOptions: Bool
 
+    struct Metrics {
+        let avatarSize: CGFloat
+        let placeholderIconSize: CGFloat
+        let badgeSize: CGFloat
+        let badgeIconSize: CGFloat
+        let badgeInset: CGFloat
+        let badgeRingColor: Color
+
+        static let editor = Metrics(avatarSize: Constants.AvatarSize.conversationInfo120.points,
+                                    placeholderIconSize: 60,
+                                    badgeSize: 34,
+                                    badgeIconSize: 15,
+                                    badgeInset: 2,
+                                    badgeRingColor: Color(UIColor.systemGroupedBackground))
+
+        static let inline = Metrics(avatarSize: 64,
+                                    placeholderIconSize: 30,
+                                    badgeSize: 24,
+                                    badgeIconSize: 12,
+                                    badgeInset: -3,
+                                    badgeRingColor: Color(UIColor.secondarySystemGroupedBackground))
+    }
+
     private enum Layout {
-        static let avatarSize = Constants.AvatarSize.conversationInfo120.points
-        static let badgeSize: CGFloat = 34
-        static let badgeIconSize: CGFloat = 15
         static let badgeRingWidth: CGFloat = 2
-        static let badgeInset: CGFloat = 2
-        static let placeholderIconRatio: CGFloat = 0.5
     }
 
     var body: some View {
         Button(action: showOptions) {
-            avatar
+            avatarCircle
                 .overlay(alignment: .bottomTrailing) {
                     badge
                 }
         }
         .buttonStyle(AvatarPickerButtonStyle())
         .accessibilityLabel(L10n.ProfileEditor.changePicture)
-        .accessibilityValue(model.avatar == nil ? L10n.ProfileEditor.noPicture
+        .accessibilityValue(avatar == nil ? L10n.ProfileEditor.noPicture
                                 : L10n.ProfileEditor.pictureSelected)
         .accessibilityHint(L10n.ProfileEditor.changePictureHint)
     }
 
-    private var avatar: some View {
+    private var avatarCircle: some View {
         ZStack {
-            if let image = model.avatar {
+            if let image = avatar {
                 Image(uiImage: image)
                     .resizable()
                     .aspectRatio(contentMode: .fill)
@@ -55,7 +75,7 @@ struct ConversationProfileEditorAvatar: View {
                 noPicture
             }
         }
-        .frame(width: Layout.avatarSize, height: Layout.avatarSize)
+        .frame(width: metrics.avatarSize, height: metrics.avatarSize)
         .clipShape(Circle())
         .accessibilityHidden(true)
     }
@@ -65,24 +85,23 @@ struct ConversationProfileEditorAvatar: View {
             Color(UIColor.secondarySystemFill)
             Circle()
                 .strokeBorder(Color(UIColor.separator), lineWidth: AvatarMetrics.borderWidth)
-            Image(systemName: model.isSwarm ? "person.2.fill" : "person.fill")
-                .font(.system(size: Layout.avatarSize * Layout.placeholderIconRatio, weight: .semibold))
+            Image(systemName: placeholderSystemName)
+                .font(.system(size: metrics.placeholderIconSize, weight: .semibold))
                 .foregroundColor(Color(UIColor.secondaryLabel))
         }
     }
 
     private var badge: some View {
         Image(systemName: "camera.fill")
-            .font(.system(size: Layout.badgeIconSize, weight: .semibold))
+            .font(.system(size: metrics.badgeIconSize, weight: .semibold))
             .foregroundStyle(.white)
-            .frame(width: Layout.badgeSize, height: Layout.badgeSize)
+            .frame(width: metrics.badgeSize, height: metrics.badgeSize)
             .background(Circle().fill(Color.jami))
             .overlay(
-                Circle().strokeBorder(Color(UIColor.systemGroupedBackground),
-                                      lineWidth: Layout.badgeRingWidth)
+                Circle().strokeBorder(metrics.badgeRingColor, lineWidth: Layout.badgeRingWidth)
             )
-            .padding(.trailing, Layout.badgeInset)
-            .padding(.bottom, Layout.badgeInset)
+            .padding(.trailing, metrics.badgeInset)
+            .padding(.bottom, metrics.badgeInset)
             .accessibilityHidden(true)
     }
 

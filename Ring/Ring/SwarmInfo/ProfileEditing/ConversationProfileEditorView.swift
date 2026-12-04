@@ -19,13 +19,6 @@
 import SwiftUI
 
 struct ConversationProfileEditorView: View {
-    private enum Layout {
-        static let textEditorLineFragmentPadding: CGFloat = 5
-        static let textEditorTopInset: CGFloat = 8
-    }
-
-    @ScaledMetric private var descriptionMinHeight: CGFloat = 88
-
     @StateObject private var model: ConversationProfileEditorVM
     @SwiftUI.State private var showingAvatarOptions = false
     @SwiftUI.State private var imagePickerType: PhotoSheetType?
@@ -42,7 +35,8 @@ struct ConversationProfileEditorView: View {
                 Section {
                     HStack {
                         Spacer()
-                        ConversationProfileEditorAvatar(model: model,
+                        ConversationProfileEditorAvatar(avatar: model.avatar,
+                                                        placeholderSystemName: model.isSwarm ? "person.2.fill" : "person.fill",
                                                         showingOptions: $showingAvatarOptions)
                         Spacer()
                     }
@@ -59,7 +53,7 @@ struct ConversationProfileEditorView: View {
 
                 if model.isSwarm {
                     Section(header: Text(L10n.ProfileEditor.description)) {
-                        descriptionEditor
+                        ProfileDescriptionEditor(text: $model.description)
                     }
                 }
 
@@ -127,25 +121,6 @@ struct ConversationProfileEditorView: View {
         .alert(L10n.ProfileEditor.saveError, isPresented: $model.saveFailed) {}
     }
 
-    private var descriptionEditor: some View {
-        ZStack(alignment: .topLeading) {
-            if model.description.isEmpty {
-                Text(L10n.ProfileEditor.descriptionPlaceholder)
-                    .foregroundColor(Color(UIColor.placeholderText))
-                    .padding(.leading, Layout.textEditorLineFragmentPadding)
-                    .padding(.top, Layout.textEditorTopInset)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
-            TextEditor(text: $model.description)
-                .frame(minHeight: descriptionMinHeight)
-                .accessibilityLabel(L10n.ProfileEditor.description)
-                .accessibilityValue(model.description.isEmpty
-                                        ? L10n.ProfileEditor.descriptionPlaceholder
-                                        : model.description)
-        }
-    }
-
     @ViewBuilder private var nameFooter: some View {
         if !model.isSwarm {
             Text(L10n.ProfileEditor.localChangesFooter)
@@ -166,5 +141,37 @@ struct ConversationProfileEditorView: View {
 
     private func choosePhoto() {
         imagePickerType = .gallery
+    }
+}
+
+struct ProfileDescriptionEditor: View {
+    private enum Layout {
+        static let textEditorLineFragmentPadding: CGFloat = 5
+        static let textEditorTopInset: CGFloat = 8
+    }
+
+    @Binding var text: String
+    @ScaledMetric private var minHeight: CGFloat
+
+    init(text: Binding<String>, minHeight: CGFloat = 88) {
+        _text = text
+        _minHeight = ScaledMetric(wrappedValue: minHeight)
+    }
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            if text.isEmpty {
+                Text(L10n.ProfileEditor.descriptionPlaceholder)
+                    .foregroundColor(Color(UIColor.placeholderText))
+                    .padding(.leading, Layout.textEditorLineFragmentPadding)
+                    .padding(.top, Layout.textEditorTopInset)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+            TextEditor(text: $text)
+                .frame(minHeight: minHeight)
+                .accessibilityLabel(L10n.ProfileEditor.description)
+                .accessibilityValue(text.isEmpty ? L10n.ProfileEditor.descriptionPlaceholder : text)
+        }
     }
 }
