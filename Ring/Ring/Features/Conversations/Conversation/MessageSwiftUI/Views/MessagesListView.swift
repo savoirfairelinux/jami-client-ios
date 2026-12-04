@@ -258,6 +258,11 @@ struct MessagesListView: View {
         ZStack(alignment: .bottomTrailing) {
             createMessagesStackView()
                 .flipped()
+                .overlay {
+                    if model.showsEmptyFeed {
+                        emptyFeedView
+                    }
+                }
                 .contextMenuActive(contextMenuPresentingState != .none)
                 .environment(\.messageListWidth, messageListWidth)
                 .background(
@@ -283,6 +288,21 @@ struct MessagesListView: View {
             }
         }
         .ignoresSafeArea(.container, edges: model.isBlocked ? [] : .bottom)
+    }
+
+    private var emptyFeedView: some View {
+        VStack(spacing: 10) {
+            Image(systemName: "newspaper")
+                .font(.system(size: 40))
+                .foregroundColor(.jami)
+                .accessibilityHidden(true)
+            Text(model.messagePanel.isComposerAvailable ? L10n.Feed.noPostsWriteFirst : L10n.Feed.noPosts)
+                .font(.subheadline)
+                .foregroundColor(.conversationSecondaryText)
+                .multilineTextAlignment(.center)
+        }
+        .padding(.horizontal, 48)
+        .allowsHitTesting(false)
     }
 
     private func createMessagesStackView() -> some View {

@@ -98,6 +98,8 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
         }
     }
     @Published private(set) var listedMessages = [MessageContainerModel]()
+    @Published private(set) var showsEmptyFeed = false
+    private var feedOwnerDisposeBag = DisposeBag()
     private(set) var threads = MessageThreads.empty
     private var isThreadedView = false
     var threadRootId: String? {
@@ -258,7 +260,24 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
             let localJamiId = self.accountService.getAccount(fromAccountId: self.conversation.accountId)?.jamiId
             self.reactionActions.configure(conversation: self.conversation, localJamiId: localJamiId)
             self.subscribeThreadedView(conversation: self.conversation)
+            self.messagePanel.isFeed = self.isFeed
+            self.subscribeFeedOwnerName()
         }
+    }
+
+    private func subscribeFeedOwnerName() {
+        self.feedOwnerDisposeBag = DisposeBag()
+        guard self.isFeed,
+              let owner = self.conversation.getParticipants().first(where: { $0.role == .admin }) else {
+            self.messagePanel.feedOwnerName = ""
+            return
+        }
+        self.nameRelay(for: owner.jamiId)
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] name in
+                self?.messagePanel.feedOwnerName = name
+            })
+            .disposed(by: self.feedOwnerDisposeBag)
     }
 
     private func subscribeThreadedView(conversation: ConversationModel) {
@@ -307,11 +326,31 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
             self.listedMessages = self.messagesModels.filter { !threads.isReplyInThread($0.id) }
         }
         self.updateThreadSummaries()
+        self.updateFeedLoading()
     }
 
     var isFeed: Bool {
         return self.conversation?.type == .feed
     }
+
+    private func updateFeedLoading() {
+        guard self.isFeed, self.threadRootId == nil else {
+            self.showsEmptyFeed = false
+            return
+        }
+        let isComplete = self.allLoaded()
+        let showsEmptyFeed = self.listedMessages.isEmpty && isComplete
+        if self.showsEmptyFeed != showsEmptyFeed {
+            self.showsEmptyFeed = showsEmptyFeed
+        }
+        if !isComplete && self.listedMessages.count < Self.feedPostsToFillScreen {
+            DispatchQueue.main.async { [weak self] in
+                self?.loadMore()
+            }
+        }
+    }
+
+    private static let feedPostsToFillScreen = 10
 
     private func updateThreadSummaries() {
         if let rootId = self.threadRootId {

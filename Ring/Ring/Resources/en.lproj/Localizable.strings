@@ -142,6 +142,12 @@
 "feed.comments" = "%d comments";
 "feed.react" = "React";
 "feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.readOnly" = "Only the owner can post or comment in this feed.";
+"feed.readOnlyOwner" = "Only %@ can post or comment in this feed.";
 "feed.replyingTo" = "Replying to %@";
 "feedCreation.namePlaceholder" = "Feed name";
 "feedCreation.explanation" = "A dedicated space for sharing announcements and updates.";

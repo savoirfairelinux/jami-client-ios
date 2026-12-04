@@ -134,9 +134,22 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
     var threadRootId: String? {
         didSet {
             if threadRootId != nil {
-                placeholder = L10n.Conversation.threadReplyPlaceholder
+                placeholder = isFeed ? L10n.Feed.writeComment : L10n.Conversation.threadReplyPlaceholder
             }
         }
+    }
+    var isFeed = false {
+        didSet {
+            if isFeed {
+                placeholder = threadRootId == nil ? L10n.Feed.writePost : L10n.Feed.writeComment
+            }
+        }
+    }
+    @Published var feedOwnerName = ""
+
+    var readOnlyText: String? {
+        guard isFeed, !permissions.allowsReplies else { return nil }
+        return feedOwnerName.isEmpty ? L10n.Feed.readOnly : L10n.Feed.readOnlyOwner(feedOwnerName)
     }
 
     private var repliesByDefault: Bool {
@@ -188,7 +201,7 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
             .subscribe(onNext: { [weak self] bestName in
                 guard let self = self else { return }
                 let name = bestName.replacingOccurrences(of: "\0", with: "")
-                guard !name.isEmpty, self.threadRootId == nil else { return }
+                guard !name.isEmpty, self.threadRootId == nil, !self.isFeed else { return }
                 let placeholder = L10n.Conversation.messagePlaceholder + " " + name
                 self.placeholder = placeholder
             })

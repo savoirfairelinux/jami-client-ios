@@ -1224,16 +1224,30 @@ internal enum L10n {
     internal static func comments(_ p1: Int) -> String {
       return L10n.tr("Localizable", "feed.comments", p1, fallback: "%d comments")
     }
+    /// There are no posts in this feed yet.
+    internal static let noPosts = L10n.tr("Localizable", "feed.noPosts", fallback: "There are no posts in this feed yet.")
+    /// There are no posts in this feed yet. Write your first post below.
+    internal static let noPostsWriteFirst = L10n.tr("Localizable", "feed.noPostsWriteFirst", fallback: "There are no posts in this feed yet. Write your first post below.")
     /// 1 comment
     internal static let oneComment = L10n.tr("Localizable", "feed.oneComment", fallback: "1 comment")
     /// Post
     internal static let postTitle = L10n.tr("Localizable", "feed.postTitle", fallback: "Post")
     /// React
     internal static let react = L10n.tr("Localizable", "feed.react", fallback: "React")
+    /// Only the owner can post or comment in this feed.
+    internal static let readOnly = L10n.tr("Localizable", "feed.readOnly", fallback: "Only the owner can post or comment in this feed.")
+    /// Only %@ can post or comment in this feed.
+    internal static func readOnlyOwner(_ p1: Any) -> String {
+      return L10n.tr("Localizable", "feed.readOnlyOwner", String(describing: p1), fallback: "Only %@ can post or comment in this feed.")
+    }
     /// Replying to %@
     internal static func replyingTo(_ p1: Any) -> String {
       return L10n.tr("Localizable", "feed.replyingTo", String(describing: p1), fallback: "Replying to %@")
     }
+    /// Write a comment
+    internal static let writeComment = L10n.tr("Localizable", "feed.writeComment", fallback: "Write a comment")
+    /// Write a post
+    internal static let writePost = L10n.tr("Localizable", "feed.writePost", fallback: "Write a post")
   }
   internal enum FeedCreation {
     /// A dedicated space for sharing announcements and updates.

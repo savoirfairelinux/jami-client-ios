@@ -501,6 +501,13 @@ struct MessagePanelView: View {
                 }
                 .padding(.top, Self.verticalInset)
                 .padding(.bottom, isFocused || bottomSafeAreaInset == 0 ? Self.verticalInset : 0)
+            } else if let readOnlyText = model.readOnlyText {
+                Text(readOnlyText)
+                    .font(.footnote)
+                    .foregroundColor(.conversationSecondaryText)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, Self.verticalInset)
             }
         }
         .background(
