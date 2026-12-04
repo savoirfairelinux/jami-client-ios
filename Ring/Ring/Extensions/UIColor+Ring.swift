@@ -357,6 +357,7 @@ extension UIColor {
     final class MessageBubblePalette {
         let receivedBackground: UIColor
         let receivedContrastBackground: UIColor
+        let receivedLink: UIColor
         let receivedControl: UIColor
         let receivedPlaybackControl: UIColor
         let receivedPlaybackProgress: UIColor
@@ -390,6 +391,7 @@ extension UIColor {
             let playbackTint = UIColor.messagePlaybackTint(for: conversationColor)
             receivedBackground = .messageBubbleReceived(tintedWith: conversationColor)
             receivedContrastBackground = receivedBackground.composited(over: .systemBackground)
+            receivedLink = .adaptiveMessageLinkColor(on: receivedContrastBackground)
             receivedControl = .messageControl(matching: .label, conversationColor: conversationColor, on: receivedContrastBackground)
             receivedPlaybackControl = playbackTint.withAlphaComponent(Self.receivedPlaybackControlOpacity.light,
                                                                       dark: Self.receivedPlaybackControlOpacity.dark)

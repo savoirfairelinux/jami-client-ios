@@ -333,6 +333,11 @@ class MessageContentVM: ObservableObject, PlayerDelegate, MessageAppearanceProto
         Color(palette.receivedBackground)
     }
 
+    /// The palette's own object: rebuilt dynamic colors never compare equal.
+    var receivedLinkColor: UIColor {
+        palette.receivedLink
+    }
+
     private var contrastBackgroundUIColor: UIColor = .clear
     private(set) var replyQuoteAccentColor: Color = .clear
 
@@ -379,13 +384,13 @@ class MessageContentVM: ObservableObject, PlayerDelegate, MessageAppearanceProto
         permissions.allows(.reaction)
     }
 
-    var permissions = ConversationPermissions.unrestricted {
+    @Published var permissions = ConversationPermissions.unrestricted {
         didSet {
             guard oldValue != permissions else { return }
             updateMenuitems()
         }
     }
-    var isConversationEnded = false {
+    @Published var isConversationEnded = false {
         didSet {
             guard oldValue != isConversationEnded else { return }
             updateMenuitems()
@@ -562,6 +567,26 @@ class MessageContentVM: ObservableObject, PlayerDelegate, MessageAppearanceProto
             DispatchQueue.main.async {
                 self?.linkThumbnail = thumbnail
             }
+        }
+    }
+
+    var offersReply: Bool {
+        !messageDeleted && isPermitted(.reply) && isAvailable(.reply)
+    }
+
+    /// Reactions are added from the message menu, which only texts and files have.
+    var offersReaction: Bool {
+        !messageDeleted && canReact && (type == .text || type == .fileTransfer)
+    }
+
+    func canPresentMenu(_ mode: ContextMenuMode) -> Bool {
+        switch mode {
+        case .actions:
+            return !menuItems.isEmpty && !messageDeleted
+        case .editHistory:
+            return menuItems.contains(.editHistory)
+        case .reactions:
+            return true
         }
     }
 

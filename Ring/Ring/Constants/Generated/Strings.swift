@@ -1227,6 +1227,18 @@ internal enum L10n {
     /// Send
     internal static let sendMessage = L10n.tr("Localizable", "dataTransfer.sendMessage", fallback: "Send")
   }
+  internal enum Feed {
+    /// Comment
+    internal static let comment = L10n.tr("Localizable", "feed.comment", fallback: "Comment")
+    /// %d comments
+    internal static func comments(_ p1: Int) -> String {
+      return L10n.tr("Localizable", "feed.comments", p1, fallback: "%d comments")
+    }
+    /// 1 comment
+    internal static let oneComment = L10n.tr("Localizable", "feed.oneComment", fallback: "1 comment")
+    /// React
+    internal static let react = L10n.tr("Localizable", "feed.react", fallback: "React")
+  }
   internal enum FeedCreation {
     /// All my contacts
     internal static let audienceAllContacts = L10n.tr("Localizable", "feedCreation.audienceAllContacts", fallback: "All my contacts")
