@@ -638,12 +638,11 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
         self.contextMenuModel.configure(content: content, container: container, mode: mode, avatarFactory: makeAvatarFactory())
     }
 
-    func configureFeedPostMenu(container: MessageContainerModel, frame: CGRect, mode: ContextMenuMode) {
+    func configureFeedMenu(container: MessageContainerModel, subject: ContextMenuSubject, frame: CGRect, mode: ContextMenuMode) {
         self.contextMenuModel.messageFrame = frame
         self.contextMenuModel.configure(content: container.messageContent, container: container, mode: mode,
-                                        avatarFactory: makeAvatarFactory(), presentsFeedPost: true)
+                                        avatarFactory: makeAvatarFactory(), subject: subject)
     }
-
 
     func subscribeMessageUpdates(conversation: ConversationModel) {
         conversation.messagesUpdated

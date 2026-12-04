@@ -141,6 +141,8 @@
 "feed.oneComment" = "1 comment";
 "feed.comments" = "%d comments";
 "feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.replyingTo" = "Replying to %@";
 "feedCreation.namePlaceholder" = "Feed name";
 "feedCreation.explanation" = "A dedicated space for sharing announcements and updates.";
 "swarm.namePlaceholder" = "Group name";

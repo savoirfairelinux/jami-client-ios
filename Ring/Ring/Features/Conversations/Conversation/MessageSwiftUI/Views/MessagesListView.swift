@@ -356,10 +356,21 @@ struct MessagesListView: View {
 
     @ViewBuilder
     private func messageView(for message: MessageContainerModel) -> some View {
-        if model.isFeed {
-            FeedPostView(container: message) { frame, mode in
+        if model.isFeed, let rootId = model.threadRootId, message.id != rootId {
+            FeedCommentView(container: message,
+                            postId: rootId,
+                            replyTarget: message.message.reply == rootId ? nil : model.getMessage(messageId: message.message.reply)?.feedPost) { frame, mode in
                 presentContextMenu(frame: frame) {
-                    model.configureFeedPostMenu(container: message, frame: frame, mode: mode)
+                    model.configureFeedMenu(container: message, subject: .feedComment(postId: rootId), frame: frame, mode: mode)
+                }
+            }
+            .padding(.horizontal, FeedPostView.Layout.listInset + FeedPostView.Layout.cardPadding)
+            .padding(.vertical, FeedPostView.Layout.cardSpacing / 2)
+        } else if model.isFeed {
+            FeedPostView(container: message,
+                         onOpenComments: model.threadRootId == nil ? { message.stackViewModel.openThread() } : nil) { frame, mode in
+                presentContextMenu(frame: frame) {
+                    model.configureFeedMenu(container: message, subject: .feedPost, frame: frame, mode: mode)
                 }
             }
             .padding(.horizontal, FeedPostView.Layout.listInset)

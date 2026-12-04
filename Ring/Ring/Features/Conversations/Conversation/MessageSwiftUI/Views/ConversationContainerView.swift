@@ -79,7 +79,7 @@ struct ConversationContainerView: View {
 
     private var threadTitleView: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(L10n.Conversation.threadTitle)
+            Text(viewModel.conversation.type == .feed ? L10n.Feed.postTitle : L10n.Conversation.threadTitle)
                 .bold()
                 .foregroundColor(.jami)
                 .lineLimit(1)

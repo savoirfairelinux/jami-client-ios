@@ -24,6 +24,7 @@ struct FeedPostView: View {
     @ObservedObject var content: MessageContentVM
     @ObservedObject var stack: MessageStackVM
     var isInteractive = true
+    var onOpenComments: (() -> Void)?
     var onLongPress: (_ frame: CGRect, _ mode: ContextMenuMode) -> Void = { _, _ in }
 
     @Environment(\.avatarProviderFactory)
@@ -36,12 +37,14 @@ struct FeedPostView: View {
 
     init(container: MessageContainerModel,
          isInteractive: Bool = true,
+         onOpenComments: (() -> Void)? = nil,
          onLongPress: @escaping (_ frame: CGRect, _ mode: ContextMenuMode) -> Void = { _, _ in }) {
         self.container = container
         self.post = container.feedPost
         self.content = container.messageContent
         self.stack = container.stackViewModel
         self.isInteractive = isInteractive
+        self.onOpenComments = onOpenComments
         self.onLongPress = onLongPress
     }
 
@@ -180,9 +183,13 @@ struct FeedPostView: View {
             HStack(spacing: 0) {
                 if canComment || commentCount > 0 {
                     actionButton(title: commentTitle(count: commentCount), symbol: "bubble.left") {
-                        content.contextMenuSelect(item: .reply)
+                        if let onOpenComments = onOpenComments {
+                            onOpenComments()
+                        } else {
+                            content.contextMenuSelect(item: .reply)
+                        }
                     }
-                    .disabled(!canComment)
+                    .disabled(onOpenComments == nil && !canComment)
                 }
                 if content.canReact {
                     actionButton(title: L10n.Feed.react, symbol: "face.smiling") {

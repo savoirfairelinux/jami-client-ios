@@ -1226,8 +1226,14 @@ internal enum L10n {
     }
     /// 1 comment
     internal static let oneComment = L10n.tr("Localizable", "feed.oneComment", fallback: "1 comment")
+    /// Post
+    internal static let postTitle = L10n.tr("Localizable", "feed.postTitle", fallback: "Post")
     /// React
     internal static let react = L10n.tr("Localizable", "feed.react", fallback: "React")
+    /// Replying to %@
+    internal static func replyingTo(_ p1: Any) -> String {
+      return L10n.tr("Localizable", "feed.replyingTo", String(describing: p1), fallback: "Replying to %@")
+    }
   }
   internal enum FeedCreation {
     /// A dedicated space for sharing announcements and updates.
