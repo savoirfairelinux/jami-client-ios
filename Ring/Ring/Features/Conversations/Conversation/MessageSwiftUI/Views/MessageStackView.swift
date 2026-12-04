@@ -23,7 +23,7 @@ import SwiftUI
 struct MessageStackView: View {
     let messageModel: MessageContainerModel
     @ObservedObject var model: MessageStackVM
-    var onLongPress: (_ frame: CGRect, _ message: MessageBubbleView, _ mode: ContextMenuMode) -> Void
+    var onLongPress: (_ frame: CGRect, _ message: MessageContainerModel, _ mode: ContextMenuMode) -> Void
 
     private var replyAccent: Color {
         Color(UIColor.MessageBubblePalette.palette(for: messageModel.messageContent.preferencesColor).unbubbledReplyQuoteAccent)

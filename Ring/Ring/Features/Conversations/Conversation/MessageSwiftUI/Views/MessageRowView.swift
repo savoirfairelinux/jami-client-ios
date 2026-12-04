@@ -65,7 +65,7 @@ extension View {
 
 struct MessageRowView: View {
     let messageModel: MessageContainerModel
-    var onLongPress: (_ frame: CGRect, _ message: MessageBubbleView, _ mode: ContextMenuMode) -> Void
+    var onLongPress: (_ frame: CGRect, _ message: MessageContainerModel, _ mode: ContextMenuMode) -> Void
     @ObservedObject var model: MessageRowVM
     @Environment(\.avatarProviderFactory)
     var avatarFactory: AvatarProviderFactory?

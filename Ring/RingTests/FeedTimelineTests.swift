@@ -87,4 +87,16 @@ final class FeedTimelineTests: XCTestCase {
 
         XCTAssertEqual(result, [.feed])
     }
+
+    func testURLPostKeepsItsAddress() {
+        let address = "https://example.com/_next_/page"
+        let post = FeedPostVM(message: message(), localJamiId: "local")
+
+        guard case .rich(let text) = post.textBody(for: address, linkColor: .blue) else {
+            return XCTFail("The address should be a link")
+        }
+
+        XCTAssertEqual(String(text.characters), address)
+        XCTAssertEqual(text.runs.first?.link, URL(string: address))
+    }
 }

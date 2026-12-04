@@ -98,11 +98,22 @@ class MessageContainerModel: Identifiable, Equatable {
     }
 
     var preferencesColor: UIColor
+    private let localJamiId: String
+    private var createdFeedPost: FeedPostVM?
+    /// Created on first use, so only messages shown in a feed have one.
+    var feedPost: FeedPostVM {
+        if let post = self.createdFeedPost { return post }
+        let post = FeedPostVM(message: self.message, localJamiId: self.localJamiId)
+        post.setInfoState(state: self.infoSubject)
+        self.createdFeedPost = post
+        return post
+    }
 
     init(message: MessageModel, contextMenuState: PublishSubject<State>, isHistory: Bool, localJamiId: String, preferencesColor: UIColor) {
         self.id = message.id
         self.message = message
         self.preferencesColor = preferencesColor
+        self.localJamiId = localJamiId
         self.stackViewModel = MessageStackVM(message: message)
         self.messageContent = MessageContentVM(message: message, contextMenuState: contextMenuState, transferState: self.transferSubject, isHistory: isHistory, preferencesColor: preferencesColor)
         self.messageRow = MessageRowVM(message: message)
@@ -153,6 +164,7 @@ class MessageContainerModel: Identifiable, Equatable {
     func refreshDates() {
         self.messageContent.refreshDates()
         self.messageRow.refreshDates()
+        self.createdFeedPost?.refreshDates()
     }
 
     private func apply(_ message: MessageModel) {

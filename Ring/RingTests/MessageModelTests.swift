@@ -101,6 +101,29 @@ final class MessageModelTests: XCTestCase {
         XCTAssertTrue(items.contains(.deleteMessage))
     }
 
+    func testEndedConversationStopsOfferingReplyButNotReaction() {
+        let message = replyMessage(author: jamiId1, name: "Alice")
+        XCTAssertTrue(message.offersReply)
+        XCTAssertTrue(message.offersReaction)
+
+        message.isConversationEnded = true
+
+        XCTAssertFalse(message.offersReply)
+        XCTAssertTrue(message.offersReaction)
+    }
+
+    func testDeletedMessageOffersNoActions() {
+        let message = replyMessage(author: jamiId1, name: "Alice")
+        message.message = message.message.updating {
+            $0.content = ""
+            $0.editions = [MessageAction(withInfo: [:])]
+        }
+        message.updateMessageEditions()
+
+        XCTAssertFalse(message.offersReply)
+        XCTAssertFalse(message.offersReaction)
+    }
+
     func testRepeatedNameRequestsShareOneSubscriptionIncludingEmptyAuthor() {
         let message = replyMessage(author: "", name: "")
         let state = PublishSubject<State>()

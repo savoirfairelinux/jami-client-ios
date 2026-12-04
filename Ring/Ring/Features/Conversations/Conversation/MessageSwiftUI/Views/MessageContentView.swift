@@ -351,7 +351,7 @@ struct MessageContentView: View {
     let messageModel: MessageContainerModel
     @ObservedObject var model: MessageContentVM
     @ObservedObject var reactionsModel: ReactionsContainerModel
-    var onLongPress: (_ frame: CGRect, _ message: MessageBubbleView, _ mode: ContextMenuMode) -> Void
+    var onLongPress: (_ frame: CGRect, _ message: MessageContainerModel, _ mode: ContextMenuMode) -> Void
     @ScaledMetric(relativeTo: .subheadline)
     private var reactionsCapsuleHeight = MessageReactionsCapsule.defaultHeight
 
@@ -572,7 +572,7 @@ struct MessageContentView: View {
     }
 }
 
-private struct MessageReactionsCapsule: View {
+struct MessageReactionsCapsule: View {
     static let defaultHeight: CGFloat = 24
     private static let fillOverlap: CGFloat = 6
     private static let ringWidth: CGFloat = 2

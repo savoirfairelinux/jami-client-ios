@@ -163,6 +163,8 @@ class MessageContentVM: ObservableObject, PlayerDelegate, MessageAppearanceProto
     @Published private(set) var isEmojiOnly = false
     @Published private(set) var endsEmojiRun = true
     @Published private(set) var hasReactions = false
+    @Published private(set) var offersReply = false
+    @Published private(set) var offersReaction = false
     @Published var scale: CGFloat = 1
     var url: URL?
     var fileSize: Int64 = 0
@@ -382,12 +384,14 @@ class MessageContentVM: ObservableObject, PlayerDelegate, MessageAppearanceProto
     var permissions = ConversationPermissions.unrestricted {
         didSet {
             guard oldValue != permissions else { return }
+            updateOfferedActions()
             updateMenuitems()
         }
     }
     var isConversationEnded = false {
         didSet {
             guard oldValue != isConversationEnded else { return }
+            updateOfferedActions()
             updateMenuitems()
         }
     }
@@ -407,6 +411,7 @@ class MessageContentVM: ObservableObject, PlayerDelegate, MessageAppearanceProto
         self.playerWidth = maxDimension
         self.refreshDates()
         self.updateMessageStyle()
+        self.updateOfferedActions()
         self.fetchMetadata()
     }
 
@@ -562,6 +567,19 @@ class MessageContentVM: ObservableObject, PlayerDelegate, MessageAppearanceProto
             DispatchQueue.main.async {
                 self?.linkThumbnail = thumbnail
             }
+        }
+    }
+
+    private func updateOfferedActions() {
+        let isDeleted = message.isMessageDeleted()
+        let reply = !isDeleted && isPermitted(.reply) && isAvailable(.reply)
+        // Reactions are added from the message menu, which only texts and files have.
+        let reaction = !isDeleted && canReact && (type == .text || type == .fileTransfer)
+        if offersReply != reply {
+            offersReply = reply
+        }
+        if offersReaction != reaction {
+            offersReaction = reaction
         }
     }
 
@@ -801,6 +819,7 @@ class MessageContentVM: ObservableObject, PlayerDelegate, MessageAppearanceProto
         self.content = self.message.content
         self.messageDeleted = self.message.isMessageDeleted()
         self.messageEdited = self.message.isMessageEdited()
+        self.updateOfferedActions()
         self.accessibilityLabelValue = self.message.accessibilityLabelValue
         // File transfer menus don't depend on edits and are refreshed with the transfer info.
         if self.type != .fileTransfer {
