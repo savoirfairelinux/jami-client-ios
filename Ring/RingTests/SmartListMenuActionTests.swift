@@ -24,7 +24,7 @@ final class SmartListMenuActionTests: XCTestCase {
     func testJamiAccountComposesBesideItsMenu() {
         XCTAssertEqual(SmartListMenuAction.primary(isSip: false), .compose)
         XCTAssertEqual(SmartListMenuAction.menu(isSip: false),
-                       [.newGroup, .inviteFriends, .accounts, .settings, .aboutJami, .donate])
+                       [.newGroup, .newFeed, .inviteFriends, .accounts, .settings, .aboutJami, .donate])
     }
 
     func testSipAccountOpensContactsAndHasNoGroupOrInvite() {
@@ -34,7 +34,7 @@ final class SmartListMenuActionTests: XCTestCase {
     }
 
     func testEveryActionHasTitleAndImage() {
-        let actions: [SmartListMenuAction] = [.compose, .contacts, .newGroup, .inviteFriends,
+        let actions: [SmartListMenuAction] = [.compose, .contacts, .newGroup, .newFeed, .inviteFriends,
                                               .accounts, .settings, .aboutJami, .donate]
         for action in actions {
             XCTAssertFalse(action.title.isEmpty, "\(action)")

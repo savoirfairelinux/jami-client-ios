@@ -197,7 +197,9 @@ struct SmartListContentView: View {
             }
             .fixedSize(horizontal: false, vertical: true)
         case .feeds:
-            EmptyView()
+            noConversationsButton(symbol: "dot.radiowaves.left.and.right", title: L10n.Smartlist.newFeed, iconSize: buttonIconSize) { [weak stateEmitter] in
+                stateEmitter?.createFeed()
+            }
         }
     }
 

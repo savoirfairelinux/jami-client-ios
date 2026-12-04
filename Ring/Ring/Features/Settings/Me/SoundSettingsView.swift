@@ -59,21 +59,21 @@ struct MessageSoundPickerView: View {
         List {
             Section {
                 if model.followsApp {
-                    SoundOptionRow(title: L10n.Sounds.sameAsApp,
-                                   subtitle: model.appMessageSoundName,
-                                   isSelected: model.isSelected(nil as MessageSound?)) {
+                    CheckmarkOptionRow(title: L10n.Sounds.sameAsApp,
+                                       subtitle: model.appMessageSoundName,
+                                       isSelected: model.isSelected(nil as MessageSound?)) {
                         model.selectMessageSound(nil)
                     }
                 }
                 ForEach([MessageSound.systemDefault, .silent], id: \.rawValue) { sound in
-                    SoundOptionRow(title: model.title(for: sound), isSelected: model.isSelected(sound)) {
+                    CheckmarkOptionRow(title: model.title(for: sound), isSelected: model.isSelected(sound)) {
                         model.selectMessageSound(sound)
                     }
                 }
             }
             Section(footer: Text(L10n.Sounds.customFooter)) {
                 ForEach(model.customSounds) { sound in
-                    SoundOptionRow(title: sound.name, isSelected: model.isSelected(.custom)) {
+                    CheckmarkOptionRow(title: sound.name, isSelected: model.isSelected(.custom)) {
                         model.selectMessageSound(.custom)
                     }
                 }
@@ -113,16 +113,16 @@ struct RingtonePickerView: View {
         List {
             if model.followsApp {
                 Section {
-                    SoundOptionRow(title: L10n.Sounds.sameAsApp,
-                                   subtitle: model.appRingtoneName,
-                                   isSelected: model.isSelected(nil as Ringtone?)) {
+                    CheckmarkOptionRow(title: L10n.Sounds.sameAsApp,
+                                       subtitle: model.appRingtoneName,
+                                       isSelected: model.isSelected(nil as Ringtone?)) {
                         model.selectRingtone(nil)
                     }
                 }
             }
             Section {
                 ForEach(Ringtone.all) { ringtone in
-                    SoundOptionRow(title: model.title(for: ringtone), isSelected: model.isSelected(ringtone)) {
+                    CheckmarkOptionRow(title: model.title(for: ringtone), isSelected: model.isSelected(ringtone)) {
                         model.selectRingtone(ringtone)
                     }
                 }
@@ -163,7 +163,7 @@ struct SoundValueRow: View {
     }
 }
 
-struct SoundOptionRow: View {
+struct CheckmarkOptionRow: View {
     let title: String
     var subtitle: String?
     let isSelected: Bool
