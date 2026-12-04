@@ -161,12 +161,26 @@ internal enum L10n {
     }
     /// 1 new message
     internal static let oneNewMessage = L10n.tr("Localizable", "accessibility.oneNewMessage", fallback: "1 new message")
+    /// Double-tap to review feeds you were invited to
+    internal static let pendingFeedsRowHint = L10n.tr("Localizable", "accessibility.pendingFeedsRowHint", fallback: "Double-tap to review feeds you were invited to")
+    /// Available feeds: %@ feed invitations
+    internal static func pendingFeedsRowPlural(_ p1: Any) -> String {
+      return L10n.tr("Localizable", "accessibility.pendingFeedsRowPlural", String(describing: p1), fallback: "Available feeds: %@ feed invitations")
+    }
+    /// Available feed: %@ feed invitation
+    internal static func pendingFeedsRowSingular(_ p1: Any) -> String {
+      return L10n.tr("Localizable", "accessibility.pendingFeedsRowSingular", String(describing: p1), fallback: "Available feed: %@ feed invitation")
+    }
     /// Accept invitation
     internal static let pendingRequestsListAcceptInvitation = L10n.tr("Localizable", "accessibility.pendingRequestsListAcceptInvitation", fallback: "Accept invitation")
     /// Block invitation sender
     internal static let pendingRequestsListBlockUser = L10n.tr("Localizable", "accessibility.pendingRequestsListBlockUser", fallback: "Block invitation sender")
+    /// Dismiss feed invitation
+    internal static let pendingRequestsListDismissFeed = L10n.tr("Localizable", "accessibility.pendingRequestsListDismissFeed", fallback: "Dismiss feed invitation")
     /// Decline invitation
     internal static let pendingRequestsListRejectInvitation = L10n.tr("Localizable", "accessibility.pendingRequestsListRejectInvitation", fallback: "Decline invitation")
+    /// Subscribe to feed
+    internal static let pendingRequestsListSubscribeFeed = L10n.tr("Localizable", "accessibility.pendingRequestsListSubscribeFeed", fallback: "Subscribe to feed")
     /// Double-tap to review and reply to invitations you received
     internal static let pendingRequestsRowHint = L10n.tr("Localizable", "accessibility.pendingRequestsRowHint", fallback: "Double-tap to review and reply to invitations you received")
     /// Invitations received: %@ pending invitations
@@ -1396,10 +1410,14 @@ internal enum L10n {
     internal static let blocked = L10n.tr("Localizable", "invitations.blocked", fallback: "Blocked")
     /// Declined
     internal static let declined = L10n.tr("Localizable", "invitations.declined", fallback: "Declined")
+    /// Dismissed
+    internal static let dismissed = L10n.tr("Localizable", "invitations.dismissed", fallback: "Dismissed")
     /// Invitations received
     internal static let list = L10n.tr("Localizable", "invitations.list", fallback: "Invitations received")
     /// No invitations
     internal static let noInvitations = L10n.tr("Localizable", "invitations.noInvitations", fallback: "No invitations")
+    /// Subscribed
+    internal static let subscribed = L10n.tr("Localizable", "invitations.subscribed", fallback: "Subscribed")
   }
   internal enum LinkDevice {
     /// New device found at the following IP address. Is that you? To continue the export account operation, tap Confirm.
@@ -1691,6 +1709,8 @@ internal enum L10n {
     internal static let addAccountButton = L10n.tr("Localizable", "smartlist.addAccountButton", fallback: "+ Add account")
     /// Add contact
     internal static let addContact = L10n.tr("Localizable", "smartlist.addContact", fallback: "Add contact")
+    /// Available feeds
+    internal static let availableFeeds = L10n.tr("Localizable", "smartlist.availableFeeds", fallback: "Available feeds")
     /// All
     internal static let categoryAll = L10n.tr("Localizable", "smartlist.categoryAll", fallback: "All")
     /// Contacts
