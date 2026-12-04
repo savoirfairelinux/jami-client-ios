@@ -171,6 +171,7 @@
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "Invitations received";
+"smartlist.joinableFeeds" = "Joinable feeds";
 "smartlist.noResults" = "No results";
 "smartlist.noConversation" = "No conversations";
 "smartlist.searchBarPlaceholder" = "Enter name…";
@@ -246,6 +247,8 @@
 "invitations.noInvitations" = "No invitations";
 "invitations.accepted" = "Accepted";
 "invitations.declined" = "Declined";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "Blocked";
 "invitations.list" = "Invitations received";
 
@@ -719,6 +722,8 @@
 "accessibility.pendingRequestsListBlockUser" = "Block invitation sender";
 "accessibility.pendingRequestsListRejectInvitation" = "Decline invitation";
 "accessibility.pendingRequestsListAcceptInvitation" = "Accept invitation";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "Message deleted";
 "accessibility.messageBubbleEdited" = "Edited";
 "accessibility.messageBubbleRead" = "Read";

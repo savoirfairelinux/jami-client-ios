@@ -165,8 +165,12 @@ internal enum L10n {
     internal static let pendingRequestsListAcceptInvitation = L10n.tr("Localizable", "accessibility.pendingRequestsListAcceptInvitation", fallback: "Accept invitation")
     /// Block invitation sender
     internal static let pendingRequestsListBlockUser = L10n.tr("Localizable", "accessibility.pendingRequestsListBlockUser", fallback: "Block invitation sender")
+    /// Dismiss feed invitation
+    internal static let pendingRequestsListDismissFeed = L10n.tr("Localizable", "accessibility.pendingRequestsListDismissFeed", fallback: "Dismiss feed invitation")
     /// Decline invitation
     internal static let pendingRequestsListRejectInvitation = L10n.tr("Localizable", "accessibility.pendingRequestsListRejectInvitation", fallback: "Decline invitation")
+    /// Subscribe to feed
+    internal static let pendingRequestsListSubscribeFeed = L10n.tr("Localizable", "accessibility.pendingRequestsListSubscribeFeed", fallback: "Subscribe to feed")
     /// Double-tap to review and reply to invitations you received
     internal static let pendingRequestsRowHint = L10n.tr("Localizable", "accessibility.pendingRequestsRowHint", fallback: "Double-tap to review and reply to invitations you received")
     /// Invitations received: %@ pending invitations
@@ -1396,10 +1400,14 @@ internal enum L10n {
     internal static let blocked = L10n.tr("Localizable", "invitations.blocked", fallback: "Blocked")
     /// Declined
     internal static let declined = L10n.tr("Localizable", "invitations.declined", fallback: "Declined")
+    /// Dismissed
+    internal static let dismissed = L10n.tr("Localizable", "invitations.dismissed", fallback: "Dismissed")
     /// Invitations received
     internal static let list = L10n.tr("Localizable", "invitations.list", fallback: "Invitations received")
     /// No invitations
     internal static let noInvitations = L10n.tr("Localizable", "invitations.noInvitations", fallback: "No invitations")
+    /// Subscribed
+    internal static let subscribed = L10n.tr("Localizable", "invitations.subscribed", fallback: "Subscribed")
   }
   internal enum LinkDevice {
     /// New device found at the following IP address. Is that you? To continue the export account operation, tap Confirm.
@@ -1723,6 +1731,8 @@ internal enum L10n {
     internal static let jamsDirectoryHint = L10n.tr("Localizable", "smartlist.jamsDirectoryHint", fallback: "People in your organization outside your contacts.")
     /// Organization search
     internal static let jamsResults = L10n.tr("Localizable", "smartlist.jamsResults", fallback: "Organization search")
+    /// Joinable feeds
+    internal static let joinableFeeds = L10n.tr("Localizable", "smartlist.joinableFeeds", fallback: "Joinable feeds")
     /// New contact
     internal static let newContact = L10n.tr("Localizable", "smartlist.newContact", fallback: "New contact")
     /// New conversation

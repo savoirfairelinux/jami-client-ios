@@ -28,14 +28,14 @@ enum RequestStatus {
     case declined
     case banned
 
-    func toString() -> String {
+    func toString(isFeed: Bool) -> String {
         switch self {
         case .pending:
             return ""
         case .accepted:
-            return L10n.Invitations.accepted
+            return isFeed ? L10n.Invitations.subscribed : L10n.Invitations.accepted
         case .declined:
-            return L10n.Invitations.declined
+            return isFeed ? L10n.Invitations.dismissed : L10n.Invitations.declined
         case .banned:
             return L10n.Invitations.blocked
         }
@@ -354,8 +354,11 @@ class RequestsViewModel: ObservableObject {
     @Published var unreadRequestsAccessibilityLabel = ""
     @Published var requestViewOpened = false
     var requestsNameResolvers = ThreadSafeArray<RequestNameResolver>(label: "com.requestsNameResolvers")// requests and resolved name
-    var title = L10n.Smartlist.invitationReceived
-    private(set) var category: ConversationCategory = .all
+    @Published private(set) var category: ConversationCategory = .all
+
+    var title: String {
+        return category == .feeds ? L10n.Smartlist.joinableFeeds : L10n.Smartlist.invitationReceived
+    }
 
     let requestsService: RequestsService
     let conversationService: ConversationsService

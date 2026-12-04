@@ -218,7 +218,7 @@ struct RequestsRowView: View {
                     .foregroundColor(foregroundColor)
             }
             Spacer()
-            Text(requestRow.status.toString())
+            Text(requestRow.status.toString(isFeed: isFeedInvitation))
                 .padding(.horizontal, buttonPadding)
                 .foregroundColor(requestRow.status.color())
         }
@@ -237,17 +237,21 @@ struct RequestsRowView: View {
         }
     }
 
+    private var isFeedInvitation: Bool {
+        requestRow.request.conversationType == .feed
+    }
+
     private var actionButtonsView: some View {
         HStack {
             actionIcon("slash.circle", L10n.Accessibility.pendingRequestsListBlockUser) {
                 listModel.block(requestRow: requestRow)
             }
             Spacer().frame(width: spacerWidth)
-            actionIcon("xmark", L10n.Accessibility.pendingRequestsListRejectInvitation) {
+            actionIcon("xmark", isFeedInvitation ? L10n.Accessibility.pendingRequestsListDismissFeed : L10n.Accessibility.pendingRequestsListRejectInvitation) {
                 listModel.discard(requestRow: requestRow)
             }
             Spacer().frame(width: spacerWidth)
-            actionIcon("checkmark", L10n.Accessibility.pendingRequestsListAcceptInvitation) {
+            actionIcon("checkmark", isFeedInvitation ? L10n.Accessibility.pendingRequestsListSubscribeFeed : L10n.Accessibility.pendingRequestsListAcceptInvitation) {
                 listModel.accept(requestRow: requestRow)
             }
         }
