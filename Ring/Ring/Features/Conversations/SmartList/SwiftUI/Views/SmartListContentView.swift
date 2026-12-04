@@ -168,15 +168,17 @@ struct SmartListContentView: View {
         .background(Color(UIColor.systemBackground))
     }
 
+    @ViewBuilder
     private func noConversationsActions() -> some View {
         let buttonIconSize: CGFloat = 18
         let buttonSpacing: CGFloat = 8
-        return HStack(spacing: buttonSpacing) {
-            if model.category == .groups {
-                noConversationsButton(symbol: "person.2", title: L10n.Smartlist.newGroup, iconSize: buttonIconSize) { [weak stateEmitter] in
-                    stateEmitter?.createSwarm()
-                }
-            } else {
+        switch model.category {
+        case .groups:
+            noConversationsButton(symbol: "person.2", title: L10n.Smartlist.newGroup, iconSize: buttonIconSize) { [weak stateEmitter] in
+                stateEmitter?.createSwarm()
+            }
+        case .all, .contacts:
+            HStack(spacing: buttonSpacing) {
                 noConversationsButton(symbol: "plus", title: L10n.Smartlist.addContact, iconSize: buttonIconSize) {
                     onAddContact?()
                 }
@@ -193,8 +195,10 @@ struct SmartListContentView: View {
                     }
                 }
             }
+            .fixedSize(horizontal: false, vertical: true)
+        case .feeds:
+            EmptyView()
         }
-        .fixedSize(horizontal: false, vertical: true)
     }
 
     private func noConversationsButton(symbol: String, title: String, iconSize: CGFloat, action: @escaping () -> Void) -> some View {
