@@ -153,11 +153,14 @@
 "smartlist.categoryAll" = "All";
 "smartlist.categoryContacts" = "Contacts";
 "smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
 "smartlist.categoryHasUnread" = "Unread conversations";
 "smartlist.noContactConversations" = "No contacts yet";
 "smartlist.noContactConversationsSubtitle" = "Conversations with one person will appear here.";
 "smartlist.noGroupConversations" = "No groups yet";
 "smartlist.noGroupConversationsSubtitle" = "Group conversations will appear here.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Feeds you subscribe to will appear here.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";

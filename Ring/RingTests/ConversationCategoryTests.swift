@@ -41,13 +41,12 @@ final class ConversationCategoryTests: XCTestCase {
         }
     }
 
-    func testFeedsAreListedOnlyUnderAll() {
-        XCTAssertEqual(specificCategories(of: .feed), [])
-        XCTAssertTrue(ConversationCategory.all.includes(.feed))
+    func testFeedsAreFeedsOnly() {
+        XCTAssertEqual(specificCategories(of: .feed), [.feeds])
     }
 
-    func testJamiAccountOffersAllContactsGroupsInOrder() {
-        XCTAssertEqual(ConversationCategory.available(isSipAccount: false), [.all, .contacts, .groups])
+    func testJamiAccountOffersAllContactsGroupsFeedsInOrder() {
+        XCTAssertEqual(ConversationCategory.available(isSipAccount: false), [.all, .contacts, .groups, .feeds])
     }
 
     func testSipAccountHasNoCategories() {
@@ -78,8 +77,17 @@ final class ConversationCategoryTests: XCTestCase {
         XCTAssertEqual(unread, [])
     }
 
-    func testUnreadFeedMarksOnlyAll() {
-        XCTAssertEqual(ConversationCategory.withUnread([(type: .feed, unreadMessages: 2)]), [.all])
+    func testUnreadFeedMarksFeedsAndAll() {
+        XCTAssertEqual(ConversationCategory.withUnread([(type: .feed, unreadMessages: 2)]), [.all, .feeds])
+    }
+
+    func testFeedInvitationIsFiledUnderFeeds() {
+        let invitation = RequestModel(withDictionary: [RequestModel.RequestKey.mode.rawValue: "\(ConversationType.feed.rawValue)",
+                                                       RequestModel.RequestKey.conversationId.rawValue: "feed",
+                                                       RequestModel.RequestKey.from.rawValue: "peer"],
+                                      accountId: "account",
+                                      type: .conversation)
+        XCTAssertEqual(specificCategories(of: invitation.conversationType), [.feeds])
     }
 
     func testGroupInvitationIsFiledUnderGroups() {

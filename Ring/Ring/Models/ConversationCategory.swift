@@ -22,6 +22,7 @@ enum ConversationCategory: String, CaseIterable {
     case all
     case contacts
     case groups
+    case feeds
 
     static func available(isSipAccount: Bool) -> [ConversationCategory] {
         return isSipAccount ? [] : allCases
@@ -35,6 +36,8 @@ enum ConversationCategory: String, CaseIterable {
             return L10n.Smartlist.categoryContacts
         case .groups:
             return L10n.Smartlist.categoryGroups
+        case .feeds:
+            return L10n.Smartlist.categoryFeeds
         }
     }
 
@@ -46,6 +49,8 @@ enum ConversationCategory: String, CaseIterable {
             return type == .oneToOne || type == .sip
         case .groups:
             return type == .adminInvitesOnly || type == .invitesOnly || type == .publicChat
+        case .feeds:
+            return type == .feed
         }
     }
 

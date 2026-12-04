@@ -1693,6 +1693,8 @@ internal enum L10n {
     internal static let categoryAll = L10n.tr("Localizable", "smartlist.categoryAll", fallback: "All")
     /// Contacts
     internal static let categoryContacts = L10n.tr("Localizable", "smartlist.categoryContacts", fallback: "Contacts")
+    /// Feeds
+    internal static let categoryFeeds = L10n.tr("Localizable", "smartlist.categoryFeeds", fallback: "Feeds")
     /// Groups
     internal static let categoryGroups = L10n.tr("Localizable", "smartlist.categoryGroups", fallback: "Groups")
     /// Unread conversations
@@ -1743,6 +1745,10 @@ internal enum L10n {
     internal static let noConversationsSubtitle = L10n.tr("Localizable", "smartlist.noConversationsSubtitle", fallback: "Find someone to start a conversation, or share your Jami ID.")
     /// Find a number to start a conversation.
     internal static let noConversationsSubtitleSip = L10n.tr("Localizable", "smartlist.noConversationsSubtitleSip", fallback: "Find a number to start a conversation.")
+    /// No feeds yet
+    internal static let noFeedConversations = L10n.tr("Localizable", "smartlist.noFeedConversations", fallback: "No feeds yet")
+    /// Feeds you subscribe to will appear here.
+    internal static let noFeedConversationsSubtitle = L10n.tr("Localizable", "smartlist.noFeedConversationsSubtitle", fallback: "Feeds you subscribe to will appear here.")
     /// No groups yet
     internal static let noGroupConversations = L10n.tr("Localizable", "smartlist.noGroupConversations", fallback: "No groups yet")
     /// Group conversations will appear here.

@@ -155,6 +155,8 @@ struct SmartListContentView: View {
             return "person"
         case .groups:
             return "person.2"
+        case .feeds:
+            return "newspaper"
         }
     }
 
@@ -166,6 +168,8 @@ struct SmartListContentView: View {
             return L10n.Smartlist.noContactConversations
         case .groups:
             return L10n.Smartlist.noGroupConversations
+        case .feeds:
+            return L10n.Smartlist.noFeedConversations
         }
     }
 
@@ -177,6 +181,8 @@ struct SmartListContentView: View {
             return L10n.Smartlist.noContactConversationsSubtitle
         case .groups:
             return L10n.Smartlist.noGroupConversationsSubtitle
+        case .feeds:
+            return L10n.Smartlist.noFeedConversationsSubtitle
         }
     }
 
@@ -203,7 +209,7 @@ struct SmartListContentView: View {
                     .multilineTextAlignment(.center)
             }
             .padding(.horizontal, textHorizontalPadding)
-            if model.category != .groups {
+            if model.category == .all || model.category == .contacts {
                 HStack(spacing: buttonSpacing) {
                     Button(action: { onAddContact?() }) {
                         HStack(spacing: 6) {
