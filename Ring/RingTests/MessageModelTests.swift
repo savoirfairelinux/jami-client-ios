@@ -188,4 +188,19 @@ final class MessageModelTests: XCTestCase {
         guard case .contact(let parsed) = message.type else { return nil }
         return parsed
     }
+
+    func testOnlyAGroupCallStartIsMarkedAsSuch() {
+        let groupCall = ["type": "application/call-history+json", "confId": "6342183642926168",
+                         "device": "device", "uri": jamiId2, "author": jamiId2]
+        let groupStart = MessageModel(withInfo: groupCall, localJamiId: jamiId1)
+        let groupEnd = MessageModel(withInfo: groupCall.merging(["duration": "9142"]) { $1 },
+                                    localJamiId: jamiId1)
+        let oneToOneMissed = MessageModel(withInfo: ["type": "application/call-history+json", "to": jamiId2,
+                                                     "duration": "0", "reason": "declined", "author": jamiId1],
+                                          localJamiId: jamiId1)
+
+        XCTAssertTrue(groupStart.isGroupCallStart)
+        XCTAssertFalse(groupEnd.isGroupCallStart)
+        XCTAssertFalse(oneToOneMissed.isGroupCallStart)
+    }
 }

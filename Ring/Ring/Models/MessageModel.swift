@@ -34,6 +34,7 @@ enum MessageAttributes: String {
     case parent = "linearizedParent"
     case action = "action"
     case duration = "duration"
+    case confId = "confId"
     case reply = "reply-to"
     case react = "react-to"
     case totalSize = "totalSize"
@@ -196,6 +197,8 @@ struct MessageData {
     var collabDocumentId: String = ""
     /// The name the document was created with; it can be renamed afterwards.
     var collabDocumentName: String = ""
+    /// A group call's start commit; its end commit records the call.
+    var isGroupCallStart = false
 
     init(withId id: String, receivedDate: Date, content: String, authorURI: String, incoming: Bool) {
         self.daemonId = id
@@ -304,6 +307,7 @@ struct MessageData {
                     self.content = self.incoming ? L10n.Global.incomingCall + " - " + time : L10n.GeneratedMessage.outgoingCall + " - " + time
                 }
             } else {
+                self.isGroupCallStart = info[MessageAttributes.confId.rawValue] != nil
                 self.content = self.incoming ? L10n.GeneratedMessage.missedIncomingCall : L10n.GeneratedMessage.missedOutgoingCall
             }
         case .contact:
