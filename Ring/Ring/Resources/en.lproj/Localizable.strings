@@ -142,6 +142,10 @@
 "feed.comments" = "%d comments";
 "feed.react" = "React";
 "feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
 "feed.replyingTo" = "Replying to %@";
 "feedCreation.namePlaceholder" = "Feed name";
 "feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";

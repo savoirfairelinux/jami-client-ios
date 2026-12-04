@@ -195,6 +195,13 @@ struct MessagePaneView<ListFooter: View, Overlay: View>: View {
                 }
                 listFooter()
             }
+            .overlay {
+                TimelineReader(timeline: timeline) { timeline in
+                    if timeline.showsEmptyFeed {
+                        EmptyFeedView(composer: model.composer)
+                    }
+                }
+            }
             .contextMenuActive(contextMenuPresentingState != .none)
             .environment(\.messageListWidth, messageListWidth)
             .background(
@@ -288,6 +295,25 @@ struct MessagePaneView<ListFooter: View, Overlay: View>: View {
 extension MessagePaneView where ListFooter == EmptyView, Overlay == EmptyView {
     init(model: MessagePaneVM) {
         self.init(model: model, listFooter: { EmptyView() }, overlay: { _ in EmptyView() })
+    }
+}
+
+private struct EmptyFeedView: View {
+    @ObservedObject var composer: MessagePanelVM
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Image(systemName: ConversationCategory.feeds.emptyStateSymbol)
+                .font(.system(size: 40))
+                .foregroundColor(.jami)
+                .accessibilityHidden(true)
+            Text(composer.isComposerAvailable ? L10n.Feed.noPostsWriteFirst : L10n.Feed.noPosts)
+                .font(.subheadline)
+                .foregroundColor(.conversationSecondaryText)
+                .multilineTextAlignment(.center)
+        }
+        .padding(.horizontal, 48)
+        .allowsHitTesting(false)
     }
 }
 

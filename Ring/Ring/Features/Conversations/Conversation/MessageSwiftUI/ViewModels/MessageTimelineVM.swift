@@ -107,6 +107,7 @@ final class MessageTimelineVM: ObservableObject {
         }
     }
     @Published private(set) var listedMessages = [MessageContainerModel]()
+    @Published private(set) var showsEmptyFeed = false
     private var threads = MessageThreads.empty
     private var filter: TimelineFilter
     private var threadedViewDisposeBag = DisposeBag()
@@ -312,8 +313,18 @@ final class MessageTimelineVM: ObservableObject {
         self.listedMessages = filter == .conversation
             ? self.messagesModels
             : self.messagesModels.filter { filter.lists($0.message, in: threads) }
+        self.updateEmptyFeed()
         self.updateThreadSummaries()
         self.placeReadReceipts()
+    }
+
+    private func updateEmptyFeed() {
+        // A loaded feed always has its creation event, so no messages at all means it is still loading.
+        let showsEmptyFeed = self.filter == .feed && self.listedMessages.isEmpty
+            && !self.messagesModels.isEmpty && self.conversation.allMessagesLoaded
+        if self.showsEmptyFeed != showsEmptyFeed {
+            self.showsEmptyFeed = showsEmptyFeed
+        }
     }
 
     private func updateThreadSummaries() {

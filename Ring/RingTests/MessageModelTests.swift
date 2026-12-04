@@ -65,6 +65,20 @@ final class MessageModelTests: XCTestCase {
         withExtendedLifetime(subscription) {}
     }
 
+    func testFeedPlaceholderFollowsTheReply() {
+        let panel = MessagePanelVM(injectionBag: makeTestInjectionBag(), conversation: BehaviorRelay(value: nil),
+                                   messagePanelState: PublishSubject<State>())
+        panel.isFeed = true
+        XCTAssertEqual(panel.placeholder, L10n.Feed.writePost)
+        panel.configureReplyTo(message: replyMessage(author: jamiId1, name: "Alice"),
+                               quote: MessageReplyTargetVM(contextMenuState: PublishSubject<State>(), localJamiId: jamiId1, isIncoming: true))
+        XCTAssertEqual(panel.placeholder, L10n.Feed.writeComment)
+        panel.cancelReply()
+        XCTAssertEqual(panel.placeholder, L10n.Feed.writePost)
+        panel.threadRootId = "post"
+        XCTAssertEqual(panel.placeholder, L10n.Feed.writeComment)
+    }
+
     func testReplyComposerTracksResolvedNameAndReleasesPreviousTarget() {
         let panel = MessagePanelVM(injectionBag: makeTestInjectionBag(), conversation: BehaviorRelay(value: nil),
                                    messagePanelState: PublishSubject<State>())

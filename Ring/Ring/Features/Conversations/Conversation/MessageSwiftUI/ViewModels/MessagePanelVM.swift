@@ -158,7 +158,7 @@ enum MessagePanelState: State {
 
 class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
 
-    @Published var placeholder = L10n.Conversation.messagePlaceholder
+    @Published private var conversationName = ""
     @Published var defaultEmoji = ConversationPreferences.defaultSymbol
     @Published var messageToReply: MessageContentVM?
     @Published var messageToEdit: MessageContentVM?
@@ -181,12 +181,18 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
     @Published var canWriteDocuments = false
     @Published var permissions = ConversationPermissions.unrestricted
     var styling: MessageStyling = MessageStyling()
-    var threadRootId: String? {
-        didSet {
-            if threadRootId != nil {
-                placeholder = L10n.Conversation.threadReplyPlaceholder
-            }
+    var threadRootId: String?
+    @Published var isFeed = false
+
+    var placeholder: String {
+        if isFeed {
+            return repliesByDefault ? L10n.Feed.writeComment : L10n.Feed.writePost
         }
+        if threadRootId != nil {
+            return L10n.Conversation.threadReplyPlaceholder
+        }
+        let placeholder = L10n.Conversation.messagePlaceholder
+        return conversationName.isEmpty ? placeholder : placeholder + " " + conversationName
     }
 
     private var repliesByDefault: Bool {
@@ -257,9 +263,8 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
             .subscribe(onNext: { [weak self] bestName in
                 guard let self = self else { return }
                 let name = bestName.replacingOccurrences(of: "\0", with: "")
-                guard !name.isEmpty, self.threadRootId == nil else { return }
-                let placeholder = L10n.Conversation.messagePlaceholder + " " + name
-                self.placeholder = placeholder
+                guard !name.isEmpty else { return }
+                self.conversationName = name
             })
             .disposed(by: self.disposeBag)
     }

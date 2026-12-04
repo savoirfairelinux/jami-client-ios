@@ -1234,6 +1234,10 @@ internal enum L10n {
     internal static func comments(_ p1: Int) -> String {
       return L10n.tr("Localizable", "feed.comments", p1, fallback: "%d comments")
     }
+    /// There are no posts in this feed yet.
+    internal static let noPosts = L10n.tr("Localizable", "feed.noPosts", fallback: "There are no posts in this feed yet.")
+    /// There are no posts in this feed yet. Write your first post below.
+    internal static let noPostsWriteFirst = L10n.tr("Localizable", "feed.noPostsWriteFirst", fallback: "There are no posts in this feed yet. Write your first post below.")
     /// 1 comment
     internal static let oneComment = L10n.tr("Localizable", "feed.oneComment", fallback: "1 comment")
     /// Post
@@ -1244,6 +1248,10 @@ internal enum L10n {
     internal static func replyingTo(_ p1: Any) -> String {
       return L10n.tr("Localizable", "feed.replyingTo", String(describing: p1), fallback: "Replying to %@")
     }
+    /// Write a comment
+    internal static let writeComment = L10n.tr("Localizable", "feed.writeComment", fallback: "Write a comment")
+    /// Write a post
+    internal static let writePost = L10n.tr("Localizable", "feed.writePost", fallback: "Write a post")
   }
   internal enum FeedCreation {
     /// All my contacts

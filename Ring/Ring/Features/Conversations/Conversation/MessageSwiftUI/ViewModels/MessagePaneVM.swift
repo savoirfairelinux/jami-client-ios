@@ -138,10 +138,22 @@ final class MessagePaneVM: ObservableObject {
                 self?.permissions = permissions
             })
             .disposed(by: self.conversationDisposeBag)
+        self.subscribeType(of: conversation)
         self.updatePreferences(of: conversation)
         self.composer.canWriteDocuments = conversation.isSwarm()
         self.permissions = conversation.permissions
         self.timeline.load(conversation)
+    }
+
+    private func subscribeType(of conversation: ConversationModel) {
+        conversation.infoChanges
+            .map { $0.type == .feed }
+            .distinctUntilChanged()
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] isFeed in
+                self?.composer.isFeed = isFeed
+            })
+            .disposed(by: self.conversationDisposeBag)
     }
 
     func subscribeScreenTapped(screenTapped: Observable<Bool>) {
