@@ -267,6 +267,10 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
             self.applyThreadedView(false)
             return
         }
+        guard !self.isFeed else {
+            self.applyThreadedView(true)
+            return
+        }
         UserDefaults.standard.rx
             .observe(Bool.self, DefaultsKeys.threadedView(accountId: conversation.accountId))
             .map { $0 ?? false }
@@ -297,10 +301,16 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
         self.threads = threads
         if let rootId = self.threadRootId {
             self.listedMessages = self.messagesModels.filter { $0.id == rootId || threads.rootId(of: $0.id) == rootId }
+        } else if self.isFeed {
+            self.listedMessages = self.messagesModels.filter { FeedTimeline.listsAsPost($0.message) }
         } else {
             self.listedMessages = self.messagesModels.filter { !threads.isReplyInThread($0.id) }
         }
         self.updateThreadSummaries()
+    }
+
+    private var isFeed: Bool {
+        return self.conversation?.type == .feed
     }
 
     private func updateThreadSummaries() {
