@@ -147,6 +147,46 @@ final class ConversationEventOrderingTests: XCTestCase {
         wait(for: [finished], timeout: 2)
     }
 
+    func testGroupCallStartIsSkippedAndItsEndIsInserted() {
+        let service = makeService(adapter: ObjCMockConversationsAdapter())
+        let finished = expectation(description: "Call messages inserted")
+        service.onEvent = { [unowned service] event in
+            guard case let .conversationReady(accountId, conversationId) = event else {
+                return XCTFail("Unexpected event")
+            }
+            service.conversationReady(conversationId: conversationId, accountId: accountId,
+                                      accountURI: jamiId1)
+            let start = self.callMessage(id: "start", confId: "conference")
+            let end = self.callMessage(id: "end", confId: "conference", duration: "9142")
+            let oneToOneMissed = self.callMessage(id: "missed")
+
+            XCTAssertFalse(service.insertMessages(messages: [start], accountId: accountId, localJamiId: jamiId1,
+                                                  conversationId: conversationId, fromLoaded: false))
+            XCTAssertTrue(service.insertMessages(messages: [start, end], accountId: accountId, localJamiId: jamiId1,
+                                                 conversationId: conversationId, fromLoaded: false))
+            let conversation = service.getConversationForId(conversationId: conversationId, accountId: accountId)
+            var insertedIds = [String]()
+            _ = conversation?.newMessages.take(1).subscribe(onNext: { insertedIds = $0.messages.map { $0.id } })
+            XCTAssertEqual(insertedIds, ["end"])
+            XCTAssertTrue(service.insertMessages(messages: [oneToOneMissed], accountId: accountId,
+                                                 localJamiId: jamiId1, conversationId: conversationId,
+                                                 fromLoaded: false))
+            finished.fulfill()
+        }
+
+        service.eventSource.conversationReady(conversationId: conversationId1, accountId: accountId1)
+        wait(for: [finished], timeout: 2)
+    }
+
+    private func callMessage(id: String, confId: String? = nil, duration: String? = nil) -> MessageModel {
+        var info = [MessageAttributes.interactionId.rawValue: id,
+                    MessageAttributes.type.rawValue: MessageType.call.rawValue,
+                    MessageAttributes.author.rawValue: jamiId2]
+        info[MessageAttributes.confId.rawValue] = confId
+        info[MessageAttributes.duration.rawValue] = duration
+        return MessageModel(withInfo: info, localJamiId: jamiId1)
+    }
+
     private func makeService(adapter: ObjCMockConversationsAdapter) -> ConversationsService {
         adapter.info = ["mode": "0", "title": title1]
         adapter.preferences = ["ignoreNotifications": "false"]

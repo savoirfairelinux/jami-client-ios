@@ -344,10 +344,11 @@ final class ConversationStore {
             return true
         }
 
-        // If all the loaded messages are of type .merge, .profile or .vote or have already been added, we need to load the next set of messages.
-        let filtered = messages.filter { newMessage in newMessage.type != .merge && newMessage.type != .profile && newMessage.type != .vote && !record.messages.contains(where: { message in
-            message.id == newMessage.id
-        })
+        // If all the loaded messages are of type .merge, .profile or .vote, group call starts or have already been added, we need to load the next set of messages.
+        let filtered = messages.filter { newMessage in
+            newMessage.type != .merge && newMessage.type != .profile && newMessage.type != .vote
+                && !self.isGroupCallStart(newMessage)
+                && !record.messages.contains(where: { $0.id == newMessage.id })
         }
 
         if fromLoaded && filtered.isEmpty {
@@ -382,6 +383,10 @@ final class ConversationStore {
 
         record.streams.newMessages.accept(LoadedMessages(messages: newMessages, fromHistory: fromLoaded))
         return true
+    }
+
+    private func isGroupCallStart(_ message: MessageModel) -> Bool {
+        message.type == .call && !message.confId.isEmpty && message.duration == nil
     }
 
     func conversationReady(conversationId: String, accountId: String, accountURI: String) {

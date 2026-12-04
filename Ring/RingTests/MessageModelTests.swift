@@ -188,4 +188,25 @@ final class MessageModelTests: XCTestCase {
         guard case .contact(let parsed) = message.type else { return nil }
         return parsed
     }
+
+    func testGroupCallCommitsCarryConfIdAndOnlyTheEndADuration() {
+        let groupStart = callMessage(confId: "conference")
+        let groupEnd = callMessage(confId: "conference", duration: "9142")
+        let oneToOneMissed = callMessage(duration: "0")
+
+        XCTAssertEqual(groupStart.confId, "conference")
+        XCTAssertNil(groupStart.duration)
+        XCTAssertEqual(groupEnd.confId, "conference")
+        XCTAssertEqual(groupEnd.duration, 9142)
+        XCTAssertEqual(oneToOneMissed.confId, "")
+        XCTAssertEqual(oneToOneMissed.duration, 0)
+    }
+
+    private func callMessage(confId: String? = nil, duration: String? = nil) -> MessageModel {
+        var info = [MessageAttributes.type.rawValue: MessageType.call.rawValue,
+                    MessageAttributes.author.rawValue: jamiId2]
+        info[MessageAttributes.confId.rawValue] = confId
+        info[MessageAttributes.duration.rawValue] = duration
+        return MessageModel(withInfo: info, localJamiId: jamiId1)
+    }
 }

@@ -34,6 +34,7 @@ enum MessageAttributes: String {
     case parent = "linearizedParent"
     case action = "action"
     case duration = "duration"
+    case confId = "confId"
     case reply = "reply-to"
     case react = "react-to"
     case totalSize = "totalSize"
@@ -196,6 +197,8 @@ struct MessageData {
     var collabDocumentId: String = ""
     /// The name the document was created with; it can be renamed afterwards.
     var collabDocumentName: String = ""
+    var confId: String = ""
+    var duration: Double?
 
     init(withId id: String, receivedDate: Date, content: String, authorURI: String, incoming: Bool) {
         self.daemonId = id
@@ -294,8 +297,10 @@ struct MessageData {
                 self.content = content
             }
         case .call:
+            self.confId = info[MessageAttributes.confId.rawValue] ?? ""
             if let duration = info[MessageAttributes.duration.rawValue],
                let durationDouble = Double(duration) {
+                self.duration = durationDouble
                 if durationDouble < 0 {
                     self.content = self.incoming ? L10n.Global.incomingCall : L10n.GeneratedMessage.outgoingCall
                 } else {
