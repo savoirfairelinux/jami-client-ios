@@ -199,6 +199,10 @@ final class MessageTimelineVM: ObservableObject {
         self.numberOfNewMessages = 0
     }
 
+    var listsPosts: Bool {
+        return self.filter == .feed
+    }
+
     private var threadRootId: String? {
         if case .thread(let rootId) = self.filter { return rootId }
         return nil
@@ -403,9 +407,10 @@ final class MessageTimelineVM: ObservableObject {
             .disposed(by: self.conversationDisposeBag)
     }
 
-    func configureContextMenu(content: MessageContentVM, container: MessageContainerModel, frame: CGRect, mode: ContextMenuMode) {
+    func configureContextMenu(container: MessageContainerModel, frame: CGRect, mode: ContextMenuMode) {
         self.contextMenuModel.messageFrame = frame
-        self.contextMenuModel.configure(content: content, container: container, mode: mode, avatarFactory: makeAvatarFactory())
+        self.contextMenuModel.configure(container: container, mode: mode,
+                                        avatarFactory: makeAvatarFactory(), presentsFeedPost: listsPosts)
     }
 
     private func subscribeMessageUpdates(conversation: ConversationModel) {
@@ -686,7 +691,7 @@ final class MessageTimelineVM: ObservableObject {
             model.sequencing = grouping.sequencing
             model.bubbleSequencing = grouping.bubbleSequencing
             model.endsEmojiRun = grouping.endsEmojiRun
-            model.shouldDisplayName = grouping.displaysName
+            model.shouldDisplayName = listsPosts || grouping.displaysName
             model.shouldDisplayAvatar = grouping.displaysAvatar
             model.shouldDisplayContactInfoForConversation = isGroupConversation
         }

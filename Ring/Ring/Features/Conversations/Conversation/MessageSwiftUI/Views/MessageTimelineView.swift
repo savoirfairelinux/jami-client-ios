@@ -61,17 +61,28 @@ struct ScrolledToBottomPreferenceKey: PreferenceKey {
 /// drawn below the newest message.
 struct MessageTimelineView<Header: View>: View {
     @ObservedObject var timeline: MessageTimelineVM
-    private let onLongPress: (_ frame: CGRect, _ message: MessageBubbleView, _ mode: ContextMenuMode) -> Void
+    private let onLongPress: MessageMenuPresenter
     private let header: () -> Header
     private let scrollReserved = ScreenDimensionsManager.shared.adaptiveHeight * 1.5
     @SwiftUI.State private var scrollHalt = ScrollHalt()
 
     init(timeline: MessageTimelineVM,
-         onLongPress: @escaping (_ frame: CGRect, _ message: MessageBubbleView, _ mode: ContextMenuMode) -> Void,
+         onLongPress: @escaping MessageMenuPresenter,
          @ViewBuilder header: @escaping () -> Header) {
         self.timeline = timeline
         self.onLongPress = onLongPress
         self.header = header
+    }
+
+    @ViewBuilder
+    private func messageView(for message: MessageContainerModel) -> some View {
+        if timeline.listsPosts {
+            FeedPostView(container: message, onLongPress: onLongPress)
+                .padding(.horizontal, FeedPostView.Layout.listInset)
+                .padding(.vertical, FeedPostView.Layout.cardSpacing / 2)
+        } else {
+            MessageRowView(messageModel: message, onLongPress: onLongPress, model: message.messageRow)
+        }
     }
 
     var body: some View {
@@ -89,7 +100,7 @@ struct MessageTimelineView<Header: View>: View {
                     header()
                     // messages
                     ForEach(timeline.listedMessages) { message in
-                        MessageRowView(messageModel: message, onLongPress: onLongPress, model: message.messageRow)
+                        messageView(for: message)
                             .id(message.id)
                             // lazy loading
                             .onAppear(perform: {

@@ -65,7 +65,7 @@ extension View {
 
 struct MessageRowView: View {
     let messageModel: MessageContainerModel
-    var onLongPress: (_ frame: CGRect, _ message: MessageBubbleView, _ mode: ContextMenuMode) -> Void
+    var onLongPress: MessageMenuPresenter
     @ObservedObject var model: MessageRowVM
     @Environment(\.avatarProviderFactory)
     var avatarFactory: AvatarProviderFactory?
@@ -86,23 +86,7 @@ struct MessageRowView: View {
                 }
             }
             .padding(.top, model.topSpace)
-            if let readIds = model.readIds, !readIds.isEmpty {
-                HStack(alignment: .top, spacing: -3) {
-                    Spacer()
-                    ForEach(readIds.indices, id: \.self) { index in
-                        if let factory = avatarFactory {
-                            AvatarSwiftUIView(source: factory.provider(for: readIds[index],
-                                                                       size: Constants.AvatarSize.conversation20))
-                                .overlay(Circle().stroke(lineWidth: 2).blendMode(.destinationOut))
-                                .zIndex(Double(readIds.count - index))
-                        }
-                    }
-                }
-                .compositingGroup()
-                .offset(x: 1)
-                .padding(.top, Layout.readReceiptsSpacing)
-                .accessibilityHidden(true)
-            }
+            ReadReceiptsView(model: model)
             if let threadDividerText = model.threadDividerText {
                 threadDivider(threadDividerText)
             }
@@ -120,7 +104,7 @@ struct MessageRowView: View {
             MessageStackView(messageModel: messageModel, model: messageModel.stackViewModel, onLongPress: onLongPress)
                 .environment(\.messageReactionsMaxWidth, reactionsMaxWidth)
             if !model.incoming {
-                sentStatus()
+                SentStatusView(model: model)
                     .padding(.leading, Layout.sentStatusSpacing)
             }
         }
@@ -139,29 +123,13 @@ struct MessageRowView: View {
         guard messageListWidth > 0 else { return 0 }
         let anchoredSideInset: CGFloat
         if !model.incoming {
-            anchoredSideInset = Layout.sentStatusSpacing + Layout.sentStatusSize
+            anchoredSideInset = Layout.sentStatusSpacing + SentStatusView.size
         } else if model.reservesAvatarSlot {
             anchoredSideInset = Constants.AvatarSize.conversation30.rawValue + 2 * Layout.avatarHorizontalPadding
         } else {
             anchoredSideInset = Layout.oneToOneLeadingSpace
         }
         return max(1, messageListWidth - 2 * Layout.rowHorizontalPadding - anchoredSideInset)
-    }
-
-    @ViewBuilder
-    private func sentStatus() -> some View {
-        if model.showReciveIndicator {
-            Image("messageSentIndicator")
-                .resizable()
-                .frame(width: Layout.sentStatusSize, height: Layout.sentStatusSize)
-        } else if model.showSentIndicator {
-            Circle()
-                .strokeBorder(Color.gray, lineWidth: 1)
-                .frame(width: 12, height: 12)
-        } else {
-            Color.clear
-                .frame(width: Layout.sentStatusSize, height: Layout.sentStatusSize)
-        }
     }
 
     @ViewBuilder
@@ -236,7 +204,6 @@ struct MessageRowView: View {
         static let avatarHorizontalPadding: CGFloat = 10
         static let oppositeSideInset: CGFloat = 50
         static let sentStatusSpacing: CGFloat = 2
-        static let sentStatusSize: CGFloat = 13
         static let rowHorizontalPadding: CGFloat = 5
         static let centeredMessageMargin: CGFloat = 30
         static let daySeparatorHorizontalPadding: CGFloat = 10
@@ -245,6 +212,69 @@ struct MessageRowView: View {
         static let threadDividerSpacing: CGFloat = 8
         static let threadDividerVerticalPadding: CGFloat = 10
         static let eventTimeSpacing: CGFloat = 6
-        static let readReceiptsSpacing: CGFloat = 4
+    }
+}
+
+/// Whether a sent message is still being sent or was delivered.
+struct SentStatusView: View {
+    @ObservedObject var model: MessageRowVM
+
+    static let size: CGFloat = 13
+
+    var body: some View {
+        if model.showReciveIndicator {
+            Image("messageSentIndicator")
+                .resizable()
+                .frame(width: Self.size, height: Self.size)
+                .accessibilityLabel(L10n.Accessibility.messageSentDate)
+        } else if model.showSentIndicator {
+            Circle()
+                .strokeBorder(Color.gray, lineWidth: 1)
+                .frame(width: 12, height: 12)
+                .accessibilityElement()
+                .accessibilityLabel(L10n.ShareExtension.sending)
+        } else {
+            Color.clear
+                .frame(width: Self.size, height: Self.size)
+        }
+    }
+}
+
+/// The avatars of the members who have read up to this message.
+struct ReadReceiptsView: View {
+    @ObservedObject var model: MessageRowVM
+    /// Readers beyond the limit are shown as a count.
+    var limit = Int.max
+    @Environment(\.avatarProviderFactory)
+    private var avatarFactory: AvatarProviderFactory?
+
+    private let topSpacing: CGFloat = 4
+    private let hiddenCountSpacing: CGFloat = 6
+
+    var body: some View {
+        if let readIds = model.readIds, !readIds.isEmpty {
+            let shownIds = readIds.prefix(limit)
+            HStack(alignment: .top, spacing: -3) {
+                Spacer()
+                ForEach(shownIds.indices, id: \.self) { index in
+                    if let factory = avatarFactory {
+                        AvatarSwiftUIView(source: factory.provider(for: shownIds[index],
+                                                                   size: Constants.AvatarSize.conversation20))
+                            .overlay(Circle().stroke(lineWidth: 2).blendMode(.destinationOut))
+                            .zIndex(Double(shownIds.count - index))
+                    }
+                }
+                if readIds.count > shownIds.count {
+                    Text(verbatim: "+\(readIds.count - shownIds.count)")
+                        .font(.caption)
+                        .foregroundColor(.conversationSecondaryText)
+                        .padding(.leading, hiddenCountSpacing)
+                }
+            }
+            .compositingGroup()
+            .offset(x: 1)
+            .padding(.top, topSpacing)
+            .accessibilityHidden(true)
+        }
     }
 }

@@ -30,7 +30,7 @@ struct MessageBubbleView: View {
     @Environment(\.layoutDirection)
     private var layoutDirection
     @Binding var menuRequest: ContextMenuMode?
-    var onLongPress: (_ frame: CGRect, _ message: MessageBubbleView, _ mode: ContextMenuMode) -> Void
+    var onLongPress: MessageMenuPresenter
     let padding: CGFloat = 12
 
     var body: some View {
@@ -52,34 +52,13 @@ struct MessageBubbleView: View {
                 }
             }
         }
-        .background(
-            GeometryReader { proxy in
-                Rectangle().fill(Color.clear)
-                    .onChange(of: menuRequest, perform: { mode in
-                        guard let mode = mode else { return }
-                        let frame = proxy.frame(in: .global)
-                        menuRequest = nil
-                        onLongPress(frame, self, mode)
-                    })
-            }
-        )
+        .presentsMenu(for: messageModel, on: $menuRequest, present: onLongPress)
         .accessibilityElement(children: .ignore)
         .modifier(ReplyQuoteAccessibility(reply: messageModel.replyTarget,
                                           messageLabel: model.accessibilityLabelValue,
                                           showsReplyQuote: model.isHistory && !model.messageDeleted))
         .accessibilityCustomContent(Text(model.accessibilityDateLabel), Text(model.fullDateText))
-        .conditionalModifier(AccessibilityActionModifier(actionName: ContextualMenuItem.preview.toString(), action: { model.contextMenuSelect(item: .preview) }), apply: model.menuItems.contains(.preview))
-        .conditionalModifier(AccessibilityActionModifier(actionName: ContextualMenuItem.forward.toString(), action: { model.contextMenuSelect(item: .forward) }), apply: model.menuItems.contains(.forward))
-        .conditionalModifier(AccessibilityActionModifier(actionName: ContextualMenuItem.share.toString(), action: { model.contextMenuSelect(item: .share) }), apply: model.menuItems.contains(.share))
-        .conditionalModifier(AccessibilityActionModifier(actionName: ContextualMenuItem.save.toString(), action: { model.contextMenuSelect(item: .save) }), apply: model.menuItems.contains(.save))
-        .conditionalModifier(AccessibilityActionModifier(actionName: ContextualMenuItem.copy.toString(), action: { model.contextMenuSelect(item: .copy) }), apply: model.menuItems.contains(.copy))
-        .conditionalModifier(AccessibilityActionModifier(actionName: ContextualMenuItem.reply.toString(), action: { model.contextMenuSelect(item: .reply) }), apply: model.menuItems.contains(.reply))
-        .conditionalModifier(AccessibilityActionModifier(actionName: ContextualMenuItem.deleteMessage.toString(), action: { model.contextMenuSelect(item: .deleteMessage) }), apply: model.menuItems.contains(.deleteMessage))
-        .conditionalModifier(AccessibilityActionModifier(actionName: ContextualMenuItem.deleteFile.toString(), action: { model.contextMenuSelect(item: .deleteFile) }), apply: model.menuItems.contains(.deleteFile))
-        .conditionalModifier(AccessibilityActionModifier(actionName: ContextualMenuItem.edit.toString(), action: { model.contextMenuSelect(item: .edit) }), apply: model.menuItems.contains(.edit))
-        .conditionalModifier(AccessibilityActionModifier(actionName: ContextualMenuItem.editHistory.toString(),
-                                                         action: { requestMenu(.editHistory) }),
-                             apply: model.menuItems.contains(.editHistory))
+        .modifier(MessageMenuAccessibilityActions(items: model.menuItems, message: model, requestMenu: requestMenu))
         .accessibilityAddTraits(.isButton)
     }
 
@@ -210,9 +189,7 @@ struct MessageBubbleView: View {
     }
 
     private func requestMenu(_ mode: ContextMenuMode) {
-        if model.menuItems.isEmpty { return }
-        if mode == .editHistory && !model.menuItems.contains(.editHistory) { return }
-        if suppressLongPress { return }
+        guard model.canPresentMenu(mode), !suppressLongPress else { return }
         menuRequest = mode
     }
 }
@@ -340,5 +317,55 @@ struct AccessibilityActionModifier: ViewModifier {
             .accessibilityAction(named: Text(actionName)) {
                 action()
             }
+    }
+}
+
+/// Offers the message menu's items to VoiceOver, without opening the menu.
+struct MessageMenuAccessibilityActions: ViewModifier {
+    let items: [ContextualMenuItem]
+    let message: MessageContentVM
+    let requestMenu: (ContextMenuMode) -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .conditionalModifier(action(.preview), apply: items.contains(.preview))
+            .conditionalModifier(action(.forward), apply: items.contains(.forward))
+            .conditionalModifier(action(.share), apply: items.contains(.share))
+            .conditionalModifier(action(.save), apply: items.contains(.save))
+            .conditionalModifier(action(.copy), apply: items.contains(.copy))
+            .conditionalModifier(action(.reply), apply: items.contains(.reply))
+            .conditionalModifier(action(.deleteMessage), apply: items.contains(.deleteMessage))
+            .conditionalModifier(action(.deleteFile), apply: items.contains(.deleteFile))
+            .conditionalModifier(action(.edit), apply: items.contains(.edit))
+            .conditionalModifier(action(.editHistory), apply: items.contains(.editHistory))
+    }
+
+    private func action(_ item: ContextualMenuItem) -> AccessibilityActionModifier {
+        AccessibilityActionModifier(actionName: item.toString()) {
+            if item == .editHistory {
+                requestMenu(.editHistory)
+            } else {
+                message.contextMenuSelect(item: item)
+            }
+        }
+    }
+}
+
+typealias MessageMenuPresenter = (_ frame: CGRect, _ message: MessageContainerModel, _ mode: ContextMenuMode) -> Void
+
+extension View {
+    /// Presents the message menu over this view's frame when `request` is set.
+    func presentsMenu(for message: MessageContainerModel, on request: Binding<ContextMenuMode?>,
+                      present: @escaping MessageMenuPresenter) -> some View {
+        background(
+            GeometryReader { proxy in
+                Color.clear
+                    .onChange(of: request.wrappedValue) { mode in
+                        guard let mode = mode else { return }
+                        request.wrappedValue = nil
+                        present(proxy.frame(in: .global), message, mode)
+                    }
+            }
+        )
     }
 }

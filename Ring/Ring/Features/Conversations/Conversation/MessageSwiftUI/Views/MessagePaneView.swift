@@ -224,12 +224,12 @@ struct MessagePaneView<ListFooter: View, Overlay: View>: View {
         .ignoresSafeArea(.container, edges: model.isBlocked ? [] : .bottom)
     }
 
-    private func presentContextMenu(frame: CGRect, message: MessageBubbleView, mode: ContextMenuMode) {
+    private func presentContextMenu(frame: CGRect, message: MessageContainerModel, mode: ContextMenuMode) {
         if contextMenuPresentingState != .dismissed && contextMenuPresentingState != .none {
             return
         }
         guard let snapshot = captureKeyWindowSnapshot(erasingRect: frame) else { return }
-        timeline.configureContextMenu(content: message.model, container: message.messageModel, frame: frame, mode: mode)
+        timeline.configureContextMenu(container: message, frame: frame, mode: mode)
         currentSnapshot = snapshot
         contextMenuPresentingState = .shouldPresent
 
