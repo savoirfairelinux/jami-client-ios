@@ -311,7 +311,7 @@ struct MessagesListView: View {
                     }
                     // messages
                     ForEach(model.listedMessages) { message in
-                        createMessageRowView(for: message)
+                        messageView(for: message)
                             .id(message.id)
                             // lazy loading
                             .onAppear(perform: {
@@ -354,26 +354,47 @@ struct MessagesListView: View {
         }
     }
 
-    private func createMessageRowView(for message: MessageContainerModel) -> some View {
-        MessageRowView(messageModel: message, onLongPress: {(frame, message, mode) in
-            if contextMenuPresentingState != .dismissed && contextMenuPresentingState != .none {
-                return
-            }
-            guard let snapshot = captureKeyWindowSnapshot(erasingRect: frame) else { return }
-            model.configureContextMenu(content: message.model, container: message.messageModel, frame: frame, mode: mode)
-            currentSnapshot = snapshot
-            contextMenuPresentingState = .shouldPresent
-
-            if composerLayout.keyboardHeight > 0 {
-                keyboardWasActiveBeforeMenu = true
-                isMessageBarFocused = false
-                DispatchQueue.main.async {
-                    UIView.performWithoutAnimation {
-                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-                    }
+    @ViewBuilder
+    private func messageView(for message: MessageContainerModel) -> some View {
+        if model.isFeed {
+            FeedPostView(container: message) { frame, mode in
+                presentContextMenu(frame: frame) {
+                    model.configureFeedPostMenu(container: message, frame: frame, mode: mode)
                 }
             }
+            .padding(.horizontal, FeedPostView.Layout.listInset)
+            .padding(.vertical, FeedPostView.Layout.cardSpacing / 2)
+        } else {
+            createMessageRowView(for: message)
+        }
+    }
+
+    private func createMessageRowView(for message: MessageContainerModel) -> some View {
+        MessageRowView(messageModel: message, onLongPress: {(frame, message, mode) in
+            presentContextMenu(frame: frame) {
+                model.configureContextMenu(content: message.model, container: message.messageModel, frame: frame, mode: mode)
+            }
         }, model: message.messageRow)
+    }
+
+    private func presentContextMenu(frame: CGRect, configure: () -> Void) {
+        if contextMenuPresentingState != .dismissed && contextMenuPresentingState != .none {
+            return
+        }
+        guard let snapshot = captureKeyWindowSnapshot(erasingRect: frame) else { return }
+        configure()
+        currentSnapshot = snapshot
+        contextMenuPresentingState = .shouldPresent
+
+        if composerLayout.keyboardHeight > 0 {
+            keyboardWasActiveBeforeMenu = true
+            isMessageBarFocused = false
+            DispatchQueue.main.async {
+                UIView.performWithoutAnimation {
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                }
+            }
+        }
     }
 
     func createScrollToLatestView() -> some View {

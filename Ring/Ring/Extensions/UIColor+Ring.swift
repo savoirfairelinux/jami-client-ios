@@ -91,7 +91,7 @@ extension UIColor {
                        alpha: alpha + (otherAlpha - alpha) * fraction)
     }
 
-    private func composited(over background: UIColor) -> UIColor {
+    func composited(over background: UIColor) -> UIColor {
         UIColor.resolvedPerStyle { traitCollection in
             self.resolvedColor(with: traitCollection).blended(over: background.resolvedColor(with: traitCollection))
         }

@@ -412,6 +412,7 @@
 		26EF35EB28E38DA200D97E14 /* MessageContentVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26EF35EA28E38DA200D97E14 /* MessageContentVM.swift */; };
 		26EF35EF29075A5300D97E14 /* MessageStackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26EF35EE29075A5300D97E14 /* MessageStackView.swift */; };
 		A7TH00102F20000100000004 /* ThreadSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TH00102F20000100000003 /* ThreadSummaryView.swift */; };
+		1F0EED0000000000000000C4 /* FeedPostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000C3 /* FeedPostView.swift */; };
 		26EFD7B42E2D59BB00B63F74 /* ScreenDimensionsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26EFD7B32E2D59B600B63F74 /* ScreenDimensionsManager.swift */; };
 		26EFD7E32E2E944100B63F74 /* CommonHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26EFD7E22E2E943500B63F74 /* CommonHelpers.swift */; };
 		26EFD7E42E2E944100B63F74 /* CommonHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26EFD7E22E2E943500B63F74 /* CommonHelpers.swift */; };
@@ -591,6 +592,7 @@
 		A7MD00102F20000300000004 /* MessageTimeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7MD00102F20000300000003 /* MessageTimeView.swift */; };
 		A7MG00102F20000300000002 /* MessageGrouping.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7MG00102F20000300000001 /* MessageGrouping.swift */; };
 		A7TH00102F20000100000002 /* MessageThreads.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TH00102F20000100000001 /* MessageThreads.swift */; };
+		1F0EED0000000000000000C2 /* FeedPostVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000C1 /* FeedPostVM.swift */; };
 		1F0EED0000000000000000B2 /* FeedTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000B1 /* FeedTimeline.swift */; };
 		A7MG00102F20000300000004 /* MessageGroupingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7MG00102F20000300000003 /* MessageGroupingTests.swift */; };
 		1F0EED0000000000000000B4 /* FeedTimelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000B3 /* FeedTimelineTests.swift */; };
@@ -1134,6 +1136,7 @@
 		26EF35EA28E38DA200D97E14 /* MessageContentVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageContentVM.swift; sourceTree = "<group>"; };
 		26EF35EE29075A5300D97E14 /* MessageStackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageStackView.swift; sourceTree = "<group>"; };
 		A7TH00102F20000100000003 /* ThreadSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadSummaryView.swift; sourceTree = "<group>"; };
+		1F0EED0000000000000000C3 /* FeedPostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPostView.swift; sourceTree = "<group>"; };
 		26EFD7B32E2D59B600B63F74 /* ScreenDimensionsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenDimensionsManager.swift; sourceTree = "<group>"; };
 		26EFD7E22E2E943500B63F74 /* CommonHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonHelpers.swift; sourceTree = "<group>"; };
 		26EFD7F72E2EB35200B63F74 /* MediaUtils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MediaUtils.h; sourceTree = "<group>"; };
@@ -1867,6 +1870,7 @@
 		A7MD00102F20000300000003 /* MessageTimeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageTimeView.swift; sourceTree = "<group>"; };
 		A7MG00102F20000300000001 /* MessageGrouping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageGrouping.swift; sourceTree = "<group>"; };
 		A7TH00102F20000100000001 /* MessageThreads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageThreads.swift; sourceTree = "<group>"; };
+		1F0EED0000000000000000C1 /* FeedPostVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPostVM.swift; sourceTree = "<group>"; };
 		1F0EED0000000000000000B1 /* FeedTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedTimeline.swift; sourceTree = "<group>"; };
 		A7MG00102F20000300000003 /* MessageGroupingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageGroupingTests.swift; sourceTree = "<group>"; };
 		1F0EED0000000000000000B3 /* FeedTimelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedTimelineTests.swift; sourceTree = "<group>"; };
@@ -3532,6 +3536,7 @@
 				2637E5622DDE274E00ACCF91 /* CallBannerView.swift */,
 				26EF35EE29075A5300D97E14 /* MessageStackView.swift */,
 				A7TH00102F20000100000003 /* ThreadSummaryView.swift */,
+				1F0EED0000000000000000C3 /* FeedPostView.swift */,
 				269DA09C28E23F57007D51D6 /* MessagesListView.swift */,
 				BB3B0A402971AEE30083CAD8 /* LocationSharingView.swift */,
 				BBB76E402966062C00A42DF5 /* MapView.swift */,
@@ -3564,6 +3569,7 @@
 				A7EH00102F20000300000001 /* MessageEditHistory.swift */,
 				A7MG00102F20000300000001 /* MessageGrouping.swift */,
 				A7TH00102F20000100000001 /* MessageThreads.swift */,
+				1F0EED0000000000000000C1 /* FeedPostVM.swift */,
 				1F0EED0000000000000000B1 /* FeedTimeline.swift */,
 				26EF35EA28E38DA200D97E14 /* MessageContentVM.swift */,
 				265DFAF22929C01400834B97 /* MessageRowVM.swift */,
@@ -4652,6 +4658,7 @@
 				A7EH00102F20000300000002 /* MessageEditHistory.swift in Sources */,
 				A7MG00102F20000300000002 /* MessageGrouping.swift in Sources */,
 				A7TH00102F20000100000002 /* MessageThreads.swift in Sources */,
+				1F0EED0000000000000000C2 /* FeedPostVM.swift in Sources */,
 				1F0EED0000000000000000B2 /* FeedTimeline.swift in Sources */,
 				26D08ABE2696296300E37574 /* RequestsAdapter.mm in Sources */,
 				265DFB07292FBC4200834B97 /* TransferHelper.swift in Sources */,
@@ -4666,6 +4673,7 @@
 				1D4EE844291EF9E000ED2010 /* SwarmCreation.swift in Sources */,
 				26EF35EF29075A5300D97E14 /* MessageStackView.swift in Sources */,
 				A7TH00102F20000100000004 /* ThreadSummaryView.swift in Sources */,
+				1F0EED0000000000000000C4 /* FeedPostView.swift in Sources */,
 				BB1E8C7329159DFC005AE1D6 /* MembersList.swift in Sources */,
 				2632D2F32CA5AF9100E60096 /* ConnectToManagerVM.swift in Sources */,
 				66266FC4215C18F8002757A6 /* Emoji+Helpers.swift in Sources */,

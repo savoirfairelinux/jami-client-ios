@@ -98,11 +98,18 @@ class MessageContainerModel: Identifiable, Equatable {
     }
 
     var preferencesColor: UIColor
+    private let localJamiId: String
+    private(set) lazy var feedPost: FeedPostVM = {
+        let post = FeedPostVM(message: self.message, localJamiId: self.localJamiId)
+        post.setInfoState(state: self.infoSubject)
+        return post
+    }()
 
     init(message: MessageModel, contextMenuState: PublishSubject<State>, isHistory: Bool, localJamiId: String, preferencesColor: UIColor) {
         self.id = message.id
         self.message = message
         self.preferencesColor = preferencesColor
+        self.localJamiId = localJamiId
         self.stackViewModel = MessageStackVM(message: message)
         self.messageContent = MessageContentVM(message: message, contextMenuState: contextMenuState, transferState: self.transferSubject, isHistory: isHistory, preferencesColor: preferencesColor)
         self.messageRow = MessageRowVM(message: message)

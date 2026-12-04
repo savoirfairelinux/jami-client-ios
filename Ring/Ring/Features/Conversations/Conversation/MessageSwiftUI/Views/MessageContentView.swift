@@ -572,7 +572,7 @@ struct MessageContentView: View {
     }
 }
 
-private struct MessageReactionsCapsule: View {
+struct MessageReactionsCapsule: View {
     static let defaultHeight: CGFloat = 24
     private static let fillOverlap: CGFloat = 6
     private static let ringWidth: CGFloat = 2

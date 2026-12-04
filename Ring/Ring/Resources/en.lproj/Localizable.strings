@@ -137,6 +137,10 @@
 "swarm.newGroup" = "Create new group";
 "swarm.newFeed" = "Create new feed";
 "feedCreation.title" = "New feed";
+"feed.comment" = "Comment";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comments";
+"feed.react" = "React";
 "feedCreation.namePlaceholder" = "Feed name";
 "feedCreation.explanation" = "A dedicated space for sharing announcements and updates.";
 "swarm.namePlaceholder" = "Group name";

@@ -309,7 +309,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
         self.updateThreadSummaries()
     }
 
-    private var isFeed: Bool {
+    var isFeed: Bool {
         return self.conversation?.type == .feed
     }
 
@@ -637,6 +637,13 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
         self.contextMenuModel.messageFrame = frame
         self.contextMenuModel.configure(content: content, container: container, mode: mode, avatarFactory: makeAvatarFactory())
     }
+
+    func configureFeedPostMenu(container: MessageContainerModel, frame: CGRect, mode: ContextMenuMode) {
+        self.contextMenuModel.messageFrame = frame
+        self.contextMenuModel.configure(content: container.messageContent, container: container, mode: mode,
+                                        avatarFactory: makeAvatarFactory(), presentsFeedPost: true)
+    }
+
 
     func subscribeMessageUpdates(conversation: ConversationModel) {
         conversation.messagesUpdated
