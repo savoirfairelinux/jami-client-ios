@@ -30,8 +30,11 @@ enum ContextMenuMode {
 
 class ContextMenuVM: ObservableObject {
 
-    private(set) var contentVM: MessageContentVM?
     private(set) var containerModel: MessageContainerModel?
+    var contentVM: MessageContentVM? {
+        containerModel?.messageContent
+    }
+    private(set) var presentsFeedPost = false
 
     @Published private(set) var menuItems = [ContextualMenuItem]()
     @Published private(set) var messageDateText = ""
@@ -49,9 +52,11 @@ class ContextMenuVM: ObservableObject {
         reactionActions.$pendingRemovals.map { Set($0.keys) }.assign(to: &$pendingReactionRemovals)
     }
 
-    func configure(content: MessageContentVM, container: MessageContainerModel, mode: ContextMenuMode, avatarFactory: AvatarProviderFactory) {
-        self.contentVM = content
+    func configure(container: MessageContainerModel, mode: ContextMenuMode,
+                   avatarFactory: AvatarProviderFactory, presentsFeedPost: Bool) {
+        let content = container.messageContent
         self.containerModel = container
+        self.presentsFeedPost = presentsFeedPost
         self.avatarFactory = avatarFactory
         self.mode = mode
         canReact = content.canReact
@@ -66,11 +71,11 @@ class ContextMenuVM: ObservableObject {
             observeEditHistory(content)
         }
 
-        let incoming = content.message.incoming
+        let incoming = content.message.incoming || presentsFeedPost
         menuItems = content.menuItems
         messageDateText = content.fullDateText
         actionsAnchor = incoming ? .topLeading : .topTrailing
-        messsageAnchor = incoming ? .bottomLeading : .bottomTrailing
+        messsageAnchor = presentsFeedPost ? .bottom : (incoming ? .bottomLeading : .bottomTrailing)
         isOurMsg = !incoming
         preferencesColor = content.preferencesColor
 
@@ -133,7 +138,6 @@ class ContextMenuVM: ObservableObject {
     // MARK: - Computed / derived layout
 
     private(set) var bottomOffset: CGFloat = 0
-    private(set) var menuOffsetX: CGFloat = 0
     private(set) var scaleMessageUp = true
     private(set) var actionsAnchor: UnitPoint = .center
     private(set) var messsageAnchor: UnitPoint = .center
@@ -187,6 +191,10 @@ class ContextMenuVM: ObservableObject {
 
     // MARK: - Size calculations
 
+    func title(of item: ContextualMenuItem) -> String {
+        return presentsFeedPost && item == .reply ? L10n.Feed.comment : item.toString()
+    }
+
     private func updateContextMenuSize() {
         switch mode {
         case .reactions:
@@ -203,7 +211,7 @@ class ContextMenuVM: ObservableObject {
         let messageDate = messageDateText as NSString
         var width = max(minMenuWidth, messageDate.size(withAttributes: messageDateAttributes).width + menuPadding * 2)
         for item in menuItems {
-            let size = (item.toString() as NSString).size(withAttributes: fontAttributes)
+            let size = (title(of: item) as NSString).size(withAttributes: fontAttributes)
             let newWidth = size.width + menuImageSize + menuPadding * 3
             if newWidth > width {
                 width = newWidth
@@ -326,14 +334,8 @@ class ContextMenuVM: ObservableObject {
         let diff = screenHeight - (messageOffsetY + menuSize.height + navBarHeight + messageFrame.height)
         let diffOffset = max(0, messageFrame.height - messageHeight)
         bottomOffset = diff < 0 ? diff + diffOffset : 0
-        let isIncoming = containerModel?.message.incoming ?? false
-        if isIncoming {
-            menuOffsetX = 0
-        } else {
-            menuOffsetX = messageFrame.width - menuSize.width
-        }
         let totalNeeded = messageFrame.height + navBarHeight + menuSize.height - screenHeight
-        scaleMessageUp = totalNeeded <= 0
+        scaleMessageUp = totalNeeded <= 0 && !presentsFeedPost
         if scaleMessageUp {
             let heightDiff = messageHeight * maxScaleFactor - messageHeight
             /*

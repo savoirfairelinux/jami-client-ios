@@ -175,7 +175,10 @@ struct ContextMenuView: View {
 
     @ViewBuilder
     private var presentedMessage: some View {
-        if let container = model.containerModel, let content = model.contentVM {
+        if let container = model.containerModel, model.presentsFeedPost {
+            FeedPostView(container: container, isInteractive: false)
+                .environment(\.avatarProviderFactory, model.avatarFactory)
+        } else if let container = model.containerModel, let content = model.contentVM {
             MessageBubbleView(messageModel: container, model: content, menuRequest: .constant(nil), onLongPress: { _, _, _ in })
         }
     }
@@ -282,7 +285,7 @@ struct ContextMenuView: View {
                         animateDismiss(state: state, delay: 0.1)
                     } label: {
                         HStack {
-                            Text(item.toString())
+                            Text(model.title(of: item))
                                 .font(.body)
                                 .foregroundColor(item.isDestructive ? .red : Color(UIColor.label))
                             Spacer()

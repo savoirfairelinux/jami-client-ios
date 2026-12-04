@@ -87,6 +87,9 @@ struct ImageOrGifView: View {
                 onLongPress: onLongGesture,
                 onTap: { frame, frameProvider in message.presentMediaPreview(sourceFrame: frame, sourceFrameProvider: frameProvider) }
             )
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(message.accessibilityLabelValue)
+            .accessibilityAddTraits([.isImage, .isButton])
     }
 
     @ViewBuilder
@@ -146,6 +149,9 @@ struct MediaView: View {
                 .background(thumbnailPlaceholder)
                 .if(cornerRadius != 0) { $0.modifier(MessageCornerRadius(model: message, radius: cornerRadius)) }
                 .messageGesture(onLongPress: onLongGesture)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(message.accessibilityLabelValue)
+                .accessibilityAddTraits(.isImage)
         } else {
             DefaultTransferView(model: message, time: messageTime, onLongGesture: onLongGesture)
         }

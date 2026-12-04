@@ -59,6 +59,10 @@ extension Date {
         return (2...6).contains(days)
     }
 
+    func relativeDayAndTimeString() -> String {
+        return Date.relativeDayAndTimeFormatter.string(from: self)
+    }
+
     private static func makeFormatter(_ configure: (DateFormatter) -> Void) -> DateFormatter {
         let formatter = DateFormatter()
         formatter.locale = .autoupdatingCurrent
@@ -75,6 +79,12 @@ extension Date {
     private static let relativeDayFormatter = makeFormatter {
         $0.dateStyle = .medium
         $0.timeStyle = .none
+        $0.doesRelativeDateFormatting = true
+    }
+
+    private static let relativeDayAndTimeFormatter = makeFormatter {
+        $0.dateStyle = .medium
+        $0.timeStyle = .short
         $0.doesRelativeDateFormatting = true
     }
 
