@@ -34,7 +34,7 @@ class ContextMenuVM: ObservableObject {
     var contentVM: MessageContentVM? {
         containerModel?.messageContent
     }
-    private(set) var presentsFeedPost = false
+    private(set) var presentation = MessagePresentation.bubble
 
     @Published private(set) var menuItems = [ContextualMenuItem]()
     @Published private(set) var messageDateText = ""
@@ -53,10 +53,10 @@ class ContextMenuVM: ObservableObject {
     }
 
     func configure(container: MessageContainerModel, mode: ContextMenuMode,
-                   avatarFactory: AvatarProviderFactory, presentsFeedPost: Bool) {
+                   avatarFactory: AvatarProviderFactory, presentation: MessagePresentation) {
         let content = container.messageContent
         self.containerModel = container
-        self.presentsFeedPost = presentsFeedPost
+        self.presentation = presentation
         self.avatarFactory = avatarFactory
         self.mode = mode
         canReact = content.canReact
@@ -71,11 +71,11 @@ class ContextMenuVM: ObservableObject {
             observeEditHistory(content)
         }
 
-        let incoming = content.message.incoming || presentsFeedPost
+        let incoming = content.message.incoming || presentation != .bubble
         menuItems = content.menuItems
         messageDateText = content.fullDateText
         actionsAnchor = incoming ? .topLeading : .topTrailing
-        messsageAnchor = presentsFeedPost ? .bottom : (incoming ? .bottomLeading : .bottomTrailing)
+        messsageAnchor = presentation == .feedPost ? .bottom : (incoming ? .bottomLeading : .bottomTrailing)
         isOurMsg = !incoming
         preferencesColor = content.preferencesColor
 
@@ -192,7 +192,7 @@ class ContextMenuVM: ObservableObject {
     // MARK: - Size calculations
 
     func title(of item: ContextualMenuItem) -> String {
-        return presentsFeedPost && item == .reply ? L10n.Feed.comment : item.toString()
+        return presentation == .feedPost && item == .reply ? L10n.Feed.comment : item.toString()
     }
 
     private func updateContextMenuSize() {
@@ -335,7 +335,7 @@ class ContextMenuVM: ObservableObject {
         let diffOffset = max(0, messageFrame.height - messageHeight)
         bottomOffset = diff < 0 ? diff + diffOffset : 0
         let totalNeeded = messageFrame.height + navBarHeight + menuSize.height - screenHeight
-        scaleMessageUp = totalNeeded <= 0 && !presentsFeedPost
+        scaleMessageUp = totalNeeded <= 0 && presentation == .bubble
         if scaleMessageUp {
             let heightDiff = messageHeight * maxScaleFactor - messageHeight
             /*

@@ -28,7 +28,7 @@ struct ThreadView: View {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     VStack(spacing: 0) {
-                        Text(L10n.Conversation.threadTitle)
+                        Text(viewModel.title)
                             .bold()
                             .lineLimit(1)
                         if !viewModel.conversationName.isEmpty {

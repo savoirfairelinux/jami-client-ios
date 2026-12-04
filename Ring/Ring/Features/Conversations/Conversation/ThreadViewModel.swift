@@ -25,6 +25,7 @@ import RxSwift
 final class ThreadViewModel: Stateable, ObservableObject {
     let messagePane: MessagePaneVM
     let rootId: String
+    @Published private(set) var title = L10n.Conversation.threadTitle
     @Published private(set) var conversationName = ""
 
     private let row: ConversationRowVM
@@ -62,6 +63,7 @@ final class ThreadViewModel: Stateable, ObservableObject {
             .distinctUntilChanged { $0 === $1 }
             .observe(on: MainScheduler.instance)
             .subscribe(onNext: { [weak self] conversation in
+                self?.title = conversation.type == .feed ? L10n.Feed.postTitle : L10n.Conversation.threadTitle
                 self?.messagePane.load(conversation)
             })
             .disposed(by: disposeBag)
