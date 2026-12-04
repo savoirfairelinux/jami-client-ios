@@ -122,4 +122,48 @@ final class CallServiceStateMirrorTests: XCTestCase {
         let conversation = ConversationModel(id: "conversation-id", accountId: "account-id", info: info)
         return conversation
     }
+
+    // MARK: - Camera on answer
+
+    private final class TestCamera: CallCameraCoordinating {
+        private(set) var answerPreparations = 0
+
+        func currentCameraSource() -> String { "" }
+        func prepareCameraForOutgoingCall(audioOnly: Bool) {}
+        func prepareCameraForAnswerWithVideo() { answerPreparations += 1 }
+        func cancelCameraPreparation() {}
+    }
+
+    private func answerIncomingCall(offering media: [MediaItem]) async throws -> Int {
+        let api = TestLibJamiCallAPI()
+        let resolver = CallEventResolver(api: api)
+        let service = CallService(callClient: api, callEvents: resolver.events)
+        let camera = TestCamera()
+        service.camera = camera
+        service.start()
+        let id = CallTestFixtures.callId
+        resolver.handle(.incomingCall(accountId: accountId1, callId: id.raw,
+                                      peerUri: CallTestFixtures.peerUri,
+                                      media: media.toDictionaries()))
+        for _ in 0..<200 where await service.snapshot().call(id) == nil {
+            try await Task.sleep(nanoseconds: 10_000_000)
+        }
+        let received = await service.snapshot().call(id)
+        XCTAssertNotNil(received, "the incoming call must reach the store")
+
+        await service.accept(id, withVideo: true)
+        return camera.answerPreparations
+    }
+
+    func testAnsweringAnAudioCallWithVideoAllowedLeavesTheCameraOff() async throws {
+        let preparations = try await answerIncomingCall(offering: [.audio()])
+
+        XCTAssertEqual(preparations, 0, "CallKit answers with video allowed, but an audio-only call never claims the camera")
+    }
+
+    func testAnsweringAVideoCallWarmsTheCamera() async throws {
+        let preparations = try await answerIncomingCall(offering: [.audio(), .video()])
+
+        XCTAssertEqual(preparations, 1)
+    }
 }

@@ -293,11 +293,17 @@ final class CallService {
                                              withVideo: withVideo)
     }
 
+    /// CallKit answers with video allowed; the camera warms up only when the
+    /// call offers video, since an audio-only answer never claims it.
     func accept(_ id: CallId, withVideo: Bool) async {
-        if withVideo {
+        if withVideo, await offersVideo(id) {
             camera?.prepareCameraForAnswerWithVideo()
         }
         await store.accept(id, withVideo: withVideo)
+    }
+
+    private func offersVideo(_ id: CallId) async -> Bool {
+        await store.snapshot().call(id)?.media.contains { $0.type == .video } ?? false
     }
 
     func refuse(_ id: CallId) async {
