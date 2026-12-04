@@ -29,6 +29,7 @@ enum ConversationState: State {
     case contactDetail(conversationViewModel: ConversationModel)
     case qrCode
     case createSwarm(onCreated: ((_ conversationId: String) -> Void)?)
+    case createFeed
     case swarmCreationCancelled
     case createNewAccount
     case showDialpad(inCall: Bool)
@@ -125,6 +126,8 @@ extension ConversationNavigation where Self: Coordinator, Self: StateableRespons
                     self.openQRCode()
                 case .createSwarm(let onCreated):
                     self.createSwarm(onCreated: onCreated)
+                case .createFeed:
+                    self.createFeed()
                 case .recordFile(let conversation, let replyingTo, let presenter, let onSend):
                     self.openRecordFile(conversation: conversation, replyingTo: replyingTo, presenter: presenter, onSend: onSend)
                 case .needAccountMigration(let accountId):
@@ -185,6 +188,19 @@ extension ConversationNavigation where Self: Coordinator, Self: StateableRespons
                       in: .detail,
                       animated: true,
                       stateable: swarmCreationViewController.viewModel)
+    }
+
+    func createFeed() {
+        guard let accountId = self.injectionBag.accountService.currentAccount?.id else { return }
+        let model = FeedCreationModel(accountId: accountId,
+                                      conversationsService: self.injectionBag.conversationsService)
+        let hostingController = createDismissableVC(FeedCreationView(model: model),
+                                                    dismissible: model.dismissHandler)
+        hostingController.modalPresentationStyle = .formSheet
+        self.present(viewController: hostingController,
+                     withStyle: .present,
+                     withAnimation: true,
+                     withStateable: model)
     }
 
     func presentContactInfo(conversation: ConversationModel) {

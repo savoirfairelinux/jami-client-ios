@@ -23,6 +23,7 @@ enum SmartListMenuAction: Hashable {
     case compose
     case contacts
     case newGroup
+    case newFeed
     case inviteFriends
     case accounts
     case settings
@@ -35,7 +36,7 @@ enum SmartListMenuAction: Hashable {
 
     static func menu(isSip: Bool) -> [SmartListMenuAction] {
         let common: [SmartListMenuAction] = [.accounts, .settings, .aboutJami, .donate]
-        return isSip ? common : [.newGroup, .inviteFriends] + common
+        return isSip ? common : [.newGroup, .newFeed, .inviteFriends] + common
     }
 
     var title: String {
@@ -43,6 +44,7 @@ enum SmartListMenuAction: Hashable {
         case .compose: return L10n.Smartlist.newConversation
         case .contacts: return L10n.ContactPicker.contacts
         case .newGroup: return L10n.Swarm.newGroup
+        case .newFeed: return L10n.Swarm.newFeed
         case .inviteFriends: return L10n.Smartlist.inviteFriends
         case .accounts: return L10n.Smartlist.accounts
         case .settings: return L10n.AccountPage.settingsHeader
@@ -56,6 +58,7 @@ enum SmartListMenuAction: Hashable {
         case .compose: return UIImage(systemName: "square.and.pencil")
         case .contacts: return UIImage(asset: Asset.phoneBook)
         case .newGroup: return UIImage(systemName: "person.2")
+        case .newFeed: return UIImage(systemName: "newspaper")
         case .inviteFriends: return UIImage(systemName: "envelope.open")
         case .accounts: return UIImage(systemName: "list.bullet")
         case .settings: return UIImage(systemName: "person.circle")
@@ -114,6 +117,8 @@ enum SmartListNavigationItems {
             model.barActions.send(.contacts)
         case .newGroup:
             model.stateEmitter.createSwarm()
+        case .newFeed:
+            model.stateEmitter.createFeed()
         case .inviteFriends:
             SharedActionsPresenter.shareAccountInfo(onViewController: presenter,
                                                     sourceView: menuAnchor.visibleView

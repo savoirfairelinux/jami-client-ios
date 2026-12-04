@@ -1217,6 +1217,14 @@ internal enum L10n {
     /// Send
     internal static let sendMessage = L10n.tr("Localizable", "dataTransfer.sendMessage", fallback: "Send")
   }
+  internal enum FeedCreation {
+    /// A dedicated space for sharing announcements and updates.
+    internal static let explanation = L10n.tr("Localizable", "feedCreation.explanation", fallback: "A dedicated space for sharing announcements and updates.")
+    /// Feed name
+    internal static let namePlaceholder = L10n.tr("Localizable", "feedCreation.namePlaceholder", fallback: "Feed name")
+    /// New feed
+    internal static let title = L10n.tr("Localizable", "feedCreation.title", fallback: "New feed")
+  }
   internal enum GeneralSettings {
     /// Maximum automatic download size
     internal static let acceptTransferLimit = L10n.tr("Localizable", "generalSettings.acceptTransferLimit", fallback: "Maximum automatic download size")
@@ -1855,6 +1863,8 @@ internal enum L10n {
     internal static let muteConversation = L10n.tr("Localizable", "swarm.muteConversation", fallback: "Mute conversation")
     /// Group name
     internal static let namePlaceholder = L10n.tr("Localizable", "swarm.namePlaceholder", fallback: "Group name")
+    /// Create new feed
+    internal static let newFeed = L10n.tr("Localizable", "swarm.newFeed", fallback: "Create new feed")
     /// Create new group
     internal static let newGroup = L10n.tr("Localizable", "swarm.newGroup", fallback: "Create new group")
     /// Private

@@ -299,6 +299,10 @@ class ConversationsService {
         return self.conversationsAdapter.startConversation(accountId)
     }
 
+    func startFeedConversation(accountId: String) -> String {
+        return self.conversationsAdapter.startFeedConversation(accountId)
+    }
+
     // MARK: legacy support for non swarm conversations
 
     private func saveMessageModelToDb(message: MessageModel,

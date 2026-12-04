@@ -60,6 +60,7 @@
 - (void)removeConversation:(NSString*) accountId conversationId:(NSString*) conversationId;
 
 - (NSString*)startConversation:(NSString*) accountId;
+- (NSString*)startFeedConversation:(NSString*) accountId;
 - (uint32_t)loadConversationMessages:(NSString*) accountId conversationId:(NSString*) conversationId from:(NSString*)fromMessage size:(NSInteger)size;
 
 - (uint32_t)loadConversationForAccountId:(NSString*) accountId conversationId:(NSString*) conversationId from:(NSString*)fromMessage until:(NSString*)toMessage;

@@ -111,6 +111,8 @@
 		1ABE07E21F0D924700D36361 /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ABE07E11F0D924700D36361 /* Strings.swift */; };
 		1D4EE844291EF9E000ED2010 /* SwarmCreation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4EE843291EF9E000ED2010 /* SwarmCreation.swift */; };
 		1D4EE84D29252AD000ED2010 /* SwarmCreationUIModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4EE84C29252AD000ED2010 /* SwarmCreationUIModel.swift */; };
+		1F0EED0000000000000000A4 /* FeedCreationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000A3 /* FeedCreationView.swift */; };
+		1F0EED0000000000000000A2 /* FeedCreationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000A1 /* FeedCreationModel.swift */; };
 		1DE93593291B119900E426CF /* SwarmCreationUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE9358D291B119700E426CF /* SwarmCreationUI.swift */; };
 		1DE93594291B119900E426CF /* SwarmCreationViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1DE93590291B119700E426CF /* SwarmCreationViewController.storyboard */; };
 		1DE93595291B119900E426CF /* SwarmCreationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE93591291B119700E426CF /* SwarmCreationViewController.swift */; };
@@ -846,6 +848,8 @@
 		1ABE07E11F0D924700D36361 /* Strings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
 		1D4EE843291EF9E000ED2010 /* SwarmCreation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwarmCreation.swift; sourceTree = "<group>"; };
 		1D4EE84C29252AD000ED2010 /* SwarmCreationUIModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwarmCreationUIModel.swift; sourceTree = "<group>"; };
+		1F0EED0000000000000000A3 /* FeedCreationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedCreationView.swift; sourceTree = "<group>"; };
+		1F0EED0000000000000000A1 /* FeedCreationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedCreationModel.swift; sourceTree = "<group>"; };
 		1DE9358D291B119700E426CF /* SwarmCreationUI.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SwarmCreationUI.swift; sourceTree = "<group>"; };
 		1DE93590291B119700E426CF /* SwarmCreationViewController.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = SwarmCreationViewController.storyboard; sourceTree = "<group>"; };
 		1DE93591291B119700E426CF /* SwarmCreationViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SwarmCreationViewController.swift; sourceTree = "<group>"; };
@@ -3376,6 +3380,8 @@
 				1DE93591291B119700E426CF /* SwarmCreationViewController.swift */,
 				1DE93592291B119900E426CF /* SwarmCreationViewModel.swift */,
 				1D4EE84C29252AD000ED2010 /* SwarmCreationUIModel.swift */,
+				1F0EED0000000000000000A3 /* FeedCreationView.swift */,
+				1F0EED0000000000000000A1 /* FeedCreationModel.swift */,
 				1D4EE843291EF9E000ED2010 /* SwarmCreation.swift */,
 				26625BAF2BA4C47D009D2DDB /* SwarmProfile.swift */,
 			);
@@ -4424,6 +4430,8 @@
 				04399AAC1D1C304300E99CD9 /* AccountAdapter.mm in Sources */,
 				26E0731C2A918F7A006B6F03 /* SwiftUIViews.swift in Sources */,
 				1D4EE84D29252AD000ED2010 /* SwarmCreationUIModel.swift in Sources */,
+				1F0EED0000000000000000A4 /* FeedCreationView.swift in Sources */,
+				1F0EED0000000000000000A2 /* FeedCreationModel.swift in Sources */,
 				267B53FE2F54D94400565A0E /* ContextMenuSnapshotWindowCoordinator.swift in Sources */,
 				0E68571120238546008B0717 /* ConversationNavigation.swift in Sources */,
 				267B95FB2C2B5FFA00353B01 /* RevocationView.swift in Sources */,

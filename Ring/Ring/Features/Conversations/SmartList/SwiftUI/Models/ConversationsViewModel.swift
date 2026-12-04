@@ -31,6 +31,10 @@ class ConversationStatePublisher: StatePublisher<ConversationState> {
         self.stateSubject.onNext(ConversationState.createSwarm(onCreated: onCreated))
     }
 
+    func createFeed() {
+        self.stateSubject.onNext(ConversationState.createFeed)
+    }
+
     func scanQRCode() {
         self.stateSubject.onNext(ConversationState.qrCode)
     }

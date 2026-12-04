@@ -135,6 +135,10 @@
 "swarm.confirmLeaveConversation" = "Do you want to leave this conversation?";
 "swarm.Leave" = "Leave";
 "swarm.newGroup" = "Create new group";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "A dedicated space for sharing announcements and updates.";
 "swarm.namePlaceholder" = "Group name";
 "swarm.explanationText" = "Members can be invited at any time after the group has been created.";
 "swarm.customizeProfile" = "Customize group profile";
