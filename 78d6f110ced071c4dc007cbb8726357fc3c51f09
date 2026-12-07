@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fde90c2_31bbbb1c",
+        "filename": "Ring/Ring/Bridging/VideoAdapter.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:31:06Z",
+      "side": 1,
+      "message": "[warning] Line 77: 🟡 `pool_` is shared mutable state on `Renderer` and is passed into conversion on every frame, but access is not synchronized. If `renderFrame` can run concurrently for a sink (or race with teardown), `preparePool` may release/recreate the pool while another call is using it, causing use-after-release crashes. Guard pool access with a dedicated mutex (covering both conversion call sites and lifetime transitions) or serialize rendering callbacks per renderer.",
+      "revId": "78d6f110ced071c4dc007cbb8726357fc3c51f09",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd3b7e7_d8b0ef0a",
+        "filename": "Ring/Ring/Bridging/VideoUtils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:31:06Z",
+      "side": 1,
+      "message": "[warning] Line 129: 🟡 `vImageConvert_PlanarToChunky8(...)` return value is ignored. On conversion failure, the code still returns a pixel buffer containing undefined chroma data, which can produce corrupted frames downstream. Capture `vImage_Error`, and if non-zero, unlock/release the buffer and return `NULL` (or propagate an explicit error path) so bad frames are dropped safely.",
+      "revId": "78d6f110ced071c4dc007cbb8726357fc3c51f09",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
