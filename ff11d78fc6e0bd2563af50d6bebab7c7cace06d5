@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3f17fc_1429a199",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/Views/ContextMenuView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:25:46Z",
+      "side": 1,
+      "message": "[warning] Line 181: 🟡 The context-menu redraw for feed comments instantiates `FeedCommentView` without any `replyTarget`, so reply comments lose their “Replying to …” line in the long-press preview. Pass reply context (e.g., replied author name or resolved target VM) through the menu subject/configuration so the preview matches the on-screen comment.",
+      "revId": "ff11d78fc6e0bd2563af50d6bebab7c7cace06d5",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346bd911_ffe46bf7",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/Views/MessagesListView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:25:46Z",
+      "side": 1,
+      "message": "[warning] Line 362: 🟡 `replyTarget` is resolved only via `model.getMessage(messageId:)`; if the referenced parent comment is not present in the currently loaded window, `replyTarget` becomes `nil` and the “Replying to …” line disappears even for reply comments. Add a fallback source for reply metadata (cached author/display name from message payload/thread metadata) so reply attribution remains stable.",
+      "revId": "ff11d78fc6e0bd2563af50d6bebab7c7cace06d5",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
