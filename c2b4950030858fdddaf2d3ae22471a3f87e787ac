@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1328682e_519dbdac",
+        "filename": "Ring/Ring/Resources/sq-AL.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T08:24:23Z",
+      "side": 1,
+      "message": "[error] Line 636: 🔴 The duration value was changed from `30` to `3o` (`\"... 3o sekonda.\"`), using letter `o` instead of digit `0`. This is a user-visible factual error and can confuse accessibility/readability checks. Replace it with `30`.",
+      "revId": "c2b4950030858fdddaf2d3ae22471a3f87e787ac",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041a7391_2d3c3251",
+        "filename": "Ring/Ring/Resources/zh-Hant.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T08:24:23Z",
+      "side": 1,
+      "message": "[warning] Line 629: 🟡 Several zh-Hant strings in this hunk were changed to Simplified Chinese forms (for example `与应用相同`, `联系人`, `选择提示音`) instead of Traditional Chinese used by this locale. Please keep zh-Hant translations in Traditional script to avoid mixed-script UI regression for Traditional users.",
+      "revId": "c2b4950030858fdddaf2d3ae22471a3f87e787ac",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6cbc7b_610c271d",
+        "filename": "Ring/Ring/Resources/zh_HK.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T08:24:23Z",
+      "side": 1,
+      "message": "[warning] Line 629: 🟡 zh_HK received Simplified Chinese wording in multiple entries in this block (e.g. `与应用相同`, `联系人`, `选择提示音`), which is inconsistent for Hong Kong Traditional locale. Revert these to Traditional Chinese equivalents to preserve locale correctness.",
+      "revId": "c2b4950030858fdddaf2d3ae22471a3f87e787ac",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
