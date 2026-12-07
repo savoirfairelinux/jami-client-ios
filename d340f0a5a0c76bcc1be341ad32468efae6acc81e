@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab81340_aac21a26",
+        "filename": "Ring/Ring/SwarmCreation/FeedCreationModel.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:21:15Z",
+      "side": 1,
+      "message": "[warning] Line 48: 🟡 When `startFeedConversation` returns an empty ID, the method returns silently with no user-visible error path. Surface a failure state (toast/alert/state emission consistent with existing patterns) so users understand why creation did not proceed and can retry.",
+      "revId": "d340f0a5a0c76bcc1be341ad32468efae6acc81e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d2c18e_e502d387",
+        "filename": "Ring/Ring/SwarmCreation/FeedCreationModel.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:21:15Z",
+      "side": 1,
+      "message": "[warning] Line 58: 🟡 Opening the new conversation is gated by a fixed `0.1s` delay, which is race-prone and can intermittently fail on slower devices or under load. Trigger navigation from a deterministic completion signal (e.g., feed creation/update callback or state event) instead of wall-clock timing.",
+      "revId": "d340f0a5a0c76bcc1be341ad32468efae6acc81e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
