@@ -88,7 +88,7 @@ enum MessagePanelState: State {
 
 // swiftlint:disable type_body_length
 // swiftlint:disable file_length
-class MessagesListVM: ObservableObject, AvatarRelayProviding {
+class MessagesListVM: ObservableObject {
     // view properties
     let contextMenuModel: ContextMenuVM
     private let reactionActions: ReactionActions
@@ -168,9 +168,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     @Published var syncMessage = ""
     var messagePanelTopY: CGFloat = 0
     private let log = SwiftyBeaver.self
-    var contactAvatar: UIImage = UIImage()
     var currentAccountAvatar: UIImage = UIImage()
-    var accountProfileName: String = ""
     var myContactsLocation: CLLocationCoordinate2D?
     var myCoordinate: CLLocationCoordinate2D?
     var temporaryPeerProfile: Profile?
@@ -188,6 +186,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     var messagePanel: MessagePanelVM
     let voiceRecording: VoiceRecordingVM
     var currentlyTypingUsers: Set<String> = []
+    private var typingNamesDisposeBag = DisposeBag()
     var callBannerViewModel: CallBannerViewModel
     private let injectionBag: InjectionBag
     private var avatarFactory: AvatarProviderFactory?
@@ -216,8 +215,6 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
 
     var loading = true // to avoid a new loading while previous one still executing
     private let cacheLock = NSLock()
-    var avatars: ThreadSafeDictionary<String, BehaviorRelay<Data?>>
-    var names: ThreadSafeDictionary<String, BehaviorRelay<String>>
     // last read
     // dictionary of participant id and last read message Id
     var lastReadMessageForParticipant: ThreadSafeDictionary<String, String>
@@ -302,26 +299,10 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
         }
     }
 
-    // MARK: - Avatar/Name relay accessors for SwiftUI views
-    func avatarRelay(for jamiId: String) -> BehaviorRelay<Data?> {
-        let (relay, inserted) = avatars.getOrInsert(key: jamiId) {
-            BehaviorRelay<Data?>(value: nil)
-        }
-        if inserted { getInformationForContact(id: jamiId) }
-        return relay
-    }
-
-    func nameRelay(for jamiId: String) -> BehaviorRelay<String> {
-        let (relay, inserted) = names.getOrInsert(key: jamiId) {
-            BehaviorRelay<String>(value: "")
-        }
-        if inserted { getInformationForContact(id: jamiId) }
-        return relay
-    }
-
     func makeAvatarFactory() -> AvatarProviderFactory {
-        if let factory = avatarFactory { return factory }
-        let factory = AvatarProviderFactory(relayProvider: self, profileService: profileService)
+        if let factory = avatarFactory, factory.accountId == conversation.accountId { return factory }
+        let factory = AvatarProviderFactory(accountId: conversation.accountId, accountService: accountService,
+                                            profileService: profileService, nameService: nameService)
         avatarFactory = factory
         return factory
     }
@@ -349,8 +330,6 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
 
     init (injectionBag: InjectionBag, transferHelper: TransferHelper) {
         self.injectionBag = injectionBag
-        self.avatars = ThreadSafeDictionary(lock: cacheLock)
-        self.names = ThreadSafeDictionary(lock: cacheLock)
         self.lastReadMessageForParticipant = ThreadSafeDictionary(lock: cacheLock)
         self.lastRead = ThreadSafeDictionary(lock: cacheLock)
         self.actionHandler = MessageActionHandler(injectionBag: injectionBag)
@@ -572,11 +551,6 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
                 } else {
                     self.currentAccountAvatar = defaultAvatar
                 }
-                self.accountProfileName = profile.alias ?? ""
-                if let account = account {
-                    let name = self.accountProfileName.isEmpty ? self.resolveAccountName(from: account) : self.accountProfileName
-                    self.updateName(name: name.withYourselfSuffix(), jamiId: account.jamiId)
-                }
                 self.updateCoordinatesList()
             })
             .disposed(by: self.disposeBag)
@@ -697,7 +671,7 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
     private func updateCoordinatesList() {
         var coordinates = [LocationSharingAnnotation]()
         if let myContactsLocation = self.myContactsLocation {
-            coordinates.append(LocationSharingAnnotation(coordinate: myContactsLocation, avatar: self.contactAvatar))
+            coordinates.append(LocationSharingAnnotation(coordinate: myContactsLocation, avatar: UIImage()))
         }
         if let myLocation = self.myCoordinate {
             coordinates.append(LocationSharingAnnotation(coordinate: myLocation, avatar: self.currentAccountAvatar))
@@ -1000,27 +974,38 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
             .observe(on: MainScheduler.instance)
             .subscribe(onNext: { [weak self] status in
                 guard let self = self else { return }
-
-                var typerName = status.from
-
-                if let nameObservable = self.names[status.from] {
-                    typerName = nameObservable.value
-                }
-
+                let typingUsers = self.currentlyTypingUsers
                 if status.status == 1 {
-                    self.currentlyTypingUsers.insert(typerName)
+                    self.currentlyTypingUsers.insert(status.from)
                 } else {
-                    self.currentlyTypingUsers.remove(typerName)
+                    self.currentlyTypingUsers.remove(status.from)
                 }
-
-                self.updateTypingIndicatorText()
+                if self.currentlyTypingUsers != typingUsers {
+                    self.subscribeTypingNames()
+                }
             })
             .disposed(by: disposeBag)
     }
 
-    private func updateTypingIndicatorText() {
-        let users = Array(currentlyTypingUsers)
+    private func subscribeTypingNames() {
+        typingNamesDisposeBag = DisposeBag()
+        let jamiIds = Array(currentlyTypingUsers)
+        guard !jamiIds.isEmpty,
+              let account = accountService.getAccount(fromAccountId: conversation.accountId) else {
+            updateTypingIndicatorText(users: jamiIds)
+            return
+        }
+        Observable.combineLatest(jamiIds.map {
+            ContactsUtils.bestName(of: $0, account: account, profileService: profileService, nameService: nameService)
+        })
+        .observe(on: MainScheduler.instance)
+        .subscribe(onNext: { [weak self] names in
+            self?.updateTypingIndicatorText(users: names)
+        })
+        .disposed(by: typingNamesDisposeBag)
+    }
 
+    private func updateTypingIndicatorText(users: [String]) {
         switch users.count {
         case 0:
             typingIndicatorText = ""
@@ -1160,92 +1145,14 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
 
     // MARK: participant information
 
-    private func updateName(name: String, jamiId: String) {
-        if let nameObservable = self.names[jamiId], nameObservable.value != name {
-            nameObservable.accept(name)
-        }
-    }
-
-    private func updateAvatar(imageData: Data?, jamiId: String) {
-        if let avatarObservable = avatars[jamiId] {
-            avatarObservable.accept(imageData)
-        }
-    }
-
-    private func nameLookup(id: String) {
-        self.nameService.usernameLookupStatus
-            .filter({ lookupNameResponse in
-                return lookupNameResponse.requestedName != nil &&
-                    lookupNameResponse.requestedName == id
-            })
-            .asObservable()
-            .take(1)
-            .subscribe(onNext: { [weak self] lookupNameResponse in
-                guard let self = self else { return }
-                // Update name
-                if let name = lookupNameResponse.name, !name.isEmpty {
-                    self.updateName(name: name, jamiId: id)
-                } else {
-                    self.updateName(name: id, jamiId: id)
-                }
-            })
-            .disposed(by: self.disposeBag)
-        self.nameService.lookupAddress(withAccount: self.conversation.accountId, nameserver: "", address: id)
-    }
-
-    private func getInformationForContact(id: String) {
-        DispatchQueue.global(qos: .background).async {[weak self] in
-            guard let self = self else { return }
-            guard let account = self.accountService.getAccount(fromAccountId: self.conversation.accountId) else { return }
-            let schema: URIType = account.type == .sip ? .sip : .ring
-            guard let contactURI = JamiURI(schema: schema, infoHash: id).uriString else { return }
-            self.profileService
-                .getProfile(uri: contactURI,
-                            accountId: account.id)
-                .observe(on: MainScheduler.instance)
-                .subscribe(onNext: { [weak self] profile in
-                    guard let self = self else { return }
-                    self.updateAvatar(imageData: profile.photo?.toImageData(), jamiId: id)
-                    let profileName = (profile.alias ?? "").simplified()
-                    if !profileName.isEmpty {
-                        self.updateName(name: profileName, jamiId: id)
-                    } else if self.names[id]?.value.isEmpty ?? true {
-                        self.updateName(name: id, jamiId: id)
-                        self.nameLookup(id: id)
-                    }
-                })
-                .disposed(by: self.disposeBag)
-        }
-    }
-
     private func getName(jamiId: String, message: NameObserver, messageId: String) {
-        let account = accountService.getAccount(fromAccountId: conversation.accountId)
-        // Legacy outgoing messages have no author ID; share the local account's relay.
-        let jamiId = jamiId.isEmpty ? (account?.jamiId ?? jamiId) : jamiId
-        let isOwnAccount = account?.jamiId == jamiId
-        let (relay, inserted) = names.getOrInsert(key: jamiId) {
-            if isOwnAccount, let account = account {
-                let bestName = accountProfileName.isEmpty ? resolveAccountName(from: account) : accountProfileName
-                return BehaviorRelay(value: bestName.withYourselfSuffix())
-            }
-            return BehaviorRelay(value: "")
-        }
-        message.subscribeToNameObservable(relay)
-        if inserted && !isOwnAccount {
-            getInformationForContact(id: jamiId)
-        }
-    }
-
-    private func resolveAccountName(from account: AccountModel) -> String {
-        if !account.registeredName.isEmpty {
-            return account.registeredName
-        }
-        if let userNameData = UserDefaults.standard.dictionary(forKey: registeredNamesKey),
-           let accountName = userNameData[account.id] as? String,
-           !accountName.isEmpty {
-            return accountName
-        }
-        return account.jamiId
+        guard let account = accountService.getAccount(fromAccountId: conversation.accountId) else { return }
+        // Legacy outgoing messages have no author ID.
+        let jamiId = jamiId.isEmpty ? account.jamiId : jamiId
+        let isOwnAccount = jamiId == account.jamiId
+        message.subscribeToNameObservable(
+            ContactsUtils.bestName(of: jamiId, account: account, profileService: profileService, nameService: nameService)
+                .map { isOwnAccount ? $0.withYourselfSuffix() : $0 })
     }
 
     private func getLastRead(message: MessageReadObserver, messageId: String) {
@@ -1272,19 +1179,6 @@ class MessagesListVM: ObservableObject, AvatarRelayProviding {
 
 // MARK: Location sharing
 extension MessagesListVM {
-
-    func updateContacLocationSharingImage() {
-        if let jamiId = self.conversation.getParticipants().first?.jamiId {
-            if let dataRelay = self.avatars[jamiId],
-               let data = dataRelay.value,
-               let image = data.convertToImage(size: 16) {
-                DispatchQueue.main.async { [weak self] in
-                    self?.contactAvatar = image
-                    self?.updateCoordinatesList()
-                }
-            }
-        }
-    }
 
     func isAlreadySharingLocation() -> Bool {
         return peerIsAlreadySharingLocation() || self.isAlreadySharingMyLocation()

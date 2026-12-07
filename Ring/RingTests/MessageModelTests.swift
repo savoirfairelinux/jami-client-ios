@@ -18,7 +18,6 @@
 
 import XCTest
 import RxSwift
-import RxRelay
 import Combine
 @testable import Ring
 
@@ -109,7 +108,7 @@ final class MessageModelTests: XCTestCase {
         message.updateUserName()
         state.subscribe(onNext: { _ in
             requests += 1
-            message.subscribeToNameObservable(BehaviorRelay(value: "Alice"))
+            message.subscribeToNameObservable(.just("Alice"))
         }).disposed(by: bag)
         message.updateUserName()
         message.updateUserName()
