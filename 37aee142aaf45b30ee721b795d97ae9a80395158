@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec6622e_50aac184",
+        "filename": "Ring/Ring/Features/Conversations/SmartList/SwiftUI/Models/RequestsViewModel.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:16:04Z",
+      "side": 1,
+      "message": "[error] Line 513: 🔴 `show(_:)` updates counters and names but never rebuilds `requestsRow`. If the invitations sheet is already open and the category changes, the list can still display rows from the previous category, which breaks the new requirement that the sheet reflects the selected category. Rebuild rows (or call `generateRequestRows()`) inside `show(_:)` when `requestViewOpened \u003d\u003d true`, and clear/close the sheet state when the new visible set is empty.",
+      "revId": "37aee142aaf45b30ee721b795d97ae9a80395158",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
