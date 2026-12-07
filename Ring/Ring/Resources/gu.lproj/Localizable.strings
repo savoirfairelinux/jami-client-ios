@@ -621,10 +621,10 @@
 "generalSettings.enableDonationCampaign" = "Enable donation campaign";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "ધ્વનિ";
 "sounds.messageSound" = "Message sound";
 "sounds.ringtone" = "રિંગટોન";
-"sounds.systemDefault" = "Default";
+"sounds.systemDefault" = "ડિફૉલ્ટ";
 "sounds.none" = "કોઈ";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";

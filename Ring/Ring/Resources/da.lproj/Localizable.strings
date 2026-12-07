@@ -621,11 +621,11 @@
 "generalSettings.enableDonationCampaign" = "Aktivér donationskampagne";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Lyder";
 "sounds.messageSound" = "Message sound";
-"sounds.ringtone" = "Ringtone";
-"sounds.systemDefault" = "Default";
-"sounds.none" = "None";
+"sounds.ringtone" = "Ringetone";
+"sounds.systemDefault" = "Standard";
+"sounds.none" = "Ingen";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
 "sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";

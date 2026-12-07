@@ -222,7 +222,7 @@
 "conversation.typingIndicatorOtherUsers" = "%1@、%2@ 与 %3@ 正在输入";
 "conversation.typingIndicatorOthersUsers" = "%1@、%2@ 与其他%3@人正在输入…";
 "conversation.lastMessageDeleted" = "（已删除邮件）";
-"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsTitle" = "附件";
 "conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
@@ -366,8 +366,8 @@
 "calls.raiseHand" = "举手";
 "calls.moreOptions" = "更多选项";
 "calls.speaker" = "演讲者";
-"calls.headphones" = "Headphones";
-"calls.audioOutput" = "Audio output";
+"calls.headphones" = "耳机";
+"calls.audioOutput" = "音频输出";
 "calls.hold" = "通話保留";
 "calls.showFullVideo" = "全屏显示视频";
 "calls.lowerHand" = "放下手";
@@ -583,8 +583,8 @@
 "notifications.newFile" = "新文件";
 "notifications.locationSharingStarted" = "传入位置分享已开始";
 "notifications.locationSharingStopped" = "传入位置分享已停止";
-"notifications.contactRequestAccepted" = "Accepted your contact request";
-"notifications.reply" = "Replied: %@";
+"notifications.contactRequestAccepted" = "已接受你的联系人请求";
+"notifications.reply" = "已回复: %@";
 "dataTransfer.readableStatusDecline" = "拒接";
 "dataTransfer.readableStatusAccept" = "接聽";
 "dataTransfer.sendMessage" = "发送";
@@ -621,21 +621,21 @@
 "generalSettings.enableDonationCampaign" = "启用捐赠活动";
 
 // Sounds
-"sounds.title" = "Sounds";
-"sounds.messageSound" = "Message sound";
-"sounds.ringtone" = "Ringtone";
-"sounds.systemDefault" = "Default";
-"sounds.none" = "None";
-"sounds.sameAsApp" = "Same as app";
-"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
-"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
-"sounds.chooseSound" = "Choose sound";
-"sounds.replaceSound" = "Replace sound";
-"sounds.addFailed" = "Can't add this sound";
-"sounds.fileTooBig" = "This file is too big.";
-"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
-"sounds.fileNotSound" = "This file can't be used as a sound.";
-"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
+"sounds.title" = "声音";
+"sounds.messageSound" = "消息提示音";
+"sounds.ringtone" = "铃声";
+"sounds.systemDefault" = "默认";
+"sounds.none" = "無";
+"sounds.sameAsApp" = "与应用相同";
+"sounds.accountExplanation" = "为此账户选择不同的提示音，否则将使用应用提示音。";
+"sounds.customFooter" = "提示音时长须短于 30 秒，且仅保存在本设备上。";
+"sounds.chooseSound" = "选择提示音";
+"sounds.replaceSound" = "替换提示音";
+"sounds.addFailed" = "无法添加此提示音";
+"sounds.fileTooBig" = "此文件过大。";
+"sounds.soundTooLong" = "请选择短于 30 秒的提示音。";
+"sounds.fileNotSound" = "此文件无法用作提示音。";
+"sounds.saveFailed" = "无法保存提示音，请检查设备可用存储空间。";
 
 // Log View
 "logView.title" = "診斷";
@@ -706,7 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@,加载中";
 "accessibility.draftAttachmentFailed" = "%@, 无法加载";
 "accessibility.draftAttachmentsDiscarded" = "附件已移除";
-"accessibility.draftAttachmentsMore" = "%d more attachments";
+"accessibility.draftAttachmentsMore" = "另有%d个附件";
 "accessibility.conversationRowUnreadCount" = "%@ 個未讀訊息";
 "accessibility.conversationRowBlocked" = "已封鎖對話";
 "accessibility.conversationRowSyncing" = "同步進行中";
@@ -929,7 +929,7 @@
 "mediaPreview.moreActions" = "更多";
 "mediaPreview.moreEmoji" = "更多表情";
 "mediaPreview.liveText" = "实况文本";
-"mediaPreview.noTextFound" = "No text found";
+"mediaPreview.noTextFound" = "未找到文本";
 "mediaPreview.replyTo" = "回复%@";
 "mediaPreview.voice" = "语音";
 "mediaPreview.video" = "视频";

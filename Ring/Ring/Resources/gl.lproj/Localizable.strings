@@ -621,10 +621,10 @@
 "generalSettings.enableDonationCampaign" = "Activar campaña de doazóns";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Sons";
 "sounds.messageSound" = "Message sound";
 "sounds.ringtone" = "Tón de anillo";
-"sounds.systemDefault" = "Default";
+"sounds.systemDefault" = "Por defecto";
 "sounds.none" = "Ningún";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";

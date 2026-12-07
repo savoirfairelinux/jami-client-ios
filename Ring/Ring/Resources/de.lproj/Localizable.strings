@@ -222,7 +222,7 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ und %3@ andere tippen";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ und %3@ andere tippen";
 "conversation.lastMessageDeleted" = "(gelöschte Nachricht)";
-"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsTitle" = "Anhänge";
 "conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
@@ -366,8 +366,8 @@
 "calls.raiseHand" = "Hand heben";
 "calls.moreOptions" = "Weitere Optionen";
 "calls.speaker" = "Lautsprecher";
-"calls.headphones" = "Headphones";
-"calls.audioOutput" = "Audio output";
+"calls.headphones" = "Kopfhörer";
+"calls.audioOutput" = "Audioausgabe";
 "calls.hold" = "Halten";
 "calls.showFullVideo" = "Vollständiges Video anzeigen";
 "calls.lowerHand" = "Hand senken";
@@ -583,8 +583,8 @@
 "notifications.newFile" = "Neue Datei";
 "notifications.locationSharingStarted" = "Eingehende Standortfreigabe gestartet";
 "notifications.locationSharingStopped" = "Eingehende Standortfreigabe gestoppt";
-"notifications.contactRequestAccepted" = "Accepted your contact request";
-"notifications.reply" = "Replied: %@";
+"notifications.contactRequestAccepted" = "Hat Ihre Kontaktanfrage angenommen";
+"notifications.reply" = "Hat geantwortet: %@";
 "dataTransfer.readableStatusDecline" = "Ablehnen";
 "dataTransfer.readableStatusAccept" = "Annehmen";
 "dataTransfer.sendMessage" = "Senden";
@@ -621,21 +621,21 @@
 "generalSettings.enableDonationCampaign" = "Spendenkampagne aktivieren";
 
 // Sounds
-"sounds.title" = "Sounds";
-"sounds.messageSound" = "Message sound";
-"sounds.ringtone" = "Ringtone";
-"sounds.systemDefault" = "Default";
-"sounds.none" = "None";
-"sounds.sameAsApp" = "Same as app";
-"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
-"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
-"sounds.chooseSound" = "Choose sound";
-"sounds.replaceSound" = "Replace sound";
-"sounds.addFailed" = "Can't add this sound";
-"sounds.fileTooBig" = "This file is too big.";
-"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
-"sounds.fileNotSound" = "This file can't be used as a sound.";
-"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
+"sounds.title" = "Töne";
+"sounds.messageSound" = "Nachrichtenton";
+"sounds.ringtone" = "Klingelton";
+"sounds.systemDefault" = "Standard";
+"sounds.none" = "Keines";
+"sounds.sameAsApp" = "Wie in der App";
+"sounds.accountExplanation" = "Andere Töne für dieses Konto auswählen. Andernfalls werden die Töne der App verwendet.";
+"sounds.customFooter" = "Der Ton muss kürzer als 30 Sekunden sein. Er wird nur auf diesem Gerät gespeichert.";
+"sounds.chooseSound" = "Ton auswählen";
+"sounds.replaceSound" = "Ton ersetzen";
+"sounds.addFailed" = "Dieser Ton kann nicht hinzugefügt werden";
+"sounds.fileTooBig" = "Diese Datei ist zu groß.";
+"sounds.soundTooLong" = "Einen Ton auswählen, der kürzer als 30 Sekunden ist.";
+"sounds.fileNotSound" = "Diese Datei kann nicht als Ton verwendet werden.";
+"sounds.saveFailed" = "Ton konnte nicht gespeichert werden. Überprüfen, ob auf dem Gerät genügend Speicherplatz verfügbar ist.";
 
 // Log View
 "logView.title" = "Diagnose";
@@ -706,7 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, wird geladen";
 "accessibility.draftAttachmentFailed" = "%@ konnte nicht geladen werden ";
 "accessibility.draftAttachmentsDiscarded" = "Anhänge entfernt";
-"accessibility.draftAttachmentsMore" = "%d more attachments";
+"accessibility.draftAttachmentsMore" = "%d weitere Anhänge";
 "accessibility.conversationRowUnreadCount" = "%@ ungelesene Nachrichten.";
 "accessibility.conversationRowBlocked" = "Unterhaltung blockiert";
 "accessibility.conversationRowSyncing" = "Synchronisierung im Gange";
@@ -929,7 +929,7 @@
 "mediaPreview.moreActions" = "Mehr";
 "mediaPreview.moreEmoji" = "Weitere Emojis";
 "mediaPreview.liveText" = "Live-Text";
-"mediaPreview.noTextFound" = "No text found";
+"mediaPreview.noTextFound" = "Kein Text gefunden";
 "mediaPreview.replyTo" = "An %@ antworten";
 "mediaPreview.voice" = "Sprache";
 "mediaPreview.video" = "Video";

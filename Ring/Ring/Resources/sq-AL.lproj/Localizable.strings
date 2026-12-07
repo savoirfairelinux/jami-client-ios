@@ -222,7 +222,7 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ dhe %3@ të tjerë po shtypinng";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ dhe %3@ të tjerë po shtypin";
 "conversation.lastMessageDeleted" = "(mesazh i fshirë)";
-"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsTitle" = "Bashkëngjitje";
 "conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
@@ -366,7 +366,7 @@
 "calls.raiseHand" = "Ngrini dorën";
 "calls.moreOptions" = "Më tepër mundësi";
 "calls.speaker" = "Altoparlant";
-"calls.headphones" = "Headphones";
+"calls.headphones" = "Kufje";
 "calls.audioOutput" = "Dalje audio";
 "calls.hold" = "Mbaje";
 "calls.showFullVideo" = "Shfaq videon e plotë";
@@ -583,8 +583,8 @@
 "notifications.newFile" = "Kartelë e re";
 "notifications.locationSharingStarted" = "Nisi dhënia e vendndodhjes për thirrje ardhëse";
 "notifications.locationSharingStopped" = "Reshti dhënia e vendndodhjes për thirrje ardhëse";
-"notifications.contactRequestAccepted" = "Accepted your contact request";
-"notifications.reply" = "Replied: %@";
+"notifications.contactRequestAccepted" = "U pranua kërkesa juaj për kontakt";
+"notifications.reply" = "U përgjigj: %@";
 "dataTransfer.readableStatusDecline" = "Hidhe tej";
 "dataTransfer.readableStatusAccept" = "Pranoje";
 "dataTransfer.sendMessage" = "Dërgoje";
@@ -622,20 +622,20 @@
 
 // Sounds
 "sounds.title" = "Tinguj";
-"sounds.messageSound" = "Message sound";
+"sounds.messageSound" = "Tingull mesazhi";
 "sounds.ringtone" = "Zile";
 "sounds.systemDefault" = "Parazgjedhja";
 "sounds.none" = "Asnjë";
-"sounds.sameAsApp" = "Same as app";
-"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
-"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
-"sounds.chooseSound" = "Choose sound";
-"sounds.replaceSound" = "Replace sound";
-"sounds.addFailed" = "Can't add this sound";
-"sounds.fileTooBig" = "This file is too big.";
-"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
-"sounds.fileNotSound" = "This file can't be used as a sound.";
-"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
+"sounds.sameAsApp" = "Njësoj si aplikacioni";
+"sounds.accountExplanation" = "Zgjidhni tinguj të ndryshëm për këtë llogari. Ndryshe, përdoren tingujt e aplikacionit.";
+"sounds.customFooter" = "Tingulli duhet të jetë më pak se 30 sekonda. Ruhet vetëm në këtë pajisje.";
+"sounds.chooseSound" = "Zgjidhni tingull";
+"sounds.replaceSound" = "Zëvendësoni tingull";
+"sounds.addFailed" = "S’shtohet dot ky tingull";
+"sounds.fileTooBig" = "Kjo kartelë është shumë e madhe.";
+"sounds.soundTooLong" = "Zgjidhni një tingull më të shkurtër se sa 3o sekonda.";
+"sounds.fileNotSound" = "Kjo kartelë s’mund të përdoret si tingull.";
+"sounds.saveFailed" = "S’u ruajt dot tingulli. Kontrolloni që pajisja juaj të ketë depozitë të lirë.";
 
 // Log View
 "logView.title" = "Diagnostikime";
@@ -706,7 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, po ngarkohet";
 "accessibility.draftAttachmentFailed" = "%@, s’arrihet të ngarkohet";
 "accessibility.draftAttachmentsDiscarded" = "Bashkëngjitjet u hoqën";
-"accessibility.draftAttachmentsMore" = "%d more attachments";
+"accessibility.draftAttachmentsMore" = "%d bashkëngjitje më tepër";
 "accessibility.conversationRowUnreadCount" = "%@ mesazhe të palexuar.";
 "accessibility.conversationRowBlocked" = "Biseda u bllokua";
 "accessibility.conversationRowSyncing" = "Njëkohësim në ecuri e sipër";
@@ -929,7 +929,7 @@
 "mediaPreview.moreActions" = "Më tepër";
 "mediaPreview.moreEmoji" = "Më tepër emoji";
 "mediaPreview.liveText" = "Live Text";
-"mediaPreview.noTextFound" = "No text found";
+"mediaPreview.noTextFound" = "S’u gjet tekst";
 "mediaPreview.replyTo" = "Përgjigjuni për %@";
 "mediaPreview.voice" = "Zë";
 "mediaPreview.video" = "Video";

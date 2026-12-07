@@ -623,9 +623,9 @@
 // Sounds
 "sounds.title" = "Sounds";
 "sounds.messageSound" = "Message sound";
-"sounds.ringtone" = "Ringtone";
-"sounds.systemDefault" = "Default";
-"sounds.none" = "None";
+"sounds.ringtone" = "Заняткі";
+"sounds.systemDefault" = "Па змаўчанні";
+"sounds.none" = "Ніводнага";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
 "sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";

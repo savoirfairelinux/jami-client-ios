@@ -222,7 +222,7 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ ja %3@ muu kasutaja kirjutavad";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ ja %3@ muud kasutajat kirjutavad";
 "conversation.lastMessageDeleted" = "(kustutatud sõnum)";
-"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsTitle" = "Manused";
 "conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
@@ -366,8 +366,8 @@
 "calls.raiseHand" = "Anna käega märku";
 "calls.moreOptions" = "Lisavõimalused";
 "calls.speaker" = "Kõlar";
-"calls.headphones" = "Headphones";
-"calls.audioOutput" = "Audio output";
+"calls.headphones" = "Kõrvaklapid";
+"calls.audioOutput" = "Heliväljund";
 "calls.hold" = "Pane ootele";
 "calls.showFullVideo" = "Näita täiskaadris videot";
 "calls.lowerHand" = "Lase käsi alla";
@@ -583,8 +583,8 @@
 "notifications.newFile" = "Uus fail";
 "notifications.locationSharingStarted" = "Algab teise osapoole asukoha jagamine";
 "notifications.locationSharingStopped" = "Lõppes teise osapoole asukoha jagamine";
-"notifications.contactRequestAccepted" = "Accepted your contact request";
-"notifications.reply" = "Replied: %@";
+"notifications.contactRequestAccepted" = "Sinu kontaktipäring on võetud vastu";
+"notifications.reply" = "Vastus: %@";
 "dataTransfer.readableStatusDecline" = "Keeldu";
 "dataTransfer.readableStatusAccept" = "Võta vastu";
 "dataTransfer.sendMessage" = "Saada";
@@ -621,21 +621,21 @@
 "generalSettings.enableDonationCampaign" = "Luba kuvada rahalise toetuse meeldetuletust";
 
 // Sounds
-"sounds.title" = "Sounds";
-"sounds.messageSound" = "Message sound";
+"sounds.title" = "Helid";
+"sounds.messageSound" = "Sõnumi heli";
 "sounds.ringtone" = "Helin";
-"sounds.systemDefault" = "Default";
+"sounds.systemDefault" = "Vaikimisi";
 "sounds.none" = "Puudub";
-"sounds.sameAsApp" = "Same as app";
-"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
-"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
-"sounds.chooseSound" = "Choose sound";
-"sounds.replaceSound" = "Replace sound";
-"sounds.addFailed" = "Can't add this sound";
-"sounds.fileTooBig" = "This file is too big.";
-"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
-"sounds.fileNotSound" = "This file can't be used as a sound.";
-"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
+"sounds.sameAsApp" = "Sama nagu rakenduses";
+"sounds.accountExplanation" = "Vali selle kasutajakonto jaoks mõni muu helin. Vastasel juhul kasutatakse nutiseadme helinaid.";
+"sounds.customFooter" = "Helina kestus peab olema alla 30 sekundi ja ta salvestatud vaid sellesse seadmesse.";
+"sounds.chooseSound" = "Vali helin";
+"sounds.replaceSound" = "Asenda helin";
+"sounds.addFailed" = "Selle helina lisamine ei õnnestu";
+"sounds.fileTooBig" = "See fail on liiga suur.";
+"sounds.soundTooLong" = "Vali helin, mille kestus on alla 30 sekundi.";
+"sounds.fileNotSound" = "Seda faili ei saa helinana kasutada.";
+"sounds.saveFailed" = "Helina salvestamine ei õnnestunud. Kontrolli, et sinu nutiseadmes oleks piisavalt vaba andmeruumi.";
 
 // Log View
 "logView.title" = "Diagnostika";
@@ -706,7 +706,7 @@
 "accessibility.draftAttachmentLoading" = "%@, laadimine on töös";
 "accessibility.draftAttachmentFailed" = "%@, laadimine ei õnnestu";
 "accessibility.draftAttachmentsDiscarded" = "Manused on eemaldatud";
-"accessibility.draftAttachmentsMore" = "%d more attachments";
+"accessibility.draftAttachmentsMore" = "Veel %d manust";
 "accessibility.conversationRowUnreadCount" = "%@ lugemata sõnumit.";
 "accessibility.conversationRowBlocked" = "Vestlus on blokeeritud";
 "accessibility.conversationRowSyncing" = "Sünkroniseerimine on pooleli";
@@ -929,7 +929,7 @@
 "mediaPreview.moreActions" = "Rohkem";
 "mediaPreview.moreEmoji" = "Rohkem emojisid";
 "mediaPreview.liveText" = "Sõnumid reaalajas";
-"mediaPreview.noTextFound" = "No text found";
+"mediaPreview.noTextFound" = "Teksti ei leidunud";
 "mediaPreview.replyTo" = "Vasta kasutajale %@";
 "mediaPreview.voice" = "Häälsõnum";
 "mediaPreview.video" = "Video";

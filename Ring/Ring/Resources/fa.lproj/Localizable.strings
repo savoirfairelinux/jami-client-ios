@@ -621,10 +621,10 @@
 "generalSettings.enableDonationCampaign" = "فعال کردن کمپین کمک مالی";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "صداها";
 "sounds.messageSound" = "Message sound";
 "sounds.ringtone" = "آهنگ های زنگ";
-"sounds.systemDefault" = "Default";
+"sounds.systemDefault" = "پیش‌گزیده";
 "sounds.none" = "هیچ‌کدام";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";

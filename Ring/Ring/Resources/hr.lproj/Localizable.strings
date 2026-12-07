@@ -621,10 +621,10 @@
 "generalSettings.enableDonationCampaign" = "Omogući donatorsku kampanju";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Zvukovi";
 "sounds.messageSound" = "Message sound";
 "sounds.ringtone" = "Melodija zvona";
-"sounds.systemDefault" = "Default";
+"sounds.systemDefault" = "Zadano";
 "sounds.none" = "Nema";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
