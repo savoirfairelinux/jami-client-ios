@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97042621_4a6dc371",
+        "filename": "Ring/Ring/Features/Conversations/SmartList/SwiftUI/Models/ConversationsViewModel.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:18:16Z",
+      "side": 1,
+      "message": "[warning] Line 156: 🟡 Add unit coverage for the new `unreadCategories` Combine pipeline (row list changes, unread count changes, and empty-list transitions). This chain is subtle, and without tests it is easy to regress category badge updates silently during future refactors.",
+      "revId": "08341b9bc33ce5c722c940b6156ef033a9845bd9",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
