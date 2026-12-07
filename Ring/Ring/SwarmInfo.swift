@@ -95,42 +95,29 @@ class ParticipantInfo: Equatable, Hashable {
         hasher.combine(jamiId)
     }
 
-    func apply(_ profile: Profile) {
-        avatarData.accept(profile.photo?.toImageData())
-        profileName.accept(profile.alias ?? "")
-    }
-
-    static func loaded(jamiId: String, role: ParticipantRole, accountId: String, isLocal: Bool,
-                       injectionBag: InjectionBag) -> ParticipantInfo? {
+    static func loaded(jamiId: String, role: ParticipantRole, accountId: String,
+                       injectionBag: InjectionBag) -> ParticipantInfo {
         let profileService = injectionBag.profileService
         let participantInfo = ParticipantInfo(jamiId: jamiId, role: role, profileService: profileService)
-        let uri = JamiURI.init(schema: .ring, infoHash: jamiId)
-        guard let uriString = uri.uriString else { return nil }
-        let profileObservable: Observable<Profile>
-        if isLocal {
-            profileObservable = profileService.getAccountProfile(accountId: accountId)
-        } else {
-            profileObservable = profileService.getProfile(uri: uriString, accountId: accountId)
-        }
-        profileObservable
-            .subscribe(on: ConcurrentDispatchQueueScheduler(qos: .background))
-            .subscribe { [weak participantInfo] profile in
-                participantInfo?.apply(profile)
-            } onError: { _ in
-            }
-            .disposed(by: participantInfo.disposeBag)
-        participantInfo.lookupName(nameService: injectionBag.nameService, accountId: accountId)
-        return participantInfo
-    }
-
-    func lookupName(nameService: NameService, accountId: String) {
-        nameService.registeredName(forAddress: self.jamiId, accountId: accountId)
-            .take(1)
-            .subscribe(onNext: { [weak self] name in
-                guard let self = self, self.registeredName.value != name else { return }
-                self.registeredName.accept(name)
+        guard let account = injectionBag.accountService.getAccount(fromAccountId: accountId) else { return participantInfo }
+        ContactsUtils.profileName(of: jamiId, account: account, profileService: profileService)
+            .subscribe(onNext: { [weak participantInfo] name in
+                participantInfo?.profileName.accept(name)
             })
-            .disposed(by: self.disposeBag)
+            .disposed(by: participantInfo.disposeBag)
+        ContactsUtils.avatarData(of: jamiId, account: account, profileService: profileService)
+            .subscribe(onNext: { [weak participantInfo] data in
+                participantInfo?.avatarData.accept(data)
+            })
+            .disposed(by: participantInfo.disposeBag)
+        // Until a name is found, registeredName keeps the jamiId it starts with.
+        ContactsUtils.registeredName(of: jamiId, account: account, nameService: injectionBag.nameService)
+            .filter { !$0.isEmpty }
+            .subscribe(onNext: { [weak participantInfo] name in
+                participantInfo?.registeredName.accept(name)
+            })
+            .disposed(by: participantInfo.disposeBag)
+        return participantInfo
     }
 }
 
@@ -347,15 +334,14 @@ class SwarmInfo: SwarmInfoProtocol, Identifiable {
     }
 
     private func setParticipants(_ members: [ParticipantData]) {
-        let participantsInfo = members.compactMap { member in
+        let participantsInfo = members.map { member in
             createParticipant(jamiId: member.jamiId, role: member.role)
         }
         self.insertAndSortParticipants(participants: participantsInfo)
     }
 
-    private func createParticipant(jamiId: String, role: ParticipantRole) -> ParticipantInfo? {
+    private func createParticipant(jamiId: String, role: ParticipantRole) -> ParticipantInfo {
         return ParticipantInfo.loaded(jamiId: jamiId, role: role, accountId: accountId,
-                                      isLocal: jamiId == localJamiId,
                                       injectionBag: injectionBag)
     }
 

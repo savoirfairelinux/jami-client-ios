@@ -23,14 +23,12 @@ class SwarmInviteCandidates {
     private let injectionBag: InjectionBag
     private let requestsService: RequestsService
     private let accountId: String
-    private let localJamiId: String?
     private let disposeBag = DisposeBag()
 
     init(injectionBag: InjectionBag, accountId: String, members: Observable<[ParticipantInfo]>) {
         self.injectionBag = injectionBag
         self.requestsService = injectionBag.requestsService
         self.accountId = accountId
-        self.localJamiId = injectionBag.accountService.getAccount(fromAccountId: accountId)?.jamiId
 
         injectionBag.contactsService.contacts
             .withLatestFrom(members) { contacts, members in
@@ -53,7 +51,6 @@ class SwarmInviteCandidates {
                 return nil
             }
             return ParticipantInfo.loaded(jamiId: contact.hash, role: .unknown, accountId: accountId,
-                                          isLocal: contact.hash == localJamiId,
                                           injectionBag: injectionBag)
         }
     }
