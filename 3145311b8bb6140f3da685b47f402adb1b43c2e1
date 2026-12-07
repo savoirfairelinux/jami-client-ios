@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "107b373b_99eb6602",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/Views/FeedPostView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:24:01Z",
+      "side": 1,
+      "message": "[warning] Line 196: 🟡 Pluralization is hard-coded into view logic (`0/1/other`) and backed by `%d comments` in `.strings`, which does not support language-specific plural rules beyond English. Move this to a `.stringsdict` pluralized key and format through localization APIs so Slavic/Arabic/etc. locales render correctly.",
+      "revId": "3145311b8bb6140f3da685b47f402adb1b43c2e1",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f96cde81_08a04f63",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/Views/MessagesListView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:24:01Z",
+      "side": 1,
+      "message": "[warning] Line 358: 🟡 Feed rendering and feed-specific context-menu wiring were added without corresponding tests in this change. Please add coverage for at least: (1) feed messages use `FeedPostView`, (2) comment action triggers reply, and (3) context menu relabels Reply→Comment for feed cards. This guards against regressions in a high-interaction UI path.",
+      "revId": "3145311b8bb6140f3da685b47f402adb1b43c2e1",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
