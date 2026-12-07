@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b98569_faf784f5",
+        "filename": "Ring/Ring/Models/MessageModel.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:33:04Z",
+      "side": 1,
+      "message": "[warning] Line 306: 🟡 `isGroupCallStart` is derived in the `else` branch of `if let duration..., let durationDouble \u003d Double(duration)`, so any commit with a present-but-non-numeric `duration` will be treated as a group-call start and hidden. The intent in the commit message is to hide only starts where `duration` is absent. Please gate this on `info[\"duration\"] \u003d\u003d nil \u0026\u0026 info[\"confId\"] !\u003d nil` (or equivalent explicit absence check) so malformed/unknown duration values don’t silently drop real call-history entries.",
+      "revId": "65b9f5e9f0938f7b7f4166e7b94e24995e1d14fa",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
