@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07820237_33d99538",
+        "filename": "Ring/Ring/Services/Video/CameraCapturer.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:28:40Z",
+      "side": 1,
+      "message": "[error] Line 75: 🔴 `maxFrameRate \u003e\u003d 30` is too strict for real AVCapture formats and can reject valid 29.97fps-capable formats. Because `offeredSizes` and `closestFormat` both depend on this check, some devices can end up with no offered size, `registerCamera` returns early, and camera registration/capture fails entirely. Use a tolerance (for example `\u003e\u003d 29.5`) or check whether 30fps is attainable within the format’s supported range instead of exact-thresholding on maxFrameRate.",
+      "revId": "29d9a38230209036551192c69136901a6f8ce4e8",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
