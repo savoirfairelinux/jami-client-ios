@@ -822,7 +822,7 @@ class MessageContentVM: ObservableObject, PlayerDelegate, MessageAppearanceProto
         self.requestName(jamiId: self.message.authorId)
     }
 
-    func subscribeToNameObservable(_ nameObservable: BehaviorRelay<String>) {
+    func subscribeToNameObservable(_ nameObservable: Observable<String>) {
         guard !isNameBound else { return }
         isNameBound = true
         bindName(to: nameObservable)

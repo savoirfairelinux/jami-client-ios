@@ -19,7 +19,6 @@
 import UIKit
 import SwiftUI
 import RxSwift
-import RxRelay
 
 class AvatarView: UIView {
     init(profileImageData: Data?,
@@ -129,6 +128,21 @@ class AvatarProvider: ObservableObject {
         self.profileService = profileService
         self.isLocalParticipant = false
         self.supportsExpansion = false
+    }
+
+    convenience init(jamiId: String, account: AccountModel, size: Constants.AvatarSize,
+                     profileService: ProfilesService, nameService: NameService) {
+        self.init(profileService: profileService, size: size)
+        self.jamiId = jamiId
+        self.subscribeAvatar(observable: ContactsUtils.avatarData(of: jamiId, account: account, profileService: profileService))
+        self.subscribeProfileName(observable: ContactsUtils.profileName(of: jamiId, account: account, profileService: profileService)
+                                    .map { Optional($0) })
+        ContactsUtils.registeredName(of: jamiId, account: account, nameService: nameService)
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] name in
+                self?.registeredName = name
+            })
+            .disposed(by: disposeBag)
     }
 
     private func subscribeAvatar(observable: Observable<Data?>,
@@ -384,31 +398,29 @@ struct AvatarSwiftUIView: View {
 
 }
 
-protocol AvatarRelayProviding: AnyObject {
-    func avatarRelay(for jamiId: String) -> BehaviorRelay<Data?>
-    func nameRelay(for jamiId: String) -> BehaviorRelay<String>
-}
-
 final class AvatarProviderFactory {
-    private weak var relayProvider: AvatarRelayProviding?
+    let accountId: String
+    private let accountService: AccountsService
     private let profileService: ProfilesService
+    private let nameService: NameService
     private var cache: [String: AvatarProvider] = [:] // key: "<jamiId>|<Int(size)>"
 
-    init(relayProvider: AvatarRelayProviding, profileService: ProfilesService) {
-        self.relayProvider = relayProvider
+    init(accountId: String, accountService: AccountsService,
+         profileService: ProfilesService, nameService: NameService) {
+        self.accountId = accountId
+        self.accountService = accountService
         self.profileService = profileService
+        self.nameService = nameService
     }
 
     func provider(for jamiId: String, size: Constants.AvatarSize) -> AvatarProvider {
+        guard let account = accountService.getAccount(fromAccountId: accountId) else {
+            return AvatarProvider(profileService: profileService, size: size)
+        }
         let key = "\(jamiId)|\(Int(size.points))"
         if let existing = cache[key] { return existing }
-        let provider = AvatarProvider(
-            profileService: profileService,
-            size: size,
-            avatar: relayProvider?.avatarRelay(for: jamiId).asObservable() ?? .just(nil),
-            displayName: relayProvider?.nameRelay(for: jamiId).asObservable() ?? .just(""),
-            isGroup: false
-        )
+        let provider = AvatarProvider(jamiId: jamiId, account: account, size: size,
+                                      profileService: profileService, nameService: nameService)
         cache[key] = provider
         return provider
     }

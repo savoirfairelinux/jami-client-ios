@@ -54,18 +54,17 @@ protocol NameObserver: AnyObject {
     var disposeBag: DisposeBag { get }
     var infoState: PublishSubject<State>? { get set }
 
-    func subscribeToNameObservable(_ nameObservable: BehaviorRelay<String>)
+    func subscribeToNameObservable(_ nameObservable: Observable<String>)
     func requestName(jamiId: String)
 }
 
 extension NameObserver {
-    func subscribeToNameObservable(_ nameObservable: BehaviorRelay<String>) {
+    func subscribeToNameObservable(_ nameObservable: Observable<String>) {
         bindName(to: nameObservable)
     }
 
-    func bindName(to nameObservable: BehaviorRelay<String>) {
+    func bindName(to nameObservable: Observable<String>) {
         nameObservable
-            .startWith(nameObservable.value)
             .distinctUntilChanged()
             .subscribe(onNext: { [weak self] newName in
                 onMain { [weak self] in
