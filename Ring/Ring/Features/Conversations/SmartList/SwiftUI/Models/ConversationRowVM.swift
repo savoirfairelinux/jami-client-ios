@@ -110,24 +110,13 @@ class ConversationRowVM: ObservableObject, Identifiable {
             if self.shouldCreateSwarmInfo() {
                 self.createSwarmInfo()
             } else {
-                let filterParicipants = conversation.getParticipants()
-                if let participantId = filterParicipants.first?.jamiId,
-                   let contact = self.contactsService.contact(withHash: participantId) {
-                    if let uri = JamiURI(schema: .ring, infoHash: participantId).uriString {
-                        self.subscribeNonSwarmProfiles(uri: uri,
-                                                       accountId: self.conversation.accountId)
+                if let participantId = conversation.getParticipants().first?.jamiId {
+                    let contact = self.contactsService.contact(withHash: participantId)
+                    self.userName.accept(contact?.userName ?? participantId)
+                    if contact != nil {
+                        self.subscribePeerProfile(jamiId: participantId, account: account)
                     }
-                    if let contactUserName = contact.userName {
-                        self.userName.accept(contactUserName)
-                    } else if self.userName.value.isEmpty {
-                        self.userName.accept(filterParicipants.first?.jamiId ?? "")
-                        self.subscribeUserServiceLookupStatus()
-                        self.nameService.lookupAddress(withAccount: self.conversation.accountId, nameserver: "", address: filterParicipants.first?.jamiId ?? "")
-                    }
-                } else {
-                    self.userName.accept(filterParicipants.first?.jamiId ?? "")
-                    self.subscribeUserServiceLookupStatus()
-                    self.nameService.lookupAddress(withAccount: self.conversation.accountId, nameserver: "", address: filterParicipants.first?.jamiId ?? "")
+                    self.subscribePeerRegisteredName(jamiId: participantId, account: account)
                 }
                 subscribeConversationReady()
             }
@@ -345,22 +334,26 @@ class ConversationRowVM: ObservableObject, Identifiable {
             .disposed(by: conversationBindingsDisposeBag)
     }
 
-    private func subscribeUserServiceLookupStatus() {
-        let contact = self.contactsService.contact(withHash: self.conversation.getParticipants().first?.jamiId ?? "")
-
-        self.nameService
-            .usernameLookupStatus
-            .filter({ [weak self] lookupNameResponse in
-                return lookupNameResponse.requestedName != nil &&
-                    lookupNameResponse.requestedName == self?.conversation.getParticipants().first?.jamiId
+    private func subscribePeerProfile(jamiId: String, account: AccountModel) {
+        ContactsUtils.profileName(of: jamiId, account: account, profileService: profileService)
+            .subscribe(onNext: { [weak self] name in
+                self?.displayName.accept(name)
             })
-            .subscribe(onNext: { [weak self] lookupNameResponse in
-                if let name = lookupNameResponse.name, !name.isEmpty {
-                    self?.userName.accept(name)
-                    contact?.userName = name
-                } else if let address = lookupNameResponse.requestedName {
-                    self?.userName.accept(address)
-                }
+            .disposed(by: conversationBindingsDisposeBag)
+        ContactsUtils.avatarData(of: jamiId, account: account, profileService: profileService)
+            .subscribe(onNext: { [weak self] data in
+                self?.profileImageData.accept(data)
+            })
+            .disposed(by: conversationBindingsDisposeBag)
+    }
+
+    private func subscribePeerRegisteredName(jamiId: String, account: AccountModel) {
+        ContactsUtils.registeredName(of: jamiId, account: account, nameService: nameService)
+            .filter { !$0.isEmpty }
+            .subscribe(onNext: { [weak self] name in
+                guard let self = self else { return }
+                self.userName.accept(name)
+                self.contactsService.contact(withHash: jamiId)?.userName = name
             })
             .disposed(by: conversationBindingsDisposeBag)
     }
