@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4e5fad_affb1ab3",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessagePanelVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:27:08Z",
+      "side": 1,
+      "message": "[warning] Line 142: 🟡 `isFeed` updates the placeholder only when set to `true`, but does not restore a non-feed placeholder when set back to `false`. If this view model instance is reused across conversations, the composer can keep showing \"Write a post/comment\" in non-feed chats. Add an `else` branch to recompute/reset placeholder for non-feed context (thread reply vs regular conversation placeholder).",
+      "revId": "f62351668cdd75242987e4462d4105c8b2efcb3c",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a56f6d_9debe366",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessagesListVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:27:08Z",
+      "side": 1,
+      "message": "[warning] Line 343: 🟡 `updateFeedLoading()` schedules `loadMore()` whenever `listedMessages.count \u003c feedPostsToFillScreen`, but there is no visible in-flight guard at this call site. During rapid state refreshes this can enqueue repeated loads and unnecessary work/network traffic. Gate this with a local/loading-state check (or deduplicate pending requests) before dispatching `loadMore()`.",
+      "revId": "f62351668cdd75242987e4462d4105c8b2efcb3c",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
