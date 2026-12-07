@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0ef7cd_897c4b2b",
+        "filename": "Ring/Ring/Features/Settings/Me/GeneralSettings.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:29:44Z",
+      "side": 1,
+      "message": "[warning] Line 73: 🟡 `title(for:)` classifies resolution solely by `height`, so any non-1920×1080 format with height 1080 (for example 1440×1080) is labeled “1080p Full HD”, which is inaccurate. Match on both width and height for named labels (e.g., 1280×720, 1920×1080) and fall back to a generic `\"{height}p\"` label otherwise.",
+      "revId": "51ef7d1b53a8c5867a406af1cbd543655681a251",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bee70f21_1862b4b5",
+        "filename": "Ring/Ring/Features/Settings/Me/GeneralSettingsViews.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:29:44Z",
+      "side": 1,
+      "message": "[warning] Line 236: 🟡 `ForEach(model.captureSizes, id: \\.self)` assumes every `CaptureSize` is unique. Camera format enumeration commonly returns duplicate dimensions across different frame-rate formats, which can produce duplicate IDs and unstable SwiftUI row identity. Deduplicate `captureSizes` before rendering (or use a stable unique key such as `(width,height,index)`), so each row ID is guaranteed unique.",
+      "revId": "51ef7d1b53a8c5867a406af1cbd543655681a251",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
