@@ -57,15 +57,8 @@ extension AccountProfileObserver {
     }
 
     func resolveAccountName(from account: AccountModel) -> String {
-        if !account.registeredName.isEmpty {
-            return account.registeredName
-        }
-        if let userNameData = UserDefaults.standard.dictionary(forKey: registeredNamesKey),
-           let accountName = userNameData[account.id] as? String,
-           !accountName.isEmpty {
-            return accountName
-        }
-        return account.jamiId
+        let registeredName = ContactsUtils.accountRegisteredName(account)
+        return registeredName.isEmpty ? account.jamiId : registeredName
     }
 
     func updateBestName() {
