@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abfd1eec_21d345eb",
+        "filename": "Ring/Ring/SwarmInfo.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T21:07:01Z",
+      "side": 1,
+      "message": "[warning] Line 104: 🟡 `ParticipantInfo.loaded` now forwards shared lookup streams directly into relays, but these subscriptions do not deduplicate values. If `ContactsUtils` emits unchanged values during contact refreshes, this can trigger unnecessary UI updates and repeated large `Data` assignments for avatars. Add `distinctUntilChanged()` (or equivalent deduping) before `accept` for `profileName`, `registeredName`, and `avatarData`.",
+      "revId": "3f9878928fcb447add569b5c79f060177837dca7",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
