@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1476d6e3_41fc7ab8",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessagesListVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T21:06:01Z",
+      "side": 1,
+      "message": "[warning] Line 974: 🟡 Every typing status event triggers a fresh `ContactsUtils.bestName` subscription, which can repeatedly hit profile/name lookups under high typing activity. Reuse a per-user shared observable/cache (`share(replay:1)` or dictionary keyed by Jami ID) to avoid duplicate work and reduce UI churn.",
+      "revId": "1fa20fec0008f752a04aaf03b3e5b183fb188b2f",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c9eee8_33f62fe6",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessagesListVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T21:06:01Z",
+      "side": 1,
+      "message": "[error] Line 974: 🔴 Typing state is keyed by resolved display name and each event resolves the name asynchronously (`bestName(...).take(1)`), so add/remove events can apply out of order or with different resolved strings (fallback ID vs profile name). This can leave stale users in `currentlyTypingUsers` and a stuck typing indicator. Track typing users by stable `status.from` (Jami ID) and resolve names separately (e.g., map ID-\u003ename cache/observable) when rendering the text.",
+      "revId": "1fa20fec0008f752a04aaf03b3e5b183fb188b2f",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
