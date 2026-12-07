@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c093df_2f1865a7",
+        "filename": "Ring/Ring/Features/Conversations/SmartList/SwiftUI/Views/SmartListContentView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:17:04Z",
+      "side": 1,
+      "message": "[warning] 🟡 This change adds category-specific empty-state branching (title/subtitle/icon) and conditional CTA visibility, but no accompanying test updates are included. Please add/update SmartList empty-state UI tests to assert: (1) per-category title/subtitle/icon mapping, and (2) that the Groups category does not render add-contact/share actions, so this behavior does not regress.",
+      "revId": "7fe34de242d7c8ffcc145c96456a5df44741ee65",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
