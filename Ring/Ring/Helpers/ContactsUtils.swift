@@ -18,6 +18,7 @@
  *  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301 USA.
  */
 import Foundation
+import RxSwift
 
 class ContactsUtils {
 
@@ -32,6 +33,56 @@ class ContactsUtils {
             return profileName
         }
         return registeredName
+    }
+
+    // MARK: - A person seen from an account; the account's own jamiId resolves to the account itself.
+
+    class func profileName(of jamiId: String, account: AccountModel, profileService: ProfilesService) -> Observable<String> {
+        return profile(of: jamiId, account: account, profileService: profileService)
+            .map { ($0.alias ?? "").simplified() }
+            .distinctUntilChanged()
+    }
+
+    class func avatarData(of jamiId: String, account: AccountModel, profileService: ProfilesService) -> Observable<Data?> {
+        return profile(of: jamiId, account: account, profileService: profileService)
+            .map { $0.photo?.toImageData() }
+            .distinctUntilChanged()
+    }
+
+    class func registeredName(of jamiId: String, account: AccountModel, nameService: NameService) -> Observable<String> {
+        if jamiId == account.jamiId {
+            return .just(accountRegisteredName(account))
+        }
+        guard account.type == .ring else { return .just("") }
+        return nameService.registeredName(forAddress: jamiId, accountId: account.id)
+            .startWith("")
+            .distinctUntilChanged()
+    }
+
+    class func bestName(of jamiId: String, account: AccountModel,
+                        profileService: ProfilesService, nameService: NameService) -> Observable<String> {
+        return Observable.combineLatest(registeredName(of: jamiId, account: account, nameService: nameService),
+                                        profileName(of: jamiId, account: account, profileService: profileService)) {
+            getFinalNameFrom(registeredName: $0, profileName: $1, hash: jamiId)
+        }
+        .distinctUntilChanged()
+    }
+
+    class func accountRegisteredName(_ account: AccountModel) -> String {
+        if !account.registeredName.isEmpty {
+            return account.registeredName
+        }
+        let savedNames = UserDefaults.standard.dictionary(forKey: registeredNamesKey)
+        return savedNames?[account.id] as? String ?? ""
+    }
+
+    private class func profile(of jamiId: String, account: AccountModel, profileService: ProfilesService) -> Observable<Profile> {
+        if jamiId == account.jamiId {
+            return profileService.getAccountProfile(accountId: account.id)
+        }
+        let schema: URIType = account.type == .sip ? .sip : .ring
+        guard let uri = JamiURI(schema: schema, infoHash: jamiId).uriString else { return .empty() }
+        return profileService.getProfile(uri: uri, accountId: account.id)
     }
 
     class func deserializeUser(dictionary: [String: String]) -> JamiSearchViewModel.JamsUserSearchModel? {
