@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c20cf54b_6d251246",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessagesListVM.swift",
+        "patchSetId": 6
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T18:35:08Z",
+      "side": 1,
+      "message": "[error] Line 922: 🔴 `openThread` is forwarded into `contextStateSubject`, but this patch does not add any consumer behavior for `ContextMenu.openThread`, so tapping the new thread summary can become a no-op. Please add explicit handling for this new enum case in the context-state consumer (ConversationViewController) and trigger the actual thread request/navigation for the provided `messageId`.",
+      "revId": "feca5a35acbb64d498fc96400c064c552cbb422f",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
