@@ -22,7 +22,7 @@ import XCTest
 final class MessageThreadsTests: XCTestCase {
     private func message(_ id: String, replyTo: String = "") -> MessageModel {
         return MessageModel(withId: id, receivedDate: Date(), content: "hello", authorURI: jamiId2, incoming: true)
-            .updating { $0.reply = replyTo }
+            .updating { $0.id = id; $0.reply = replyTo }
     }
 
     private func threads(_ oldestFirst: [MessageModel]) -> MessageThreads {
