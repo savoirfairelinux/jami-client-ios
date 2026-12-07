@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ad1ca9_5dcebc98",
+        "filename": "Ring/Ring/Features/Conversations/SmartList/SwiftUI/Views/SmartListContentView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T15:15:05Z",
+      "side": 1,
+      "message": "[warning] Line 103: 🟡 `smartListTopView` now lives in `safeAreaInset`, but the unconditional `.padding(.bottom, 10)` leaves permanent top spacing even when both banners are absent. Since this area is pinned, the empty gap becomes a persistent visual artifact. Apply bottom/horizontal padding only when at least one banner is rendered (or gate `smartListTopView` itself behind a `hasTopBanners` condition).",
+      "revId": "7f9e92d947d9400c85cf618fece97adb6f24839e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
