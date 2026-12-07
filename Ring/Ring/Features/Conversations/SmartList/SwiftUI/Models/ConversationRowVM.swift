@@ -500,10 +500,9 @@ class ConversationRowVM: ObservableObject, Identifiable {
         let localJamiId = accountService.getAccount(fromAccountId: conversation.accountId)?.jamiId
         let isLocal = jamiId == localJamiId
         lastMessage = message.getContactInteractionString(name: jamiId) ?? ""
-        guard let author = ParticipantInfo.loaded(jamiId: jamiId, role: .unknown,
-                                                  accountId: conversation.accountId,
-                                                  isLocal: isLocal,
-                                                  injectionBag: injectionBag) else { return }
+        let author = ParticipantInfo.loaded(jamiId: jamiId, role: .unknown,
+                                            accountId: conversation.accountId,
+                                            injectionBag: injectionBag)
         lastMessageAuthor = author
         author.finalName
             .observe(on: MainScheduler.instance)
