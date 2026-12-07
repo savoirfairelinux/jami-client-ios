@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "604472eb_2d3c5917",
+        "filename": "Ring/Ring/Helpers/ContactsUtils.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T21:04:47Z",
+      "side": 1,
+      "message": "[error] Line 82: 🔴 `profile(of:account:profileService:)` returns `.empty()` when `JamiURI` creation fails, which means downstream `profileName` emits nothing and `bestName` (via `combineLatest`) may never emit at all. That can leave UI rows without a fallback name update for malformed/partial IDs. Return a default profile emission instead (for example `Observable.just(Profile())`, or map to an explicit empty-name stream) so callers still receive a value and `getFinalNameFrom(..., hash:)` can fall back deterministically.",
+      "revId": "24caad4b88177c8b6e79925a57a761e98ceb7fbc",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c93336_daa64cc7",
+        "filename": "Ring/RingTests/ContactUtilsTests.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T21:04:47Z",
+      "side": 1,
+      "message": "[warning] Line 57: 🟡 Add a regression test for invalid/partial `jamiId` input to `bestName`/`profileName` to lock in fallback behavior. Current tests cover own-account and successful peer lookup paths, but not the malformed-ID branch introduced by the new `JamiURI` guard.",
+      "revId": "24caad4b88177c8b6e79925a57a761e98ceb7fbc",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
