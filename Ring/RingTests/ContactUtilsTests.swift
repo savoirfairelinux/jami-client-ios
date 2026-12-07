@@ -19,6 +19,7 @@
  */
 
 import XCTest
+import RxSwift
 @testable import Ring
 
 final class ContactUtilsTests: XCTestCase {
@@ -58,6 +59,64 @@ final class ContactUtilsTests: XCTestCase {
         XCTAssertEqual(finalName, jamiId1)
     }
 
+    func testAccountRegisteredNamePrefersAccountDetailsThenSavedName() {
+        let account = AccountModel(withAccountId: accountId1)
+        let savedNames = UserDefaults.standard.dictionary(forKey: registeredNamesKey)
+        defer { UserDefaults.standard.set(savedNames, forKey: registeredNamesKey) }
+        UserDefaults.standard.set([accountId1: registeredName2], forKey: registeredNamesKey)
+
+        XCTAssertEqual(ContactsUtils.accountRegisteredName(account), registeredName2)
+
+        account.registeredName = registeredName1
+        XCTAssertEqual(ContactsUtils.accountRegisteredName(account), registeredName1)
+    }
+
+    func testRegisteredNameOfOwnAccountComesFromAccountWithoutLookup() {
+        let adapter = MockNameRegistrationAdapter()
+        let nameService = NameService(withNameRegistrationAdapter: adapter)
+        let account = AccountModel(withAccountId: accountId1)
+        account.username = "ring:" + jamiId1
+        account.registeredName = registeredName1
+
+        let names = collect(ContactsUtils.registeredName(of: jamiId1, account: account, nameService: nameService))
+        waitForPendingLookups()
+
+        XCTAssertEqual(names(), [registeredName1])
+        XCTAssertEqual(adapter.addressLookupCount, 0)
+    }
+
+    func testRegisteredNameOfPeerStartsEmptyUntilFound() {
+        let nameService = NameService(withNameRegistrationAdapter: MockNameRegistrationAdapter())
+        let account = AccountModel(withAccountId: accountId1)
+        account.username = "ring:" + jamiId1
+
+        let names = collect(ContactsUtils.registeredName(of: jamiId2, account: account, nameService: nameService))
+        let response = LookupNameResponse()
+        response.accountId = accountId1
+        response.requestedName = jamiId2
+        response.address = jamiId2
+        response.state = .found
+        response.name = registeredName2
+        nameService.registeredNameFound(with: response)
+
+        XCTAssertEqual(names(), ["", registeredName2])
+    }
+
+    func testBestNameOfIdWithoutUserPartFallsBackWithoutLookup() {
+        let adapter = MockNameRegistrationAdapter()
+        let nameService = NameService(withNameRegistrationAdapter: adapter)
+        let profileService = ProfilesService(withProfilesAdapter: ProfilesAdapter())
+        let account = AccountModel(withAccountId: accountId1)
+        account.username = "ring:" + jamiId1
+
+        let names = collect(ContactsUtils.bestName(of: "", account: account,
+                                                   profileService: profileService, nameService: nameService))
+        waitForPendingLookups()
+
+        XCTAssertEqual(names(), [""])
+        XCTAssertEqual(adapter.addressLookupCount, 0)
+    }
+
     func testDesirealizeuserDetails() {
         let userName = "username"
         let firstName = "firstName"
@@ -81,4 +140,17 @@ final class ContactUtilsTests: XCTestCase {
         XCTAssertEqual(userDetails?.profilePicture, imageData)
     }
 
+    private let disposeBag = DisposeBag()
+
+    private func collect(_ names: Observable<String>) -> () -> [String] {
+        var values = [String]()
+        names.subscribe(onNext: { values.append($0) }).disposed(by: disposeBag)
+        return { values }
+    }
+
+    private func waitForPendingLookups() {
+        let settled = expectation(description: "no address lookup")
+        settled.isInverted = true
+        wait(for: [settled], timeout: 0.2)
+    }
 }
