@@ -341,6 +341,7 @@
 		A7TL00112F20000100000002 /* MessageTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00112F20000100000001 /* MessageTimelineView.swift */; };
 		269DA09F28E244F1007D51D6 /* MessagesListVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 269DA09E28E244F1007D51D6 /* MessagesListVM.swift */; };
 		A7TL00102F20000100000002 /* MessageTimelineVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00102F20000100000001 /* MessageTimelineVM.swift */; };
+		A7TL00182F20000100000002 /* MessageActionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00182F20000100000001 /* MessageActionHandler.swift */; };
 		26A072F92959F461006D8163 /* ContextMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26A072F82959F461006D8163 /* ContextMenuView.swift */; };
 		26A072FD295A7145006D8163 /* ContextMenuVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26A072FC295A7145006D8163 /* ContextMenuVM.swift */; };
 		26A1B2C3D4E5F60800AABB01 /* ThreadSafeDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26A1B2C3D4E5F60700AABB01 /* ThreadSafeDictionary.swift */; };
@@ -1025,6 +1026,7 @@
 		A7TL00112F20000100000001 /* MessageTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageTimelineView.swift; sourceTree = "<group>"; };
 		269DA09E28E244F1007D51D6 /* MessagesListVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesListVM.swift; sourceTree = "<group>"; };
 		A7TL00102F20000100000001 /* MessageTimelineVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageTimelineVM.swift; sourceTree = "<group>"; };
+		A7TL00182F20000100000001 /* MessageActionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageActionHandler.swift; sourceTree = "<group>"; };
 		26A072F82959F461006D8163 /* ContextMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextMenuView.swift; sourceTree = "<group>"; };
 		26A072FC295A7145006D8163 /* ContextMenuVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextMenuVM.swift; sourceTree = "<group>"; };
 		26A1B2C3D4E5F60700AABB01 /* ThreadSafeDictionary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadSafeDictionary.swift; sourceTree = "<group>"; };
@@ -3566,6 +3568,7 @@
 				260C73F029196B66005C513F /* MessageReplyTargetVM.swift */,
 				269DA09E28E244F1007D51D6 /* MessagesListVM.swift */,
 				A7TL00102F20000100000001 /* MessageTimelineVM.swift */,
+				A7TL00182F20000100000001 /* MessageActionHandler.swift */,
 				A7EH00102F20000300000001 /* MessageEditHistory.swift */,
 				A7MG00102F20000300000001 /* MessageGrouping.swift */,
 				A7TH00102F20000100000001 /* MessageThreads.swift */,
@@ -4653,6 +4656,7 @@
 				1A20417A1F1E547F00C08435 /* Stateable.swift in Sources */,
 				269DA09F28E244F1007D51D6 /* MessagesListVM.swift in Sources */,
 				A7TL00102F20000100000002 /* MessageTimelineVM.swift in Sources */,
+				A7TL00182F20000100000002 /* MessageActionHandler.swift in Sources */,
 				A7EH00102F20000300000002 /* MessageEditHistory.swift in Sources */,
 				A7MG00102F20000300000002 /* MessageGrouping.swift in Sources */,
 				A7TH00102F20000100000002 /* MessageThreads.swift in Sources */,
