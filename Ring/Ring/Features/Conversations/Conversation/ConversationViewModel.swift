@@ -46,17 +46,15 @@ class ConversationViewModel: Stateable, ObservableObject {
     @Published private(set) var navBarAvatarProvider: AvatarProvider
 
     let row: ConversationRowVM
-    private(set) var conversation: ConversationModel
+    var conversation: ConversationModel {
+        return row.conversation
+    }
     let swiftUIModel: MessagesListVM
     let peerSharing: PeerSharingTracker
     let shouldDismiss = BehaviorRelay<Bool>(value: false)
 
     var isAccountSip: Bool {
         row.isAccountSip
-    }
-
-    var lastMessageObservable: Observable<String> {
-        return swiftUIModel.lastMessage.asObservable()
     }
 
     private let log = SwiftyBeaver.self
@@ -72,6 +70,7 @@ class ConversationViewModel: Stateable, ObservableObject {
     private let disposeBag = DisposeBag()
     private var swarmInfoDisposeBag = DisposeBag()
     private var permissionsDisposeBag = DisposeBag()
+    private var readingDisposeBag = DisposeBag()
     private var cancellables = Set<AnyCancellable>()
 
     private let stateSubject = PublishSubject<State>()
@@ -89,9 +88,9 @@ class ConversationViewModel: Stateable, ObservableObject {
         self.collaborationService = injectionBag.collaborationService
         self.dataTransferService = injectionBag.dataTransferService
         self.row = row
-        self.conversation = row.conversation
         self.swiftUIModel = MessagesListVM(injectionBag: injectionBag,
-                                           transferHelper: TransferHelper(injectionBag: injectionBag))
+                                           transferHelper: TransferHelper(injectionBag: injectionBag),
+                                           conversation: row.conversationChanges)
         self.navBarAvatarProvider = Self.makeNavBarAvatarProvider(row: row,
                                                                   swarmInfo: row.swarmInfo,
                                                                   profileService: injectionBag.profileService)
@@ -115,6 +114,7 @@ class ConversationViewModel: Stateable, ObservableObject {
         row.conversationChanges
             .compactMap { $0 }
             .distinctUntilChanged { $0 === $1 }
+            .observe(on: MainScheduler.instance)
             .subscribe(onNext: { [weak self] conversation in
                 self?.attach(to: conversation)
             })
@@ -200,8 +200,8 @@ class ConversationViewModel: Stateable, ObservableObject {
     }
 
     private func attach(to conversation: ConversationModel) {
-        self.conversation = conversation
-        swiftUIModel.conversation = conversation
+        swiftUIModel.load(conversation)
+        subscribeReading(of: conversation)
         subscribePermissions(of: conversation)
         guard !row.isAccountSip else { return }
         peerSharing.track(conversation, isBlocked: row.isConversationForBlockedContact())
@@ -334,10 +334,23 @@ class ConversationViewModel: Stateable, ObservableObject {
             .disposed(by: self.disposeBag)
     }
 
-    func messageDisplayed() {
-        if let message = self.swiftUIModel.messagesModels.first, message.message.incoming {
-            self.setMessagesAsRead()
-        }
+    /// Marks the conversation as read when a batch bringing its newest messages has an
+    /// incoming one: a live batch, or the first page while the newest message is not known yet.
+    private func subscribeReading(of conversation: ConversationModel) {
+        readingDisposeBag = DisposeBag()
+        conversation.newMessages
+            .scan((awaitingNewest: true, marksRead: false)) { state, batch in
+                if batch.reset { return (true, false) }
+                guard !batch.messages.isEmpty else { return (state.awaitingNewest, false) }
+                let bringsNewest = state.awaitingNewest || !batch.fromHistory
+                return (false, bringsNewest && batch.messages.contains { $0.incoming })
+            }
+            .filter { $0.marksRead }
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] _ in
+                self?.setMessagesAsRead()
+            })
+            .disposed(by: readingDisposeBag)
     }
 
     func showContactInfo() {

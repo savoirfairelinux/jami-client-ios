@@ -106,6 +106,7 @@ private struct ComposerDepthReader<Content: View>: View {
 
 struct MessagesListView: View {
     @ObservedObject var model: MessagesListVM
+    @ObservedObject var timeline: MessageTimelineVM
     @ObservedObject var callBannerViewModel: CallBannerViewModel
     @SwiftUI.State var showScrollToLatestButton = false
     let scrollReserved = ScreenDimensionsManager.shared.adaptiveHeight * 1.5
@@ -155,6 +156,7 @@ struct MessagesListView: View {
 
     init(model: MessagesListVM) {
         self.model = model
+        self.timeline = model.timeline
         self.callBannerViewModel = model.callBannerViewModel
     }
 
@@ -166,7 +168,7 @@ struct MessagesListView: View {
             }
         }
         .background(ConversationColorBackground(color: model.swarmColor))
-        .environment(\.avatarProviderFactory, model.makeAvatarFactory() as AvatarProviderFactory?)
+        .environment(\.avatarProviderFactory, timeline.makeAvatarFactory() as AvatarProviderFactory?)
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             isApplicationActive = true
         }
@@ -204,7 +206,7 @@ struct MessagesListView: View {
                 ContextMenuSnapshotWindowCoordinator(
                     snapshot: currentSnapshot,
                     presentingState: contextMenuPresentingState,
-                    model: model.contextMenuModel,
+                    model: timeline.contextMenuModel,
                     presentingStateBinding: $contextMenuPresentingState
                 )
             )
@@ -278,7 +280,7 @@ struct MessagesListView: View {
                         .allowsHitTesting(false)
                 }
             }
-            if !model.atTheBottom {
+            if !timeline.atTheBottom {
                 createScrollToLatestView()
             }
         }
@@ -310,14 +312,14 @@ struct MessagesListView: View {
                         .transition(.opacity)
                     }
                     // messages
-                    ForEach(model.listedMessages) { message in
+                    ForEach(timeline.listedMessages) { message in
                         createMessageRowView(for: message)
                             .id(message.id)
                             // lazy loading
                             .onAppear(perform: {
-                                if message == self.model.listedMessages.last {
+                                if message == self.timeline.listedMessages.last {
                                     DispatchQueue.global(qos: .background).async {
-                                        self.model.loadMore()
+                                        self.timeline.loadMore()
                                     }
                                 }
                             })
@@ -325,28 +327,28 @@ struct MessagesListView: View {
                     .flipped()
                 }
                 .listRowBackground(Color.clear)
-                .onReceive(model.$scrollToId, perform: { (scrollToId) in
+                .onReceive(timeline.$scrollToId, perform: { (scrollToId) in
                     guard scrollToId != nil else { return }
                     scrollHalt.halt()
                     scrollView.scrollTo("lastMessage", anchor: .top)
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                        model.scrollToId = nil
+                        timeline.scrollToId = nil
                     }
                 })
-                .onReceive(model.$scrollToReplyTarget, perform: { (scrollToReplyTarget) in
+                .onReceive(timeline.$scrollToReplyTarget, perform: { (scrollToReplyTarget) in
                     guard scrollToReplyTarget != nil else { return }
                     scrollView.scrollTo(scrollToReplyTarget)
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                        model.scrolledToTargetReply()
+                        timeline.scrolledToTargetReply()
                     }
                 })
             }
             .onPreferenceChange(ScrolledToBottomPreferenceKey.self) { value in
                 DispatchQueue.main.async {
                     let atTheBottom = value ?? true
-                    if atTheBottom != model.atTheBottom {
+                    if atTheBottom != timeline.atTheBottom {
                         withAnimation {
-                            model.atTheBottom = atTheBottom
+                            timeline.atTheBottom = atTheBottom
                         }
                     }
                 }
@@ -360,7 +362,7 @@ struct MessagesListView: View {
                 return
             }
             guard let snapshot = captureKeyWindowSnapshot(erasingRect: frame) else { return }
-            model.configureContextMenu(content: message.model, container: message.messageModel, frame: frame, mode: mode)
+            timeline.configureContextMenu(content: message.model, container: message.messageModel, frame: frame, mode: mode)
             currentSnapshot = snapshot
             contextMenuPresentingState = .shouldPresent
 
@@ -378,8 +380,8 @@ struct MessagesListView: View {
 
     func createScrollToLatestView() -> some View {
         ComposerDepthReader(layout: composerLayout) { depth in
-            ScrollToLatestButton(newMessagesCount: model.numberOfNewMessages, conversationColor: model.swarmColor) {
-                model.scrollToTheBottom()
+            ScrollToLatestButton(newMessagesCount: timeline.numberOfNewMessages, conversationColor: model.swarmColor) {
+                timeline.scrollToTheBottom()
             }
             .padding(.trailing, MessagePanelView.horizontalInset - ScrollToLatestButton.visualInset)
             .padding(.bottom, listDepthBelowPanelOverlap(depth) - messagesUnderPanelOverlap - MessagePanelView.verticalInset + scrollButtonGap - ScrollToLatestButton.visualInset)
@@ -538,7 +540,7 @@ private struct TemporaryConversationView: View {
         let buttonIconSpacing: CGFloat = 6
         let buttonIconSize: CGFloat = 18
         let buttonVPadding: CGFloat = 10
-        let factory = model.makeAvatarFactory()
+        let factory = model.timeline.makeAvatarFactory()
         ZStack {
             ConversationColorBackground(color: model.swarmColor)
             VStack(spacing: emptyStateSpacing) {

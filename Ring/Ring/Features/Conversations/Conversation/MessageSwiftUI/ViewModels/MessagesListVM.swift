@@ -90,49 +90,20 @@ enum MessagePanelState: State {
 // swiftlint:disable file_length
 class MessagesListVM: ObservableObject {
     // view properties
-    let contextMenuModel: ContextMenuVM
-    private let reactionActions: ReactionActions
-    @Published var messagesModels = [MessageContainerModel]() {
-        didSet {
-            self.refreshListedMessages()
-        }
-    }
-    @Published private(set) var listedMessages = [MessageContainerModel]()
-    private(set) var threads = MessageThreads.empty
-    private var isThreadedView = false
-    private var threadedViewDisposeBag = DisposeBag()
-    @Published var scrollToId: String?
-    @Published var scrollToReplyTarget: String? // message id of a reply target that we should scroll
-    var temporaryReplyTarget: String? // used to keep a message id of a reply target that we should scroll if this message not loaded yet. ScrollToReplyTarget should be updated after messages loaded
+    let timeline: MessageTimelineVM
     @Published var swarmColor = UIColor.defaultSwarmColor {
         didSet {
             guard oldValue != swarmColor else { return }
-            self.messagesModels.forEach { message in
-                message.swarmColorUpdated(color: swarmColor)
-            }
+            self.timeline.swarmColor = swarmColor
         }
     }
     private var permissions = ConversationPermissions.unrestricted {
         didSet {
             guard oldValue != permissions else { return }
             self.messagePanel.permissions = permissions
-            self.messagesModels.forEach { message in
-                message.messageContent.permissions = permissions
-            }
+            self.timeline.permissions = permissions
         }
     }
-    @Published var atTheBottom = true {
-        didSet {
-            lastMessageBeforeScroll = atTheBottom ? nil : self.listedMessages.first?.message.id
-            if atTheBottom {
-                withAnimation { [weak self] in
-                    guard let self = self else { return }
-                    self.numberOfNewMessages = 0
-                }
-            }
-        }
-    }
-    @Published var numberOfNewMessages: Int = 0
     @Published var screenTapped: Bool = false
     @Published var shouldShowMap: Bool = false
     @Published var coordinates = [LocationSharingAnnotation]()
@@ -141,9 +112,7 @@ class MessagesListVM: ObservableObject {
     @Published var isConversationEnded: Bool = false {
         didSet {
             guard oldValue != isConversationEnded else { return }
-            self.messagesModels.forEach { message in
-                message.messageContent.isConversationEnded = isConversationEnded
-            }
+            self.timeline.isConversationEnded = isConversationEnded
         }
     }
     @Published var name: String = "" {
@@ -189,130 +158,34 @@ class MessagesListVM: ObservableObject {
     private var typingNamesDisposeBag = DisposeBag()
     var callBannerViewModel: CallBannerViewModel
     private let injectionBag: InjectionBag
-    private var avatarFactory: AvatarProviderFactory?
 
     let actionHandler: MessageActionHandler
-
-    // state
-    private let contextStateSubject = PublishSubject<State>()
-    lazy var contextMenuState: Observable<State> = {
-        return self.contextStateSubject.share()
-    }()
 
     private let messagePanelStateSubject = PublishSubject<State>()
     lazy var messagePanelState: Observable<State> = {
         return self.messagePanelStateSubject.asObservable()
     }()
 
-    var lastMessage = BehaviorRelay<String>(value: "")
-    var lastMessageDate = BehaviorRelay<String>(value: "")
-    var lastMessageDisposeBag = DisposeBag()
-
     var conversationDisposeBag = DisposeBag()
     let disposeBag = DisposeBag()
 
-    var lastMessageBeforeScroll: String?
-
-    var loading = true // to avoid a new loading while previous one still executing
-    private let cacheLock = NSLock()
-    // last read
-    // dictionary of participant id and last read message Id
-    var lastReadMessageForParticipant: ThreadSafeDictionary<String, String>
-    // dictionary of message id and array of participants for whom the message is last read
-    // Track last-read participant IDs per message; view will render providers for these IDs
-    var lastRead: ThreadSafeDictionary<String, BehaviorRelay<[String]>>
-    var lastDelivered: MessageContainerModel? {
-        didSet {
-            assert(Thread.isMainThread)
-            if let previous = oldValue {
-                // remove sent mark from previous last delivered message
-                previous.displayLastSent(state: false)
-            }
-
-            if let new = lastDelivered {
-                // display sent mark for last delivered message
-                new.displayLastSent(state: true)
-            }
-        }
-    }
+    /// The conversation the screen shows. It is replaced when a temporary
+    /// conversation becomes a real one.
+    private let conversationSource: BehaviorRelay<ConversationModel?>
     var conversation: ConversationModel! {
-        didSet {
-            let conversation: ConversationModel = self.conversation
-            conversationService.readMessages(of: conversation) { [weak self] snapshot in
-                self?.invalidateAndSetupConversationSubscriptions(conversation: conversation, snapshot: snapshot)
-            }
-            self.updatePreferences()
-            self.updateLastDisplayed()
-            self.callBannerViewModel = CallBannerViewModel(injectionBag: self.injectionBag, conversation: self.conversation, state: self.messagePanelStateSubject)
-            self.messagePanel.canWriteDocuments = self.conversation.isSwarm()
-            self.permissions = self.conversation.permissions
-            self.voiceRecording.conversation = self.conversation
-            let localJamiId = self.accountService.getAccount(fromAccountId: self.conversation.accountId)?.jamiId
-            self.reactionActions.configure(conversation: self.conversation, localJamiId: localJamiId)
-            self.subscribeThreadedView(conversation: self.conversation)
-        }
+        return conversationSource.value
     }
 
-    private func subscribeThreadedView(conversation: ConversationModel) {
-        self.threadedViewDisposeBag = DisposeBag()
-        guard conversation.isSwarm() else {
-            self.applyThreadedView(false)
-            return
-        }
-        UserDefaults.standard.rx
-            .observe(Bool.self, DefaultsKeys.threadedView(accountId: conversation.accountId))
-            .map { $0 ?? false }
-            .distinctUntilChanged()
-            .observe(on: MainScheduler.instance)
-            .subscribe(onNext: { [weak self] enabled in
-                self?.applyThreadedView(enabled)
-            })
-            .disposed(by: self.threadedViewDisposeBag)
-    }
-
-    private func applyThreadedView(_ enabled: Bool) {
-        guard self.isThreadedView != enabled else { return }
-        self.isThreadedView = enabled
-        self.refreshListedMessages()
-        self.computeSequencing()
-    }
-
-    private func refreshListedMessages() {
-        guard self.isThreadedView else {
-            self.threads = .empty
-            self.listedMessages = self.messagesModels
-            self.updateThreadSummaries()
-            return
-        }
-        let threads = MessageThreads(newestFirst: self.messagesModels.map { $0.message })
-        self.threads = threads
-        self.listedMessages = self.messagesModels.filter { !threads.isReplyInThread($0.id) }
-        self.updateThreadSummaries()
-    }
-
-    private func updateThreadSummaries() {
-        for container in self.messagesModels {
-            let summary = self.threads.summary(of: container.id)
-            if container.stackViewModel.threadSummary != summary {
-                container.stackViewModel.threadSummary = summary
-            }
-        }
-    }
-
-    func makeAvatarFactory() -> AvatarProviderFactory {
-        if let factory = avatarFactory, factory.accountId == conversation.accountId { return factory }
-        let factory = AvatarProviderFactory(accountId: conversation.accountId, accountService: accountService,
-                                            profileService: profileService, nameService: nameService)
-        avatarFactory = factory
-        return factory
-    }
-
-    func invalidateAndSetupConversationSubscriptions(conversation: ConversationModel, snapshot: [MessageModel]) {
+    /// Shows the conversation, then its messages.
+    func load(_ conversation: ConversationModel) {
         self.conversationDisposeBag = DisposeBag()
-        self.subscribeForNewMessages(conversation: conversation, snapshot: snapshot)
-        self.subscribeMessageUpdates(conversation: conversation)
-        self.subscribeReactions(conversation: conversation)
         self.subscribePermissions(conversation: conversation)
+        self.updatePreferences()
+        self.callBannerViewModel = CallBannerViewModel(injectionBag: self.injectionBag, conversation: conversation, state: self.messagePanelStateSubject)
+        self.messagePanel.canWriteDocuments = conversation.isSwarm()
+        self.permissions = conversation.permissions
+        self.voiceRecording.conversation = conversation
+        self.timeline.load(conversation)
     }
 
     private func subscribePermissions(conversation: ConversationModel) {
@@ -328,29 +201,29 @@ class MessagesListVM: ObservableObject {
 
     @Published var typingIndicatorText = ""
 
-    init (injectionBag: InjectionBag, transferHelper: TransferHelper) {
+    init (injectionBag: InjectionBag, transferHelper: TransferHelper, conversation: BehaviorRelay<ConversationModel?>) {
         self.injectionBag = injectionBag
-        self.lastReadMessageForParticipant = ThreadSafeDictionary(lock: cacheLock)
-        self.lastRead = ThreadSafeDictionary(lock: cacheLock)
         self.actionHandler = MessageActionHandler(injectionBag: injectionBag)
         self.requestsService = injectionBag.requestsService
-        self.conversation = ConversationModel(type: .invitesOnly)
+        self.conversationSource = conversation
         self.accountService = injectionBag.accountService
         self.profileService = injectionBag.profileService
         self.dataTransferService = injectionBag.dataTransferService
         self.conversationService = injectionBag.conversationsService
-        self.reactionActions = ReactionActions(conversationService: injectionBag.conversationsService)
-        self.contextMenuModel = ContextMenuVM(reactionActions: self.reactionActions)
         self.contactsService = injectionBag.contactsService
         self.nameService = injectionBag.nameService
         self.presenceService = injectionBag.presenceService
         self.transferHelper = transferHelper
+        self.timeline = MessageTimelineVM(injectionBag: injectionBag, transferHelper: transferHelper,
+                                          actionHandler: self.actionHandler, conversation: conversation)
         self.locationSharingService = injectionBag.locationSharingService
         self.messagePanel = MessagePanelVM(messagePanelState: self.messagePanelStateSubject)
         self.voiceRecording = VoiceRecordingVM(injectionBag: injectionBag,
                                                transferHelper: transferHelper,
                                                messagePanelState: self.messagePanelStateSubject)
-        self.callBannerViewModel = CallBannerViewModel(injectionBag: injectionBag, conversation: self.conversation, state: self.messagePanelStateSubject)
+        self.callBannerViewModel = CallBannerViewModel(injectionBag: injectionBag,
+                                                       conversation: conversation.value ?? ConversationModel(type: .invitesOnly),
+                                                       state: self.messagePanelStateSubject)
 
         self.voiceRecording.onSend = self.messagePanel.send
         self.voiceRecording.onStart = self.messagePanel.discardDraftAttachments
@@ -358,22 +231,8 @@ class MessagesListVM: ObservableObject {
         self.subscribeLocationEvents()
         self.subscribeSwarmPreferences()
         self.subscribeUserAvatarForLocationSharing()
-        self.subscribeReplyTarget()
         self.subscribeMessagesActions()
         self.subscribeToTypingStatus()
-        self.subscribeTimeChanges()
-    }
-
-    private func subscribeTimeChanges() {
-        Observable.merge(NotificationCenter.default.rx.notification(UIApplication.significantTimeChangeNotification),
-                         NotificationCenter.default.rx.notification(.NSSystemTimeZoneDidChange))
-            .observe(on: MainScheduler.instance)
-            .subscribe(onNext: { [weak self] _ in
-                guard let self = self else { return }
-                self.computeSequencing()
-                self.messagesModels.forEach { $0.refreshDates() }
-            })
-            .disposed(by: self.disposeBag)
     }
 
     func subscribeScreenTapped(screenTapped: Observable<Bool>) {
@@ -462,52 +321,6 @@ class MessagesListVM: ObservableObject {
             .disposed(by: self.disposeBag)
     }
 
-    func receiveReply(newMessage: MessageContainerModel, fromHistory: Bool, batch: [MessageModel]) {
-        let replyId = newMessage.message.reply
-        if let replyContentTarget = self.getReplyContentTarget(for: replyId) {
-            newMessage.replyTarget.target = replyContentTarget
-        } else if let message = batch.first(where: { $0.id == replyId }) {
-            newMessage.setReplyTarget(message: message)
-        } else {
-            self.loadReplyTarget(newMessage: newMessage)
-        }
-    }
-
-    private func getReplyContentTarget(for replyId: String) -> MessageContentVM? {
-        if let replyContent = self.getMessage(messageId: replyId) {
-            return replyContent.messageContent
-        }
-        return nil
-    }
-
-    func loadReplyTarget(newMessage: MessageContainerModel) {
-        let replyId = newMessage.message.reply
-        let result = self.conversationService.loadTargetReply(conversationId: self.conversation.id, accountId: self.conversation.accountId, target: replyId)
-        if case .messageFound(let message) = result {
-            newMessage.setReplyTarget(message: message)
-        }
-    }
-
-    func getMessage(messageId: String) -> MessageContainerModel? {
-        return self.messagesModels.filter({ messageModel in
-            messageModel.message.id == messageId
-        }).first
-    }
-
-    func targetReplyReceived(target: MessageModel) {
-        self.messagesModels.forEach { messageModel in
-            self.updateTargetReplyIfNeed(target: target, container: messageModel)
-        }
-    }
-
-    private func updateTargetReplyIfNeed(target: MessageModel,
-                                         container: MessageContainerModel) {
-        guard container.replyTarget.target == nil,
-              container.message.isReply(),
-              container.message.reply == target.id else { return }
-        container.setReplyTarget(message: target)
-    }
-
     func subscribeLocationEvents() {
         self.locationSharingService
             .peerUriAndLocationReceived
@@ -556,118 +369,6 @@ class MessagesListVM: ObservableObject {
             .disposed(by: self.disposeBag)
     }
 
-    func subscribeReplyTarget() {
-        self.conversationService.replyTargets
-            .observe(on: MainScheduler.instance)
-            .subscribe(onNext: { [weak self] targets in
-                guard let self = self else { return }
-                for target in targets {
-                    self.targetReplyReceived(target: target)
-                }
-            })
-            .disposed(by: self.disposeBag)
-    }
-
-    func subscribeReactions(conversation: ConversationModel) {
-        conversation.reactionsUpdated
-            .observe(on: MainScheduler.instance)
-            .subscribe(onNext: { [weak self] message in
-                guard let self = self else { return }
-                self.reactionsUpdated(message)
-            })
-            .disposed(by: self.conversationDisposeBag)
-    }
-
-    func configureContextMenu(content: MessageContentVM, container: MessageContainerModel, frame: CGRect, mode: ContextMenuMode) {
-        self.contextMenuModel.messageFrame = frame
-        self.contextMenuModel.configure(content: content, container: container, mode: mode, avatarFactory: makeAvatarFactory())
-    }
-
-    func subscribeMessageUpdates(conversation: ConversationModel) {
-        conversation.messagesUpdated
-            .observe(on: MainScheduler.instance)
-            .subscribe(onNext: { [weak self] messages in
-                guard let self = self else { return }
-                self.messagesUpdated(messages)
-            })
-            .disposed(by: self.conversationDisposeBag)
-    }
-
-    func subscribeForNewMessages(conversation: ConversationModel, snapshot: [MessageModel]) {
-        let snapshotMessages = LoadedMessages(messages: snapshot, fromHistory: true, reset: snapshot.isEmpty)
-        conversation.newMessages.share()
-            .map { (messages: $0, isSnapshot: false) }
-            .startWith((messages: snapshotMessages, isSnapshot: true))
-            .observe(on: MainScheduler.instance)
-            .subscribe { [weak self] batch in
-                guard let self = self else { return }
-                let messages = batch.messages
-                if batch.isSnapshot {
-                    self.loading = false
-                }
-                if messages.reset {
-                    self.messagesModels = [MessageContainerModel]()
-                    return
-                }
-                let insertionCount: Int = self.insert(messages: messages.messages,
-                                                      fromHistory: messages.fromHistory)
-                if insertionCount == 0 {
-                    return
-                }
-                self.computeSequencing()
-                self.updateNumberOfNewMessages()
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
-                    guard let self = self else {return }
-                    if !batch.isSnapshot {
-                        self.loading = false
-                    }
-                    // check if we have reply target to scroll to.
-                    if let tempTarget = self.temporaryReplyTarget,
-                       self.getMessage(messageId: tempTarget) != nil {
-                        self.scrollToReplyTarget = tempTarget
-                        self.temporaryReplyTarget = nil
-                    }
-                }
-            } onError: { _ in
-
-            }
-            .disposed(by: self.conversationDisposeBag)
-    }
-
-    func messagesUpdated(_ messages: [MessageModel]) {
-        assert(Thread.isMainThread)
-        var groupingChanged = false
-        for message in messages {
-            guard let container = self.getMessage(messageId: message.id) else { continue }
-            groupingChanged = groupingChanged || MessageGrouping.changesGrouping(from: container.message, to: message)
-            container.messageUpdated(message)
-            self.updateLastRead(message: container)
-            self.updateLastDelivered(message: container)
-        }
-        if groupingChanged {
-            self.computeSequencing()
-        }
-    }
-
-    func reactionsUpdated(_ message: MessageModel) {
-        reactionActions.reactionsUpdated(message)
-        guard let container = self.getMessage(messageId: message.id) else { return }
-        let groupingChanged = MessageGrouping.changesGrouping(from: container.message, to: message)
-        container.reactionsUpdated(message)
-        if groupingChanged {
-            self.computeSequencing()
-        }
-    }
-
-    func scrolledToTargetReply() {
-        guard let messageId = self.scrollToReplyTarget else { return }
-        let message = self.getMessage(messageId: messageId)
-        self.scrollToReplyTarget = nil
-        if let message = message {
-            message.startTargetReplyAnimation()
-        }
-    }
-
     private func updateCoordinatesList() {
         var coordinates = [LocationSharingAnnotation]()
         if let myContactsLocation = self.myContactsLocation {
@@ -683,253 +384,11 @@ class MessagesListVM: ObservableObject {
         }
     }
 
-    private func insert(messages: [MessageModel], fromHistory: Bool) -> Int {
-        assert(Thread.isMainThread)
-        guard let localJamiId = self.accountService.getAccount(fromAccountId: self.conversation.accountId)?.jamiId else {
-            return 0
-        }
-
-        // Filter out messages that already exist in messagesModels to avoid duplicates
-        let newMessages = messages.filter { newMessage in
-            !self.messagesModels.contains(where: { messageModel in
-                messageModel.message.id == newMessage.id
-            })
-        }
-
-        let newContainers = newMessages.map { newMessage -> MessageContainerModel in
-
-            let isHistory = newMessage.isReply()
-            let container = MessageContainerModel(
-                message: newMessage,
-                contextMenuState: self.contextStateSubject,
-                isHistory: isHistory,
-                localJamiId: localJamiId,
-                preferencesColor: self.conversation.preferences.getColor()
-            )
-            container.messageContent.actionHandler = self.actionHandler
-            container.messageContent.permissions = self.permissions
-            container.messageContent.isConversationEnded = self.isConversationEnded
-            container.collabDocViewModel?.follow(accountId: self.conversation.accountId,
-                                                 conversationId: self.conversation.id,
-                                                 service: self.injectionBag.collaborationService)
-
-            self.subscribeMessage(container: container)
-            self.updateLastRead(message: container)
-            self.updateLastDelivered(message: container)
-
-            if newMessage.isReply() {
-                self.receiveReply(newMessage: container, fromHistory: fromHistory, batch: messages)
-            }
-
-            return container
-        }
-
-        newMessages.forEach { self.targetReplyReceived(target: $0) }
-
-        if fromHistory {
-            self.messagesModels.append(contentsOf: newContainers)
-        } else {
-            self.messagesModels.insert(contentsOf: newContainers, at: 0)
-        }
-
-        updateLastMessageIfNeeded(fromHistory: fromHistory,
-                                  newContainers: newContainers)
-
-        return newContainers.count
-    }
-
-    private func updateLastMessageIfNeeded(fromHistory: Bool, newContainers: [MessageContainerModel]) {
-        /*
-         Update the last message details if necessary. We do not need to update
-         the last message if we are loading older messages, unless it is the
-         initial loading of the conversation.
-
-         Since `newContainers` was just added, we should check if `messagesModels`
-         contains messages other than those in `newContainers`.
-         If so, simply return.
-         */
-        guard !(self.messagesModels.count > newContainers.count && fromHistory) else {
-            return
-        }
-
-        /*
-         Order is reversed when loading history.
-         When we receive a new message, it only contains one message.
-         */
-        guard let lastMessageContainer = newContainers.first else { return }
-
-        // Reset the subscription for the last message.
-        lastMessageDisposeBag = DisposeBag()
-
-        let lastMessage = lastMessageContainer.message
-        self.lastMessageDate.accept(lastMessage.receivedDate.conversationTimestamp())
-
-        if !lastMessage.type.isContact {
-            if lastMessage.isMessageDeleted() {
-                self.lastMessage.accept(L10n.Conversation.lastMessageDeleted)
-            } else {
-                self.lastMessage.accept(MessageMarkdown.displayText(from: lastMessage.content))
-            }
-        } else {
-            // For contact messages, update when the display name is available.
-            lastMessageContainer.contactViewModel.observableContent
-                .startWith(lastMessageContainer.contactViewModel.observableContent.value)
-                .subscribe { [weak self] content in
-                    self?.lastMessage.accept(content)
-                }
-                .disposed(by: lastMessageDisposeBag)
-        }
-    }
-
-    func getLastReadIndices() -> [Int]? {
-        var lastReadIndices: [Int]?
-
-        let lastReadMessages = self.lastReadMessageForParticipant.values.filter { !$0.isEmpty }
-        lastReadIndices = lastReadMessages.compactMap { messageId in
-            self.messagesModels.firstIndex { $0.id == messageId }
-        }
-        return lastReadIndices
-    }
-
-    private func areDeliveredIndexesSmallerThanRead(deliveredMessageIndex: Int, lastReadIndices: [Int]?) -> Bool {
-        guard let lastReadIndices = lastReadIndices else { return true }
-        return lastReadIndices.allSatisfy { deliveredMessageIndex < $0 }
-    }
-
-    func updateLastDelivered(message: MessageContainerModel) {
-        guard message.message.isDelivered() else { return }
-        /*
-         Update 'lastDelivered' with this message if no previous 'lastDelivered' exists,
-         or if this message precedes the current 'lastDelivered' in the messages list.
-         */
-
-        // get indices of last read messages
-        let lastReadIndices = getLastReadIndices()
-
-        guard let index = self.messagesModels.firstIndex(where: { $0.id == message.id }) else { return }
-
-        guard let lastDelivered = self.lastDelivered,
-              let lastDeliveredIndex = self.messagesModels.firstIndex(where: { $0.id == lastDelivered.id }) else {
-            if areDeliveredIndexesSmallerThanRead(deliveredMessageIndex: index, lastReadIndices: lastReadIndices) {
-                self.lastDelivered = message
-            }
-            return
-        }
-
-        let newDeliveredIndex = min(index, lastDeliveredIndex)
-
-        // if read message is latest than delivered, remove indicator for read from previous delivered
-        if !areDeliveredIndexesSmallerThanRead(deliveredMessageIndex: newDeliveredIndex, lastReadIndices: lastReadIndices) {
-            self.lastDelivered = nil
-        } else if index < lastDeliveredIndex {
-            // otherwise update last delivered message
-            self.lastDelivered = message
-        }
-    }
-
-    func cleanMessages() {
-        self.messagesModels = [MessageContainerModel]()
-    }
-
     func updateBlockedStatus(blocked: Bool) {
         DispatchQueue.main.async { [weak self] in
             self?.isBlocked = blocked
         }
     }
-
-    private func getMessageIndex(messageId: String) -> Int? {
-        return self.messagesModels.firstIndex(where: { $0.id == messageId })
-    }
-
-    private func updateLastRead(message: MessageContainerModel, participantId: String) {
-        guard !message.message.incoming, message.message.statusForParticipant[participantId] == .displayed,
-              let newIndex = self.getMessageIndex(messageId: message.id) else { return }
-        /*
-         If there is no current last read message for the participant, set this
-         message as the last read. Otherwise, check if the new message appears
-         later in the messages list than the previous last displayed message
-         and update it accordingly.
-         */
-
-        guard let currentLastReadMessageId = self.lastReadMessageForParticipant[participantId],
-              let currentIndex = self.getMessageIndex(messageId: currentLastReadMessageId) else {
-            self.lastReadMessageForParticipant[participantId] = message.id
-            self.updateSubscriptionLastRead(messageId: message.id)
-            self.removeDeliveredStatusIfNeed()
-            return
-        }
-
-        if newIndex < currentIndex {
-            self.lastReadMessageForParticipant[participantId] = message.id
-            // remove last read indicator from previous last read message
-            self.updateSubscriptionLastRead(messageId: currentLastReadMessageId)
-            // add last read indicator to new last read message
-            self.updateSubscriptionLastRead(messageId: message.id)
-        }
-
-        self.removeDeliveredStatusIfNeed()
-    }
-
-    private func removeDeliveredStatusIfNeed() {
-        // check if delivered status should be removed
-        guard let lastDelivered = self.lastDelivered,
-              let lastDeliveredIndex = self.getMessageIndex(messageId: lastDelivered.id)  else { return }
-        let lastReadIndices = getLastReadIndices()
-        if !self.areDeliveredIndexesSmallerThanRead(deliveredMessageIndex: lastDeliveredIndex, lastReadIndices: lastReadIndices) {
-            self.lastDelivered = nil
-        }
-    }
-
-    private func updateLastRead(message: MessageContainerModel) {
-        for status in message.message.statusForParticipant {
-            updateLastRead(message: message, participantId: status.key)
-        }
-    }
-
-    // swiftlint:disable cyclomatic_complexity
-    private func subscribeMessage(container: MessageContainerModel) {
-        container.messageInfoState.subscribe { [weak self, weak container] state in
-            guard let self = self, let container = container, let state = state as? MessageInfo else { return }
-            switch state {
-            case .updateRead(let messageId, let message):
-                self.getLastRead(message: message, messageId: messageId)
-            case .updateDisplayname(let jamiId, let message):
-                self.getName(jamiId: jamiId, message: message, messageId: container.id)
-            case .openThread(let messageId):
-                self.contextStateSubject.onNext(ContextMenu.openThread(messageId: messageId))
-            }
-        } onError: { _ in
-        }
-        .disposed(by: container.disposeBag)
-        container.messageTransferState.subscribe { [weak self] state in
-            guard let self = self, let state = state as? TransferState else { return }
-            switch state {
-            case .accept(let viewModel):
-                _ = self.transferHelper.acceptTransfer(conversation: self.conversation, message: viewModel.message)
-            case .cancel(let viewModel):
-                _ = self.transferHelper.cancelTransfer(conversation: self.conversation, message: viewModel.message)
-            case .getProgress(let viewModel):
-                if let progress = self.transferHelper.getTransferProgress(conversation: self.conversation, message: viewModel.message) {
-                    viewModel.updateProgress(progress: CGFloat(progress))
-                }
-            case .getSize(let viewModel):
-                if let size = self.transferHelper.getTransferSize(conversation: self.conversation, message: viewModel.message) {
-                    viewModel.updateFileSize(size: size)
-                }
-            case .getURL(let viewModel):
-                if viewModel.url != nil { return }
-                let url = self.transferHelper.getFileURL(conversation: self.conversation, message: viewModel.message)
-                viewModel.updateFileURL(url: url)
-            case .getPlayer(let viewModel):
-                if viewModel.player != nil { return }
-                viewModel.updatePlayer(player: self.transferHelper.getPlayer(conversation: self.conversation, message: viewModel.message))
-            }
-        } onError: { _ in
-        }
-        .disposed(by: container.disposeBag)
-        container.listenerForInfoStateAdded()
-    }
-    // swiftlint:enable cyclomatic_complexity
 
     private func subscribeSwarmPreferences() {
         self.conversationService
@@ -946,18 +405,14 @@ class MessagesListVM: ObservableObject {
     }
 
     private func subscribeMessagesActions() {
-        self.contextMenuState
+        self.timeline.contextMenuState
             .subscribe(onNext: { [weak self] (state) in
                 guard let self = self, let state = state as? ContextMenu else { return }
                 switch state {
                 case .reply(message: let message):
                     self.configureReply(message: message)
-                case .delete(message: let message):
-                    self.deleteMessage(message: message)
                 case .edit(message: let message):
                     self.configureEdit(message: message)
-                case .scrollToReplyTarget(messageId: let messageId):
-                    self.scrollToTargetReply(messageId: messageId)
                 default:
                     break
                 }
@@ -1036,145 +491,15 @@ class MessagesListVM: ObservableObject {
     }
 
     func configureReply(message: MessageContentVM) {
-        self.messagePanel.configureReplyTo(message: message, quote: makeQuote(for: message))
+        self.messagePanel.configureReplyTo(message: message, quote: timeline.makeQuote(for: message))
         let name = self.messagePanel.inReplyTo
         UIAccessibility.post(notification: .announcement, argument: name.isEmpty ? L10n.Conversation.inReplyTo : L10n.Conversation.inReplyTo + " " + name)
     }
 
-    func scrollToTargetReply(messageId: String) {
-        /*
-         If the required message is already loaded, simply scroll to it;
-         otherwise, load conversation until the required message.
-         */
-        if self.getMessage(messageId: messageId) != nil {
-            self.scrollToReplyTarget = messageId
-        } else if let from = self.messagesModels.last?.id {
-            self.temporaryReplyTarget = messageId
-            self.conversationService.loadMessagesUntil(messageId: messageId, conversationId: self.conversation.id, accountId: self.conversation.accountId, from: from)
-            self.loading = true
-        }
-    }
-
     func configureEdit(message: MessageContentVM) {
-        self.messagePanel.configureEdit(message: message, quote: makeQuote(for: message))
+        self.messagePanel.configureEdit(message: message, quote: timeline.makeQuote(for: message))
     }
 
-    private func makeQuote(for message: MessageContentVM) -> MessageReplyTargetVM {
-        let localJamiId = self.accountService.getAccount(fromAccountId: self.conversation.accountId)?.jamiId ?? ""
-        let quote = MessageReplyTargetVM(contextMenuState: self.contextStateSubject, localJamiId: localJamiId, isIncoming: message.isIncoming)
-        quote.target = message
-        return quote
-    }
-
-    func deleteMessage(message: MessageContentVM) {
-        guard let container = self.getMessage(messageId: message.message.id),
-              container.message.type == .text || container.message.type == .fileTransfer else { return }
-        let messageId = container.message.id
-        let conversationId = self.conversation.id
-        let accountId = self.conversation.accountId
-        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-            self?.conversationService.editSwarmMessage(conversationId: conversationId, accountId: accountId,
-                                                       message: "", parentId: messageId)
-        }
-    }
-
-    // MARK: last read message
-
-    private func updateLastDisplayed() {
-        for participant in self.conversation.getParticipants() {
-            self.lastReadMessageForParticipant[participant.jamiId] = participant.lastDisplayed
-        }
-    }
-
-    private func allLoaded() -> Bool {
-        guard let firstMessage = self.messagesModels.last else { return false }
-        return firstMessage.message.parentId.isEmpty && firstMessage.message.parents.isEmpty
-    }
-
-    func loadMore() {
-        if self.loading || allLoaded() {
-            return
-        }
-        if let messageId = self.messagesModels.last?.id {
-            self.conversationService
-                .loadConversationMessages(conversationId: self.conversation.id,
-                                          accountId: self.conversation.accountId,
-                                          from: messageId)
-            self.loading = true
-        }
-    }
-
-    func scrollToTheBottom() {
-        self.scrollToId = self.listedMessages.first?.message.id
-    }
-
-    private func updateNumberOfNewMessages() {
-        guard let lastSeenMessage = self.lastMessageBeforeScroll else { return }
-        if let index = self.listedMessages.firstIndex(where: { messageModel in
-            messageModel.id == lastSeenMessage
-        }), index != self.numberOfNewMessages {
-            withAnimation { [weak self] in
-                guard let self = self else { return }
-                self.numberOfNewMessages = index
-            }
-        }
-    }
-
-    // MARK: sequencing
-
-    private func computeSequencing() {
-        assert(Thread.isMainThread)
-        let isGroupConversation = shouldDisplayContactInfoForConversation()
-        let groupings = MessageGrouping.groupings(newestFirst: self.listedMessages.map { $0.message },
-                                                  isGroupConversation: isGroupConversation)
-        for (model, grouping) in zip(self.listedMessages, groupings) {
-            model.startsNewDay = grouping.startsNewDay
-            model.sequencing = grouping.sequencing
-            model.bubbleSequencing = grouping.bubbleSequencing
-            model.endsEmojiRun = grouping.endsEmojiRun
-            model.shouldDisplayName = grouping.displaysName
-            model.shouldDisplayAvatar = grouping.displaysAvatar
-            model.shouldDisplayContactInfoForConversation = isGroupConversation
-        }
-    }
-
-    private func shouldDisplayContactInfoForConversation() -> Bool {
-        // do not show names for one to one conversation
-        return self.conversation.getParticipants().count > 1
-    }
-
-    // MARK: participant information
-
-    private func getName(jamiId: String, message: NameObserver, messageId: String) {
-        guard let account = accountService.getAccount(fromAccountId: conversation.accountId) else { return }
-        // Legacy outgoing messages have no author ID.
-        let jamiId = jamiId.isEmpty ? account.jamiId : jamiId
-        let isOwnAccount = jamiId == account.jamiId
-        message.subscribeToNameObservable(
-            ContactsUtils.bestName(of: jamiId, account: account, profileService: profileService, nameService: nameService)
-                .map { isOwnAccount ? $0.withYourselfSuffix() : $0 })
-    }
-
-    private func getLastRead(message: MessageReadObserver, messageId: String) {
-        let (relay, inserted) = lastRead.getOrInsert(key: messageId) {
-            BehaviorRelay(value: [String]())
-        }
-        message.subscribeToReadObservable(relay)
-        if inserted {
-            updateSubscriptionLastRead(messageId: messageId)
-        }
-    }
-
-    private func updateSubscriptionLastRead(messageId: String) {
-        let participants = self.lastReadMessageForParticipant.filter { _, value in
-            return value == messageId
-        }
-
-        let ids = participants.map { $0.key }
-
-        let relay = self.lastRead[messageId, default: BehaviorRelay(value: [String]())]
-        relay.accept(ids)
-    }
 }
 
 // MARK: Location sharing
@@ -1246,30 +571,30 @@ extension MessagesListVM: MediaPreviewConversationActions {
     var replyVoiceRecording: VoiceRecordingVM { voiceRecording }
 
     func beginReply(toMessage messageId: String) -> Bool {
-        guard let message = getMessage(messageId: messageId)?.messageContent else { return false }
+        guard let message = timeline.getMessage(messageId: messageId)?.messageContent else { return false }
         configureReply(message: message)
         return true
     }
 
     func canReact(toMessage messageId: String) -> Bool {
-        getMessage(messageId: messageId)?.messageContent.canReact == true
+        timeline.getMessage(messageId: messageId)?.messageContent.canReact == true
     }
 
     func reactions(ofMessage messageId: String) -> ReactionsContainerModel? {
-        getMessage(messageId: messageId)?.reactionsModel
+        timeline.getMessage(messageId: messageId)?.reactionsModel
     }
 
     func reactionChoices(forMessage messageId: String) -> ReactionChoices? {
-        guard let message = getMessage(messageId: messageId)?.message else { return nil }
-        return reactionActions.choices(on: message)
+        guard let message = timeline.getMessage(messageId: messageId)?.message else { return nil }
+        return timeline.reactionActions.choices(on: message)
     }
 
     func react(toMessage messageId: String, with emoji: String) {
-        guard let message = getMessage(messageId: messageId)?.message else { return }
-        reactionActions.toggle(emoji, on: message)
+        guard let message = timeline.getMessage(messageId: messageId)?.message else { return }
+        timeline.reactionActions.toggle(emoji, on: message)
     }
 
     func showLatestMessage() {
-        scrollToTheBottom()
+        timeline.scrollToTheBottom()
     }
 }

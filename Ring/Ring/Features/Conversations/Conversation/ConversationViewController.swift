@@ -124,7 +124,6 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
         installTrailingBarItems()
         subscribeMessagePanelState()
         subscribeContextMenuState()
-        subscribeLastMessage()
         view.backgroundColor = UIColor.systemBackground
     }
 
@@ -237,7 +236,7 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
     // swiftlint:enable cyclomatic_complexity
 
     private func subscribeContextMenuState() {
-        viewModel.swiftUIModel.contextMenuState
+        viewModel.swiftUIModel.timeline.contextMenuState
             .subscribe(onNext: { [weak self] (state) in
                 guard let self = self, let state = state as? ContextMenu else { return }
                 switch state {
@@ -260,18 +259,6 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
                 default:
                     break
                 }
-            })
-            .disposed(by: disposeBag)
-    }
-
-    private func subscribeLastMessage() {
-        viewModel.lastMessageObservable
-            .share()
-            .asObservable()
-            .observe(on: MainScheduler.instance)
-            .subscribe(onNext: { [weak self] _ in
-                guard let self = self else { return }
-                self.viewModel.messageDisplayed()
             })
             .disposed(by: disposeBag)
     }
