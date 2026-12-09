@@ -18,6 +18,24 @@
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d75bf58_4661a267",
+        "filename": "Ring/Ring/Helpers/ContactsUtils.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 225
+      },
+      "writtenOn": "2026-12-09T15:41:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "604472eb_2d3c5917",
+      "revId": "24caad4b88177c8b6e79925a57a761e98ceb7fbc",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93c93336_daa64cc7",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-07T21:04:47Z",
       "side": 1,
       "message": "[warning] Line 57: 🟡 Add a regression test for invalid/partial `jamiId` input to `bestName`/`profileName` to lock in fallback behavior. Current tests cover own-account and successful peer lookup paths, but not the malformed-ID branch introduced by the new `JamiURI` guard.",
+      "revId": "24caad4b88177c8b6e79925a57a761e98ceb7fbc",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d293ab9c_03d6ee44",
+        "filename": "Ring/RingTests/ContactUtilsTests.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 225
+      },
+      "writtenOn": "2026-12-09T15:41:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93c93336_daa64cc7",
       "revId": "24caad4b88177c8b6e79925a57a761e98ceb7fbc",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
