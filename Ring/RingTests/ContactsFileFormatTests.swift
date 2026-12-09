@@ -50,6 +50,8 @@ final class ContactsFileFormatTests: XCTestCase {
         let contacts = ContactsAdapter()
         contacts.addContact(withURI: activePeer, accountId: accountId)
         contacts.addContact(withURI: bannedPeer, accountId: accountId)
+        let bannedConversationId = try XCTUnwrap(
+            contacts.contactDetails(withURI: bannedPeer, accountId: accountId)?[ContactsFileKeyConversationId])
         contacts.removeContact(withURI: bannedPeer, accountId: accountId, ban: true)
 
         let decoded = try waitForDecodedContacts(accountId: accountId, expectedCount: 2)
@@ -69,8 +71,9 @@ final class ContactsFileFormatTests: XCTestCase {
         XCTAssertGreaterThan(banned.int64(ContactsFileKeyRemoved), 0, "banned.removed should be a positive timestamp after ban")
         XCTAssertTrue(banned.bool(ContactsFileKeyBanned), "banned.banned should be true")
         XCTAssertFalse(banned.bool(ContactsFileKeyConfirmed), "banned.confirmed should be false")
-        XCTAssertTrue(banned.string(ContactsFileKeyConversationId).isEmpty,
-                      "banned.conversationId should be cleared after ban")
+        XCTAssertFalse(bannedConversationId.isEmpty)
+        XCTAssertEqual(banned.string(ContactsFileKeyConversationId), bannedConversationId,
+                       "banned.conversationId should be kept so unblocking reuses it")
 
         let activeEntries = ContactsFileReader.activeContactURIs(forAccount: accountId)
         let activeURIs = activeEntries.compactMap { $0[FilterKeys.contactId] }
