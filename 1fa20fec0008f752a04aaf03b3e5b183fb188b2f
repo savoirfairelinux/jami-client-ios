@@ -33,6 +33,42 @@
       "message": "[error] Line 974: 🔴 Typing state is keyed by resolved display name and each event resolves the name asynchronously (`bestName(...).take(1)`), so add/remove events can apply out of order or with different resolved strings (fallback ID vs profile name). This can leave stale users in `currentlyTypingUsers` and a stuck typing indicator. Track typing users by stable `status.from` (Jami ID) and resolve names separately (e.g., map ID-\u003ename cache/observable) when rendering the text.",
       "revId": "1fa20fec0008f752a04aaf03b3e5b183fb188b2f",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723b4f04_12076e54",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessagesListVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 225
+      },
+      "writtenOn": "2026-12-09T16:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1476d6e3_41fc7ab8",
+      "revId": "1fa20fec0008f752a04aaf03b3e5b183fb188b2f",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3051a9_41d9dca8",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessagesListVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 225
+      },
+      "writtenOn": "2026-12-09T16:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17c9eee8_33f62fe6",
+      "revId": "1fa20fec0008f752a04aaf03b3e5b183fb188b2f",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
   ]
 }
