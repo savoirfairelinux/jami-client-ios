@@ -302,6 +302,7 @@
 		267B54202F57A29800565A0E /* ConversationContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267B541F2F57A29800565A0E /* ConversationContainerView.swift */; };
 		267B54222F57A32000565A0E /* ConversationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267B54212F57A32000565A0E /* ConversationViewController.swift */; };
 		A7TL00172F20000100000002 /* AttachmentPickerPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00172F20000100000001 /* AttachmentPickerPresenter.swift */; };
+		A7TL00192F20000100000002 /* MessageActionPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00192F20000100000001 /* MessageActionPresenter.swift */; };
 		267B956A2C20C99A00353B01 /* EditProfileVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267B95692C20C99A00353B01 /* EditProfileVM.swift */; };
 		267B956C2C233DD800353B01 /* AccountSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267B956B2C233DD800353B01 /* AccountSettings.swift */; };
 		267B956E2C233E2600353B01 /* GeneralSettingsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267B956D2C233E2600353B01 /* GeneralSettingsViews.swift */; };
@@ -987,6 +988,7 @@
 		267B541F2F57A29800565A0E /* ConversationContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationContainerView.swift; sourceTree = "<group>"; };
 		267B54212F57A32000565A0E /* ConversationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationViewController.swift; sourceTree = "<group>"; };
 		A7TL00172F20000100000001 /* AttachmentPickerPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentPickerPresenter.swift; sourceTree = "<group>"; };
+		A7TL00192F20000100000001 /* MessageActionPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageActionPresenter.swift; sourceTree = "<group>"; };
 		267B95692C20C99A00353B01 /* EditProfileVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileVM.swift; sourceTree = "<group>"; };
 		267B956B2C233DD800353B01 /* AccountSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSettings.swift; sourceTree = "<group>"; };
 		267B956D2C233E2600353B01 /* GeneralSettingsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsViews.swift; sourceTree = "<group>"; };
@@ -3335,6 +3337,7 @@
 				1A5DC02D1F3565640075E8EF /* ConversationViewModel.swift */,
 				267B54212F57A32000565A0E /* ConversationViewController.swift */,
 				A7TL00172F20000100000001 /* AttachmentPickerPresenter.swift */,
+				A7TL00192F20000100000001 /* MessageActionPresenter.swift */,
 			);
 			path = Conversation;
 			sourceTree = "<group>";
@@ -4686,6 +4689,7 @@
 				26454FBF2B7FDEE900CFF06C /* AboutSwiftUIVM.swift in Sources */,
 				267B54222F57A32000565A0E /* ConversationViewController.swift in Sources */,
 				A7TL00172F20000100000002 /* AttachmentPickerPresenter.swift in Sources */,
+				A7TL00192F20000100000002 /* MessageActionPresenter.swift in Sources */,
 				26EFD7E42E2E944100B63F74 /* CommonHelpers.swift in Sources */,
 				0E320D52224ADF930070B515 /* DialpadView.swift in Sources */,
 				BB6690042A99043200875848 /* SharedActionsPresenter.swift in Sources */,
