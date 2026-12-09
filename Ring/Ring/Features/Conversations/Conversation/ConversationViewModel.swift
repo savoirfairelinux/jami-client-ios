@@ -290,32 +290,17 @@ class ConversationViewModel: Stateable, ObservableObject {
 
     func sendMessage(withContent content: String, parentId: String = "", contactURI: String? = nil, conversationModel: ConversationModel? = nil) {
         let conversation = conversationModel ?? self.conversation
-        if !conversation.isSwarm() {
-            /// send not swarm message
-            guard let participantJamiId = conversation.getParticipants().first?.jamiId,
-                  let account = self.accountService.getAccount(fromAccountId: conversation.accountId) else { return }
-            // if in call send sip msg
-            if let call = self.callService.call(participantId: participantJamiId, accountId: conversation.accountId) {
-                self.callService.sendInCallMessage(callId: call, message: content, accountId: account)
-                self.conversationsService.saveOutgoingNonSwarmMessage(withId: "", content: content, status: .unknown,
-                                                                      from: account, jamiId: participantJamiId)
-                return
-            }
-            self.conversationsService
-                .sendNonSwarmMessage(withContent: content,
-                                     from: account,
-                                     jamiId: participantJamiId)
-                .subscribe(onCompleted: { [weak self] in
-                    self?.log.debug("Message sent")
-                })
-                .disposed(by: self.disposeBag)
+        guard let account = self.accountService.getAccount(fromAccountId: conversation.accountId) else { return }
+        // During a call with a SIP contact, text goes through the call.
+        if !conversation.isSwarm(),
+           let participantJamiId = conversation.getParticipants().first?.jamiId,
+           let call = self.callService.call(participantId: participantJamiId, accountId: conversation.accountId) {
+            self.callService.sendInCallMessage(callId: call, message: content, accountId: account)
+            self.conversationsService.saveOutgoingNonSwarmMessage(withId: "", content: content, status: .unknown,
+                                                                  from: account, jamiId: participantJamiId)
             return
         }
-        if conversation.id.isEmpty {
-            return
-        }
-        /// send swarm message
-        self.conversationsService.sendSwarmMessage(conversation: conversation, message: content, parentId: parentId)
+        self.conversationsService.sendText(content, to: conversation, parentId: parentId, from: account)
     }
 
     func setMessagesAsRead() {

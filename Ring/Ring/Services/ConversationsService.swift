@@ -355,9 +355,24 @@ class ConversationsService {
         })
     }
 
-    func sendNonSwarmMessage(withContent content: String,
-                             from senderAccount: AccountModel,
-                             jamiId: String) -> Completable {
+    /// Sends text to a conversation: a swarm message, or a SIP message to its contact.
+    func sendText(_ text: String, to conversation: ConversationModel, parentId: String, from account: AccountModel) {
+        guard conversation.isSwarm() else {
+            guard let jamiId = conversation.getParticipants().first?.jamiId else { return }
+            self.sendNonSwarmMessage(withContent: text, from: account, jamiId: jamiId)
+                .subscribe(onCompleted: { [weak self] in
+                    self?.log.debug("Message sent")
+                })
+                .disposed(by: self.disposeBag)
+            return
+        }
+        guard !conversation.id.isEmpty else { return }
+        self.sendSwarmMessage(conversation: conversation, message: text, parentId: parentId)
+    }
+
+    private func sendNonSwarmMessage(withContent content: String,
+                                     from senderAccount: AccountModel,
+                                     jamiId: String) -> Completable {
 
         return Completable.create(subscribe: { [weak self] completable in
             guard let self = self else { return Disposables.create { } }

@@ -58,6 +58,21 @@
     return self.requestId;
 }
 
+- (void)sendSwarmMessage:(NSString *)accountId conversationId:(NSString *)conversationId
+                 message:(NSString *)message parentId:(NSString *)parentId flag:(int32_t)flag {
+    if (self.onSendSwarmMessage) {
+        self.onSendSwarmMessage(conversationId, message, parentId);
+    }
+}
+
+- (NSUInteger)sendMessageWithContent:(NSDictionary *)content withAccountId:(NSString *)accountId
+                                  to:(NSString *)toAccountId flag:(int)flag {
+    if (self.onSendMessage) {
+        self.onSendMessage(toAccountId, content[@"text/plain"]);
+    }
+    return 0;
+}
+
 - (uint32_t)countInteractions:(NSString *)accountId conversationId:(NSString *)conversationId
                         from:(NSString *)messageFrom to:(NSString *)messageTo authorUri:(NSString *)authorUri {
     return 0;

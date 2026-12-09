@@ -28,6 +28,10 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy, nullable) void (^onLoad)(NSString *from, NSString * _Nullable until);
 /// The request id each history request returns; 0, as when the daemon does not send it, by default.
 @property (nonatomic) uint32_t requestId;
+/// Called for each swarm message sent, with its conversation, text and reply target.
+@property (nonatomic, copy, nullable) void (^onSendSwarmMessage)(NSString *conversationId, NSString *message, NSString *parentId);
+/// Called for each SIP message sent, with its recipient and text.
+@property (nonatomic, copy, nullable) void (^onSendMessage)(NSString *to, NSString *text);
 @end
 
 NS_ASSUME_NONNULL_END
