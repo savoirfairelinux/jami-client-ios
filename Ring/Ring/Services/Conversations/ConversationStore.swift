@@ -351,8 +351,8 @@ final class ConversationStore {
                 && !record.messages.contains(where: { $0.id == newMessage.id })
         }
 
-        if fromLoaded && filtered.isEmpty {
-            if let lastMessage = messages.last?.id {
+        if filtered.isEmpty {
+            if fromLoaded, let lastMessage = messages.last?.id {
                 self.loadMessages(conversationId: conversationId, accountId: accountId, from: lastMessage)
             }
             return false
