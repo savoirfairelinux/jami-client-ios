@@ -20,7 +20,6 @@ import UIKit
 import RxSwift
 import Combine
 import SwiftyBeaver
-import Photos
 import SwiftUI
 import RxRelay
 import CoreLocation
@@ -69,14 +68,17 @@ enum ContextMenu: State {
     case openThread(messageId: String)
 }
 
-// swiftlint:disable type_body_length
 class ConversationViewController: UIHostingController<ConversationContainerView> {
 
     let disposeBag = DisposeBag()
     let log = SwiftyBeaver.self
-    let photoSaver: PhotoLibrarySaving = SystemPhotoLibrarySaver()
 
     var viewModel: ConversationViewModel!
+    private lazy var messageActionPresenter: MessageActionPresenter = {
+        let actionPresenter = MessageActionPresenter()
+        actionPresenter.presenter = self
+        return actionPresenter
+    }()
     private lazy var attachmentPicker: AttachmentPickerPresenter = {
         let picker = AttachmentPickerPresenter(composer: viewModel.swiftUIModel.messagePanel)
         picker.presenter = self
@@ -231,11 +233,11 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
                     self.view.removeGestureRecognizer(self.screenTapRecognizer)
                     self.viewModel.slectContactsToShareMessage(message: message)
                 case .share(let items):
-                    self.presentActivityControllerWithItems(items: items)
+                    self.messageActionPresenter.share(items: items)
                 case .saveFile(let url):
-                    self.saveFile(url: url)
+                    self.messageActionPresenter.saveFile(url: url)
                 case .openDocument(let url):
-                    self.openDocument(url: url)
+                    self.messageActionPresenter.openDocument(url: url)
                 case .openCollabDocument(let documentId, let name):
                     self.viewModel.openCollabDocument(documentId: documentId, name: name)
                 default:
@@ -412,102 +414,3 @@ extension ConversationViewController: ContactPickerDismissHandler {
         view.addGestureRecognizer(screenTapRecognizer)
     }
 }
-
-// MARK: - UIDocumentInteractionControllerDelegate
-extension ConversationViewController: UIDocumentInteractionControllerDelegate {
-    func documentInteractionControllerViewControllerForPreview(_ controller: UIDocumentInteractionController) -> UIViewController {
-        if let navigationController = self.navigationController {
-            return navigationController
-        }
-        return self
-    }
-}
-
-// MARK: - Messages actions
-extension ConversationViewController {
-    func saveFile(url: URL) {
-        if url.pathExtension.isImageExtension() {
-            saveGIFOrImage(url: url)
-        } else {
-            saveFileToDocuments(fileURL: url)
-        }
-    }
-
-    func presentActivityControllerWithItems(items: [Any]) {
-        let activityViewController = UIActivityViewController(activityItems: items, applicationActivities: nil)
-        activityViewController.popoverPresentationController?.sourceView = self.view
-        activityViewController.popoverPresentationController?.permittedArrowDirections = UIPopoverArrowDirection()
-        activityViewController.popoverPresentationController?.sourceRect = CGRect(x: self.view.bounds.midX, y: self.view.bounds.maxX, width: 0, height: 0)
-        self.present(activityViewController, animated: true, completion: nil)
-    }
-
-    func saveGIFOrImage(url: URL) {
-        photoSaver.saveImageWithAuthCheck(
-            url: url,
-            onSuccess: { UINotificationFeedbackGenerator().notificationOccurred(.success) },
-            onError: { [weak self] message in
-                DispatchQueue.main.async {
-                    guard let self = self else { return }
-                    let error = NSError(domain: "PhotoSave", code: -1, userInfo: [NSLocalizedDescriptionKey: message])
-                    self.showAlert(error: error)
-                }
-            },
-            onAccessDenied: { [weak self] in
-                DispatchQueue.main.async {
-                    self?.showPhotoAccessAlert()
-                }
-            }
-        )
-    }
-
-    @objc
-    func image(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
-        if let error = error {
-            showAlert(error: error)
-        }
-    }
-
-    func showAlert(error: Error) {
-        let alert = UIAlertController(
-            title: L10n.Conversation.errorSavingImage,
-            message: L10n.Conversation.errorSavingImageMessage,
-            preferredStyle: .alert
-        )
-        alert.addAction(UIAlertAction(title: L10n.Global.ok, style: .default))
-        self.present(alert, animated: true)
-    }
-
-    private func showPhotoAccessAlert() {
-        let alert = UIAlertController(
-            title: L10n.Alerts.noLibraryPermissionsTitle,
-            message: L10n.Conversation.photoAccessRequiredMessage,
-            preferredStyle: .alert
-        )
-        alert.addAction(UIAlertAction(title: L10n.Actions.goToSettings, style: .default) { _ in
-            if let url = URL(string: UIApplication.openSettingsURLString) {
-                UIApplication.shared.open(url)
-            }
-        })
-        alert.addAction(UIAlertAction(title: L10n.Global.cancel, style: .cancel))
-        self.present(alert, animated: true)
-    }
-
-    func saveFileToDocuments(fileURL: URL) {
-        guard FileManager.default.fileExists(atPath: fileURL.path) else {
-            print("File does not exist at path: \(fileURL.path)")
-            return
-        }
-        let documentPicker = UIDocumentPickerViewController(forExporting: [fileURL], asCopy: true)
-        documentPicker.modalPresentationStyle = .formSheet
-        self.present(documentPicker, animated: true)
-    }
-
-    func openDocument(url: URL) {
-        DispatchQueue.main.async {
-            let interactionController = UIDocumentInteractionController(url: url)
-            interactionController.delegate = self
-            interactionController.presentPreview(animated: true)
-        }
-    }
-}
-// swiftlint:enable type_body_length
