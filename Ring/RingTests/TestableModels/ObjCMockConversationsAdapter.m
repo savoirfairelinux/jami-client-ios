@@ -44,7 +44,18 @@
 
 - (uint32_t)loadConversationMessages:(NSString *)accountId conversationId:(NSString *)conversationId
                                from:(NSString *)fromMessage size:(NSInteger)size {
-    return 0;
+    if (self.onLoad) {
+        self.onLoad(fromMessage, nil);
+    }
+    return self.requestId;
+}
+
+- (uint32_t)loadConversationForAccountId:(NSString *)accountId conversationId:(NSString *)conversationId
+                                    from:(NSString *)fromMessage until:(NSString *)toMessage {
+    if (self.onLoad) {
+        self.onLoad(fromMessage, toMessage);
+    }
+    return self.requestId;
 }
 
 - (uint32_t)countInteractions:(NSString *)accountId conversationId:(NSString *)conversationId

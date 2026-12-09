@@ -592,6 +592,7 @@
 		A7TH00102F20000100000002 /* MessageThreads.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TH00102F20000100000001 /* MessageThreads.swift */; };
 		A7MG00102F20000300000004 /* MessageGroupingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7MG00102F20000300000003 /* MessageGroupingTests.swift */; };
 		A7TH00102F20000100000004 /* MessageThreadsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TH00102F20000100000003 /* MessageThreadsTests.swift */; };
+		A7TL00142F20000100000002 /* ConversationLoadingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00142F20000100000001 /* ConversationLoadingTests.swift */; };
 		A7MG00102F20000300000006 /* ReactionsContainerModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7MG00102F20000300000005 /* ReactionsContainerModelTests.swift */; };
 		A7MM00102F20000200000001 /* MessageModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7MM00102F20000100000001 /* MessageModelTests.swift */; };
 		AA0001020000000000000001 /* PhotoLibrarySaving.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001010000000000000001 /* PhotoLibrarySaving.swift */; };
@@ -1866,6 +1867,7 @@
 		A7TH00102F20000100000001 /* MessageThreads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageThreads.swift; sourceTree = "<group>"; };
 		A7MG00102F20000300000003 /* MessageGroupingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageGroupingTests.swift; sourceTree = "<group>"; };
 		A7TH00102F20000100000003 /* MessageThreadsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageThreadsTests.swift; sourceTree = "<group>"; };
+		A7TL00142F20000100000001 /* ConversationLoadingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationLoadingTests.swift; sourceTree = "<group>"; };
 		A7MG00102F20000300000005 /* ReactionsContainerModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReactionsContainerModelTests.swift; sourceTree = "<group>"; };
 		A7MM00102F20000100000001 /* MessageModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageModelTests.swift; sourceTree = "<group>"; };
 		AA0001010000000000000001 /* PhotoLibrarySaving.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibrarySaving.swift; sourceTree = "<group>"; };
@@ -3404,6 +3406,7 @@
 			children = (
 				A7MG00102F20000300000003 /* MessageGroupingTests.swift */,
 				A7TH00102F20000100000003 /* MessageThreadsTests.swift */,
+				A7TL00142F20000100000001 /* ConversationLoadingTests.swift */,
 				A7MG00102F20000300000005 /* ReactionsContainerModelTests.swift */,
 				D4A7DA000000000000000001 /* DraftAttachmentsTests.swift */,
 				AB7E00010000000000000004 /* RecentReactionsTests.swift */,
@@ -4719,6 +4722,7 @@
 				C1A0DE5E0000000000000B01 /* SwarmCreationUIModelTests.swift in Sources */,
 				A7MG00102F20000300000004 /* MessageGroupingTests.swift in Sources */,
 				A7TH00102F20000100000004 /* MessageThreadsTests.swift in Sources */,
+				A7TL00142F20000100000002 /* ConversationLoadingTests.swift in Sources */,
 				A7MG00102F20000300000006 /* ReactionsContainerModelTests.swift in Sources */,
 				D4A7DA000000000000000002 /* DraftAttachmentsTests.swift in Sources */,
 				AB7E00010000000000000003 /* RecentReactionsTests.swift in Sources */,

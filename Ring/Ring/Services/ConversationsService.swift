@@ -201,17 +201,16 @@ class ConversationsService {
 
     // MARK: swarm interactions management
 
-    func loadConversationMessages(conversationId: String, accountId: String, from: String, size: Int = 40) {
-        store.loadMessages(conversationId: conversationId, accountId: accountId, from: from, size: size)
+    func loadOlderMessages(of conversation: ConversationModel) {
+        perform { store in
+            store.loadOlderMessages(of: conversation)
+        }
     }
 
-    func loadMessagesUntil(messageId: String, conversationId: String, accountId: String, from: String) {
-        self.conversationsAdapter.loadConversation(
-            forAccountId: accountId,
-            conversationId: conversationId,
-            from: from,
-            until: messageId
-        )
+    func loadMessages(of conversation: ConversationModel, until messageId: String) {
+        perform { store in
+            store.loadMessages(of: conversation, until: messageId)
+        }
     }
 
     func loadTargetReply(conversationId: String, accountId: String, target: String) -> LoadReplyResult {
@@ -263,9 +262,10 @@ class ConversationsService {
 
     // MARK: actions for ConversationsManager
 
-    func insertMessages(messages: [MessageModel], accountId: String, localJamiId: String, conversationId: String, fromLoaded: Bool) -> Bool {
+    func insertMessages(messages: [MessageModel], accountId: String, localJamiId: String, conversationId: String,
+                        fromLoaded: Bool, requestId: Int = 0) -> Bool {
         return store.insertMessages(messages: messages, accountId: accountId, localJamiId: localJamiId,
-                                    conversationId: conversationId, fromLoaded: fromLoaded)
+                                    conversationId: conversationId, fromLoaded: fromLoaded, requestId: requestId)
     }
 
     func conversationReady(conversationId: String, accountId: String, accountURI: String) {

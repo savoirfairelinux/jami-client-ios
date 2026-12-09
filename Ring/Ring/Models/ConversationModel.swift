@@ -315,6 +315,8 @@ final class ConversationStreams {
     let messagesUpdated = PublishSubject<[MessageModel]>()
     let reactionsUpdated = PublishSubject<MessageModel>()
     let unreadMessages = BehaviorRelay<Int>(value: 0)
+    let allMessagesLoaded = BehaviorRelay<Bool>(value: false)
+    let loadingOlderMessages = BehaviorRelay<Bool>(value: false)
 
     init(info: ConversationInfo) {
         self.info = BehaviorRelay(value: info)
@@ -352,6 +354,16 @@ class ConversationModel: Equatable {
 
     var unreadMessagesCount: Int {
         return streams.unreadMessages.value
+    }
+
+    /// Whether the first message of the conversation has been loaded.
+    var allMessagesLoaded: Bool {
+        return streams.allMessagesLoaded.value
+    }
+
+    /// Whether older messages have been requested and have not arrived yet.
+    var isLoadingOlderMessages: Bool {
+        return streams.loadingOlderMessages.value
     }
 
     var hash: String {

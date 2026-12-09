@@ -76,7 +76,6 @@ final class MessageTimelineVM: ObservableObject {
     }
     @Published private(set) var numberOfNewMessages: Int = 0
     private var lastMessageBeforeScroll: String?
-    private var loading = true // to avoid a new loading while previous one still executing
 
     private let accountService: AccountsService
     private let profileService: ProfilesService
@@ -333,9 +332,6 @@ final class MessageTimelineVM: ObservableObject {
             .subscribe { [weak self] batch in
                 guard let self = self else { return }
                 let messages = batch.messages
-                if batch.isSnapshot {
-                    self.loading = false
-                }
                 if messages.reset {
                     self.messagesModels = [MessageContainerModel]()
                     return
@@ -349,9 +345,6 @@ final class MessageTimelineVM: ObservableObject {
                 self.updateNumberOfNewMessages()
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
                     guard let self = self else {return }
-                    if !batch.isSnapshot {
-                        self.loading = false
-                    }
                     // check if we have reply target to scroll to.
                     if let tempTarget = self.temporaryReplyTarget,
                        self.getMessage(messageId: tempTarget) != nil {
@@ -614,10 +607,9 @@ final class MessageTimelineVM: ObservableObject {
          */
         if self.getMessage(messageId: messageId) != nil {
             self.scrollToReplyTarget = messageId
-        } else if let from = self.messagesModels.last?.id {
+        } else if !self.messagesModels.isEmpty {
             self.temporaryReplyTarget = messageId
-            self.conversationService.loadMessagesUntil(messageId: messageId, conversationId: self.conversation.id, accountId: self.conversation.accountId, from: from)
-            self.loading = true
+            self.conversationService.loadMessages(of: self.conversation, until: messageId)
         }
     }
 
@@ -648,22 +640,9 @@ final class MessageTimelineVM: ObservableObject {
         }
     }
 
-    private func allLoaded() -> Bool {
-        guard let firstMessage = self.messagesModels.last else { return false }
-        return firstMessage.message.parentId.isEmpty && firstMessage.message.parents.isEmpty
-    }
-
     func loadMore() {
-        if self.loading || allLoaded() {
-            return
-        }
-        if let messageId = self.messagesModels.last?.id {
-            self.conversationService
-                .loadConversationMessages(conversationId: self.conversation.id,
-                                          accountId: self.conversation.accountId,
-                                          from: messageId)
-            self.loading = true
-        }
+        guard !self.conversation.isLoadingOlderMessages, !self.conversation.allMessagesLoaded else { return }
+        self.conversationService.loadOlderMessages(of: self.conversation)
     }
 
     func scrollToTheBottom() {

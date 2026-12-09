@@ -29,7 +29,11 @@ struct TypingStatus {
 private final class ConversationRecord {
     let conversation: ConversationModel
     let streams: ConversationStreams
-    var messages = [MessageModel]()
+    var messages = [MessageModel]() {
+        didSet {
+            self.updateAllMessagesLoaded()
+        }
+    }
     var lastMessage: MessageModel?
     private(set) var unreadGeneration = 0
     private(set) var lastReadMarkedAsRead: String?
@@ -77,8 +81,31 @@ private final class ConversationRecord {
         self.streams.unreadMessages.accept(unread)
     }
 
+    /// History requests not answered yet, by the daemon's request id.
+    private var pendingHistoryRequests = Set<Int>() {
+        didSet {
+            guard oldValue.isEmpty != pendingHistoryRequests.isEmpty else { return }
+            self.streams.loadingOlderMessages.accept(isLoadingOlderMessages)
+        }
+    }
+
+    var isLoadingOlderMessages: Bool {
+        return !pendingHistoryRequests.isEmpty
+    }
+
+    /// The daemon answers with request id 0 when it does not send the request.
+    func historyRequested(_ requestId: Int) {
+        guard requestId != 0 else { return }
+        self.pendingHistoryRequests.insert(requestId)
+    }
+
+    func historyAnswered(_ requestId: Int) -> Bool {
+        return self.pendingHistoryRequests.remove(requestId) != nil
+    }
+
     func clearMessages() {
         self.messages = [MessageModel]()
+        self.pendingHistoryRequests.removeAll()
         self.streams.newMessages.accept(LoadedMessages(messages: [MessageModel](), fromHistory: false,
                                                        reset: true))
         self.lastMessage = nil
@@ -133,6 +160,13 @@ private final class ConversationRecord {
                 (message.type == .fileTransfer && message.daemonId == transferId)
         }) else { return }
         self.streams.messagesUpdated.onNext([self.updateMessage(at: index, { $0.transferStatus = status })])
+    }
+
+    private func updateAllMessagesLoaded() {
+        let loaded = self.messages.last.map { $0.parentId.isEmpty && $0.parents.isEmpty } ?? false
+        if self.streams.allMessagesLoaded.value != loaded {
+            self.streams.allMessagesLoaded.accept(loaded)
+        }
     }
 
     func updateUnreadMessages(count: Int) {
@@ -335,9 +369,11 @@ final class ConversationStore {
      @param fromLoaded. Indicates where it is a new received interactions or existiong interactions from loaded conversatio
      @return inserted. Returns true if at least one message was inserted.
      */
-    func insertMessages(messages: [MessageModel], accountId: String, localJamiId: String, conversationId: String, fromLoaded: Bool) -> Bool {
+    func insertMessages(messages: [MessageModel], accountId: String, localJamiId: String, conversationId: String,
+                        fromLoaded: Bool, requestId: Int = 0) -> Bool {
         dispatchPrecondition(condition: .onQueue(queue))
         guard let record = self.record(id: conversationId, accountId: accountId) else { return false }
+        let answersHistoryRequest = fromLoaded && record.historyAnswered(requestId)
 
         if self.isTargetReply(messages: messages) {
             self.processReplyTargetMessage(with: messages.first)
@@ -353,7 +389,11 @@ final class ConversationStore {
 
         if filtered.isEmpty {
             if fromLoaded, let lastMessage = messages.last?.id {
-                self.loadMessages(conversationId: conversationId, accountId: accountId, from: lastMessage)
+                let nextRequest = self.requestHistory(conversationId: conversationId, accountId: accountId,
+                                                      from: lastMessage)
+                if answersHistoryRequest {
+                    record.historyRequested(nextRequest)
+                }
             }
             return false
         }
@@ -734,6 +774,30 @@ final class ConversationStore {
         DispatchQueue.global(qos: .background).async {
             self.adapter.loadConversationMessages(accountId, conversationId: conversationId, from: from, size: size)
         }
+    }
+
+    // Requested on the store's queue, so the request id is recorded before
+    // its answer, which arrives on the same queue, can be inserted.
+    private func requestHistory(conversationId: String, accountId: String, from: String) -> Int {
+        return Int(self.adapter.loadConversationMessages(accountId, conversationId: conversationId, from: from, size: 40))
+    }
+
+    func loadOlderMessages(of conversation: ConversationModel) {
+        dispatchPrecondition(condition: .onQueue(queue))
+        guard let record = self.record(for: conversation), !record.isLoadingOlderMessages,
+              let oldest = record.messages.last else { return }
+        record.historyRequested(self.requestHistory(conversationId: conversation.id,
+                                                    accountId: conversation.accountId, from: oldest.id))
+    }
+
+    /// Always sent, even while older messages load, so a reply target asked for is always requested.
+    func loadMessages(of conversation: ConversationModel, until messageId: String) {
+        dispatchPrecondition(condition: .onQueue(queue))
+        guard let record = self.record(for: conversation), let oldest = record.messages.last else { return }
+        let requestId = self.adapter.loadConversation(forAccountId: conversation.accountId,
+                                                      conversationId: conversation.id,
+                                                      from: oldest.id, until: messageId)
+        record.historyRequested(Int(requestId))
     }
 
     func getConversationPreferences(accountId: String, conversationId: String) -> [String: String]? {

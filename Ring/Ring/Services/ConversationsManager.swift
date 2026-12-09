@@ -721,7 +721,8 @@ extension ConversationsManager {
             updateTransferInfoIfNeed(newMessage: &newMessage, conversationId: conversationId, accountId: accountId)
             return newMessage
         }
-        _ = self.conversationService.insertMessages(messages: messagesModels, accountId: accountId, localJamiId: account.jamiId, conversationId: conversationId, fromLoaded: true)
+        _ = self.conversationService.insertMessages(messages: messagesModels, accountId: accountId, localJamiId: account.jamiId,
+                                                    conversationId: conversationId, fromLoaded: true, requestId: requestId)
     }
 
     func messageUpdated(conversationId: String, accountId: String, message: SwarmMessageWrap) {

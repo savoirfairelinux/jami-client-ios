@@ -24,6 +24,10 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy) NSDictionary<NSString *, NSString *> *info;
 @property (nonatomic, copy) NSDictionary<NSString *, NSString *> *preferences;
 @property (nonatomic, copy) NSArray<NSDictionary<NSString *, NSString *> *> *members;
+/// Called for each history request, with the message it loads from and, if any, the one it loads until.
+@property (nonatomic, copy, nullable) void (^onLoad)(NSString *from, NSString * _Nullable until);
+/// The request id each history request returns; 0, as when the daemon does not send it, by default.
+@property (nonatomic) uint32_t requestId;
 @end
 
 NS_ASSUME_NONNULL_END
