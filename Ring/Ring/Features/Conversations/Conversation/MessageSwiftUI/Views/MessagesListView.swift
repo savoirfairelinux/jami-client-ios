@@ -34,44 +34,6 @@ extension View {
     }
 }
 
-/// Stops an in-flight scroll, which would otherwise override a programmatic one.
-private final class ScrollHalt {
-    weak var anchor: UIView?
-
-    func halt() {
-        var ancestor = anchor?.superview
-        while let view = ancestor, !(view is UIScrollView) {
-            ancestor = view.superview
-        }
-        guard let scrollView = ancestor as? UIScrollView,
-              scrollView.isDragging || scrollView.isDecelerating else { return }
-        scrollView.panGestureRecognizer.isEnabled = false
-        scrollView.panGestureRecognizer.isEnabled = true
-        scrollView.setContentOffset(scrollView.contentOffset, animated: false)
-    }
-}
-
-private struct ScrollHaltAnchor: UIViewRepresentable {
-    let halt: ScrollHalt
-
-    func makeUIView(context: Context) -> UIView {
-        let view = UIView()
-        view.isUserInteractionEnabled = false
-        halt.anchor = view
-        return view
-    }
-
-    func updateUIView(_ view: UIView, context: Context) {}
-}
-
-struct ScrolledToBottomPreferenceKey: PreferenceKey {
-    static var defaultValue: Bool?
-
-    static func reduce(value: inout Bool?, nextValue: () -> Bool?) {
-        value = value ?? nextValue()
-    }
-}
-
 struct MessagePanelTopPreferenceKey: PreferenceKey {
     static var defaultValue: CGFloat?
 
@@ -95,6 +57,15 @@ private final class ComposerLayout: ObservableObject {
     var keyboardHeight: CGFloat = 0
 }
 
+private struct TimelineReader<Content: View>: View {
+    @ObservedObject var timeline: MessageTimelineVM
+    @ViewBuilder let content: (MessageTimelineVM) -> Content
+
+    var body: some View {
+        content(timeline)
+    }
+}
+
 private struct ComposerDepthReader<Content: View>: View {
     @ObservedObject var layout: ComposerLayout
     let content: (CGFloat) -> Content
@@ -106,10 +77,10 @@ private struct ComposerDepthReader<Content: View>: View {
 
 struct MessagesListView: View {
     @ObservedObject var model: MessagesListVM
-    @ObservedObject var timeline: MessageTimelineVM
+    // Not observed here: only the parts that show the timeline redraw when it changes.
+    let timeline: MessageTimelineVM
     @ObservedObject var callBannerViewModel: CallBannerViewModel
     @SwiftUI.State var showScrollToLatestButton = false
-    let scrollReserved = ScreenDimensionsManager.shared.adaptiveHeight * 1.5
     private let messagesUnderPanelOverlap: CGFloat = -30
     private let scrollButtonGap: CGFloat = 8
 
@@ -122,7 +93,6 @@ struct MessagesListView: View {
     @SwiftUI.State private var messageListWidth: CGFloat = 0
     @SwiftUI.State private var fullBleedWidth: CGFloat = 0
     @SwiftUI.State private var composerLayout = ComposerLayout()
-    @SwiftUI.State private var scrollHalt = ScrollHalt()
     @SwiftUI.State var isMessageBarFocused: Bool = false
     @SwiftUI.State private var keyboardWasActiveBeforeMenu: Bool = false
 
@@ -258,21 +228,33 @@ struct MessagesListView: View {
 
     private func messagesLayerView() -> some View {
         ZStack(alignment: .bottomTrailing) {
-            createMessagesStackView()
-                .flipped()
-                .contextMenuActive(contextMenuPresentingState != .none)
-                .environment(\.messageListWidth, messageListWidth)
-                .background(
-                    GeometryReader { proxy in
-                        Color.clear
-                            .onAppear {
-                                messageListWidth = proxy.size.width
-                                fullBleedWidth = Self.fullBleedWidth(of: proxy)
-                            }
-                            .onChange(of: proxy.size.width) { messageListWidth = $0 }
-                            .onChange(of: Self.fullBleedWidth(of: proxy)) { fullBleedWidth = $0 }
-                    }
-                )
+            MessageTimelineView(timeline: timeline, onLongPress: presentContextMenu) {
+                ComposerDepthReader(layout: composerLayout) { depth in
+                    Text("")
+                        .padding(.top, listDepthBelowPanelOverlap(depth))
+                }
+                if !model.typingIndicatorText.isEmpty {
+                    TypingIndicatorView(
+                        text: model.typingIndicatorText,
+                        isApplicationActive: isApplicationActive
+                    )
+                    .id(model.typingIndicatorText)
+                    .transition(.opacity)
+                }
+            }
+            .contextMenuActive(contextMenuPresentingState != .none)
+            .environment(\.messageListWidth, messageListWidth)
+            .background(
+                GeometryReader { proxy in
+                    Color.clear
+                        .onAppear {
+                            messageListWidth = proxy.size.width
+                            fullBleedWidth = Self.fullBleedWidth(of: proxy)
+                        }
+                        .onChange(of: proxy.size.width) { messageListWidth = $0 }
+                        .onChange(of: Self.fullBleedWidth(of: proxy)) { fullBleedWidth = $0 }
+                }
+            )
             if !model.isBlocked {
                 ComposerDepthReader(layout: composerLayout) { depth in
                     ConversationColorBackground(color: model.swarmColor)
@@ -280,108 +262,41 @@ struct MessagesListView: View {
                         .allowsHitTesting(false)
                 }
             }
-            if !timeline.atTheBottom {
-                createScrollToLatestView()
+            TimelineReader(timeline: timeline) { timeline in
+                if !timeline.atTheBottom {
+                    createScrollToLatestView(timeline: timeline)
+                }
             }
         }
         .ignoresSafeArea(.container, edges: model.isBlocked ? [] : .bottom)
     }
 
-    private func createMessagesStackView() -> some View {
-        ScrollViewReader { scrollView in
-            ScrollView(showsIndicators: false) {
-                // A Bool, so the preference only changes when crossing the threshold, not on every scrolled frame.
-                GeometryReader { proxy in
-                    let offset = proxy.frame(in: .named("scroll")).minY
-                    Color.clear.preference(key: ScrolledToBottomPreferenceKey.self, value: offset < scrollReserved)
-                }
-                // The start of the content, so scrolling back lands where the conversation opened.
-                .id("lastMessage")
-                .background(ScrollHaltAnchor(halt: scrollHalt))
-                LazyVStack(spacing: 0) {
-                    ComposerDepthReader(layout: composerLayout) { depth in
-                        Text("")
-                            .padding(.top, listDepthBelowPanelOverlap(depth))
-                    }
-                    if !model.typingIndicatorText.isEmpty {
-                        TypingIndicatorView(
-                            text: model.typingIndicatorText,
-                            isApplicationActive: isApplicationActive
-                        )
-                        .id(model.typingIndicatorText)
-                        .transition(.opacity)
-                    }
-                    // messages
-                    ForEach(timeline.listedMessages) { message in
-                        createMessageRowView(for: message)
-                            .id(message.id)
-                            // lazy loading
-                            .onAppear(perform: {
-                                if message == self.timeline.listedMessages.last {
-                                    DispatchQueue.global(qos: .background).async {
-                                        self.timeline.loadMore()
-                                    }
-                                }
-                            })
-                    }
-                    .flipped()
-                }
-                .listRowBackground(Color.clear)
-                .onReceive(timeline.$scrollToId, perform: { (scrollToId) in
-                    guard scrollToId != nil else { return }
-                    scrollHalt.halt()
-                    scrollView.scrollTo("lastMessage", anchor: .top)
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                        timeline.scrollToId = nil
-                    }
-                })
-                .onReceive(timeline.$scrollToReplyTarget, perform: { (scrollToReplyTarget) in
-                    guard scrollToReplyTarget != nil else { return }
-                    scrollView.scrollTo(scrollToReplyTarget)
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                        timeline.scrolledToTargetReply()
-                    }
-                })
-            }
-            .onPreferenceChange(ScrolledToBottomPreferenceKey.self) { value in
-                DispatchQueue.main.async {
-                    let atTheBottom = value ?? true
-                    if atTheBottom != timeline.atTheBottom {
-                        withAnimation {
-                            timeline.atTheBottom = atTheBottom
-                        }
-                    }
+    private func presentContextMenu(frame: CGRect, message: MessageBubbleView, mode: ContextMenuMode) {
+        if contextMenuPresentingState != .dismissed && contextMenuPresentingState != .none {
+            return
+        }
+        guard let snapshot = captureKeyWindowSnapshot(erasingRect: frame) else { return }
+        timeline.configureContextMenu(content: message.model, container: message.messageModel, frame: frame, mode: mode)
+        currentSnapshot = snapshot
+        contextMenuPresentingState = .shouldPresent
+
+        if composerLayout.keyboardHeight > 0 {
+            keyboardWasActiveBeforeMenu = true
+            isMessageBarFocused = false
+            DispatchQueue.main.async {
+                UIView.performWithoutAnimation {
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                 }
             }
         }
     }
 
-    private func createMessageRowView(for message: MessageContainerModel) -> some View {
-        MessageRowView(messageModel: message, onLongPress: {(frame, message, mode) in
-            if contextMenuPresentingState != .dismissed && contextMenuPresentingState != .none {
-                return
-            }
-            guard let snapshot = captureKeyWindowSnapshot(erasingRect: frame) else { return }
-            timeline.configureContextMenu(content: message.model, container: message.messageModel, frame: frame, mode: mode)
-            currentSnapshot = snapshot
-            contextMenuPresentingState = .shouldPresent
-
-            if composerLayout.keyboardHeight > 0 {
-                keyboardWasActiveBeforeMenu = true
-                isMessageBarFocused = false
-                DispatchQueue.main.async {
-                    UIView.performWithoutAnimation {
-                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-                    }
-                }
-            }
-        }, model: message.messageRow)
-    }
-
-    func createScrollToLatestView() -> some View {
+    func createScrollToLatestView(timeline: MessageTimelineVM) -> some View {
         ComposerDepthReader(layout: composerLayout) { depth in
-            ScrollToLatestButton(newMessagesCount: timeline.numberOfNewMessages, conversationColor: model.swarmColor) {
-                timeline.scrollToTheBottom()
+            TimelineReader(timeline: timeline) { timeline in
+                ScrollToLatestButton(newMessagesCount: timeline.numberOfNewMessages, conversationColor: model.swarmColor) {
+                    timeline.scrollToTheBottom()
+                }
             }
             .padding(.trailing, MessagePanelView.horizontalInset - ScrollToLatestButton.visualInset)
             .padding(.bottom, listDepthBelowPanelOverlap(depth) - messagesUnderPanelOverlap - MessagePanelView.verticalInset + scrollButtonGap - ScrollToLatestButton.visualInset)
