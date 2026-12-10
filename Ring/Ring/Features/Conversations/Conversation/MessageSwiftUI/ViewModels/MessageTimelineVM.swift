@@ -37,7 +37,7 @@ final class MessageTimelineVM: ObservableObject {
         }
     }
     @Published private(set) var listedMessages = [MessageContainerModel]()
-    private(set) var threads = MessageThreads.empty
+    private var threads = MessageThreads.empty
     private var isThreadedView = false
     private var threadedViewDisposeBag = DisposeBag()
     @Published var scrollToId: String?
@@ -143,6 +143,7 @@ final class MessageTimelineVM: ObservableObject {
         }
         self.readReceipts = .none
         self.readersByMessage = [:]
+        self.threads = .empty
         self.temporaryReplyTarget = nil
         self.scrollToReplyTarget = nil
         self.lastMessageBeforeScroll = nil
@@ -173,22 +174,30 @@ final class MessageTimelineVM: ObservableObject {
         self.computeSequencing()
     }
 
+    private func subscribeThreads(conversation: ConversationModel) {
+        conversation.threads
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] threads in
+                guard let self = self else { return }
+                self.threads = threads
+                guard self.isThreadedView else { return }
+                self.refreshListedMessages()
+                self.computeSequencing()
+            })
+            .disposed(by: self.conversationDisposeBag)
+    }
+
     private func refreshListedMessages() {
-        guard self.isThreadedView else {
-            self.threads = .empty
-            self.listedMessages = self.messagesModels
-            self.updateThreadSummaries()
-            return
-        }
-        let threads = MessageThreads(newestFirst: self.messagesModels.map { $0.message })
-        self.threads = threads
-        self.listedMessages = self.messagesModels.filter { !threads.isReplyInThread($0.id) }
+        let threads = self.threads
+        self.listedMessages = self.isThreadedView
+            ? self.messagesModels.filter { !threads.isReplyInThread($0.id) }
+            : self.messagesModels
         self.updateThreadSummaries()
     }
 
     private func updateThreadSummaries() {
         for container in self.messagesModels {
-            let summary = self.threads.summary(of: container.id)
+            let summary = self.isThreadedView ? self.threads.summary(of: container.id) : nil
             if container.stackViewModel.threadSummary != summary {
                 container.stackViewModel.threadSummary = summary
             }
@@ -205,10 +214,12 @@ final class MessageTimelineVM: ObservableObject {
 
     private func invalidateAndSetupConversationSubscriptions(conversation: ConversationModel, snapshot: [MessageModel]) {
         self.conversationDisposeBag = DisposeBag()
+        // Threads and receipts first, so the first messages are shown with them.
+        self.subscribeThreads(conversation: conversation)
+        self.subscribeReadReceipts(conversation: conversation)
         self.subscribeForNewMessages(conversation: conversation, snapshot: snapshot)
         self.subscribeMessageUpdates(conversation: conversation)
         self.subscribeReactions(conversation: conversation)
-        self.subscribeReadReceipts(conversation: conversation)
     }
 
     private func subscribeTimeChanges() {

@@ -3357,6 +3357,7 @@
 				1A2D18BD1F29180700B2C785 /* ContactModel.swift */,
 				1A2D18BF1F29180700B2C785 /* DeviceModel.swift */,
 				0E983E6D1FC77C3E0082103E /* ConversationModel.swift */,
+				A7TH00102F20000100000001 /* MessageThreads.swift */,
 				0701DF66E84019629D7EFF42 /* Calls */,
 				8F659AB505937FA6E6D2F294 /* SoundSettings.swift */,
 			);
@@ -3577,7 +3578,6 @@
 				A7TL00182F20000100000001 /* MessageActionHandler.swift */,
 				A7EH00102F20000300000001 /* MessageEditHistory.swift */,
 				A7MG00102F20000300000001 /* MessageGrouping.swift */,
-				A7TH00102F20000100000001 /* MessageThreads.swift */,
 				26EF35EA28E38DA200D97E14 /* MessageContentVM.swift */,
 				265DFAF22929C01400834B97 /* MessageRowVM.swift */,
 				260C73F229196C6C005C513F /* MessageStackVM.swift */,
