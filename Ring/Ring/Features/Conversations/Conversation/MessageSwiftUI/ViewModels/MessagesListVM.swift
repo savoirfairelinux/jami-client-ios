@@ -23,61 +23,6 @@ import RxCocoa
 import SwiftUI
 import SwiftyBeaver
 
-enum MessageInfo: State {
-    case updateRead(messageId: String, message: MessageReadObserver)
-    case updateDisplayname(jamiId: String, message: NameObserver)
-    case openThread(messageId: String)
-}
-
-enum MessagePanelState: State {
-    case sendPhoto
-    case openGalery
-    case shareLocation
-    case recordVido
-    case sendFile
-    case newCollabDocument
-    case microphonePermissionDenied
-
-    func toString() -> String {
-        switch self {
-        case .openGalery:
-            return L10n.Alerts.uploadPhoto
-        case .shareLocation:
-            return L10n.Alerts.locationSharing
-        case .recordVido:
-            return L10n.Alerts.recordVideoMessage
-        case .sendFile:
-            return L10n.Alerts.uploadFile
-        case .sendPhoto:
-            return L10n.Alerts.sendPhoto
-        case .newCollabDocument:
-            return L10n.Collab.newDocument
-        default:
-            return ""
-        }
-    }
-
-    func imageName() -> String {
-        switch self {
-        case .openGalery:
-            return "photo"
-        case .shareLocation:
-            return "location"
-        case .recordVido:
-            return "camera"
-        case .sendFile:
-            return "doc"
-        case .sendPhoto:
-            return "camera"
-        case .newCollabDocument:
-            return "square.and.pencil"
-        default:
-            return ""
-        }
-
-    }
-}
-
 // swiftlint:disable type_body_length
 // swiftlint:disable file_length
 class MessagesListVM: ObservableObject {
@@ -196,7 +141,6 @@ class MessagesListVM: ObservableObject {
 
     init (injectionBag: InjectionBag, transferHelper: TransferHelper, conversation: BehaviorRelay<ConversationModel?>) {
         self.injectionBag = injectionBag
-        self.actionHandler = MessageActionHandler(injectionBag: injectionBag, conversation: conversation)
         self.requestsService = injectionBag.requestsService
         self.conversationSource = conversation
         self.accountService = injectionBag.accountService
@@ -206,8 +150,6 @@ class MessagesListVM: ObservableObject {
         self.nameService = injectionBag.nameService
         self.presenceService = injectionBag.presenceService
         self.transferHelper = transferHelper
-        self.timeline = MessageTimelineVM(injectionBag: injectionBag, transferHelper: transferHelper,
-                                          actionHandler: self.actionHandler, conversation: conversation)
         self.locationSharingService = injectionBag.locationSharingService
         self.messagePanel = MessagePanelVM(injectionBag: injectionBag, conversation: conversation,
                                            messagePanelState: self.messagePanelStateSubject)
@@ -215,17 +157,20 @@ class MessagesListVM: ObservableObject {
                                                transferHelper: transferHelper,
                                                conversation: conversation,
                                                messagePanelState: self.messagePanelStateSubject)
+        self.actionHandler = MessageActionHandler(injectionBag: injectionBag, conversation: conversation,
+                                                  composer: self.messagePanel, voiceRecording: self.voiceRecording)
+        self.timeline = MessageTimelineVM(injectionBag: injectionBag, transferHelper: transferHelper,
+                                          actionHandler: self.actionHandler, conversation: conversation)
         self.callBannerViewModel = CallBannerViewModel(injectionBag: injectionBag,
                                                        conversation: conversation.asObservable(),
                                                        state: self.callBannerStateSubject)
 
         self.voiceRecording.onSend = self.messagePanel.send
         self.voiceRecording.onStart = self.messagePanel.discardDraftAttachments
-        self.actionHandler.conversationActions = self
+        self.actionHandler.attach(timeline: self.timeline)
         self.subscribeLocationEvents()
         self.subscribeSwarmPreferences()
         self.subscribeUserAvatarForLocationSharing()
-        self.subscribeMessagesActions()
         self.subscribeToTypingStatus()
     }
 
@@ -398,22 +343,6 @@ class MessagesListVM: ObservableObject {
             .disposed(by: self.disposeBag)
     }
 
-    private func subscribeMessagesActions() {
-        self.timeline.contextMenuState
-            .subscribe(onNext: { [weak self] (state) in
-                guard let self = self, let state = state as? ContextMenu else { return }
-                switch state {
-                case .reply(message: let message):
-                    self.configureReply(message: message)
-                case .edit(message: let message):
-                    self.configureEdit(message: message)
-                default:
-                    break
-                }
-            })
-            .disposed(by: self.disposeBag)
-    }
-
     func subscribeToTypingStatus() {
         conversationService.typingStatusStream
             .filter { [weak self] status in
@@ -484,16 +413,6 @@ class MessagesListVM: ObservableObject {
         }
     }
 
-    func configureReply(message: MessageContentVM) {
-        self.messagePanel.configureReplyTo(message: message, quote: timeline.makeQuote(for: message))
-        let name = self.messagePanel.inReplyTo
-        UIAccessibility.post(notification: .announcement, argument: name.isEmpty ? L10n.Conversation.inReplyTo : L10n.Conversation.inReplyTo + " " + name)
-    }
-
-    func configureEdit(message: MessageContentVM) {
-        self.messagePanel.configureEdit(message: message, quote: timeline.makeQuote(for: message))
-    }
-
 }
 
 // MARK: Location sharing
@@ -559,36 +478,3 @@ extension MessagesListVM {
     }
 }
 // swiftlint:enable type_body_length
-
-extension MessagesListVM: MediaPreviewConversationActions {
-    var replyPanel: MessagePanelVM { messagePanel }
-    var replyVoiceRecording: VoiceRecordingVM { voiceRecording }
-
-    func beginReply(toMessage messageId: String) -> Bool {
-        guard let message = timeline.getMessage(messageId: messageId)?.messageContent else { return false }
-        configureReply(message: message)
-        return true
-    }
-
-    func canReact(toMessage messageId: String) -> Bool {
-        timeline.getMessage(messageId: messageId)?.messageContent.canReact == true
-    }
-
-    func reactions(ofMessage messageId: String) -> ReactionsContainerModel? {
-        timeline.getMessage(messageId: messageId)?.reactionsModel
-    }
-
-    func reactionChoices(forMessage messageId: String) -> ReactionChoices? {
-        guard let message = timeline.getMessage(messageId: messageId)?.message else { return nil }
-        return timeline.reactionActions.choices(on: message)
-    }
-
-    func react(toMessage messageId: String, with emoji: String) {
-        guard let message = timeline.getMessage(messageId: messageId)?.message else { return }
-        timeline.reactionActions.toggle(emoji, on: message)
-    }
-
-    func showLatestMessage() {
-        timeline.scrollToTheBottom()
-    }
-}

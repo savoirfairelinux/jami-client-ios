@@ -55,19 +55,6 @@ enum ConversationNavBarLayout {
     }
 }
 
-enum ContextMenu: State {
-    case forward(message: MessageContentVM)
-    case share(items: [Any])
-    case saveFile(url: URL)
-    case openDocument(url: URL)
-    case reply(message: MessageContentVM)
-    case delete(message: MessageContentVM)
-    case edit(message: MessageContentVM)
-    case scrollToReplyTarget(messageId: String)
-    case openCollabDocument(documentId: String, name: String)
-    case openThread(messageId: String)
-}
-
 class ConversationViewController: UIHostingController<ConversationContainerView> {
 
     let disposeBag = DisposeBag()
@@ -117,7 +104,7 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
         setupBindings()
         installTrailingBarItems()
         subscribeMessagePanelState()
-        subscribeContextMenuState()
+        viewModel.swiftUIModel.actionHandler.presenter = messageActionPresenter
         view.backgroundColor = UIColor.systemBackground
     }
 
@@ -214,34 +201,6 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
                     self.promptNewCollabDocument()
                 case .microphonePermissionDenied:
                     self.showNoPermissionsAlert(title: L10n.Alerts.noMediaPermissionsTitle)
-                }
-            })
-            .disposed(by: disposeBag)
-    }
-
-    private func subscribeContextMenuState() {
-        viewModel.swiftUIModel.timeline.contextMenuState
-            .subscribe(onNext: { [weak self] (state) in
-                guard let self = self, let state = state as? ContextMenu else { return }
-                switch state {
-                case .forward(let message):
-                    /*
-                     Remove the tap gesture to ensure the contact selector
-                     can receive taps. The tap gesture should be re-added
-                     once the contact picker is dismissed.
-                     */
-                    self.view.removeGestureRecognizer(self.screenTapRecognizer)
-                    self.viewModel.slectContactsToShareMessage(message: message)
-                case .share(let items):
-                    self.messageActionPresenter.share(items: items)
-                case .saveFile(let url):
-                    self.messageActionPresenter.saveFile(url: url)
-                case .openDocument(let url):
-                    self.messageActionPresenter.openDocument(url: url)
-                case .openCollabDocument(let documentId, let name):
-                    self.viewModel.openCollabDocument(documentId: documentId, name: name)
-                default:
-                    break
                 }
             })
             .disposed(by: disposeBag)
@@ -410,6 +369,11 @@ extension ConversationViewController: UIGestureRecognizerDelegate {
 
 // MARK: - ContactPickerDismissHandler
 extension ConversationViewController: ContactPickerDismissHandler {
+    // The screen's tap recognizer would take the picker's taps.
+    func contactPickerWillPresent() {
+        view.removeGestureRecognizer(screenTapRecognizer)
+    }
+
     func contactPickerDidDismiss() {
         view.addGestureRecognizer(screenTapRecognizer)
     }
