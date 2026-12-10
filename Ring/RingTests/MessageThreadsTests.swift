@@ -36,6 +36,7 @@ final class MessageThreadsTests: XCTestCase {
         XCTAssertEqual(result.rootId(of: "b"), "a")
         XCTAssertEqual(result.rootId(of: "c"), "a")
         XCTAssertEqual(result.summary(of: "a")?.replyCount, 2)
+        XCTAssertEqual(Set(result.replies(of: "a")), ["b", "c"])
     }
 
     func testRepliesWithoutLoadedRootStayUnthreaded() {
