@@ -19,35 +19,6 @@
 import Foundation
 import SwiftUI
 import RxSwift
-import RxRelay
-
-protocol MessageReadObserver: AnyObject {
-    var readIds: [String]? { get set }
-    var readDisposeBag: DisposeBag { get  set }
-    var infoState: PublishSubject<State>? { get set }
-
-    func subscribeToReadObservable(_ idsObservable: BehaviorRelay<[String]>)
-    func requestReadStatus(messageId: String)
-}
-
-extension MessageReadObserver {
-    func subscribeToReadObservable(_ idsObservable: BehaviorRelay<[String]>) {
-        readDisposeBag = DisposeBag()
-        idsObservable
-            .startWith(idsObservable.value)
-            .subscribe(onNext: { [weak self] ids in
-                onMain { [weak self] in
-                    let newValue = ids.isEmpty ? nil : ids
-                    self?.readIds = newValue
-                }
-            })
-            .disposed(by: readDisposeBag)
-    }
-
-    func requestReadStatus(messageId: String) {
-        self.infoState?.onNext(MessageInfo.updateRead(messageId: messageId, message: self))
-    }
-}
 
 protocol NameObserver: AnyObject {
     var username: String { get set }

@@ -117,7 +117,6 @@ class MessageContainerModel: Identifiable, Equatable {
     func listenerForInfoStateAdded() {
         self.stackViewModel.setInfoState(state: self.infoSubject)
         self.messageContent.setInfoState(state: self.infoSubject)
-        self.messageRow.setInfoState(state: self.infoSubject)
         self.contactViewModel.setInfoState(state: self.infoSubject)
         self.reactionsModel.setInfoState(state: self.infoSubject)
     }
