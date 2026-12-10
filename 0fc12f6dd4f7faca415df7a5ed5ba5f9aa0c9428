@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48e38d1_409b0823",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/CallBannerViewModel.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T14:37:44Z",
+      "side": 1,
+      "message": "[warning] Line 38: 🟡 `conversation.compactMap { $0 }` can keep a stale last conversation in `combineLatest` if the conversation stream emits `nil` during transitions. In that case, `activeCalls` updates continue to be evaluated against the previous conversation ID/account. Consider handling `nil` explicitly (e.g., `flatMapLatest` to emit empty calls when conversation is `nil`, or map `nil` to a sentinel that clears `activeCalls`) so the banner cannot temporarily reflect an old thread.",
+      "revId": "0fc12f6dd4f7faca415df7a5ed5ba5f9aa0c9428",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
