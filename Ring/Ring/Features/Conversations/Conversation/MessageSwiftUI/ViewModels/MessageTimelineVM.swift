@@ -383,8 +383,8 @@ final class MessageTimelineVM: ObservableObject {
                     // check if we have reply target to scroll to.
                     if let tempTarget = self.temporaryReplyTarget,
                        self.getMessage(messageId: tempTarget) != nil {
-                        self.scrollToReplyTarget = tempTarget
                         self.temporaryReplyTarget = nil
+                        self.revealReplyTarget(messageId: tempTarget)
                     }
                 }
             } onError: { _ in
@@ -484,7 +484,7 @@ final class MessageTimelineVM: ObservableObject {
             case .updateDisplayname(let jamiId, let message):
                 self.getName(jamiId: jamiId, message: message, messageId: container.id)
             case .openThread(let messageId):
-                self.contextStateSubject.onNext(ContextMenu.openThread(messageId: messageId))
+                self.contextStateSubject.onNext(ContextMenu.openThread(rootId: messageId, focusMessageId: nil))
             }
         } onError: { _ in
         }
@@ -525,10 +525,24 @@ final class MessageTimelineVM: ObservableObject {
          otherwise, load conversation until the required message.
          */
         if self.getMessage(messageId: messageId) != nil {
-            self.scrollToReplyTarget = messageId
+            self.revealReplyTarget(messageId: messageId)
         } else if !self.messagesModels.isEmpty {
             self.temporaryReplyTarget = messageId
             self.conversationService.loadMessages(of: self.conversation, until: messageId)
+        }
+    }
+
+    /// Scrolls to the message once it is listed, as when a thread opens on one of its replies.
+    func focus(on messageId: String) {
+        self.temporaryReplyTarget = messageId
+    }
+
+    /// In the threaded view, a reply in a thread is shown in its thread instead.
+    private func revealReplyTarget(messageId: String) {
+        if self.filter == .threadedView, let rootId = self.threads.rootId(of: messageId) {
+            self.contextStateSubject.onNext(ContextMenu.openThread(rootId: rootId, focusMessageId: messageId))
+        } else {
+            self.scrollToReplyTarget = messageId
         }
     }
 

@@ -54,7 +54,7 @@ enum ConversationState: State {
                             conversationId: String,
                             documentId: String,
                             name: String?)
-    case openThread(row: ConversationRowVM, rootId: String)
+    case openThread(row: ConversationRowVM, rootId: String, focusMessageId: String?)
 }
 
 enum ConversationDestination {
@@ -135,8 +135,8 @@ extension ConversationNavigation where Self: Coordinator, Self: StateableRespons
                                             conversationId: conversationId,
                                             documentId: documentId,
                                             name: name)
-                case .openThread(let row, let rootId):
-                    self.openThread(row: row, rootId: rootId)
+                case .openThread(let row, let rootId, let focusMessageId):
+                    self.openThread(row: row, rootId: rootId, focusMessageId: focusMessageId)
                 default:
                     break
                 }
@@ -216,11 +216,12 @@ extension ConversationNavigation where Self: Coordinator, Self: StateableRespons
                       lockWhilePresenting: VCType.conversation.rawValue)
     }
 
-    func openThread(row: ConversationRowVM, rootId: String) {
+    func openThread(row: ConversationRowVM, rootId: String, focusMessageId: String?) {
         let lockKey = VCType.thread.rawValue
         if self.presentingVC[lockKey] == true { return }
         self.presentingVC[lockKey] = true
-        let viewModel = ConversationViewModel(with: self.injectionBag, row: row, threadRootId: rootId)
+        let viewModel = ConversationViewModel(with: self.injectionBag, row: row, threadRootId: rootId,
+                                              focusMessageId: focusMessageId)
         let controller = ConversationViewController(viewModel: viewModel)
         self.navigate(to: controller, in: .detailStack, animated: true, stateable: viewModel,
                       lockWhilePresenting: lockKey)
