@@ -65,6 +65,9 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
 
     private lazy var locationManager: CLLocationManager = { return CLLocationManager() }()
 
+    private weak var threadColumn: UINavigationController?
+    private let threadColumnWidth: CGFloat = 375
+
     private var isLocationSharingDurationLimited: Bool {
         return UserDefaults.standard.bool(forKey: limitLocationSharingDurationKey)
     }
@@ -103,6 +106,55 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         updateNavBarContentWidth()
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if traitCollection.horizontalSizeClass == .compact {
+            closeThreadColumn()
+        }
+    }
+
+    func showThreadColumn(_ thread: ThreadViewController) {
+        closeThreadColumn()
+        thread.close = { [weak self] in
+            self?.closeThreadColumn()
+        }
+        let navigation = UINavigationController(rootViewController: thread)
+        navigation.navigationBar.tintColor = UIColor.jami
+        let transparentBar = UINavigationBarAppearance()
+        transparentBar.configureWithTransparentBackground()
+        navigation.navigationBar.standardAppearance = transparentBar
+        navigation.navigationBar.scrollEdgeAppearance = transparentBar
+        addChild(navigation)
+        let column: UIView = navigation.view
+        column.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(column)
+        let separator = UIView()
+        separator.backgroundColor = UIColor.separator
+        separator.translatesAutoresizingMaskIntoConstraints = false
+        column.addSubview(separator)
+        NSLayoutConstraint.activate([
+            column.topAnchor.constraint(equalTo: view.topAnchor),
+            column.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            column.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            column.widthAnchor.constraint(equalToConstant: threadColumnWidth),
+            separator.leadingAnchor.constraint(equalTo: column.leadingAnchor),
+            separator.topAnchor.constraint(equalTo: column.topAnchor),
+            separator.bottomAnchor.constraint(equalTo: column.bottomAnchor),
+            separator.widthAnchor.constraint(equalToConstant: 1 / max(traitCollection.displayScale, 1))
+        ])
+        navigation.didMove(toParent: self)
+        viewModel.threadColumnWidth = threadColumnWidth
+        threadColumn = navigation
+    }
+
+    func closeThreadColumn() {
+        guard let navigation = threadColumn else { return }
+        navigation.willMove(toParent: nil)
+        navigation.view.removeFromSuperview()
+        navigation.removeFromParent()
+        viewModel.threadColumnWidth = 0
     }
 
     private func installTrailingBarItems() {

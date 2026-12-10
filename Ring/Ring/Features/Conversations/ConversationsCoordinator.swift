@@ -261,6 +261,15 @@ class ConversationsCoordinator: Coordinator, StateableResponsive, ConversationNa
     func revealConversationIfShown(_ conversation: ConversationModel) -> Bool {
         return popToExistingConversation(conversation)
     }
+
+    func showThreadBeside(_ thread: ThreadViewController) -> Bool {
+        guard splitNavigator.isExpanded,
+              let conversation = splitNavigator.detailStack.topViewController as? ConversationViewController else {
+            return false
+        }
+        conversation.showThreadColumn(thread)
+        return true
+    }
 }
 // swiftlint:enable cyclomatic_complexity
 

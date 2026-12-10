@@ -41,6 +41,7 @@ struct ConversationContainerView: View {
 
     var body: some View {
         ConversationContentView(model: viewModel.content)
+            .padding(.trailing, viewModel.threadColumnWidth)
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarItems(leading: conversationTitleView)
             .sheet(item: peerSharingSheet) { peerVM in

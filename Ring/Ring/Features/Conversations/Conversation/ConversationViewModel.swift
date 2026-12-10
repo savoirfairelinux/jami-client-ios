@@ -43,6 +43,8 @@ class ConversationViewModel: Stateable, ObservableObject {
     @Published private(set) var navBarAvatarProvider: AvatarProvider
 
     let row: ConversationRowVM
+    /// The width of a thread shown beside the conversation, if any.
+    @Published var threadColumnWidth: CGFloat = 0
     var conversation: ConversationModel {
         return row.conversation
     }

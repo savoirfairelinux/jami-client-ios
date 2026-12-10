@@ -49,6 +49,8 @@ struct ThreadView: View {
 final class ThreadViewController: UIHostingController<ThreadView> {
     let viewModel: ThreadViewModel
     private lazy var messagePanePresenter = MessagePanePresenter(messagePane: viewModel.messagePane, host: self)
+    /// Set when the thread is shown beside its conversation, which closes it.
+    var close: (() -> Void)?
 
     init(viewModel: ThreadViewModel) {
         self.viewModel = viewModel
@@ -73,6 +75,9 @@ final class ThreadViewController: UIHostingController<ThreadView> {
         super.viewDidLoad()
         view.backgroundColor = UIColor.systemBackground
         messagePanePresenter.start()
+        if let close = close {
+            installTrailingBarItem(UIBarButtonItem(systemItem: .close, primaryAction: UIAction { _ in close() }))
+        }
     }
 
     override func viewWillDisappear(_ animated: Bool) {
