@@ -22,7 +22,6 @@ import RxRelay
 import SwiftUI
 
 enum MessageInfo: State {
-    case updateRead(messageId: String, message: MessageReadObserver)
     case updateDisplayname(jamiId: String, message: NameObserver)
     case openThread(messageId: String)
 }
@@ -100,27 +99,9 @@ final class MessageTimelineVM: ObservableObject {
     private var conversationDisposeBag = DisposeBag()
     private let disposeBag = DisposeBag()
 
-    private let cacheLock = NSLock()
-    // last read
-    // dictionary of participant id and last read message Id
-    private var lastReadMessageForParticipant: ThreadSafeDictionary<String, String>
-    // dictionary of message id and array of participants for whom the message is last read
-    // Track last-read participant IDs per message; view will render providers for these IDs
-    private var lastRead: ThreadSafeDictionary<String, BehaviorRelay<[String]>>
-    private var lastDelivered: MessageContainerModel? {
-        didSet {
-            assert(Thread.isMainThread)
-            if let previous = oldValue {
-                // remove sent mark from previous last delivered message
-                previous.displayLastSent(state: false)
-            }
-
-            if let new = lastDelivered {
-                // display sent mark for last delivered message
-                new.displayLastSent(state: true)
-            }
-        }
-    }
+    private var readReceipts = ReadReceipts.none
+    // The members shown under each message, by message id.
+    private var readersByMessage = [String: [String]]()
     private let conversationSource: BehaviorRelay<ConversationModel?>
     private var conversation: ConversationModel! {
         return conversationSource.value
@@ -133,7 +114,6 @@ final class MessageTimelineVM: ObservableObject {
         conversationService.readMessages(of: conversation) { [weak self] snapshot in
             self?.invalidateAndSetupConversationSubscriptions(conversation: conversation, snapshot: snapshot)
         }
-        self.updateLastDisplayed()
         let localJamiId = self.accountService.getAccount(fromAccountId: conversation.accountId)?.jamiId
         self.reactionActions.configure(conversation: conversation, localJamiId: localJamiId)
         self.subscribeThreadedView(conversation: conversation)
@@ -149,8 +129,6 @@ final class MessageTimelineVM: ObservableObject {
         self.profileService = injectionBag.profileService
         self.nameService = injectionBag.nameService
         self.conversationService = injectionBag.conversationsService
-        self.lastReadMessageForParticipant = ThreadSafeDictionary(lock: cacheLock)
-        self.lastRead = ThreadSafeDictionary(lock: cacheLock)
         self.reactionActions = ReactionActions(conversationService: injectionBag.conversationsService)
         self.contextMenuModel = ContextMenuVM(reactionActions: self.reactionActions)
         self.subscribeReplyTarget()
@@ -163,9 +141,8 @@ final class MessageTimelineVM: ObservableObject {
         if !self.messagesModels.isEmpty {
             self.messagesModels = [MessageContainerModel]()
         }
-        self.lastReadMessageForParticipant.removeAll()
-        self.lastRead.removeAll()
-        self.lastDelivered = nil
+        self.readReceipts = .none
+        self.readersByMessage = [:]
         self.temporaryReplyTarget = nil
         self.scrollToReplyTarget = nil
         self.lastMessageBeforeScroll = nil
@@ -231,6 +208,7 @@ final class MessageTimelineVM: ObservableObject {
         self.subscribeForNewMessages(conversation: conversation, snapshot: snapshot)
         self.subscribeMessageUpdates(conversation: conversation)
         self.subscribeReactions(conversation: conversation)
+        self.subscribeReadReceipts(conversation: conversation)
     }
 
     private func subscribeTimeChanges() {
@@ -370,8 +348,6 @@ final class MessageTimelineVM: ObservableObject {
             guard let container = self.getMessage(messageId: message.id) else { continue }
             groupingChanged = groupingChanged || MessageGrouping.changesGrouping(from: container.message, to: message)
             container.messageUpdated(message)
-            self.updateLastRead(message: container)
-            self.updateLastDelivered(message: container)
         }
         if groupingChanged {
             self.computeSequencing()
@@ -428,8 +404,7 @@ final class MessageTimelineVM: ObservableObject {
                                                  service: self.injectionBag.collaborationService)
 
             self.subscribeMessage(container: container)
-            self.updateLastRead(message: container)
-            self.updateLastDelivered(message: container)
+            self.showReadReceipts(on: container)
 
             if newMessage.isReply() {
                 self.receiveReply(newMessage: container, fromHistory: fromHistory, batch: messages)
@@ -449,108 +424,11 @@ final class MessageTimelineVM: ObservableObject {
         return newContainers.count
     }
 
-    private func getLastReadIndices() -> [Int]? {
-        var lastReadIndices: [Int]?
-
-        let lastReadMessages = self.lastReadMessageForParticipant.values.filter { !$0.isEmpty }
-        lastReadIndices = lastReadMessages.compactMap { messageId in
-            self.messagesModels.firstIndex { $0.id == messageId }
-        }
-        return lastReadIndices
-    }
-
-    private func areDeliveredIndexesSmallerThanRead(deliveredMessageIndex: Int, lastReadIndices: [Int]?) -> Bool {
-        guard let lastReadIndices = lastReadIndices else { return true }
-        return lastReadIndices.allSatisfy { deliveredMessageIndex < $0 }
-    }
-
-    private func updateLastDelivered(message: MessageContainerModel) {
-        guard message.message.isDelivered() else { return }
-        /*
-         Update 'lastDelivered' with this message if no previous 'lastDelivered' exists,
-         or if this message precedes the current 'lastDelivered' in the messages list.
-         */
-
-        // get indices of last read messages
-        let lastReadIndices = getLastReadIndices()
-
-        guard let index = self.messagesModels.firstIndex(where: { $0.id == message.id }) else { return }
-
-        guard let lastDelivered = self.lastDelivered,
-              let lastDeliveredIndex = self.messagesModels.firstIndex(where: { $0.id == lastDelivered.id }) else {
-            if areDeliveredIndexesSmallerThanRead(deliveredMessageIndex: index, lastReadIndices: lastReadIndices) {
-                self.lastDelivered = message
-            }
-            return
-        }
-
-        let newDeliveredIndex = min(index, lastDeliveredIndex)
-
-        // if read message is latest than delivered, remove indicator for read from previous delivered
-        if !areDeliveredIndexesSmallerThanRead(deliveredMessageIndex: newDeliveredIndex, lastReadIndices: lastReadIndices) {
-            self.lastDelivered = nil
-        } else if index < lastDeliveredIndex {
-            // otherwise update last delivered message
-            self.lastDelivered = message
-        }
-    }
-
-    private func getMessageIndex(messageId: String) -> Int? {
-        return self.messagesModels.firstIndex(where: { $0.id == messageId })
-    }
-
-    private func updateLastRead(message: MessageContainerModel, participantId: String) {
-        guard !message.message.incoming, message.message.statusForParticipant[participantId] == .displayed,
-              let newIndex = self.getMessageIndex(messageId: message.id) else { return }
-        /*
-         If there is no current last read message for the participant, set this
-         message as the last read. Otherwise, check if the new message appears
-         later in the messages list than the previous last displayed message
-         and update it accordingly.
-         */
-
-        guard let currentLastReadMessageId = self.lastReadMessageForParticipant[participantId],
-              let currentIndex = self.getMessageIndex(messageId: currentLastReadMessageId) else {
-            self.lastReadMessageForParticipant[participantId] = message.id
-            self.updateSubscriptionLastRead(messageId: message.id)
-            self.removeDeliveredStatusIfNeed()
-            return
-        }
-
-        if newIndex < currentIndex {
-            self.lastReadMessageForParticipant[participantId] = message.id
-            // remove last read indicator from previous last read message
-            self.updateSubscriptionLastRead(messageId: currentLastReadMessageId)
-            // add last read indicator to new last read message
-            self.updateSubscriptionLastRead(messageId: message.id)
-        }
-
-        self.removeDeliveredStatusIfNeed()
-    }
-
-    private func removeDeliveredStatusIfNeed() {
-        // check if delivered status should be removed
-        guard let lastDelivered = self.lastDelivered,
-              let lastDeliveredIndex = self.getMessageIndex(messageId: lastDelivered.id)  else { return }
-        let lastReadIndices = getLastReadIndices()
-        if !self.areDeliveredIndexesSmallerThanRead(deliveredMessageIndex: lastDeliveredIndex, lastReadIndices: lastReadIndices) {
-            self.lastDelivered = nil
-        }
-    }
-
-    private func updateLastRead(message: MessageContainerModel) {
-        for status in message.message.statusForParticipant {
-            updateLastRead(message: message, participantId: status.key)
-        }
-    }
-
     // swiftlint:disable cyclomatic_complexity
     private func subscribeMessage(container: MessageContainerModel) {
         container.messageInfoState.subscribe { [weak self, weak container] state in
             guard let self = self, let container = container, let state = state as? MessageInfo else { return }
             switch state {
-            case .updateRead(let messageId, let message):
-                self.getLastRead(message: message, messageId: messageId)
             case .updateDisplayname(let jamiId, let message):
                 self.getName(jamiId: jamiId, message: message, messageId: container.id)
             case .openThread(let messageId):
@@ -623,12 +501,6 @@ final class MessageTimelineVM: ObservableObject {
 
     // MARK: last read message
 
-    private func updateLastDisplayed() {
-        for participant in self.conversation.getParticipants() {
-            self.lastReadMessageForParticipant[participant.jamiId] = participant.lastDisplayed
-        }
-    }
-
     func loadMore() {
         guard !self.conversation.isLoadingOlderMessages, !self.conversation.allMessagesLoaded else { return }
         self.conversationService.loadOlderMessages(of: self.conversation)
@@ -695,25 +567,42 @@ final class MessageTimelineVM: ObservableObject {
                 .map { isOwnAccount ? $0.withYourselfSuffix() : $0 })
     }
 
-    private func getLastRead(message: MessageReadObserver, messageId: String) {
-        let (relay, inserted) = lastRead.getOrInsert(key: messageId) {
-            BehaviorRelay(value: [String]())
-        }
-        message.subscribeToReadObservable(relay)
-        if inserted {
-            updateSubscriptionLastRead(messageId: messageId)
-        }
+    // MARK: read receipts
+
+    private func subscribeReadReceipts(conversation: ConversationModel) {
+        conversation.readReceipts
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] receipts in
+                self?.show(receipts)
+            })
+            .disposed(by: self.conversationDisposeBag)
     }
 
-    private func updateSubscriptionLastRead(messageId: String) {
-        let participants = self.lastReadMessageForParticipant.filter { _, value in
-            return value == messageId
+    /// Shows each member under the message they have read up to, and the
+    /// delivered mark, changing only the messages whose marks moved.
+    private func show(_ receipts: ReadReceipts) {
+        let readers = Dictionary(grouping: receipts.readPositions.keys.sorted()) { receipts.readPositions[$0] ?? "" }
+        for messageId in Set(self.readersByMessage.keys).union(readers.keys)
+        where self.readersByMessage[messageId] != readers[messageId] {
+            self.getMessage(messageId: messageId)?.messageRow.readIds = readers[messageId]
         }
+        if self.readReceipts.lastDelivered != receipts.lastDelivered {
+            if let previous = self.readReceipts.lastDelivered {
+                self.getMessage(messageId: previous)?.displayLastSent(state: false)
+            }
+            if let delivered = receipts.lastDelivered {
+                self.getMessage(messageId: delivered)?.displayLastSent(state: true)
+            }
+        }
+        self.readersByMessage = readers
+        self.readReceipts = receipts
+    }
 
-        let ids = participants.map { $0.key }
-
-        let relay = self.lastRead[messageId, default: BehaviorRelay(value: [String]())]
-        relay.accept(ids)
+    private func showReadReceipts(on container: MessageContainerModel) {
+        container.messageRow.readIds = self.readersByMessage[container.id]
+        if self.readReceipts.lastDelivered == container.id {
+            container.displayLastSent(state: true)
+        }
     }
 }
 // swiftlint:enable type_body_length
