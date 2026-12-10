@@ -166,6 +166,9 @@ class MessagesListVM: ObservableObject {
                                                        conversation: conversation.asObservable(),
                                                        state: self.callBannerStateSubject)
 
+        if case .thread(let rootId) = filter {
+            self.messagePanel.threadRootId = rootId
+        }
         self.voiceRecording.onSend = self.messagePanel.send
         self.voiceRecording.onStart = self.messagePanel.discardDraftAttachments
         self.actionHandler.attach(timeline: self.timeline)

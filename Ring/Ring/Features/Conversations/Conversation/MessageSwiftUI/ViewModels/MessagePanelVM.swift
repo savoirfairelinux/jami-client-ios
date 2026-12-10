@@ -181,6 +181,17 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
     @Published var canWriteDocuments = false
     @Published var permissions = ConversationPermissions.unrestricted
     var styling: MessageStyling = MessageStyling()
+    var threadRootId: String? {
+        didSet {
+            if threadRootId != nil {
+                placeholder = L10n.Conversation.threadReplyPlaceholder
+            }
+        }
+    }
+
+    private var repliesByDefault: Bool {
+        messageToReply != nil || threadRootId != nil
+    }
 
     private let conversationSource: BehaviorRelay<ConversationModel?>
     private var conversation: ConversationModel? {
@@ -196,11 +207,11 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
     let disposeBag = DisposeBag()
 
     var canSendText: Bool {
-        permissions.allowsText(replying: messageToReply != nil)
+        permissions.allowsText(replying: repliesByDefault)
     }
 
     var canSendFiles: Bool {
-        permissions.allowsFiles(replying: messageToReply != nil)
+        permissions.allowsFiles(replying: repliesByDefault)
     }
 
     var canCreateDocuments: Bool {
@@ -241,7 +252,7 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
             .subscribe(onNext: { [weak self] bestName in
                 guard let self = self else { return }
                 let name = bestName.replacingOccurrences(of: "\0", with: "")
-                guard !name.isEmpty else { return }
+                guard !name.isEmpty, self.threadRootId == nil else { return }
                 let placeholder = L10n.Conversation.messagePlaceholder + " " + name
                 self.placeholder = placeholder
             })
@@ -280,7 +291,7 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
 
     private func send(_ contents: [OutgoingMessage.Content]) {
         guard !contents.isEmpty else { return }
-        let parentId = messageToReply?.message.id ?? ""
+        let parentId = messageToReply?.message.id ?? threadRootId ?? ""
         if messageToReply != nil {
             endReply()
         }
