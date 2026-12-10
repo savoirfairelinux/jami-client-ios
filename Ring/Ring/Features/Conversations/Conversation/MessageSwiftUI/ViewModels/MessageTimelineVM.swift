@@ -639,9 +639,14 @@ final class MessageTimelineVM: ObservableObject {
         let isGroupConversation = shouldDisplayContactInfoForConversation()
         // In a thread, the replies divider under the root ends its group.
         let dividedRoot = self.threadRootId.flatMap { self.threads.summary(of: $0) == nil ? nil : $0 }
+        // In the threaded view, a root's replies summary sits under its bubble.
+        let summarizedRoots = self.filter == .threadedView
+            ? Set(self.listedMessages.map(\.id).filter { self.threads.summary(of: $0) != nil })
+            : []
         let groupings = MessageGrouping.groupings(newestFirst: self.listedMessages.map { $0.message },
                                                   isGroupConversation: isGroupConversation,
-                                                  endingGroups: Set(dividedRoot.map { [$0] } ?? []))
+                                                  endingGroups: Set(dividedRoot.map { [$0] } ?? []),
+                                                  endingBubbleGroups: summarizedRoots)
         for (model, grouping) in zip(self.listedMessages, groupings) {
             model.startsNewDay = grouping.startsNewDay
             model.sequencing = grouping.sequencing
