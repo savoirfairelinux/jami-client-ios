@@ -196,7 +196,7 @@ class MessagesListVM: ObservableObject {
 
     init (injectionBag: InjectionBag, transferHelper: TransferHelper, conversation: BehaviorRelay<ConversationModel?>) {
         self.injectionBag = injectionBag
-        self.actionHandler = MessageActionHandler(injectionBag: injectionBag)
+        self.actionHandler = MessageActionHandler(injectionBag: injectionBag, conversation: conversation)
         self.requestsService = injectionBag.requestsService
         self.conversationSource = conversation
         self.accountService = injectionBag.accountService
