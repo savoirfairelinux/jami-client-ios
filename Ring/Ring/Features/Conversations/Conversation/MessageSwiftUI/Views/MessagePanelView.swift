@@ -532,11 +532,13 @@ struct MessagePanelView: View {
                 }, label: {
                     Label(MessagePanelState.recordVido.toString(), systemImage: MessagePanelState.recordVido.imageName())
                 })
-                Button(action: {
-                    model.shareLocation()
-                }, label: {
-                    Label(MessagePanelState.shareLocation.toString(), systemImage: MessagePanelState.shareLocation.imageName())
-                })
+                if model.offersLocationSharing {
+                    Button(action: {
+                        model.shareLocation()
+                    }, label: {
+                        Label(MessagePanelState.shareLocation.toString(), systemImage: MessagePanelState.shareLocation.imageName())
+                    })
+                }
                 Button(action: {
                     model.sendFile()
                 }, label: {

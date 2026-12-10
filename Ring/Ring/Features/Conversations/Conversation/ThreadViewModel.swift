@@ -39,6 +39,7 @@ final class ThreadViewModel: Stateable, ObservableObject {
         self.rootId = rootId
         self.messagePane = MessagePaneVM(injectionBag: injectionBag, row: row,
                                                filter: .thread(rootId: rootId))
+        messagePane.composer.threadRootId = rootId
         row.bestName
             .observe(on: MainScheduler.instance)
             .subscribe(onNext: { [weak self] bestName in
