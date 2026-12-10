@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8acd76b7_d077fc8c",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/ConversationViewController.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T16:38:00Z",
+      "side": 1,
+      "message": "[warning] Line 80: 🟡 `threadColumnWidth` is hard-coded to `375`, which can consume most of the detail pane on narrower regular-width iPad windows and leave too little room for the main conversation. Compute it from available width (for example `min(375, view.bounds.width * 0.45)`) and refresh it on layout changes.",
+      "revId": "59a3d56e0111177ee16059977ce70beb88f21c8c",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "197a10b1_e8ee215a",
+        "filename": "Ring/Ring/Protocols/ConversationNavigation.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T16:38:00Z",
+      "side": 1,
+      "message": "[warning] Line 74: 🟡 `showThreadBeside(_ thread: ConversationViewController)` introduces a concrete controller type into the navigation protocol, tightening coupling and making test doubles harder to maintain. Prefer a `UIViewController` (or route-based) API in the protocol, and keep `ConversationViewController`-specific handling inside the coordinator implementation.",
+      "revId": "59a3d56e0111177ee16059977ce70beb88f21c8c",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
