@@ -34,6 +34,7 @@ private final class ConversationRecord {
             self.updateAllMessagesLoaded()
         }
     }
+    private var threads = MessageThreads.empty
     private var readPositions = [String: String]() {
         didSet {
             guard oldValue != readPositions else { return }
@@ -49,6 +50,16 @@ private final class ConversationRecord {
         self.streams = streams
         self.conversation = ConversationModel(id: id, accountId: accountId, streams: streams)
         self.readMembers(of: info)
+    }
+
+    func addToThreads(_ newMessages: [MessageModel]) {
+        var changed = false
+        for message in newMessages {
+            changed = self.threads.add(message) || changed
+        }
+        if changed {
+            self.streams.threads.accept(self.threads)
+        }
     }
 
     func setInfo(_ info: ConversationInfo) {
@@ -166,6 +177,8 @@ private final class ConversationRecord {
         self.messages = [MessageModel]()
         self.pendingHistoryRequests.removeAll()
         self.updateReadReceipts()
+        self.threads = .empty
+        self.streams.threads.accept(.empty)
         self.streams.newMessages.accept(LoadedMessages(messages: [MessageModel](), fromHistory: false,
                                                        reset: true))
         self.lastMessage = nil
@@ -481,6 +494,7 @@ final class ConversationStore {
             record.messages.insert(contentsOf: newMessages, at: 0)
         }
         record.updateReadReceipts()
+        record.addToThreads(newMessages)
 
         self.scheduleSort()
 

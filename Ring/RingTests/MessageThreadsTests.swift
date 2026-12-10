@@ -46,6 +46,16 @@ final class MessageThreadsTests: XCTestCase {
         XCTAssertNil(result.summary(of: "b"))
     }
 
+    func testThreadsDoNotDependOnLoadingOrder() {
+        let oldestFirst = [message("a"), message("b", replyTo: "a"), message("c", replyTo: "b"), message("d", replyTo: "a")]
+        let loadedNewestFirst = MessageThreads(newestFirst: oldestFirst.reversed())
+        let loadedOldestFirst = MessageThreads(newestFirst: oldestFirst)
+
+        XCTAssertEqual(loadedNewestFirst, loadedOldestFirst)
+        XCTAssertEqual(loadedNewestFirst.rootId(of: "c"), "a")
+        XCTAssertEqual(loadedNewestFirst.summary(of: "a")?.replyCount, 3)
+    }
+
     func testReplyCycleStaysUnthreaded() {
         let result = threads([message("a", replyTo: "b"), message("b", replyTo: "a")])
 
