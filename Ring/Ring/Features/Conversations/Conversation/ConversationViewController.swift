@@ -67,7 +67,7 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
         return actionPresenter
     }()
     private lazy var attachmentPicker: AttachmentPickerPresenter = {
-        let picker = AttachmentPickerPresenter(composer: viewModel.swiftUIModel.messagePanel)
+        let picker = AttachmentPickerPresenter(composer: viewModel.content.messagePane.composer)
         picker.presenter = self
         return picker
     }()
@@ -91,7 +91,7 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
     }
 
     override func present(_ viewControllerToPresent: UIViewController, animated flag: Bool, completion: (() -> Void)? = nil) {
-        if let host = viewModel?.swiftUIModel.actionHandler.mediaPreviewPresentationHost?() {
+        if let host = viewModel?.content.messagePane.actionHandler.mediaPreviewPresentationHost?() {
             host.present(viewControllerToPresent, animated: flag, completion: completion)
         } else {
             super.present(viewControllerToPresent, animated: flag, completion: completion)
@@ -104,7 +104,7 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
         setupBindings()
         installTrailingBarItems()
         subscribeMessagePanelState()
-        viewModel.swiftUIModel.actionHandler.presenter = messageActionPresenter
+        viewModel.content.messagePane.actionHandler.presenter = messageActionPresenter
         view.backgroundColor = UIColor.systemBackground
     }
 
@@ -161,7 +161,7 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
         screenTapRecognizer.cancelsTouchesInView = false
         screenTapRecognizer.delegate = self
         view.addGestureRecognizer(screenTapRecognizer)
-        viewModel.swiftUIModel.subscribeScreenTapped(screenTapped: tapAction.asObservable())
+        viewModel.content.messagePane.subscribeScreenTapped(screenTapped: tapAction.asObservable())
     }
 
     @objc
@@ -183,7 +183,7 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
     // MARK: - State subscriptions
 
     private func subscribeMessagePanelState() {
-        viewModel.swiftUIModel.messagePanelState
+        viewModel.content.messagePane.composerState
             .subscribe(onNext: { [weak self] (state) in
                 guard let self = self, let state = state as? MessagePanelState else { return }
                 switch state {
@@ -359,7 +359,7 @@ extension ConversationViewController {
 extension ConversationViewController: UIGestureRecognizerDelegate {
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         let location = gestureRecognizer.location(in: nil)
-        let panelTopY = viewModel.swiftUIModel.messagePanelTopY
+        let panelTopY = viewModel.content.messagePane.composerTopY
         if panelTopY > 0 && location.y >= panelTopY {
             return false
         }

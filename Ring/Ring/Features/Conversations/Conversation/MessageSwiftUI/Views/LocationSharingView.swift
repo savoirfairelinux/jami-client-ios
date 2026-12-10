@@ -23,7 +23,7 @@ import SwiftUI
 // swiftlint:disable closure_body_length
 struct LocationSharingView: View {
 
-    @ObservedObject var model: MessagesListVM
+    @ObservedObject var model: ConversationContentVM
     var containerWidth: CGFloat = 0
     @SwiftUI.State private var forceUpdate = false
     @SwiftUI.State private var showCopyrightAlert = false

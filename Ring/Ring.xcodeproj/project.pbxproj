@@ -338,9 +338,11 @@
 		2692557E2C5D53A300F85A1E /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2692557D2C5D53A300F85A1E /* Views.swift */; };
 		26929FD425659E5F0052A601 /* cacert.pem in Resources */ = {isa = PBXBuildFile; fileRef = 26929FD125659E5F0052A601 /* cacert.pem */; };
 		269DA09928E23D37007D51D6 /* MessageRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 269DA09828E23D37007D51D6 /* MessageRowView.swift */; };
-		269DA09D28E23F57007D51D6 /* MessagesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 269DA09C28E23F57007D51D6 /* MessagesListView.swift */; };
+		269DA09D28E23F57007D51D6 /* ConversationContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 269DA09C28E23F57007D51D6 /* ConversationContentView.swift */; };
+		A7CM00162F20000100000004 /* MessagePaneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CM00162F20000100000003 /* MessagePaneView.swift */; };
 		A7TL00112F20000100000002 /* MessageTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00112F20000100000001 /* MessageTimelineView.swift */; };
-		269DA09F28E244F1007D51D6 /* MessagesListVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 269DA09E28E244F1007D51D6 /* MessagesListVM.swift */; };
+		269DA09F28E244F1007D51D6 /* ConversationContentVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 269DA09E28E244F1007D51D6 /* ConversationContentVM.swift */; };
+		A7CM00162F20000100000002 /* MessagePaneVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CM00162F20000100000001 /* MessagePaneVM.swift */; };
 		A7TL00102F20000100000002 /* MessageTimelineVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00102F20000100000001 /* MessageTimelineVM.swift */; };
 		A7TL00182F20000100000002 /* MessageActionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00182F20000100000001 /* MessageActionHandler.swift */; };
 		26A072F92959F461006D8163 /* ContextMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26A072F82959F461006D8163 /* ContextMenuView.swift */; };
@@ -1025,9 +1027,11 @@
 		269B849326151AC10015BC72 /* libgit2.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libgit2.a; path = ../DEPS/arm64/lib/libgit2.a; sourceTree = "<group>"; };
 		269DA08428D0DA18007D51D6 /* libyaml-cpp.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = "libyaml-cpp.a"; path = "../DEPS/x86_64/lib/libyaml-cpp.a"; sourceTree = "<group>"; };
 		269DA09828E23D37007D51D6 /* MessageRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageRowView.swift; sourceTree = "<group>"; };
-		269DA09C28E23F57007D51D6 /* MessagesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesListView.swift; sourceTree = "<group>"; };
+		269DA09C28E23F57007D51D6 /* ConversationContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationContentView.swift; sourceTree = "<group>"; };
+		A7CM00162F20000100000003 /* MessagePaneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagePaneView.swift; sourceTree = "<group>"; };
 		A7TL00112F20000100000001 /* MessageTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageTimelineView.swift; sourceTree = "<group>"; };
-		269DA09E28E244F1007D51D6 /* MessagesListVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesListVM.swift; sourceTree = "<group>"; };
+		269DA09E28E244F1007D51D6 /* ConversationContentVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationContentVM.swift; sourceTree = "<group>"; };
+		A7CM00162F20000100000001 /* MessagePaneVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagePaneVM.swift; sourceTree = "<group>"; };
 		A7TL00102F20000100000001 /* MessageTimelineVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageTimelineVM.swift; sourceTree = "<group>"; };
 		A7TL00182F20000100000001 /* MessageActionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageActionHandler.swift; sourceTree = "<group>"; };
 		26A072F82959F461006D8163 /* ContextMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextMenuView.swift; sourceTree = "<group>"; };
@@ -3544,7 +3548,8 @@
 				2637E5622DDE274E00ACCF91 /* CallBannerView.swift */,
 				26EF35EE29075A5300D97E14 /* MessageStackView.swift */,
 				A7TS00102F20000100000001 /* ThreadSummaryView.swift */,
-				269DA09C28E23F57007D51D6 /* MessagesListView.swift */,
+				269DA09C28E23F57007D51D6 /* ConversationContentView.swift */,
+				A7CM00162F20000100000003 /* MessagePaneView.swift */,
 				A7TL00112F20000100000001 /* MessageTimelineView.swift */,
 				BB3B0A402971AEE30083CAD8 /* LocationSharingView.swift */,
 				BBB76E402966062C00A42DF5 /* MapView.swift */,
@@ -3573,7 +3578,8 @@
 			children = (
 				2637E5642DDE27B600ACCF91 /* CallBannerViewModel.swift */,
 				260C73F029196B66005C513F /* MessageReplyTargetVM.swift */,
-				269DA09E28E244F1007D51D6 /* MessagesListVM.swift */,
+				269DA09E28E244F1007D51D6 /* ConversationContentVM.swift */,
+				A7CM00162F20000100000001 /* MessagePaneVM.swift */,
 				A7TL00102F20000100000001 /* MessageTimelineVM.swift */,
 				A7TL00182F20000100000001 /* MessageActionHandler.swift */,
 				A7EH00102F20000300000001 /* MessageEditHistory.swift */,
@@ -4447,7 +4453,8 @@
 				26F1D8E62FC73C6E002AA754 /* PeerServicesAdapter.mm in Sources */,
 				2637E5662DDE662200ACCF91 /* Constants.swift in Sources */,
 				26069B6724C9FCE8002361A3 /* ObjCHandler.m in Sources */,
-				269DA09D28E23F57007D51D6 /* MessagesListView.swift in Sources */,
+				269DA09D28E23F57007D51D6 /* ConversationContentView.swift in Sources */,
+				A7CM00162F20000100000004 /* MessagePaneView.swift in Sources */,
 				A7TL00112F20000100000002 /* MessageTimelineView.swift in Sources */,
 				04399AAC1D1C304300E99CD9 /* AccountAdapter.mm in Sources */,
 				26E0731C2A918F7A006B6F03 /* SwiftUIViews.swift in Sources */,
@@ -4660,7 +4667,8 @@
 				9F5F2102C5C96402A066ADA0 /* GroupAvatarRenderer.swift in Sources */,
 				26F544A32C5AABD20069A7A4 /* CreateAccountView.swift in Sources */,
 				1A20417A1F1E547F00C08435 /* Stateable.swift in Sources */,
-				269DA09F28E244F1007D51D6 /* MessagesListVM.swift in Sources */,
+				269DA09F28E244F1007D51D6 /* ConversationContentVM.swift in Sources */,
+				A7CM00162F20000100000002 /* MessagePaneVM.swift in Sources */,
 				A7TL00102F20000100000002 /* MessageTimelineVM.swift in Sources */,
 				A7TL00182F20000100000002 /* MessageActionHandler.swift in Sources */,
 				A7EH00102F20000300000002 /* MessageEditHistory.swift in Sources */,
