@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62408818_843bb08f",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessageActionHandler.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T14:44:11Z",
+      "side": 1,
+      "message": "[error] Line 30: 🔴 `State` is used as the generic type for `PublishSubject`/`Observable`, but `MessageActionHandler` does not define `typealias State` (nor conform to `Stateable`), so this can fail to compile depending on module scope. Use the concrete type here (`ConversationState`) or add an explicit local typealias in this class. This aligns with the observed CI failure and keeps the navigation contract explicit.",
+      "revId": "5dd30167bc9ae457cf995a7c581f8f0231811c9b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
