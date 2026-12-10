@@ -30,9 +30,6 @@ enum MessageInfo: State {
 }
 
 enum MessagePanelState: State {
-    case send(messages: [OutgoingMessage])
-    case editMessage(content: String, messageId: String)
-    case registerTypingIndicator(typingStatus: Bool)
     case sendPhoto
     case openGalery
     case shareLocation
@@ -43,10 +40,6 @@ enum MessagePanelState: State {
 
     func toString() -> String {
         switch self {
-        case .send:
-            return "send message"
-        case .editMessage:
-            return "edit message"
         case .openGalery:
             return L10n.Alerts.uploadPhoto
         case .shareLocation:
@@ -219,7 +212,8 @@ class MessagesListVM: ObservableObject {
         self.timeline = MessageTimelineVM(injectionBag: injectionBag, transferHelper: transferHelper,
                                           actionHandler: self.actionHandler, conversation: conversation)
         self.locationSharingService = injectionBag.locationSharingService
-        self.messagePanel = MessagePanelVM(messagePanelState: self.messagePanelStateSubject)
+        self.messagePanel = MessagePanelVM(injectionBag: injectionBag, conversation: conversation,
+                                           messagePanelState: self.messagePanelStateSubject)
         self.voiceRecording = VoiceRecordingVM(injectionBag: injectionBag,
                                                transferHelper: transferHelper,
                                                messagePanelState: self.messagePanelStateSubject)

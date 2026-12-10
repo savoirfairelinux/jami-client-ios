@@ -18,6 +18,7 @@
 
 import XCTest
 import RxSwift
+import RxRelay
 import Combine
 @testable import Ring
 
@@ -65,7 +66,8 @@ final class MessageModelTests: XCTestCase {
     }
 
     func testReplyComposerTracksResolvedNameAndReleasesPreviousTarget() {
-        let panel = MessagePanelVM(messagePanelState: PublishSubject<State>())
+        let panel = MessagePanelVM(injectionBag: makeTestInjectionBag(), conversation: BehaviorRelay(value: nil),
+                                   messagePanelState: PublishSubject<State>())
         let first = replyMessage(author: jamiId1, name: "Alice".withYourselfSuffix())
         panel.configureReplyTo(message: first, quote: MessageReplyTargetVM(contextMenuState: PublishSubject<State>(), localJamiId: jamiId1, isIncoming: true))
         XCTAssertEqual(panel.inReplyTo, first.username)
