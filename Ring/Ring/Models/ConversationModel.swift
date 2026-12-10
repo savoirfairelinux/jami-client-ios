@@ -225,6 +225,15 @@ struct LoadedMessages {
     var reset = false
 }
 
+struct ReadReceipts: Equatable {
+    static let none = ReadReceipts(readPositions: [:], lastDelivered: nil)
+
+    /// The newest message each other member has read, by member id.
+    var readPositions: [String: String]
+    /// The newest own message delivered and newer than every loaded read position.
+    var lastDelivered: String?
+}
+
 struct ConversationInfo {
     var type: ConversationType
     /// contact hash for dialog, conversation title for multiparticipants
@@ -317,6 +326,7 @@ final class ConversationStreams {
     let unreadMessages = BehaviorRelay<Int>(value: 0)
     let allMessagesLoaded = BehaviorRelay<Bool>(value: false)
     let loadingOlderMessages = BehaviorRelay<Bool>(value: false)
+    let readReceipts = BehaviorRelay<ReadReceipts>(value: .none)
 
     init(info: ConversationInfo) {
         self.info = BehaviorRelay(value: info)
@@ -364,6 +374,10 @@ class ConversationModel: Equatable {
     /// Whether older messages have been requested and have not arrived yet.
     var isLoadingOlderMessages: Bool {
         return streams.loadingOlderMessages.value
+    }
+
+    var readReceipts: Observable<ReadReceipts> {
+        return streams.readReceipts.asObservable()
     }
 
     var hash: String {
