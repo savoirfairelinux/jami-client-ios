@@ -349,14 +349,6 @@ extension ConversationViewModel {
 // MARK: share message
 extension ConversationViewModel {
 
-    func slectContactsToShareMessage(message: MessageContentVM) {
-        guard message.message.type == .text || message.message.type == .fileTransfer else { return }
-        self.stateSubject.onNext(ConversationState.showContactPicker(callID: "", contactSelectedCB: nil, conversationSelectedCB: { [weak self] selectedItems in
-            guard let self = self, let selectedItems = selectedItems else { return }
-            self.swiftUIModel.actionHandler.forward(message, to: selectedItems)
-        }))
-    }
-
     /**
      Starts a collaborative document and opens it.
 
@@ -381,14 +373,6 @@ extension ConversationViewModel {
                 failed()
             })
             .disposed(by: self.disposeBag)
-    }
-
-    func openCollabDocument(documentId: String, name: String) {
-        self.stateSubject.onNext(
-            ConversationState.openCollabDocument(accountId: conversation.accountId,
-                                                 conversationId: conversation.id,
-                                                 documentId: documentId,
-                                                 name: name))
     }
 }
 
