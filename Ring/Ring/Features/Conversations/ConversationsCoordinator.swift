@@ -355,6 +355,7 @@ extension ConversationsCoordinator {
         )
         let pickerVC = createHostingVC(pickerView)
         pickerVC.modalPresentationStyle = .pageSheet
+        (conversationVC as? ContactPickerDismissHandler)?.contactPickerWillPresent()
         conversationVC.present(pickerVC, animated: true)
     }
 }

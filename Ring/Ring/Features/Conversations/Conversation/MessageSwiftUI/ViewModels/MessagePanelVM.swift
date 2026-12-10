@@ -107,6 +107,55 @@ struct DraftAttachmentStrip {
     }
 }
 
+enum MessagePanelState: State {
+    case sendPhoto
+    case openGalery
+    case shareLocation
+    case recordVido
+    case sendFile
+    case newCollabDocument
+    case microphonePermissionDenied
+
+    func toString() -> String {
+        switch self {
+        case .openGalery:
+            return L10n.Alerts.uploadPhoto
+        case .shareLocation:
+            return L10n.Alerts.locationSharing
+        case .recordVido:
+            return L10n.Alerts.recordVideoMessage
+        case .sendFile:
+            return L10n.Alerts.uploadFile
+        case .sendPhoto:
+            return L10n.Alerts.sendPhoto
+        case .newCollabDocument:
+            return L10n.Collab.newDocument
+        default:
+            return ""
+        }
+    }
+
+    func imageName() -> String {
+        switch self {
+        case .openGalery:
+            return "photo"
+        case .shareLocation:
+            return "location"
+        case .recordVido:
+            return "camera"
+        case .sendFile:
+            return "doc"
+        case .sendPhoto:
+            return "camera"
+        case .newCollabDocument:
+            return "square.and.pencil"
+        default:
+            return ""
+        }
+
+    }
+}
+
 class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
 
     @Published var placeholder = L10n.Conversation.messagePlaceholder
