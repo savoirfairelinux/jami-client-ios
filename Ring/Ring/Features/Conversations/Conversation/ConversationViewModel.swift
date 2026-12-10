@@ -466,19 +466,6 @@ extension ConversationViewModel {
     }
 }
 
-// MARK: file transfer
-extension ConversationViewModel {
-
-    func attach(displayName: String, kind: DraftAttachment.Kind, load: (@escaping (OutgoingMessage.Content?) -> Void) -> Void) {
-        self.swiftUIModel.messagePanel.attach(displayName: displayName, kind: kind, load: load)
-    }
-
-    func fileContent(copying url: URL, displayName: String) -> OutgoingMessage.Content? {
-        guard let copy = self.dataTransferService.copyFileForSending(from: url, displayName: displayName, conversation: self.conversation) else { return nil }
-        return .file(path: copy.path, displayName: displayName)
-    }
-}
-
 enum ConversationTrailingButton: Hashable {
     case peerSharing
     case audioCall

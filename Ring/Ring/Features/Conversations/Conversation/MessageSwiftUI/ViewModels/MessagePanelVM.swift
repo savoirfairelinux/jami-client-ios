@@ -283,6 +283,14 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
         conversationsService.sendText(text, to: conversation, parentId: parentId, from: account)
     }
 
+    /// Copies a picked file to where the conversation's files are sent from.
+    func fileContent(copying url: URL, displayName: String) -> OutgoingMessage.Content? {
+        guard let conversation = conversation,
+              let copy = dataTransferService.copyFileForSending(from: url, displayName: displayName,
+                                                                conversation: conversation) else { return nil }
+        return .file(path: copy.path, displayName: displayName)
+    }
+
     func attach(displayName: String, kind: DraftAttachment.Kind, load: (@escaping (OutgoingMessage.Content?) -> Void) -> Void) {
         let attachment = DraftAttachment(displayName: displayName, kind: kind)
         attachments.append(attachment)

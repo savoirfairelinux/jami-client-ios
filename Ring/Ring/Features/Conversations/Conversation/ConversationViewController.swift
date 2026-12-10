@@ -17,16 +17,13 @@
  */
 
 import UIKit
-import PhotosUI
 import RxSwift
 import Combine
 import SwiftyBeaver
 import Photos
-import MobileCoreServices
 import SwiftUI
 import RxRelay
 import CoreLocation
-import UniformTypeIdentifiers
 import CoreGraphics
 
 enum ConversationNavBarLayout {
@@ -59,12 +56,6 @@ enum ConversationNavBarLayout {
     }
 }
 
-enum DocumentPickerMode {
-    case picking
-    case saving
-    case none
-}
-
 enum ContextMenu: State {
     case forward(message: MessageContentVM)
     case share(items: [Any])
@@ -79,17 +70,18 @@ enum ContextMenu: State {
 }
 
 // swiftlint:disable type_body_length
-class ConversationViewController: UIHostingController<ConversationContainerView>,
-                                  UIImagePickerControllerDelegate,
-                                  UINavigationControllerDelegate,
-                                  PHPickerViewControllerDelegate {
+class ConversationViewController: UIHostingController<ConversationContainerView> {
 
     let disposeBag = DisposeBag()
     let log = SwiftyBeaver.self
     let photoSaver: PhotoLibrarySaving = SystemPhotoLibrarySaver()
 
     var viewModel: ConversationViewModel!
-    var currentDocumentPickerMode: DocumentPickerMode = .none
+    private lazy var attachmentPicker: AttachmentPickerPresenter = {
+        let picker = AttachmentPickerPresenter(composer: viewModel.swiftUIModel.messagePanel)
+        picker.presenter = self
+        return picker
+    }()
 
     let tapAction = BehaviorRelay<Bool>(value: false)
     var screenTapRecognizer: UITapGestureRecognizer!
@@ -207,15 +199,15 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
                 guard let self = self, let state = state as? MessagePanelState else { return }
                 switch state {
                 case .sendPhoto:
-                    self.takePicture()
+                    self.attachmentPicker.takePhoto()
                 case .openGalery:
-                    self.selectItemsFromPhotoLibrary()
+                    self.attachmentPicker.pickFromLibrary()
                 case .shareLocation:
                     self.startLocationSharing()
                 case .recordVido:
                     self.recordVideo()
                 case .sendFile:
-                    self.importDocument()
+                    self.attachmentPicker.pickDocument()
                 case .newCollabDocument:
                     self.promptNewCollabDocument()
                 case .microphonePermissionDenied:
@@ -251,16 +243,6 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
                 }
             })
             .disposed(by: disposeBag)
-    }
-
-    // MARK: - Document import
-
-    private func importDocument() {
-        currentDocumentPickerMode = .picking
-        let documentPicker = UIDocumentPickerViewController(forOpeningContentTypes: [UTType.item])
-        documentPicker.delegate = self
-        documentPicker.modalPresentationStyle = .formSheet
-        self.present(documentPicker, animated: true, completion: nil)
     }
 
     // MARK: - Collaborative documents
@@ -327,17 +309,6 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
         }
     }
 
-    func selectItemsFromPhotoLibrary() {
-        DispatchQueue.main.async { [weak self] in
-            guard let self = self else { return }
-            var config = PHPickerConfiguration()
-            config.selectionLimit = 0
-            let pickerViewController = PHPickerViewController(configuration: config)
-            pickerViewController.delegate = self
-            self.present(pickerViewController, animated: true, completion: nil)
-        }
-    }
-
     func recordVideo() {
         if AVCaptureDevice.authorizationStatus(for: AVMediaType.audio) == AVAuthorizationStatus.authorized {
             if AVCaptureDevice.authorizationStatus(for: AVMediaType.video) == AVAuthorizationStatus.authorized {
@@ -374,119 +345,6 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
             })
         }
     }
-
-    func takePicture() {
-        if UIImagePickerController.isSourceTypeAvailable(UIImagePickerController.SourceType.camera) {
-            let imagePicker = UIImagePickerController()
-            imagePicker.delegate = self
-            imagePicker.sourceType = UIImagePickerController.SourceType.camera
-            imagePicker.cameraDevice = UIImagePickerController.CameraDevice.rear
-            imagePicker.modalPresentationStyle = .overFullScreen
-            self.present(imagePicker, animated: false, completion: nil)
-        }
-    }
-
-    func fixImageOrientation(image: UIImage) -> UIImage {
-        UIGraphicsBeginImageContext(image.size)
-        image.draw(at: .zero)
-        let newImage = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        return newImage ?? image
-    }
-
-    // MARK: - PHPickerViewControllerDelegate
-
-    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
-        picker.dismiss(animated: true, completion: nil)
-        results.forEach { (result) in
-            let imageFileName: String = result.itemProvider.suggestedName ?? "file"
-            let provider = result.itemProvider
-            switch getAssetTypeFrom(itemProvider: provider) {
-            case .gif:
-                let displayName = imageFileName + ".gif"
-                viewModel.attach(displayName: displayName, kind: .image) { completion in
-                    provider.loadDataRepresentation(forTypeIdentifier: UTType.gif.identifier) { (data, _) in
-                        completion(data.map { .data(displayName: displayName, data: $0) })
-                    }
-                }
-            case .image:
-                let displayName = imageFileName + ".jpeg"
-                viewModel.attach(displayName: displayName, kind: .image) { completion in
-                    provider.loadObject(ofClass: UIImage.self) { (object, _) in
-                        completion((object as? UIImage)?.jpegData(compressionQuality: 0.5).map { .data(displayName: displayName, data: $0) })
-                    }
-                }
-            case .video:
-                let displayName = imageFileName + ".mov"
-                let viewModel: ConversationViewModel = self.viewModel
-                viewModel.attach(displayName: displayName, kind: .video) { completion in
-                    provider.loadFileRepresentation(forTypeIdentifier: UTType.movie.identifier) { (url, _) in
-                        completion(url.flatMap { viewModel.fileContent(copying: $0, displayName: displayName) })
-                    }
-                }
-            default:
-                break
-            }
-        }
-    }
-
-    private func getAssetTypeFrom(itemProvider: NSItemProvider) -> FileTransferType {
-        if itemProvider.hasItemConformingToTypeIdentifier(UTType.gif.identifier) {
-            return .gif
-        } else if itemProvider.canLoadObject(ofClass: UIImage.self) {
-            return .image
-        } else if itemProvider.hasItemConformingToTypeIdentifier(UTType.movie.identifier) {
-            return .video
-        } else {
-            return .unknown
-        }
-    }
-
-    // MARK: - UIImagePickerControllerDelegate
-    internal func imagePickerController(_ picker: UIImagePickerController,
-                                        didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
-
-        picker.dismiss(animated: true, completion: nil)
-
-        var image: UIImage!
-
-        if picker.sourceType == UIImagePickerController.SourceType.camera {
-            if let img = info[.editedImage] as? UIImage {
-                image = img
-            } else if let img = info[.originalImage] as? UIImage {
-                image = fixImageOrientation(image: img)
-            }
-            let imageFileName = "IMG.jpeg"
-            guard let imageData = image.jpegData(compressionQuality: 0.5) else { return }
-            viewModel.attach(displayName: imageFileName, kind: .image) { $0(.data(displayName: imageFileName, data: imageData)) }
-            return
-        }
-        guard picker.sourceType == UIImagePickerController.SourceType.photoLibrary,
-              let phAsset = info[UIImagePickerController.InfoKey.phAsset] as? PHAsset else { return }
-        let imageFileName = phAsset.value(forKey: "filename") as? String ?? "Unknown"
-        if phAsset.mediaType == .image {
-            if let img = info[.editedImage] as? UIImage {
-                image = img
-            } else if let img = info[.originalImage] as? UIImage {
-                image = img
-            }
-            guard let imageData = image.jpegData(compressionQuality: 0.5) else { return }
-            viewModel.attach(displayName: imageFileName, kind: .image) { $0(.data(displayName: imageFileName, data: imageData)) }
-            return
-        }
-        guard phAsset.mediaType == .video else { return }
-        let viewModel: ConversationViewModel = self.viewModel
-        viewModel.attach(displayName: imageFileName, kind: .video) { completion in
-            PHImageManager
-                .default()
-                .requestAVAsset(forVideo: phAsset,
-                                options: PHVideoRequestOptions(),
-                                resultHandler: { (asset, _, _) in
-                                    completion((asset as? AVURLAsset).flatMap { viewModel.fileContent(copying: $0.url, displayName: imageFileName) })
-                                })
-        }
-    }
-
 }
 
 // MARK: - Location sharing
@@ -552,29 +410,6 @@ extension ConversationViewController: UIGestureRecognizerDelegate {
 extension ConversationViewController: ContactPickerDismissHandler {
     func contactPickerDidDismiss() {
         view.addGestureRecognizer(screenTapRecognizer)
-    }
-}
-
-// MARK: - UIDocumentPickerDelegate
-extension ConversationViewController: UIDocumentPickerDelegate {
-    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        if currentDocumentPickerMode == .picking {
-            if let url = urls.first, url.startAccessingSecurityScopedResource() {
-                let filePath = url.absoluteURL.path
-                log.debug("Successfully imported \(filePath)")
-                let fileName = url.absoluteURL.lastPathComponent
-                let isImage = UTType(filenameExtension: url.pathExtension)?.conforms(to: .image) ?? false
-                let viewModel: ConversationViewModel = self.viewModel
-                viewModel.attach(displayName: fileName, kind: isImage ? .image : .document) { completion in
-                    DispatchQueue.global(qos: .userInitiated).async {
-                        let content = viewModel.fileContent(copying: url, displayName: fileName)
-                        url.stopAccessingSecurityScopedResource()
-                        completion(content)
-                    }
-                }
-            }
-        }
-        currentDocumentPickerMode = .none
     }
 }
 
@@ -662,9 +497,7 @@ extension ConversationViewController {
             print("File does not exist at path: \(fileURL.path)")
             return
         }
-        currentDocumentPickerMode = .saving
         let documentPicker = UIDocumentPickerViewController(forExporting: [fileURL], asCopy: true)
-        documentPicker.delegate = self
         documentPicker.modalPresentationStyle = .formSheet
         self.present(documentPicker, animated: true)
     }
