@@ -34,6 +34,12 @@ private final class ConversationRecord {
             self.updateAllMessagesLoaded()
         }
     }
+    private var readPositions = [String: String]() {
+        didSet {
+            guard oldValue != readPositions else { return }
+            self.updateReadReceipts()
+        }
+    }
     var lastMessage: MessageModel?
     private(set) var unreadGeneration = 0
     private(set) var lastReadMarkedAsRead: String?
@@ -42,10 +48,62 @@ private final class ConversationRecord {
         let streams = ConversationStreams(info: info)
         self.streams = streams
         self.conversation = ConversationModel(id: id, accountId: accountId, streams: streams)
+        self.readMembers(of: info)
+    }
+
+    func setInfo(_ info: ConversationInfo) {
+        self.streams.info.accept(info)
+        self.readMembers(of: info)
+    }
+
+    // MARK: read receipts
+
+    private func readMembers(of info: ConversationInfo) {
+        for participant in info.participants where !participant.isLocal {
+            self.setReadPosition(participant.lastDisplayed, for: participant.jamiId)
+        }
+    }
+
+    /// The daemon reports every loaded message up to a new read position, in no
+    /// order, so a position only moves to a newer message. A position whose
+    /// message is not loaded gives way to any loaded one.
+    private func setReadPosition(_ messageId: String, for jamiId: String) {
+        guard !messageId.isEmpty, !jamiId.isEmpty else { return }
+        if let current = self.readPositions[jamiId] {
+            if current == messageId { return }
+            if let currentAge = self.age(of: current),
+               self.age(of: messageId).map({ currentAge < $0 }) ?? true {
+                return
+            }
+        }
+        self.readPositions[jamiId] = messageId
+    }
+
+    /// How many loaded messages are newer than this one.
+    private func age(of messageId: String) -> Int? {
+        guard let index = self.messages.firstIndex(where: { $0.id == messageId }) else { return nil }
+        // Swarm messages are kept newest first, others oldest first.
+        return self.conversation.isSwarm() ? index : self.messages.count - 1 - index
+    }
+
+    func updateReadReceipts() {
+        let receipts = ReadReceipts(readPositions: self.readPositions, lastDelivered: self.lastDeliveredMessage())
+        if self.streams.readReceipts.value != receipts {
+            self.streams.readReceipts.accept(receipts)
+        }
+    }
+
+    private func lastDeliveredMessage() -> String? {
+        let newestFirst = self.conversation.isSwarm() ? AnySequence(self.messages) : AnySequence(self.messages.reversed())
+        guard let delivered = newestFirst.first(where: { $0.isDelivered() }),
+              let deliveredAge = self.age(of: delivered.id) else { return nil }
+        let readAges = self.readPositions.values.compactMap { self.age(of: $0) }
+        return readAges.allSatisfy { deliveredAge < $0 } ? delivered.id : nil
     }
 
     func appendNonSwarm(messages newMessages: [MessageModel]) {
         self.messages.append(contentsOf: newMessages)
+        self.updateReadReceipts()
         let newestFirst = Array(newMessages.reversed())
         self.streams.newMessages.accept(LoadedMessages(messages: newestFirst, fromHistory: false))
         self.updateNonSwarmUnreadCount()
@@ -62,6 +120,7 @@ private final class ConversationRecord {
                 self.appendNonSwarm(messages: missing)
             } else {
                 self.messages = (self.messages + missing).sorted { $0.receivedDate < $1.receivedDate }
+                self.updateReadReceipts()
                 self.streams.newMessages.accept(LoadedMessages(messages: [MessageModel](), fromHistory: false,
                                                                reset: true))
                 self.streams.newMessages.accept(LoadedMessages(messages: Array(self.messages.reversed()),
@@ -106,6 +165,7 @@ private final class ConversationRecord {
     func clearMessages() {
         self.messages = [MessageModel]()
         self.pendingHistoryRequests.removeAll()
+        self.updateReadReceipts()
         self.streams.newMessages.accept(LoadedMessages(messages: [MessageModel](), fromHistory: false,
                                                        reset: true))
         self.lastMessage = nil
@@ -144,13 +204,18 @@ private final class ConversationRecord {
         guard let message = self.updateMessage(messageId: swarmMessage.id, {
             $0.messageUpdated(message: swarmMessage, localJamiId: localJamiId)
         }) else { return }
+        self.updateReadReceipts()
         self.streams.messagesUpdated.onNext([message])
     }
 
     func messageStatusUpdated(status: MessageStatus, messageId: String, jamiId: String) {
+        if status == .displayed {
+            self.setReadPosition(messageId, for: jamiId)
+        }
         guard let message = self.updateMessage(messageId: messageId, {
             $0.messageStatusUpdated(status: status, jamiId: jamiId)
         }) else { return }
+        self.updateReadReceipts()
         self.streams.messagesUpdated.onNext([message])
     }
 
@@ -159,7 +224,9 @@ private final class ConversationRecord {
             (!messageId.isEmpty && message.id == messageId) ||
                 (message.type == .fileTransfer && message.daemonId == transferId)
         }) else { return }
-        self.streams.messagesUpdated.onNext([self.updateMessage(at: index, { $0.transferStatus = status })])
+        let message = self.updateMessage(at: index, { $0.transferStatus = status })
+        self.updateReadReceipts()
+        self.streams.messagesUpdated.onNext([message])
     }
 
     private func updateAllMessagesLoaded() {
@@ -413,6 +480,7 @@ final class ConversationStore {
         } else {
             record.messages.insert(contentsOf: newMessages, at: 0)
         }
+        record.updateReadReceipts()
 
         self.scheduleSort()
 
@@ -663,7 +731,7 @@ final class ConversationStore {
     private func makeRecord(id: String, accountId: String, info: ConversationInfo,
                             reusing candidates: [ConversationRecord]) -> ConversationRecord {
         if let existing = Self.record(id: id, accountId: accountId, in: candidates) {
-            existing.streams.info.accept(info)
+            existing.setInfo(info)
             return existing
         }
         return ConversationRecord(id: id, accountId: accountId, info: info)
@@ -706,7 +774,7 @@ final class ConversationStore {
     private func update(_ record: ConversationRecord, _ change: (inout ConversationInfo) -> Void) {
         var conversationInfo = record.streams.info.value
         change(&conversationInfo)
-        record.streams.info.accept(conversationInfo)
+        record.setInfo(conversationInfo)
     }
 
     private func publishNewConversation(conversationId: String, accountId: String, records: inout [ConversationRecord]) {
