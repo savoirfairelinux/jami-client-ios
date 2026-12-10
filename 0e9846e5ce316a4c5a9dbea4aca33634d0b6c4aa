@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88c71db_aed5e237",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessageTimelineVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T14:34:09Z",
+      "side": 1,
+      "message": "[error] Line 214: 🔴 `conversation` is force-unwrapped via `conversationSource.value` and used unguarded in `makeAvatarFactory()`. `conversationSource` is optional and is already treated as possibly nil elsewhere in this patch, so this path can crash if the view asks for an avatar factory before the relay is populated (or during a conversation swap). Guard `conversationSource.value` and return a safe fallback (or delay factory creation) instead of force-unwrapping.",
+      "revId": "0e9846e5ce316a4c5a9dbea4aca33634d0b6c4aa",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81aa4d50_fe353058",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessagesListVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T14:34:09Z",
+      "side": 1,
+      "message": "[warning] Line 166: 🟡 `load(_:)` replaces `callBannerViewModel`, but this property is not `@Published` and `MessagesListView` stores a separate observed reference from init. During conversation replacement, the banner can remain bound to the previous conversation instance/state. Expose the banner through a published property (or read it directly from `model` in `body`) so swaps are deterministic.",
+      "revId": "0e9846e5ce316a4c5a9dbea4aca33634d0b6c4aa",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
