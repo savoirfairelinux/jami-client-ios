@@ -39,7 +39,6 @@ enum MessagePanelState: State {
     case recordVido
     case sendFile
     case newCollabDocument
-    case joinActiveCall(call: ActiveCall, withVideo: Bool)
     case microphonePermissionDenied
 
     func toString() -> String {
@@ -156,7 +155,7 @@ class MessagesListVM: ObservableObject {
     let voiceRecording: VoiceRecordingVM
     var currentlyTypingUsers: Set<String> = []
     private var typingNamesDisposeBag = DisposeBag()
-    var callBannerViewModel: CallBannerViewModel
+    let callBannerViewModel: CallBannerViewModel
     private let injectionBag: InjectionBag
 
     let actionHandler: MessageActionHandler
@@ -164,6 +163,10 @@ class MessagesListVM: ObservableObject {
     private let messagePanelStateSubject = PublishSubject<State>()
     lazy var messagePanelState: Observable<State> = {
         return self.messagePanelStateSubject.asObservable()
+    }()
+    private let callBannerStateSubject = PublishSubject<State>()
+    lazy var callBannerState: Observable<State> = {
+        return self.callBannerStateSubject.asObservable()
     }()
 
     var conversationDisposeBag = DisposeBag()
@@ -181,7 +184,6 @@ class MessagesListVM: ObservableObject {
         self.conversationDisposeBag = DisposeBag()
         self.subscribePermissions(conversation: conversation)
         self.updatePreferences()
-        self.callBannerViewModel = CallBannerViewModel(injectionBag: self.injectionBag, conversation: conversation, state: self.messagePanelStateSubject)
         self.messagePanel.canWriteDocuments = conversation.isSwarm()
         self.permissions = conversation.permissions
         self.voiceRecording.conversation = conversation
@@ -222,8 +224,8 @@ class MessagesListVM: ObservableObject {
                                                transferHelper: transferHelper,
                                                messagePanelState: self.messagePanelStateSubject)
         self.callBannerViewModel = CallBannerViewModel(injectionBag: injectionBag,
-                                                       conversation: conversation.value ?? ConversationModel(type: .invitesOnly),
-                                                       state: self.messagePanelStateSubject)
+                                                       conversation: conversation.asObservable(),
+                                                       state: self.callBannerStateSubject)
 
         self.voiceRecording.onSend = self.messagePanel.send
         self.voiceRecording.onStart = self.messagePanel.discardDraftAttachments

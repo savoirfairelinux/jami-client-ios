@@ -225,8 +225,6 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
                     self.promptNewCollabDocument()
                 case .registerTypingIndicator(let typingStatus):
                     self.viewModel.setIsComposingMsg(isComposing: typingStatus)
-                case .joinActiveCall(call: let call, withVideo: let withVideo):
-                    self.viewModel.joinActiveCall(call: call, withVideo: withVideo)
                 case .microphonePermissionDenied:
                     self.showNoPermissionsAlert(title: L10n.Alerts.noMediaPermissionsTitle)
                 }

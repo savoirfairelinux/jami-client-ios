@@ -26,26 +26,26 @@ class CallBannerViewModel: ObservableObject {
     @Published var activeCalls: [ActiveCall] = []
 
     private let callService: CallService
-    private let conversation: ConversationModel
     private let disposeBag = DisposeBag()
     private let state: PublishSubject<State>
 
-    init(injectionBag: InjectionBag, conversation: ConversationModel, state: PublishSubject<State>) {
+    /// Follows the screen's conversation, so it stays the same object when
+    /// a temporary conversation becomes a real one.
+    init(injectionBag: InjectionBag, conversation: Observable<ConversationModel?>, state: PublishSubject<State>) {
         self.callService = injectionBag.callService
-        self.conversation = conversation
         self.state = state
 
-        setupCallSubscription()
+        setupCallSubscription(conversation: conversation)
     }
 
-    private func setupCallSubscription() {
-        callService.activeCalls
+    private func setupCallSubscription(conversation: Observable<ConversationModel?>) {
+        Observable.combineLatest(conversation.compactMap { $0 }, callService.activeCalls)
             .observe(on: MainScheduler.instance)
-            .subscribe(onNext: { [weak self] accountTrackers in
+            .subscribe(onNext: { [weak self] conversation, accountTrackers in
                 guard let self = self else { return }
 
-                let incomingCalls = accountTrackers[self.conversation.accountId]?
-                    .incomingNotAcceptedCalls(for: self.conversation.id) ?? []
+                let incomingCalls = accountTrackers[conversation.accountId]?
+                    .incomingNotAcceptedCalls(for: conversation.id) ?? []
 
                 self.activeCalls = incomingCalls
                 self.isVisible = !incomingCalls.isEmpty
@@ -54,10 +54,10 @@ class CallBannerViewModel: ObservableObject {
     }
 
     func acceptVideoCall(for call: ActiveCall) {
-        self.state.onNext(MessagePanelState.joinActiveCall(call: call, withVideo: true))
+        self.state.onNext(ConversationState.startCall(contactRingId: call.constructURI(), userName: ""))
     }
 
     func acceptAudioCall(for call: ActiveCall) {
-        self.state.onNext(MessagePanelState.joinActiveCall(call: call, withVideo: false))
+        self.state.onNext(ConversationState.startAudioCall(contactRingId: call.constructURI(), userName: ""))
     }
 }

@@ -109,6 +109,11 @@ class ConversationViewModel: Stateable, ObservableObject {
             }
             .store(in: &cancellables)
 
+        swiftUIModel.callBannerState
+            .subscribe(onNext: { [weak self] state in
+                self?.stateSubject.onNext(state)
+            })
+            .disposed(by: disposeBag)
         bindRow()
         subscribeTrailingButtons()
         row.conversationChanges
@@ -256,15 +261,6 @@ class ConversationViewModel: Stateable, ObservableObject {
             from: conversation.accountId,
             isComposing: isComposing
         )
-    }
-
-    func joinActiveCall(call: ActiveCall, withVideo: Bool) {
-        let callURI = call.constructURI()
-        if withVideo {
-            stateSubject.onNext(ConversationState.startCall(contactRingId: callURI, userName: ""))
-        } else {
-            stateSubject.onNext(ConversationState.startAudioCall(contactRingId: callURI, userName: ""))
-        }
     }
 
     func startCall() {
