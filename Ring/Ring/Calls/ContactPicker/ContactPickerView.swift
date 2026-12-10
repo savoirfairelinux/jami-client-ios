@@ -26,6 +26,7 @@ enum ContactPickerType {
 }
 
 protocol ContactPickerDismissHandler: AnyObject {
+    func contactPickerWillPresent()
     func contactPickerDidDismiss()
 }
 

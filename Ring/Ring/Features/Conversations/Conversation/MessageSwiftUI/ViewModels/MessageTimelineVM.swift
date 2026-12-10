@@ -21,11 +21,17 @@ import RxSwift
 import RxRelay
 import SwiftUI
 
+enum MessageInfo: State {
+    case updateRead(messageId: String, message: MessageReadObserver)
+    case updateDisplayname(jamiId: String, message: NameObserver)
+    case openThread(messageId: String)
+}
+
 // swiftlint:disable type_body_length
 // swiftlint:disable file_length
 final class MessageTimelineVM: ObservableObject {
     let contextMenuModel: ContextMenuVM
-    let reactionActions: ReactionActions
+    private let reactionActions: ReactionActions
     @Published private(set) var messagesModels = [MessageContainerModel]() {
         didSet {
             self.refreshListedMessages()
@@ -148,7 +154,6 @@ final class MessageTimelineVM: ObservableObject {
         self.reactionActions = ReactionActions(conversationService: injectionBag.conversationsService)
         self.contextMenuModel = ContextMenuVM(reactionActions: self.reactionActions)
         self.subscribeReplyTarget()
-        self.subscribeMessagesActions()
         self.subscribeTimeChanges()
     }
 
@@ -584,23 +589,7 @@ final class MessageTimelineVM: ObservableObject {
     }
     // swiftlint:enable cyclomatic_complexity
 
-    private func subscribeMessagesActions() {
-        self.contextMenuState
-            .subscribe(onNext: { [weak self] (state) in
-                guard let self = self, let state = state as? ContextMenu else { return }
-                switch state {
-                case .delete(message: let message):
-                    self.deleteMessage(message: message)
-                case .scrollToReplyTarget(messageId: let messageId):
-                    self.scrollToTargetReply(messageId: messageId)
-                default:
-                    break
-                }
-            })
-            .disposed(by: self.disposeBag)
-    }
-
-    private func scrollToTargetReply(messageId: String) {
+    func scrollToTargetReply(messageId: String) {
         /*
          If the required message is already loaded, simply scroll to it;
          otherwise, load conversation until the required message.
@@ -620,7 +609,7 @@ final class MessageTimelineVM: ObservableObject {
         return quote
     }
 
-    private func deleteMessage(message: MessageContentVM) {
+    func deleteMessage(message: MessageContentVM) {
         guard let container = self.getMessage(messageId: message.message.id),
               container.message.type == .text || container.message.type == .fileTransfer else { return }
         let messageId = container.message.id
@@ -643,6 +632,16 @@ final class MessageTimelineVM: ObservableObject {
     func loadMore() {
         guard !self.conversation.isLoadingOlderMessages, !self.conversation.allMessagesLoaded else { return }
         self.conversationService.loadOlderMessages(of: self.conversation)
+    }
+
+    func reactionChoices(forMessage messageId: String) -> ReactionChoices? {
+        guard let message = getMessage(messageId: messageId)?.message else { return nil }
+        return reactionActions.choices(on: message)
+    }
+
+    func react(toMessage messageId: String, with emoji: String) {
+        guard let message = getMessage(messageId: messageId)?.message else { return }
+        reactionActions.toggle(emoji, on: message)
     }
 
     func scrollToTheBottom() {
