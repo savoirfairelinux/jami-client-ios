@@ -35,8 +35,10 @@ struct MessageGrouping {
 
     /// `endingGroups` are messages followed by something across the list, such as
     /// a thread's replies divider: the next message starts a new group.
+    /// `endingBubbleGroups` have something under their bubble, such as a thread
+    /// summary: like reactions, it ends the run of joined bubbles.
     static func groupings(newestFirst messages: [MessageModel], isGroupConversation: Bool,
-                          endingGroups: Set<String> = []) -> [MessageGrouping] {
+                          endingGroups: Set<String> = [], endingBubbleGroups: Set<String> = []) -> [MessageGrouping] {
         let boundaries = self.boundaries(newestFirst: messages)
         return messages.indices.map { index in
             let message = messages[index]
@@ -47,7 +49,8 @@ struct MessageGrouping {
             let showsContactInfo = isGroupConversation && message.incoming
             return MessageGrouping(startsNewDay: boundaries[index].startsNewDay,
                                    sequencing: sequencing,
-                                   bubbleSequencing: bubbleSequencing(sequencing, at: index, in: messages),
+                                   bubbleSequencing: bubbleSequencing(sequencing, at: index, in: messages,
+                                                                      endingBubbleGroups: endingBubbleGroups),
                                    endsEmojiRun: endsEmojiRun(at: index, in: messages, boundaries: boundaries),
                                    displaysName: showsContactInfo && isFirst,
                                    displaysAvatar: showsContactInfo && isLast)
@@ -107,10 +110,14 @@ struct MessageGrouping {
         return sequencing(startsSequence: startsSequence, endsSequence: endsSequence)
     }
 
-    private static func bubbleSequencing(_ sequencing: MessageSequencing, at index: Int, in messages: [MessageModel]) -> MessageSequencing {
-        let olderHasReactions = index + 1 < messages.count && !messages[index + 1].reactions.isEmpty
-        let startsSequence = sequencing == .singleMessage || sequencing == .firstOfSequence || olderHasReactions
-        let endsSequence = sequencing == .singleMessage || sequencing == .lastOfSequence || !messages[index].reactions.isEmpty
+    private static func bubbleSequencing(_ sequencing: MessageSequencing, at index: Int, in messages: [MessageModel],
+                                         endingBubbleGroups: Set<String>) -> MessageSequencing {
+        func hasSomethingUnder(_ message: MessageModel) -> Bool {
+            return !message.reactions.isEmpty || endingBubbleGroups.contains(message.id)
+        }
+        let olderHasSomethingUnder = index + 1 < messages.count && hasSomethingUnder(messages[index + 1])
+        let startsSequence = sequencing == .singleMessage || sequencing == .firstOfSequence || olderHasSomethingUnder
+        let endsSequence = sequencing == .singleMessage || sequencing == .lastOfSequence || hasSomethingUnder(messages[index])
         return self.sequencing(startsSequence: startsSequence, endsSequence: endsSequence)
     }
 

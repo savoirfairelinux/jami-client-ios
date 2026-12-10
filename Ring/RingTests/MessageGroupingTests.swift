@@ -90,6 +90,15 @@ final class MessageGroupingTests: XCTestCase {
         XCTAssertEqual(result.map(\.displaysName), [true, true])
     }
 
+    func testThreadSummaryEndsBubbleGroupOnly() {
+        let root = message(0)
+        let result = MessageGrouping.groupings(newestFirst: [message(1), root], isGroupConversation: false,
+                                               endingBubbleGroups: [root.id]).reversed().map { $0 }
+
+        XCTAssertEqual(result.map(\.sequencing), [.firstOfSequence, .lastOfSequence])
+        XCTAssertEqual(result.map(\.bubbleSequencing), [.singleMessage, .singleMessage])
+    }
+
     func testMemberEventsGroupWithinIntervalFromFirstEvent() {
         let join: (inout MessageData) -> Void = { $0.type = .contact(.join) }
         let result = groupings([message(0, join), message(6, join), message(12, join)])
