@@ -34,6 +34,7 @@ extension UIImage {
 
     class func delayForImageAtIndex(_ index: Int, source: CGImageSource) -> Double {
         let defaultDelay = 0.1
+        let unplayableDelay = 0.01
 
         guard let properties = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as NSDictionary?,
               let gifProperties = properties[kCGImagePropertyGIFDictionary] as? NSDictionary else {
@@ -41,16 +42,16 @@ extension UIImage {
         }
 
         if let delay = (gifProperties[kCGImagePropertyGIFUnclampedDelayTime] as? NSNumber)?.doubleValue,
-           delay > 0, delay.isFinite {
-            return max(delay, defaultDelay)
+           delay > unplayableDelay, delay.isFinite {
+            return delay
         }
 
         guard let delay = (gifProperties[kCGImagePropertyGIFDelayTime] as? NSNumber)?.doubleValue,
-              delay.isFinite else {
+              delay > unplayableDelay, delay.isFinite else {
             return defaultDelay
         }
 
-        return max(delay, defaultDelay)
+        return delay
     }
 
     class func gcdForPair(_ varA: Int?, _ varB: Int?) -> Int {
