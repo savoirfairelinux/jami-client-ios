@@ -31,7 +31,7 @@ enum ContextMenu: State {
     case edit(message: MessageContentVM)
     case scrollToReplyTarget(messageId: String)
     case openCollabDocument(documentId: String, name: String)
-    case openThread(messageId: String)
+    case openThread(rootId: String, focusMessageId: String?)
 }
 
 /// Handles the actions of a screen's messages: it does the data ones itself,

@@ -99,8 +99,9 @@ class ConversationViewModel: Stateable, ObservableObject {
         Observable.merge(content.callBannerState, content.messagePane.navigation)
             .subscribe(onNext: { [weak self] state in
                 guard let self = self else { return }
-                if case ContextMenu.openThread(let rootId) = state {
-                    self.stateSubject.onNext(ConversationState.openThread(row: self.row, rootId: rootId))
+                if case ContextMenu.openThread(let rootId, let focusMessageId) = state {
+                    self.stateSubject.onNext(ConversationState.openThread(row: self.row, rootId: rootId,
+                                                                          focusMessageId: focusMessageId))
                     return
                 }
                 self.stateSubject.onNext(state)
