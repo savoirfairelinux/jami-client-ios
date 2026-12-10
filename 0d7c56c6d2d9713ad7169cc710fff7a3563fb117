@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee06002_3bed3bbd",
+        "filename": "Ring/Ring/Services/Conversations/ConversationStore.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T15:05:15Z",
+      "side": 1,
+      "message": "[warning] Line 52: 🟡 `readMembers(of:)` only adds/updates entries and never removes read positions for members who are no longer in `info.participants`. After membership changes, stale entries can remain in `readPositions`, producing ghost receipts and potentially suppressing `lastDelivered` because `lastDeliveredMessage()` checks all stored positions. Rebuild `readPositions` from current non-local participants (or remove missing IDs) when info is refreshed.",
+      "revId": "0d7c56c6d2d9713ad7169cc710fff7a3563fb117",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1217ca69_afd3b5b5",
+        "filename": "Ring/Ring/Services/Conversations/ConversationStore.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T15:05:15Z",
+      "side": 1,
+      "message": "[warning] Line 87: 🟡 `lastDeliveredMessage()` is documented and intended to return the newest **own** delivered message, but it currently picks the newest delivered message regardless of author. If an incoming message can satisfy `isDelivered()`, read receipts may publish the wrong `lastDelivered`. Filter by local author (or make `isDelivered()` contract explicitly outgoing-only and enforce it here).",
+      "revId": "0d7c56c6d2d9713ad7169cc710fff7a3563fb117",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
