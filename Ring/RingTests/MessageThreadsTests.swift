@@ -56,6 +56,14 @@ final class MessageThreadsTests: XCTestCase {
         XCTAssertEqual(loadedNewestFirst.summary(of: "a")?.replyCount, 3)
     }
 
+    func testFiltersListWhatTheyShow() {
+        let index = threads([message("a"), message("b", replyTo: "a"), message("c")])
+
+        XCTAssertEqual(["a", "b", "c"].filter { TimelineFilter.conversation.lists($0, in: index) }, ["a", "b", "c"])
+        XCTAssertEqual(["a", "b", "c"].filter { TimelineFilter.threadedView.lists($0, in: index) }, ["a", "c"])
+        XCTAssertEqual(["a", "b", "c"].filter { TimelineFilter.thread(rootId: "a").lists($0, in: index) }, ["a", "b"])
+    }
+
     func testReplyCycleStaysUnthreaded() {
         let result = threads([message("a", replyTo: "b"), message("b", replyTo: "a")])
 

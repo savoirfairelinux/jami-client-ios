@@ -74,6 +74,13 @@ final class ConversationReadReceiptsTests: XCTestCase {
         XCTAssertNil(receipts(of: conversation).lastDelivered)
     }
 
+    func testReaderOfAHiddenMessageShowsUnderTheNewestListedOneBeforeIt() {
+        let readers = MessageTimelineVM.readers(of: [jamiId2: "reply", jamiId1: "c"], loadedNewestFirst: ["c", "reply", "b", "a"],
+                                                listed: ["c", "b", "a"])
+
+        XCTAssertEqual(readers, ["b": [jamiId2], "c": [jamiId1]])
+    }
+
     // MARK: helpers
 
     private func receipts(of conversation: ConversationModel) -> ReadReceipts {

@@ -26,6 +26,27 @@ enum MessageInfo: State {
     case openThread(messageId: String)
 }
 
+/// Which of the conversation's loaded messages a timeline lists.
+enum TimelineFilter: Equatable {
+    /// Every message.
+    case conversation
+    /// Every message except replies in a thread, which show as a summary under their root.
+    case threadedView
+    /// One thread: its root and its replies.
+    case thread(rootId: String)
+
+    func lists(_ messageId: String, in threads: MessageThreads) -> Bool {
+        switch self {
+        case .conversation:
+            return true
+        case .threadedView:
+            return !threads.isReplyInThread(messageId)
+        case .thread(let rootId):
+            return messageId == rootId || threads.rootId(of: messageId) == rootId
+        }
+    }
+}
+
 // swiftlint:disable type_body_length
 // swiftlint:disable file_length
 final class MessageTimelineVM: ObservableObject {
@@ -38,7 +59,7 @@ final class MessageTimelineVM: ObservableObject {
     }
     @Published private(set) var listedMessages = [MessageContainerModel]()
     private var threads = MessageThreads.empty
-    private var isThreadedView = false
+    private var filter: TimelineFilter
     private var threadedViewDisposeBag = DisposeBag()
     @Published var scrollToId: String?
     @Published private(set) var scrollToReplyTarget: String? // message id of a reply target that we should scroll
@@ -100,8 +121,6 @@ final class MessageTimelineVM: ObservableObject {
     private let disposeBag = DisposeBag()
 
     private var readReceipts = ReadReceipts.none
-    // The members shown under each message, by message id.
-    private var readersByMessage = [String: [String]]()
     private let conversationSource: BehaviorRelay<ConversationModel?>
     private var conversation: ConversationModel! {
         return conversationSource.value
@@ -120,7 +139,8 @@ final class MessageTimelineVM: ObservableObject {
     }
 
     init(injectionBag: InjectionBag, transferHelper: TransferHelper, actionHandler: MessageActionHandler,
-         conversation: BehaviorRelay<ConversationModel?>) {
+         conversation: BehaviorRelay<ConversationModel?>, filter: TimelineFilter = .conversation) {
+        self.filter = filter
         self.injectionBag = injectionBag
         self.transferHelper = transferHelper
         self.actionHandler = actionHandler
@@ -142,7 +162,6 @@ final class MessageTimelineVM: ObservableObject {
             self.messagesModels = [MessageContainerModel]()
         }
         self.readReceipts = .none
-        self.readersByMessage = [:]
         self.threads = .empty
         self.temporaryReplyTarget = nil
         self.scrollToReplyTarget = nil
@@ -152,6 +171,7 @@ final class MessageTimelineVM: ObservableObject {
 
     private func subscribeThreadedView(conversation: ConversationModel) {
         self.threadedViewDisposeBag = DisposeBag()
+        if case .thread = self.filter { return }
         guard conversation.isSwarm() else {
             self.applyThreadedView(false)
             return
@@ -168,8 +188,9 @@ final class MessageTimelineVM: ObservableObject {
     }
 
     private func applyThreadedView(_ enabled: Bool) {
-        guard self.isThreadedView != enabled else { return }
-        self.isThreadedView = enabled
+        let filter: TimelineFilter = enabled ? .threadedView : .conversation
+        guard self.filter != filter else { return }
+        self.filter = filter
         self.refreshListedMessages()
         self.computeSequencing()
     }
@@ -180,7 +201,7 @@ final class MessageTimelineVM: ObservableObject {
             .subscribe(onNext: { [weak self] threads in
                 guard let self = self else { return }
                 self.threads = threads
-                guard self.isThreadedView else { return }
+                guard self.filter != .conversation else { return }
                 self.refreshListedMessages()
                 self.computeSequencing()
             })
@@ -189,15 +210,17 @@ final class MessageTimelineVM: ObservableObject {
 
     private func refreshListedMessages() {
         let threads = self.threads
-        self.listedMessages = self.isThreadedView
-            ? self.messagesModels.filter { !threads.isReplyInThread($0.id) }
-            : self.messagesModels
+        let filter = self.filter
+        self.listedMessages = filter == .conversation
+            ? self.messagesModels
+            : self.messagesModels.filter { filter.lists($0.id, in: threads) }
         self.updateThreadSummaries()
+        self.placeReadReceipts()
     }
 
     private func updateThreadSummaries() {
         for container in self.messagesModels {
-            let summary = self.isThreadedView ? self.threads.summary(of: container.id) : nil
+            let summary = self.filter == .threadedView ? self.threads.summary(of: container.id) : nil
             if container.stackViewModel.threadSummary != summary {
                 container.stackViewModel.threadSummary = summary
             }
@@ -415,7 +438,6 @@ final class MessageTimelineVM: ObservableObject {
                                                  service: self.injectionBag.collaborationService)
 
             self.subscribeMessage(container: container)
-            self.showReadReceipts(on: container)
 
             if newMessage.isReply() {
                 self.receiveReply(newMessage: container, fromHistory: fromHistory, batch: messages)
@@ -589,31 +611,42 @@ final class MessageTimelineVM: ObservableObject {
             .disposed(by: self.conversationDisposeBag)
     }
 
-    /// Shows each member under the message they have read up to, and the
-    /// delivered mark, changing only the messages whose marks moved.
     private func show(_ receipts: ReadReceipts) {
-        let readers = Dictionary(grouping: receipts.readPositions.keys.sorted()) { receipts.readPositions[$0] ?? "" }
-        for messageId in Set(self.readersByMessage.keys).union(readers.keys)
-        where self.readersByMessage[messageId] != readers[messageId] {
-            self.getMessage(messageId: messageId)?.messageRow.readIds = readers[messageId]
-        }
-        if self.readReceipts.lastDelivered != receipts.lastDelivered {
-            if let previous = self.readReceipts.lastDelivered {
-                self.getMessage(messageId: previous)?.displayLastSent(state: false)
-            }
-            if let delivered = receipts.lastDelivered {
-                self.getMessage(messageId: delivered)?.displayLastSent(state: true)
-            }
-        }
-        self.readersByMessage = readers
         self.readReceipts = receipts
+        self.placeReadReceipts()
     }
 
-    private func showReadReceipts(on container: MessageContainerModel) {
-        container.messageRow.readIds = self.readersByMessage[container.id]
-        if self.readReceipts.lastDelivered == container.id {
-            container.displayLastSent(state: true)
+    /// Shows each member under the newest listed message at or before the one
+    /// they have read, and the delivered mark when its message is listed.
+    private func placeReadReceipts() {
+        let listedIds = Set(self.listedMessages.map(\.id))
+        let readers = Self.readers(of: self.readReceipts.readPositions,
+                                   loadedNewestFirst: self.messagesModels.map(\.id), listed: listedIds)
+        let delivered = self.readReceipts.lastDelivered.flatMap { listedIds.contains($0) ? $0 : nil }
+        for container in self.messagesModels {
+            let readIds = readers[container.id]
+            if container.messageRow.readIds != readIds {
+                container.messageRow.readIds = readIds
+            }
+            let isDelivered = container.id == delivered
+            if container.messageRow.showReciveIndicator != isDelivered {
+                container.displayLastSent(state: isDelivered)
+            }
         }
+    }
+
+    /// Places each member under the newest listed message at or before their
+    /// read position. A position whose message is not loaded is not shown.
+    static func readers(of positions: [String: String], loadedNewestFirst: [String],
+                        listed: Set<String>) -> [String: [String]] {
+        let indices = Dictionary(loadedNewestFirst.enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
+        var readers = [String: [String]]()
+        for jamiId in positions.keys.sorted() {
+            guard let position = positions[jamiId], let start = indices[position],
+                  let shown = loadedNewestFirst[start...].first(where: { listed.contains($0) }) else { continue }
+            readers[shown, default: []].append(jamiId)
+        }
+        return readers
     }
 }
 // swiftlint:enable type_body_length
