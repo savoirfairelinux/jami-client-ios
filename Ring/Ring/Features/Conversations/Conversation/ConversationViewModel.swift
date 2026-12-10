@@ -19,7 +19,6 @@
 import UIKit
 import RxSwift
 import RxCocoa
-import SwiftyBeaver
 import SwiftUI
 import Combine
 
@@ -57,15 +56,12 @@ class ConversationViewModel: Stateable, ObservableObject {
         row.isAccountSip
     }
 
-    private let log = SwiftyBeaver.self
-
     private let conversationsService: ConversationsService
     private let accountService: AccountsService
     private let profileService: ProfilesService
     private let callService: CallService
     private let locationSharingService: LocationSharingService
     private let collaborationService: CollaborationService
-    private let dataTransferService: DataTransferService
 
     private let disposeBag = DisposeBag()
     private var swarmInfoDisposeBag = DisposeBag()
@@ -86,7 +82,6 @@ class ConversationViewModel: Stateable, ObservableObject {
         self.locationSharingService = injectionBag.locationSharingService
         self.peerSharing = PeerSharingTracker(peerSharingService: injectionBag.peerSharingService)
         self.collaborationService = injectionBag.collaborationService
-        self.dataTransferService = injectionBag.dataTransferService
         self.row = row
         self.swiftUIModel = MessagesListVM(injectionBag: injectionBag,
                                            transferHelper: TransferHelper(injectionBag: injectionBag),
@@ -95,9 +90,6 @@ class ConversationViewModel: Stateable, ObservableObject {
                                                                   swarmInfo: row.swarmInfo,
                                                                   profileService: injectionBag.profileService)
 
-        swiftUIModel.actionHandler.forwardMessage = { [weak self] message, conversations in
-            self?.shareMessage(message: message, with: conversations)
-        }
         swiftUIModel.subscribeBestName(bestName: row.bestName)
         swiftUIModel.isTemporary = row.isTemporary
         swiftUIModel.temporaryPeerProfile = row.temporaryPeerProfile
@@ -109,7 +101,7 @@ class ConversationViewModel: Stateable, ObservableObject {
             }
             .store(in: &cancellables)
 
-        swiftUIModel.callBannerState
+        Observable.merge(swiftUIModel.callBannerState, swiftUIModel.actionHandler.navigation)
             .subscribe(onNext: { [weak self] state in
                 self?.stateSubject.onNext(state)
             })
@@ -276,21 +268,6 @@ class ConversationViewModel: Stateable, ObservableObject {
         return row.userName.value
     }
 
-    func sendMessage(withContent content: String, parentId: String = "", contactURI: String? = nil, conversationModel: ConversationModel? = nil) {
-        let conversation = conversationModel ?? self.conversation
-        guard let account = self.accountService.getAccount(fromAccountId: conversation.accountId) else { return }
-        // During a call with a SIP contact, text goes through the call.
-        if !conversation.isSwarm(),
-           let participantJamiId = conversation.getParticipants().first?.jamiId,
-           let call = self.callService.call(participantId: participantJamiId, accountId: conversation.accountId) {
-            self.callService.sendInCallMessage(callId: call, message: content, accountId: account)
-            self.conversationsService.saveOutgoingNonSwarmMessage(withId: "", content: content, status: .unknown,
-                                                                  from: account, jamiId: participantJamiId)
-            return
-        }
-        self.conversationsService.sendText(content, to: conversation, parentId: parentId, from: account)
-    }
-
     func setMessagesAsRead() {
         guard let account = self.accountService.getAccount(fromAccountId: conversation.accountId),
               let ringId = AccountModelHelper(withAccount: account).ringId else { return }
@@ -372,62 +349,11 @@ extension ConversationViewModel {
 // MARK: share message
 extension ConversationViewModel {
 
-    private func changeConversationIfNeeded(items: [String]) {
-        if items.contains(where: { $0 == self.conversation.id }) { return } // if items contains the current conversation, we do not need to change it
-        guard let selectedConversationId = items.first else { return }
-        self.stateSubject.onNext(ConversationState.openConversationForConversationId(conversationId: selectedConversationId,
-                                                                                     accountId: conversation.accountId,
-                                                                                     shouldOpenSmarList: true,
-                                                                                     withAnimation: true))
-    }
-
-    private func shareMessage(message: MessageContentVM, to conversationModel: ConversationModel, fileURL: URL?, fileName: String) {
-        if message.type != .fileTransfer {
-            self.sendMessage(withContent: message.content, conversationModel: conversationModel)
-            return
-        }
-        if let url = fileURL {
-            let content = message.content
-            let dataTransferService = self.dataTransferService
-            self.conversationsService.readMessages(of: conversationModel) { [weak self] messages in
-                let alreadyShared = messages.contains(where: { $0.content == content })
-                if alreadyShared {
-                    DispatchQueue.main.async {
-                        self?.dataTransferService.sendFile(conversation: conversationModel, filePath: url.path, displayName: fileName)
-                    }
-                    return
-                }
-                DispatchQueue.global(qos: .userInitiated).async {
-                    guard let data = FileManager.default.contents(atPath: url.path) else { return }
-                    dataTransferService.sendAndSaveFile(displayName: fileName,
-                                                        conversation: conversationModel,
-                                                        imageData: data)
-                }
-            }
-            return
-        }
-    }
-
-    func shareMessage(message: MessageContentVM, with selectedConversations: [String]) {
-        // to send file we need to have file url or image
-        let url = message.url
-        var fileName = message.content
-        if message.content.contains("\n") {
-            guard let substring = message.content.split(separator: "\n").first else { return }
-            fileName = String(substring)
-        }
-        let targets = selectedConversations.compactMap {
-            self.conversationsService.getConversationForId(conversationId: $0, accountId: conversation.accountId)
-        }
-        targets.forEach { self.shareMessage(message: message, to: $0, fileURL: url, fileName: fileName) }
-        self.changeConversationIfNeeded(items: targets.map(\.id))
-    }
-
     func slectContactsToShareMessage(message: MessageContentVM) {
         guard message.message.type == .text || message.message.type == .fileTransfer else { return }
         self.stateSubject.onNext(ConversationState.showContactPicker(callID: "", contactSelectedCB: nil, conversationSelectedCB: { [weak self] selectedItems in
             guard let self = self, let selectedItems = selectedItems else { return }
-            self.shareMessage(message: message, with: selectedItems)
+            self.swiftUIModel.actionHandler.forward(message, to: selectedItems)
         }))
     }
 

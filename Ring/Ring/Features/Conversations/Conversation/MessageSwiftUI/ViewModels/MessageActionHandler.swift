@@ -18,16 +18,91 @@
 
 import UIKit
 import Combine
+import RxSwift
+import RxRelay
 
 final class MessageActionHandler {
     var presentMediaPreview: ((MediaPreviewModel, CGRect, (() -> CGRect)?) -> Void)?
     var mediaPreviewPresentationHost: (() -> UIViewController?)?
     let injectionBag: InjectionBag
-    var forwardMessage: ((MessageContentVM, [String]) -> Void)?
     weak var conversationActions: MediaPreviewConversationActions?
+    private let conversationSource: BehaviorRelay<ConversationModel?>
+    private let navigationSubject = PublishSubject<State>()
+    /// Navigation asked for by message actions, for the screen's coordinator.
+    var navigation: Observable<State> {
+        return navigationSubject.asObservable()
+    }
+    private let conversationsService: ConversationsService
+    private let dataTransferService: DataTransferService
+    private let accountService: AccountsService
+    private let callService: CallService
 
-    init(injectionBag: InjectionBag) {
+    init(injectionBag: InjectionBag, conversation: BehaviorRelay<ConversationModel?>) {
         self.injectionBag = injectionBag
+        self.conversationSource = conversation
+        self.conversationsService = injectionBag.conversationsService
+        self.dataTransferService = injectionBag.dataTransferService
+        self.accountService = injectionBag.accountService
+        self.callService = injectionBag.callService
+    }
+
+    /// Sends a copy of the message to each of the conversations, then opens
+    /// the first one unless the current conversation is among them.
+    func forward(_ message: MessageContentVM, to conversationIds: [String]) {
+        guard let current = conversationSource.value else { return }
+        let url = message.url
+        var fileName = message.content
+        if message.content.contains("\n") {
+            guard let substring = message.content.split(separator: "\n").first else { return }
+            fileName = String(substring)
+        }
+        let targets = conversationIds.compactMap {
+            conversationsService.getConversationForId(conversationId: $0, accountId: current.accountId)
+        }
+        targets.forEach { forward(message, to: $0, fileURL: url, fileName: fileName) }
+        guard !targets.contains(where: { $0.id == current.id }), let first = targets.first else { return }
+        navigationSubject.onNext(ConversationState.openConversationForConversationId(conversationId: first.id,
+                                                                                     accountId: current.accountId,
+                                                                                     shouldOpenSmarList: true,
+                                                                                     withAnimation: true))
+    }
+
+    private func forward(_ message: MessageContentVM, to conversation: ConversationModel, fileURL: URL?,
+                         fileName: String) {
+        guard message.type == .fileTransfer else {
+            sendText(message.content, to: conversation)
+            return
+        }
+        guard let url = fileURL else { return }
+        let content = message.content
+        let dataTransferService = self.dataTransferService
+        conversationsService.readMessages(of: conversation) { messages in
+            let alreadyShared = messages.contains(where: { $0.content == content })
+            if alreadyShared {
+                DispatchQueue.main.async {
+                    dataTransferService.sendFile(conversation: conversation, filePath: url.path, displayName: fileName)
+                }
+                return
+            }
+            DispatchQueue.global(qos: .userInitiated).async {
+                guard let data = FileManager.default.contents(atPath: url.path) else { return }
+                dataTransferService.sendAndSaveFile(displayName: fileName, conversation: conversation, imageData: data)
+            }
+        }
+    }
+
+    private func sendText(_ text: String, to conversation: ConversationModel) {
+        guard let account = accountService.getAccount(fromAccountId: conversation.accountId) else { return }
+        // During a call with a SIP contact, text goes through the call.
+        if !conversation.isSwarm(),
+           let participantJamiId = conversation.getParticipants().first?.jamiId,
+           let call = callService.call(participantId: participantJamiId, accountId: conversation.accountId) {
+            callService.sendInCallMessage(callId: call, message: text, accountId: account)
+            conversationsService.saveOutgoingNonSwarmMessage(withId: "", content: text, status: .unknown,
+                                                             from: account, jamiId: participantJamiId)
+            return
+        }
+        conversationsService.sendText(text, to: conversation, parentId: "", from: account)
     }
 
     /// Builds a MediaPreviewModel from the message's state and presents it.
@@ -71,11 +146,9 @@ final class MessageActionHandler {
         message.updateUserName()
         let date = message.message.receivedDate
         model.subtitle = L10n.MediaPreview.dateTime(date.conversationDayLabel(), date.messageTimeString())
-        if let forwardMessage = forwardMessage {
-            model.forwardCallback = { [weak message] conversations in
-                guard let message = message else { return }
-                forwardMessage(message, conversations)
-            }
+        model.forwardCallback = { [weak self, weak message] conversations in
+            guard let self = self, let message = message else { return }
+            self.forward(message, to: conversations)
         }
         return model
     }
