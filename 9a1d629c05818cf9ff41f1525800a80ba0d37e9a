@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd3b719_0795b656",
+        "filename": "Ring/Ring.xcodeproj/project.pbxproj",
+        "patchSetId": 2
+      },
+      "lineNbr": 5112,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T19:58:26Z",
+      "side": 1,
+      "message": "[error] Line 5112: 🔴 `CURRENT_PROJECT_VERSION` was reset from `4` to `1` (and similarly in other build configurations in this file). This is a release/versioning regression that can break build-number monotonicity for CI/App Store distribution and can cause upload rejection or downgrade confusion. Keep this value monotonic (e.g., preserve `4` or increment from it) across all affected configs.",
+      "revId": "9a1d629c05818cf9ff41f1525800a80ba0d37e9a",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
