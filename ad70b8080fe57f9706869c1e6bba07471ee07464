@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01068351_59ec10f6",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageActionPresenter.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T14:45:23Z",
+      "side": 1,
+      "message": "[warning] Line 74: 🟡 `saveToDocuments` now silently returns when the file path does not exist. The previous implementation at least emitted a diagnostic print; with this change, failures become harder to diagnose. Add a structured log (or user-facing error if appropriate) before returning.",
+      "revId": "ad70b8080fe57f9706869c1e6bba07471ee07464",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6ad1fc_4470e642",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageActionPresenter.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T14:45:23Z",
+      "side": 1,
+      "message": "[warning] Line 107: 🟡 Returning a brand-new `UIViewController()` when `presenter` is nil can lead to document preview attempts from a controller that is not in the active hierarchy and masks lifecycle/configuration bugs. Prefer making `presenter` a required dependency (e.g., initializer injection) and avoid this fallback; if unavailable, fail fast (assert/log) and skip preview explicitly.",
+      "revId": "ad70b8080fe57f9706869c1e6bba07471ee07464",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
