@@ -36,7 +36,6 @@ final class VoiceRecordingVM: ObservableObject {
     @Published private(set) var previewDuration: TimeInterval = 0
     @Published private(set) var previewElapsed: TimeInterval = 0
 
-    var conversation: ConversationModel?
     var onSend: (OutgoingMessage.Content) -> Void = { _ in }
     var onStart: () -> Void = {}
 
@@ -55,6 +54,7 @@ final class VoiceRecordingVM: ObservableObject {
     private let callService: CallService
     private let transferHelper: TransferHelper
     private let messagePanelState: PublishSubject<State>
+    private let conversationSource: BehaviorRelay<ConversationModel?>
     private var recordingPath: String?
     private var recordingStart: Date?
     private var elapsedTimer: Timer?
@@ -65,7 +65,9 @@ final class VoiceRecordingVM: ObservableObject {
     private var previewDisposeBag = DisposeBag()
     private let disposeBag = DisposeBag()
 
-    init(injectionBag: InjectionBag, transferHelper: TransferHelper, messagePanelState: PublishSubject<State>) {
+    init(injectionBag: InjectionBag, transferHelper: TransferHelper, conversation: BehaviorRelay<ConversationModel?>,
+         messagePanelState: PublishSubject<State>) {
+        self.conversationSource = conversation
         self.injectionBag = injectionBag
         self.videoService = injectionBag.videoService
         self.dataTransferService = injectionBag.dataTransferService
@@ -269,7 +271,7 @@ final class VoiceRecordingVM: ObservableObject {
     }
 
     private func makeBasePath() -> String? {
-        guard let conversation = conversation else { return nil }
+        guard let conversation = conversationSource.value else { return nil }
         return dataTransferService.newRecordingURL(for: conversation)?.path
     }
 
