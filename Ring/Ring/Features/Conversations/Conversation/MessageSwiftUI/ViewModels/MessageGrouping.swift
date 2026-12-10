@@ -33,11 +33,15 @@ struct MessageGrouping {
         let startsNewGroup: Bool
     }
 
-    static func groupings(newestFirst messages: [MessageModel], isGroupConversation: Bool) -> [MessageGrouping] {
+    /// `endingGroups` are messages followed by something across the list, such as
+    /// a thread's replies divider: the next message starts a new group.
+    static func groupings(newestFirst messages: [MessageModel], isGroupConversation: Bool,
+                          endingGroups: Set<String> = []) -> [MessageGrouping] {
         let boundaries = self.boundaries(newestFirst: messages)
         return messages.indices.map { index in
             let message = messages[index]
-            let sequencing = self.sequencing(at: index, in: messages, boundaries: boundaries)
+            let sequencing = self.sequencing(at: index, in: messages, boundaries: boundaries,
+                                             endingGroups: endingGroups)
             let isFirst = sequencing == .firstOfSequence || sequencing == .singleMessage
             let isLast = sequencing == .lastOfSequence || sequencing == .singleMessage
             let showsContactInfo = isGroupConversation && message.incoming
@@ -89,13 +93,16 @@ struct MessageGrouping {
         return date.timeIntervalSince(groupStart) >= groupingInterval
     }
 
-    private static func sequencing(at index: Int, in messages: [MessageModel], boundaries: [Boundary]) -> MessageSequencing {
+    private static func sequencing(at index: Int, in messages: [MessageModel], boundaries: [Boundary],
+                                   endingGroups: Set<String>) -> MessageSequencing {
         let message = messages[index]
         let startsSequence = index + 1 < messages.count
-            ? boundaries[index].startsNewGroup || isBreakingSequence(older: messages[index + 1], newer: message)
+            ? boundaries[index].startsNewGroup || endingGroups.contains(messages[index + 1].id)
+                || isBreakingSequence(older: messages[index + 1], newer: message)
             : true
         let endsSequence = index > 0
-            ? boundaries[index - 1].startsNewGroup || isBreakingSequence(older: message, newer: messages[index - 1])
+            ? boundaries[index - 1].startsNewGroup || endingGroups.contains(message.id)
+                || isBreakingSequence(older: message, newer: messages[index - 1])
             : true
         return sequencing(startsSequence: startsSequence, endsSequence: endsSequence)
     }

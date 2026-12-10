@@ -61,19 +61,7 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
     let log = SwiftyBeaver.self
 
     var viewModel: ConversationViewModel!
-    private lazy var messageActionPresenter: MessageActionPresenter = {
-        let actionPresenter = MessageActionPresenter()
-        actionPresenter.presenter = self
-        return actionPresenter
-    }()
-    private lazy var attachmentPicker: AttachmentPickerPresenter = {
-        let picker = AttachmentPickerPresenter(composer: viewModel.content.messagePane.composer)
-        picker.presenter = self
-        return picker
-    }()
-
-    let tapAction = BehaviorRelay<Bool>(value: false)
-    var screenTapRecognizer: UITapGestureRecognizer!
+    private lazy var messagePanePresenter = MessagePanePresenter(messagePane: viewModel.content.messagePane, host: self)
 
     private lazy var locationManager: CLLocationManager = { return CLLocationManager() }()
 
@@ -100,11 +88,10 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupScreenTap()
+        messagePanePresenter.start()
         setupBindings()
         installTrailingBarItems()
         subscribeMessagePanelState()
-        viewModel.content.messagePane.actionHandler.presenter = messageActionPresenter
         view.backgroundColor = UIColor.systemBackground
     }
 
@@ -156,19 +143,6 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
 
     // MARK: - Setup
 
-    private func setupScreenTap() {
-        screenTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(screenTapped))
-        screenTapRecognizer.cancelsTouchesInView = false
-        screenTapRecognizer.delegate = self
-        view.addGestureRecognizer(screenTapRecognizer)
-        viewModel.content.messagePane.subscribeScreenTapped(screenTapped: tapAction.asObservable())
-    }
-
-    @objc
-    func screenTapped() {
-        tapAction.accept(true)
-    }
-
     private func setupBindings() {
         viewModel.shouldDismiss
             .observe(on: MainScheduler.instance)
@@ -182,25 +156,18 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
 
     // MARK: - State subscriptions
 
+    // The message pane's presenter handles the pickers; these belong to the conversation.
     private func subscribeMessagePanelState() {
         viewModel.content.messagePane.composerState
             .subscribe(onNext: { [weak self] (state) in
                 guard let self = self, let state = state as? MessagePanelState else { return }
                 switch state {
-                case .sendPhoto:
-                    self.attachmentPicker.takePhoto()
-                case .openGalery:
-                    self.attachmentPicker.pickFromLibrary()
                 case .shareLocation:
                     self.startLocationSharing()
-                case .recordVido:
-                    self.recordVideo()
-                case .sendFile:
-                    self.attachmentPicker.pickDocument()
                 case .newCollabDocument:
                     self.promptNewCollabDocument()
-                case .microphonePermissionDenied:
-                    self.showNoPermissionsAlert(title: L10n.Alerts.noMediaPermissionsTitle)
+                case .sendPhoto, .openGalery, .sendFile, .recordVido, .microphonePermissionDenied:
+                    break
                 }
             })
             .disposed(by: disposeBag)
@@ -227,10 +194,6 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
 
     // MARK: - Alerts
 
-    private func showNoPermissionsAlert(title: String) {
-        self.showMessageAlert(title: title)
-    }
-
     private func showMessageAlert(title: String) {
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
@@ -238,72 +201,6 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
             let okAction = UIAlertAction(title: L10n.Global.ok, style: .default) { (_: UIAlertAction!) in }
             alert.addAction(okAction)
             self.present(alert, animated: true, completion: nil)
-        }
-    }
-
-    // MARK: - Photo library
-
-    private func presentBackgroundRecordingAlert() {
-        DispatchQueue.main.async { [weak self] in
-            guard let self = self else { return }
-            let alert = UIAlertController(title: nil, message: L10n.DataTransfer.recordInBackgroundWarning, preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: L10n.Global.ok, style: .default, handler: { [weak self] _ in
-                UserDefaults.standard.setValue(true, forKey: fileRecordingLimitationInBackgroundKey)
-                self?.recordVideoFile()
-            }))
-            self.present(alert, animated: true, completion: nil)
-        }
-    }
-
-    private func canRecordVideoFile() -> Bool {
-        if #available(iOS 16.0, *) {
-            return true
-        }
-        return UIDevice.current.userInterfaceIdiom != .pad || UserDefaults.standard.bool(forKey: fileRecordingLimitationInBackgroundKey)
-    }
-
-    private func recordVideoFile() {
-        if canRecordVideoFile() {
-            viewModel.recordVideoFile()
-        } else {
-            presentBackgroundRecordingAlert()
-        }
-    }
-
-    func recordVideo() {
-        if AVCaptureDevice.authorizationStatus(for: AVMediaType.audio) == AVAuthorizationStatus.authorized {
-            if AVCaptureDevice.authorizationStatus(for: AVMediaType.video) == AVAuthorizationStatus.authorized {
-                recordVideoFile()
-            } else {
-                AVCaptureDevice.requestAccess(for: AVMediaType.video, completionHandler: { [weak self] (granted: Bool) in
-                    guard let self = self else { return }
-                    if granted == true {
-                        self.recordVideoFile()
-                    } else {
-                        self.showNoPermissionsAlert(title: L10n.Alerts.noMediaPermissionsTitle)
-                    }
-                })
-            }
-        } else {
-            AVCaptureDevice.requestAccess(for: AVMediaType.audio, completionHandler: {[weak self] (granted: Bool) in
-                guard let self = self else { return }
-                if granted == true {
-                    if AVCaptureDevice.authorizationStatus(for: AVMediaType.video) == AVAuthorizationStatus.authorized {
-                        self.recordVideoFile()
-                    } else {
-                        AVCaptureDevice.requestAccess(for: AVMediaType.video, completionHandler: { [weak self] (granted: Bool) in
-                            guard let self = self else { return }
-                            if granted == true {
-                                self.recordVideoFile()
-                            } else {
-                                self.showNoPermissionsAlert(title: L10n.Alerts.noMediaPermissionsTitle)
-                            }
-                        })
-                    }
-                } else {
-                    self.showNoPermissionsAlert(title: L10n.Alerts.noMediaPermissionsTitle)
-                }
-            })
         }
     }
 }
@@ -355,26 +252,14 @@ extension ConversationViewController {
     }
 }
 
-// MARK: - UIGestureRecognizerDelegate
-extension ConversationViewController: UIGestureRecognizerDelegate {
-    func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-        let location = gestureRecognizer.location(in: nil)
-        let panelTopY = viewModel.content.messagePane.composerTopY
-        if panelTopY > 0 && location.y >= panelTopY {
-            return false
-        }
-        return true
-    }
-}
-
 // MARK: - ContactPickerDismissHandler
 extension ConversationViewController: ContactPickerDismissHandler {
     // The screen's tap recognizer would take the picker's taps.
     func contactPickerWillPresent() {
-        view.removeGestureRecognizer(screenTapRecognizer)
+        messagePanePresenter.pauseScreenTap()
     }
 
     func contactPickerDidDismiss() {
-        view.addGestureRecognizer(screenTapRecognizer)
+        messagePanePresenter.resumeScreenTap()
     }
 }

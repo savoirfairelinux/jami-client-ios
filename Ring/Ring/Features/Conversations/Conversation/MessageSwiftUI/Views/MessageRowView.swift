@@ -71,6 +71,8 @@ struct MessageRowView: View {
     var avatarFactory: AvatarProviderFactory?
     @Environment(\.messageListWidth)
     private var messageListWidth
+    @Environment(\.displayScale)
+    private var displayScale
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             if let daySeparatorText = model.daySeparatorText {
@@ -100,6 +102,9 @@ struct MessageRowView: View {
                 .offset(x: 1)
                 .padding(.top, Layout.readReceiptsSpacing)
                 .accessibilityHidden(true)
+            }
+            if let threadDividerText = model.threadDividerText {
+                threadDivider(threadDividerText)
             }
         }
         .padding(.bottom, model.bottomSpace)
@@ -209,6 +214,23 @@ struct MessageRowView: View {
             .accessibilityAddTraits(.isHeader)
     }
 
+    /// Where a thread's replies start under its root: a hairline led by the count,
+    /// plain so it does not read as a date.
+    private func threadDivider(_ text: String) -> some View {
+        HStack(spacing: Layout.threadDividerSpacing) {
+            Text(text)
+                .font(.footnote)
+                .foregroundColor(.conversationSecondaryText)
+                .fixedSize()
+            Rectangle()
+                .fill(Color(UIColor.separator))
+                .frame(height: 1 / max(displayScale, 1))
+        }
+        .padding(.leading, Layout.oneToOneLeadingSpace)
+        .padding(.vertical, Layout.threadDividerVerticalPadding)
+        .accessibilityAddTraits(.isHeader)
+    }
+
     private enum Layout {
         static let oneToOneLeadingSpace: CGFloat = 12
         static let avatarHorizontalPadding: CGFloat = 10
@@ -220,6 +242,8 @@ struct MessageRowView: View {
         static let daySeparatorHorizontalPadding: CGFloat = 10
         static let daySeparatorVerticalPadding: CGFloat = 4
         static let daySeparatorOuterPadding: CGFloat = 14
+        static let threadDividerSpacing: CGFloat = 8
+        static let threadDividerVerticalPadding: CGFloat = 10
         static let eventTimeSpacing: CGFloat = 6
         static let readReceiptsSpacing: CGFloat = 4
     }

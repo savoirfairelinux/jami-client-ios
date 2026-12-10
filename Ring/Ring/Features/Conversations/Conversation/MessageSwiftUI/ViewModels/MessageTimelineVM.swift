@@ -130,8 +130,13 @@ final class MessageTimelineVM: ObservableObject {
         self.reset()
         // Reading the loaded messages and subscribing to new ones on the store's
         // queue leaves no gap in which a batch could be missed.
+        let threadRootId = self.threadRootId
         conversationService.readMessages(of: conversation) { [weak self] snapshot in
             self?.invalidateAndSetupConversationSubscriptions(conversation: conversation, snapshot: snapshot)
+            // A thread lists messages from its root on, so loading up to the root loads all of it.
+            if let rootId = threadRootId, !snapshot.contains(where: { $0.id == rootId }) {
+                self?.conversationService.loadMessages(of: conversation, until: rootId)
+            }
         }
         let localJamiId = self.accountService.getAccount(fromAccountId: conversation.accountId)?.jamiId
         self.reactionActions.configure(conversation: conversation, localJamiId: localJamiId)
@@ -169,6 +174,11 @@ final class MessageTimelineVM: ObservableObject {
         self.numberOfNewMessages = 0
     }
 
+    private var threadRootId: String? {
+        if case .thread(let rootId) = self.filter { return rootId }
+        return nil
+    }
+
     private func subscribeThreadedView(conversation: ConversationModel) {
         self.threadedViewDisposeBag = DisposeBag()
         if case .thread = self.filter { return }
@@ -204,8 +214,40 @@ final class MessageTimelineVM: ObservableObject {
                 guard self.filter != .conversation else { return }
                 self.refreshListedMessages()
                 self.computeSequencing()
+                self.addLateThreadMessages(of: conversation)
             })
             .disposed(by: self.conversationDisposeBag)
+    }
+
+    /// A thread only builds rows for its own messages.
+    private func isInThread(_ messageId: String) -> Bool {
+        guard let rootId = self.threadRootId else { return true }
+        return messageId == rootId || self.threads.rootId(of: messageId) == rootId
+    }
+
+    /// Replies loaded before their root join the thread when it loads: their
+    /// rows are built then, from the store's messages.
+    private func addLateThreadMessages(of conversation: ConversationModel) {
+        guard let rootId = self.threadRootId else { return }
+        let shown = Set(self.messagesModels.map(\.id))
+        let expected = self.threads.replies(of: rootId) + [rootId]
+        guard expected.contains(where: { !shown.contains($0) }) else { return }
+        conversationService.readMessages(of: conversation) { [weak self] loaded in
+            DispatchQueue.main.async {
+                guard let self = self, self.conversation === conversation,
+                      let localJamiId = self.accountService.getAccount(fromAccountId: conversation.accountId)?.jamiId else {
+                    return
+                }
+                let thread = loaded.filter { self.isInThread($0.id) }
+                var containers = Dictionary(self.messagesModels.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+                for message in thread where containers[message.id] == nil {
+                    containers[message.id] = self.makeContainer(for: message, localJamiId: localJamiId,
+                                                                fromHistory: true, batch: thread)
+                }
+                self.messagesModels = thread.compactMap { containers[$0.id] }
+                self.computeSequencing()
+            }
+        }
     }
 
     private func refreshListedMessages() {
@@ -219,6 +261,14 @@ final class MessageTimelineVM: ObservableObject {
     }
 
     private func updateThreadSummaries() {
+        if let rootId = self.threadRootId, let root = self.getMessage(messageId: rootId) {
+            let dividerText = self.threads.summary(of: rootId).map { summary in
+                summary.replyCount == 1 ? L10n.Conversation.threadOneReply : L10n.Conversation.threadReplies(summary.replyCount)
+            }
+            if root.messageRow.threadDividerText != dividerText {
+                root.messageRow.threadDividerText = dividerText
+            }
+        }
         for container in self.messagesModels {
             let summary = self.filter == .threadedView ? self.threads.summary(of: container.id) : nil
             if container.stackViewModel.threadSummary != summary {
@@ -415,35 +465,14 @@ final class MessageTimelineVM: ObservableObject {
 
         // Filter out messages that already exist in messagesModels to avoid duplicates
         let newMessages = messages.filter { newMessage in
-            !self.messagesModels.contains(where: { messageModel in
-                messageModel.message.id == newMessage.id
-            })
+            self.isInThread(newMessage.id) &&
+                !self.messagesModels.contains(where: { messageModel in
+                    messageModel.message.id == newMessage.id
+                })
         }
 
-        let newContainers = newMessages.map { newMessage -> MessageContainerModel in
-
-            let isHistory = newMessage.isReply()
-            let container = MessageContainerModel(
-                message: newMessage,
-                contextMenuState: self.contextStateSubject,
-                isHistory: isHistory,
-                localJamiId: localJamiId,
-                preferencesColor: self.conversation.preferences.getColor()
-            )
-            container.messageContent.actionHandler = self.actionHandler
-            container.messageContent.permissions = self.permissions
-            container.messageContent.isConversationEnded = self.isConversationEnded
-            container.collabDocViewModel?.follow(accountId: self.conversation.accountId,
-                                                 conversationId: self.conversation.id,
-                                                 service: self.injectionBag.collaborationService)
-
-            self.subscribeMessage(container: container)
-
-            if newMessage.isReply() {
-                self.receiveReply(newMessage: container, fromHistory: fromHistory, batch: messages)
-            }
-
-            return container
+        let newContainers = newMessages.map { newMessage in
+            self.makeContainer(for: newMessage, localJamiId: localJamiId, fromHistory: fromHistory, batch: messages)
         }
 
         newMessages.forEach { self.targetReplyReceived(target: $0) }
@@ -500,6 +529,30 @@ final class MessageTimelineVM: ObservableObject {
     }
     // swiftlint:enable cyclomatic_complexity
 
+    private func makeContainer(for message: MessageModel, localJamiId: String, fromHistory: Bool,
+                               batch: [MessageModel]) -> MessageContainerModel {
+        // In a thread, a direct reply to the root does not quote it: the root is shown above.
+        let isHistory = message.isReply() && message.reply != self.threadRootId
+        let container = MessageContainerModel(
+            message: message,
+            contextMenuState: self.contextStateSubject,
+            isHistory: isHistory,
+            localJamiId: localJamiId,
+            preferencesColor: self.conversation.preferences.getColor()
+        )
+        container.messageContent.actionHandler = self.actionHandler
+        container.messageContent.permissions = self.permissions
+        container.messageContent.isConversationEnded = self.isConversationEnded
+        container.collabDocViewModel?.follow(accountId: self.conversation.accountId,
+                                             conversationId: self.conversation.id,
+                                             service: self.injectionBag.collaborationService)
+        self.subscribeMessage(container: container)
+        if message.isReply() {
+            self.receiveReply(newMessage: container, fromHistory: fromHistory, batch: batch)
+        }
+        return container
+    }
+
     func scrollToTargetReply(messageId: String) {
         /*
          If the required message is already loaded, simply scroll to it;
@@ -535,7 +588,7 @@ final class MessageTimelineVM: ObservableObject {
     // MARK: last read message
 
     func loadMore() {
-        guard !self.conversation.isLoadingOlderMessages, !self.conversation.allMessagesLoaded else { return }
+        guard self.threadRootId == nil, !self.conversation.isLoadingOlderMessages, !self.conversation.allMessagesLoaded else { return }
         self.conversationService.loadOlderMessages(of: self.conversation)
     }
 
@@ -570,8 +623,11 @@ final class MessageTimelineVM: ObservableObject {
     private func computeSequencing() {
         assert(Thread.isMainThread)
         let isGroupConversation = shouldDisplayContactInfoForConversation()
+        // In a thread, the replies divider under the root ends its group.
+        let dividedRoot = self.threadRootId.flatMap { self.threads.summary(of: $0) == nil ? nil : $0 }
         let groupings = MessageGrouping.groupings(newestFirst: self.listedMessages.map { $0.message },
-                                                  isGroupConversation: isGroupConversation)
+                                                  isGroupConversation: isGroupConversation,
+                                                  endingGroups: Set(dividedRoot.map { [$0] } ?? []))
         for (model, grouping) in zip(self.listedMessages, groupings) {
             model.startsNewDay = grouping.startsNewDay
             model.sequencing = grouping.sequencing

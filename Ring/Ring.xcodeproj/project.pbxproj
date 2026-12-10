@@ -301,6 +301,9 @@
 		267B53FE2F54D94400565A0E /* ContextMenuSnapshotWindowCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267B53FD2F54D93D00565A0E /* ContextMenuSnapshotWindowCoordinator.swift */; };
 		267B54202F57A29800565A0E /* ConversationContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267B541F2F57A29800565A0E /* ConversationContainerView.swift */; };
 		267B54222F57A32000565A0E /* ConversationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267B54212F57A32000565A0E /* ConversationViewController.swift */; };
+		A7CM00162F2000010000000A /* MessagePanePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CM00162F20000100000009 /* MessagePanePresenter.swift */; };
+		A7CM00162F20000100000006 /* ThreadViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CM00162F20000100000005 /* ThreadViewModel.swift */; };
+		A7CM00162F20000100000008 /* ThreadViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CM00162F20000100000007 /* ThreadViewController.swift */; };
 		A7TL00172F20000100000002 /* AttachmentPickerPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00172F20000100000001 /* AttachmentPickerPresenter.swift */; };
 		A7TL00192F20000100000002 /* MessageActionPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00192F20000100000001 /* MessageActionPresenter.swift */; };
 		267B956A2C20C99A00353B01 /* EditProfileVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267B95692C20C99A00353B01 /* EditProfileVM.swift */; };
@@ -990,6 +993,9 @@
 		267B53FD2F54D93D00565A0E /* ContextMenuSnapshotWindowCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextMenuSnapshotWindowCoordinator.swift; sourceTree = "<group>"; };
 		267B541F2F57A29800565A0E /* ConversationContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationContainerView.swift; sourceTree = "<group>"; };
 		267B54212F57A32000565A0E /* ConversationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationViewController.swift; sourceTree = "<group>"; };
+		A7CM00162F20000100000009 /* MessagePanePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagePanePresenter.swift; sourceTree = "<group>"; };
+		A7CM00162F20000100000005 /* ThreadViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadViewModel.swift; sourceTree = "<group>"; };
+		A7CM00162F20000100000007 /* ThreadViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadViewController.swift; sourceTree = "<group>"; };
 		A7TL00172F20000100000001 /* AttachmentPickerPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentPickerPresenter.swift; sourceTree = "<group>"; };
 		A7TL00192F20000100000001 /* MessageActionPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageActionPresenter.swift; sourceTree = "<group>"; };
 		267B95692C20C99A00353B01 /* EditProfileVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileVM.swift; sourceTree = "<group>"; };
@@ -3342,6 +3348,9 @@
 				265DFAFF292EB91F00834B97 /* MessageSwiftUI */,
 				1A5DC02D1F3565640075E8EF /* ConversationViewModel.swift */,
 				267B54212F57A32000565A0E /* ConversationViewController.swift */,
+				A7CM00162F20000100000009 /* MessagePanePresenter.swift */,
+				A7CM00162F20000100000005 /* ThreadViewModel.swift */,
+				A7CM00162F20000100000007 /* ThreadViewController.swift */,
 				A7TL00172F20000100000001 /* AttachmentPickerPresenter.swift */,
 				A7TL00192F20000100000001 /* MessageActionPresenter.swift */,
 			);
@@ -4699,6 +4708,9 @@
 				268C87EA2C1BA1F700593D7C /* BlockedContactsView.swift in Sources */,
 				26454FBF2B7FDEE900CFF06C /* AboutSwiftUIVM.swift in Sources */,
 				267B54222F57A32000565A0E /* ConversationViewController.swift in Sources */,
+				A7CM00162F2000010000000A /* MessagePanePresenter.swift in Sources */,
+				A7CM00162F20000100000006 /* ThreadViewModel.swift in Sources */,
+				A7CM00162F20000100000008 /* ThreadViewController.swift in Sources */,
 				A7TL00172F20000100000002 /* AttachmentPickerPresenter.swift in Sources */,
 				A7TL00192F20000100000002 /* MessageActionPresenter.swift in Sources */,
 				26EFD7E42E2E944100B63F74 /* CommonHelpers.swift in Sources */,
