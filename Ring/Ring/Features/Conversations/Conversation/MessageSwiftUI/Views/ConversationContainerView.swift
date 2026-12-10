@@ -42,6 +42,7 @@ struct ConversationContainerView: View {
 
     var body: some View {
         MessagesListView(model: viewModel.swiftUIModel)
+            .padding(.trailing, viewModel.threadColumnWidth)
             .onPreferenceChange(MessagePanelTopPreferenceKey.self) { value in
                 if let top = value {
                     mediaPreviewPresenter.messagePanelTopY = top

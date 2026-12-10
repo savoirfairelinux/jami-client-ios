@@ -50,6 +50,8 @@ class ConversationViewModel: Stateable, ObservableObject {
     var isThread: Bool {
         threadRootId != nil
     }
+    var closeThread: (() -> Void)?
+    @Published var threadColumnWidth: CGFloat = 0
     var conversation: ConversationModel {
         return row.conversation
     }

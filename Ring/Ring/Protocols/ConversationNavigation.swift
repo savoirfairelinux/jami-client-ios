@@ -73,6 +73,8 @@ protocol ConversationNavigation: AnyObject {
     func pushOntoDetail(_ viewController: UIViewController, animated: Bool)
 
     func revealConversationIfShown(_ conversation: ConversationModel) -> Bool
+
+    func showThreadBeside(_ thread: ConversationViewController) -> Bool
 }
 
 extension ConversationNavigation where Self: Coordinator, Self: StateableResponsive {
@@ -219,10 +221,18 @@ extension ConversationNavigation where Self: Coordinator, Self: StateableRespons
     func openThread(row: ConversationRowVM, rootId: String, focusMessageId: String?) {
         let lockKey = VCType.thread.rawValue
         if self.presentingVC[lockKey] == true { return }
-        self.presentingVC[lockKey] = true
         let viewModel = ConversationViewModel(with: self.injectionBag, row: row, threadRootId: rootId,
                                               focusMessageId: focusMessageId)
         let controller = ConversationViewController(viewModel: viewModel)
+        if self.showThreadBeside(controller) {
+            viewModel.state.take(until: controller.rx.deallocated)
+                .subscribe(onNext: { [weak self] state in
+                    self?.stateSubject.onNext(state)
+                })
+                .disposed(by: self.disposeBag)
+            return
+        }
+        self.presentingVC[lockKey] = true
         self.navigate(to: controller, in: .detailStack, animated: true, stateable: viewModel,
                       lockWhilePresenting: lockKey)
     }
