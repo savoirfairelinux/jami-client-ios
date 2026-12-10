@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1503cd3_b9af16b0",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessageActionHandler.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T14:42:56Z",
+      "side": 1,
+      "message": "[error] Line 19: 🔴 `MessageActionHandler` uses Combine publisher operators (`map`, `receive`, `assign`) in `makePreviewModel`, but this new file only imports UIKit. Add `import Combine` so those APIs are in scope; otherwise this file will fail to compile in module contexts where Combine is not already imported via the same file.",
+      "revId": "1199ec7d0dd64685403e232d9bc067f429d368e7",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
