@@ -20,7 +20,7 @@ import Foundation
 import RxSwift
 import SwiftUI
 
-class MessageRowVM: ObservableObject, MessageAppearanceProtocol, MessageReadObserver {
+class MessageRowVM: ObservableObject, MessageAppearanceProtocol {
     @Published var readIds: [String]?
     @Published var daySeparatorText: String?
     @Published var eventGroupTimeText: String?
@@ -33,7 +33,6 @@ class MessageRowVM: ObservableObject, MessageAppearanceProtocol, MessageReadObse
     @Published var shouldDisplayAavatar = false
     var styling: MessageStyling = MessageStyling()
     var incoming: Bool
-    var infoState: PublishSubject<State>?
     var centeredMessage: Bool
 
     private struct RowSpacing {
@@ -46,7 +45,6 @@ class MessageRowVM: ObservableObject, MessageAppearanceProtocol, MessageReadObse
 
     var message: MessageModel
     var disposeBag = DisposeBag()
-    var readDisposeBag = DisposeBag()
 
     var startsNewDay = false {
         didSet {
@@ -94,11 +92,6 @@ class MessageRowVM: ObservableObject, MessageAppearanceProtocol, MessageReadObse
         if text != daySeparatorText {
             daySeparatorText = text
         }
-    }
-
-    func setInfoState(state: PublishSubject<State>) {
-        self.infoState = state
-        self.requestReadStatus(messageId: self.message.id)
     }
 
     func setSequencing(sequencing: MessageSequencing) {
