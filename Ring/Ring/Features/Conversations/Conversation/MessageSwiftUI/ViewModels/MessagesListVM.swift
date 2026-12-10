@@ -136,7 +136,6 @@ class MessagesListVM: ObservableObject {
 
     var accountService: AccountsService
     var profileService: ProfilesService
-    var dataTransferService: DataTransferService
     var locationSharingService: LocationSharingService
     var conversationService: ConversationsService
     var contactsService: ContactsService
@@ -202,7 +201,6 @@ class MessagesListVM: ObservableObject {
         self.conversationSource = conversation
         self.accountService = injectionBag.accountService
         self.profileService = injectionBag.profileService
-        self.dataTransferService = injectionBag.dataTransferService
         self.conversationService = injectionBag.conversationsService
         self.contactsService = injectionBag.contactsService
         self.nameService = injectionBag.nameService
