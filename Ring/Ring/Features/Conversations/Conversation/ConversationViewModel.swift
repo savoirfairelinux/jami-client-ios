@@ -96,9 +96,14 @@ class ConversationViewModel: Stateable, ObservableObject {
             }
             .store(in: &cancellables)
 
-        Observable.merge(content.callBannerState, content.messagePane.actionHandler.navigation)
+        Observable.merge(content.callBannerState, content.messagePane.navigation)
             .subscribe(onNext: { [weak self] state in
-                self?.stateSubject.onNext(state)
+                guard let self = self else { return }
+                if case ContextMenu.openThread(let rootId) = state {
+                    self.stateSubject.onNext(ConversationState.openThread(row: self.row, rootId: rootId))
+                    return
+                }
+                self.stateSubject.onNext(state)
             })
             .disposed(by: disposeBag)
         bindRow()
@@ -293,19 +298,6 @@ class ConversationViewModel: Stateable, ObservableObject {
         }
     }
 
-    func recordVideoFile() {
-        closeAllPlayers()
-        DispatchQueue.main.async { [weak self] in
-            guard let self = self else { return }
-            let messagePanel = self.content.messagePane.composer
-            let replyingTo = messagePanel.messageToReply == nil ? nil : messagePanel.inReplyTo
-            let presenter = self.content.messagePane.actionHandler.mediaPreviewPresentationHost?()
-            self.stateSubject.onNext(ConversationState.recordFile(conversation: self.conversation,
-                                                                  replyingTo: replyingTo,
-                                                                  presenter: presenter,
-                                                                  onSend: messagePanel.send))
-        }
-    }
 }
 
 // MARK: Location sharing

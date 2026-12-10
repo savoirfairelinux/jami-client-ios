@@ -54,6 +54,7 @@ enum ConversationState: State {
                             conversationId: String,
                             documentId: String,
                             name: String?)
+    case openThread(row: ConversationRowVM, rootId: String)
 }
 
 enum ConversationDestination {
@@ -109,6 +110,7 @@ extension ConversationNavigation where Self: Coordinator, Self: StateableRespons
         }
     }
 
+    // swiftlint:disable cyclomatic_complexity
     func callbackPlaceCall() {
         self.stateSubject
             .subscribe(onNext: { [weak self] (state) in
@@ -133,12 +135,15 @@ extension ConversationNavigation where Self: Coordinator, Self: StateableRespons
                                             conversationId: conversationId,
                                             documentId: documentId,
                                             name: name)
+                case .openThread(let row, let rootId):
+                    self.openThread(row: row, rootId: rootId)
                 default:
                     break
                 }
             })
             .disposed(by: self.disposeBag)
     }
+    // swiftlint:enable cyclomatic_complexity
 
     func migrateAccount(accountId: String, completion: ((Bool) -> Void)? = nil) {
         if let parent = self.parentCoordinator as? AppCoordinator {
@@ -209,6 +214,16 @@ extension ConversationNavigation where Self: Coordinator, Self: StateableRespons
                       animated: withAnimation,
                       stateable: conversationViewModel,
                       lockWhilePresenting: VCType.conversation.rawValue)
+    }
+
+    func openThread(row: ConversationRowVM, rootId: String) {
+        let lockKey = VCType.thread.rawValue
+        if self.presentingVC[lockKey] == true { return }
+        self.presentingVC[lockKey] = true
+        let viewModel = ThreadViewModel(injectionBag: self.injectionBag, row: row, rootId: rootId)
+        let controller = ThreadViewController(viewModel: viewModel)
+        self.navigate(to: controller, in: .detailStack, animated: true, stateable: viewModel,
+                      lockWhilePresenting: lockKey)
     }
 
     /**

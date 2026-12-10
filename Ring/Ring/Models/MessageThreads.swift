@@ -79,6 +79,10 @@ struct MessageThreads: Equatable {
         return rootIds[messageId]
     }
 
+    func replies(of rootId: String) -> [String] {
+        return rootIds.compactMap { $0.value == rootId ? $0.key : nil }
+    }
+
     func summary(of rootId: String) -> ThreadSummary? {
         return summaries[rootId]
     }

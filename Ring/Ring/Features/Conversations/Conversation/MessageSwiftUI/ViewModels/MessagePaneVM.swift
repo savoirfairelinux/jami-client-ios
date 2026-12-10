@@ -44,6 +44,13 @@ final class MessagePaneVM: ObservableObject {
     /// The top of the composer in window coordinates, for gestures and previews.
     var composerTopY: CGFloat = 0
 
+    private let navigationSubject = PublishSubject<State>()
+    /// Navigation the pane asks for, from its message actions and its composer,
+    /// for the screen's coordinator.
+    var navigation: Observable<State> {
+        return Observable.merge(actionHandler.navigation, navigationSubject.asObservable())
+    }
+
     private let composerStateSubject = PublishSubject<State>()
     /// What the composer asks its screen to present: pickers, recording, location.
     var composerState: Observable<State> {
@@ -175,6 +182,21 @@ final class MessagePaneVM: ObservableObject {
         presenceService.subscribeBuddy(withAccountId: account.id,
                                        withJamiId: contact.hash,
                                        withFlag: true)
+    }
+
+    /// Opens the video recorder. The composer sends the recording, as a reply
+    /// when it has a reply target.
+    func recordVideoFile() {
+        closeAllPlayers()
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, let conversation = self.conversation else { return }
+            let replyingTo = self.composer.messageToReply == nil ? nil : self.composer.inReplyTo
+            let presenter = self.actionHandler.mediaPreviewPresentationHost?()
+            self.navigationSubject.onNext(ConversationState.recordFile(conversation: conversation,
+                                                                       replyingTo: replyingTo,
+                                                                       presenter: presenter,
+                                                                       onSend: self.composer.send))
+        }
     }
 
     func closeAllPlayers() {

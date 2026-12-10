@@ -103,7 +103,7 @@ final class MessageActionHandler {
         case .openCollabDocument(let documentId, let name):
             openCollabDocument(documentId: documentId, name: name)
         case .openThread:
-            break
+            navigationSubject.onNext(action)
         }
     }
 
