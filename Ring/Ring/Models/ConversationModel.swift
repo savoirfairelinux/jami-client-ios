@@ -327,6 +327,7 @@ final class ConversationStreams {
     let allMessagesLoaded = BehaviorRelay<Bool>(value: false)
     let loadingOlderMessages = BehaviorRelay<Bool>(value: false)
     let readReceipts = BehaviorRelay<ReadReceipts>(value: .none)
+    let threads = BehaviorRelay<MessageThreads>(value: .empty)
 
     init(info: ConversationInfo) {
         self.info = BehaviorRelay(value: info)
@@ -378,6 +379,11 @@ class ConversationModel: Equatable {
 
     var readReceipts: Observable<ReadReceipts> {
         return streams.readReceipts.asObservable()
+    }
+
+    /// The threads of the loaded messages.
+    var threads: Observable<MessageThreads> {
+        return streams.threads.asObservable()
     }
 
     var hash: String {
