@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514cd03e_3e28b729",
+        "filename": "Ring/Ring/Extensions/Gif+Helpers.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T15:53:51Z",
+      "side": 1,
+      "message": "[warning] 🟡 This behavior change should be covered by unit tests for `delayForImageAtIndex` (e.g., delays of 0, 0.005, 0.01, 0.02, NaN/∞, and missing GIF properties) to prevent regressions in playback timing. The logic now has boundary-sensitive branches (`\u003e 0.01`) that are easy to accidentally alter later.",
+      "revId": "15ee9f7a9b93f75880b667b2e94159e0f8d8c586",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
