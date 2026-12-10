@@ -179,7 +179,6 @@ class MessagesListVM: ObservableObject {
         self.updatePreferences()
         self.messagePanel.canWriteDocuments = conversation.isSwarm()
         self.permissions = conversation.permissions
-        self.voiceRecording.conversation = conversation
         self.timeline.load(conversation)
     }
 
@@ -216,6 +215,7 @@ class MessagesListVM: ObservableObject {
                                            messagePanelState: self.messagePanelStateSubject)
         self.voiceRecording = VoiceRecordingVM(injectionBag: injectionBag,
                                                transferHelper: transferHelper,
+                                               conversation: conversation,
                                                messagePanelState: self.messagePanelStateSubject)
         self.callBannerViewModel = CallBannerViewModel(injectionBag: injectionBag,
                                                        conversation: conversation.asObservable(),
