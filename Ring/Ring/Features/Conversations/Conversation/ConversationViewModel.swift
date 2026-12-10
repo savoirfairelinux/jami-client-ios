@@ -34,8 +34,6 @@ class ConversationViewModel: Stateable, ObservableObject {
 
     @Published private(set) var name: String = ""
     @Published private(set) var navUserName: String = ""
-    @Published private(set) var isBlocked: Bool = false
-    @Published private(set) var isConversationEnded: Bool = false
     @Published private(set) var canStartCalls: Bool = true
     @Published var navBarContentWidth: CGFloat = 0
     @Published var navBarReservesWindowControls = false
@@ -48,7 +46,7 @@ class ConversationViewModel: Stateable, ObservableObject {
     var conversation: ConversationModel {
         return row.conversation
     }
-    let swiftUIModel: MessagesListVM
+    let content: ConversationContentVM
     let peerSharing: PeerSharingTracker
     let shouldDismiss = BehaviorRelay<Bool>(value: false)
 
@@ -64,7 +62,6 @@ class ConversationViewModel: Stateable, ObservableObject {
     private let collaborationService: CollaborationService
 
     private let disposeBag = DisposeBag()
-    private var swarmInfoDisposeBag = DisposeBag()
     private var permissionsDisposeBag = DisposeBag()
     private var readingDisposeBag = DisposeBag()
     private var cancellables = Set<AnyCancellable>()
@@ -83,25 +80,23 @@ class ConversationViewModel: Stateable, ObservableObject {
         self.peerSharing = PeerSharingTracker(peerSharingService: injectionBag.peerSharingService)
         self.collaborationService = injectionBag.collaborationService
         self.row = row
-        self.swiftUIModel = MessagesListVM(injectionBag: injectionBag,
-                                           transferHelper: TransferHelper(injectionBag: injectionBag),
-                                           conversation: row.conversationChanges)
+        self.content = ConversationContentVM(injectionBag: injectionBag, row: row)
         self.navBarAvatarProvider = Self.makeNavBarAvatarProvider(row: row,
                                                                   swarmInfo: row.swarmInfo,
                                                                   profileService: injectionBag.profileService)
 
-        swiftUIModel.subscribeBestName(bestName: row.bestName)
-        swiftUIModel.isTemporary = row.isTemporary
-        swiftUIModel.temporaryPeerProfile = row.temporaryPeerProfile
-        swiftUIModel.$isTemporary
+        content.subscribeBestName(bestName: row.bestName)
+        content.isTemporary = row.isTemporary
+        content.temporaryPeerProfile = row.temporaryPeerProfile
+        content.$isTemporary
             .dropFirst()
             .sink { [weak self, weak row] isTemporary in
                 row?.isTemporary = isTemporary
-                row?.temporaryPeerProfile = self?.swiftUIModel.temporaryPeerProfile
+                row?.temporaryPeerProfile = self?.content.temporaryPeerProfile
             }
             .store(in: &cancellables)
 
-        Observable.merge(swiftUIModel.callBannerState, swiftUIModel.actionHandler.navigation)
+        Observable.merge(content.callBannerState, content.messagePane.actionHandler.navigation)
             .subscribe(onNext: { [weak self] state in
                 self?.stateSubject.onNext(state)
             })
@@ -123,7 +118,7 @@ class ConversationViewModel: Stateable, ObservableObject {
     }
 
     func closeAllPlayers() {
-        self.swiftUIModel.transferHelper.closeAllPlayers()
+        self.content.messagePane.closeAllPlayers()
     }
 
     private func bindRow() {
@@ -133,7 +128,7 @@ class ConversationViewModel: Stateable, ObservableObject {
                 let name = bestName.replacingOccurrences(of: "\0", with: "")
                 guard !name.isEmpty else { return }
                 self?.name = name
-                self?.swiftUIModel.name = name
+                self?.content.name = name
             })
             .disposed(by: disposeBag)
 
@@ -144,18 +139,10 @@ class ConversationViewModel: Stateable, ObservableObject {
             })
             .disposed(by: disposeBag)
 
-        row.$isBlocked
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] blocked in
-                self?.isBlocked = blocked
-                self?.swiftUIModel.updateBlockedStatus(blocked: blocked)
-            }
-            .store(in: &cancellables)
-
         row.$isSyncing
             .receive(on: DispatchQueue.main)
             .sink { [weak self] isSyncing in
-                self?.swiftUIModel.isSyncing = isSyncing
+                self?.content.isSyncing = isSyncing
             }
             .store(in: &cancellables)
 
@@ -168,17 +155,9 @@ class ConversationViewModel: Stateable, ObservableObject {
     }
 
     private func swarmInfoChanged(_ swarmInfo: SwarmInfoProtocol?) {
-        swarmInfoDisposeBag = DisposeBag()
         navBarAvatarProvider = Self.makeNavBarAvatarProvider(row: row,
                                                              swarmInfo: swarmInfo,
                                                              profileService: profileService)
-        swarmInfo?.conversationEnded
-            .observe(on: MainScheduler.instance)
-            .subscribe(onNext: { [weak self] isEnded in
-                self?.isConversationEnded = isEnded
-                self?.swiftUIModel.isConversationEnded = isEnded
-            })
-            .disposed(by: swarmInfoDisposeBag)
     }
 
     private static func makeNavBarAvatarProvider(row: ConversationRowVM,
@@ -197,7 +176,7 @@ class ConversationViewModel: Stateable, ObservableObject {
     }
 
     private func attach(to conversation: ConversationModel) {
-        swiftUIModel.load(conversation)
+        content.load(conversation)
         subscribeReading(of: conversation)
         subscribePermissions(of: conversation)
         guard !row.isAccountSip else { return }
@@ -215,7 +194,8 @@ class ConversationViewModel: Stateable, ObservableObject {
 
     private func subscribeTrailingButtons() {
         let isAccountSip = self.isAccountSip
-        Publishers.CombineLatest4($isBlocked, $isConversationEnded, $canStartCalls, peerSharing.$hasPeerSharing)
+        Publishers.CombineLatest4(content.messagePane.$isBlocked, content.messagePane.$isConversationEnded,
+                                  $canStartCalls, peerSharing.$hasPeerSharing)
             .map { isBlocked, isConversationEnded, canStartCalls, hasPeerSharing in
                 ConversationTrailingButton.visible(isBlocked: isBlocked,
                                                    isConversationEnded: isConversationEnded,
@@ -247,7 +227,7 @@ class ConversationViewModel: Stateable, ObservableObject {
         guard let uri = callService.outgoingCallURI(for: conversation) else { return }
         let name = getContactNameForCall()
         self.closeAllPlayers()
-        self.swiftUIModel.voiceRecording.interrupt()
+        self.content.messagePane.voiceRecording.interrupt()
         self.stateSubject.onNext(ConversationState.startCall(contactRingId: uri, userName: name))
     }
 
@@ -255,7 +235,7 @@ class ConversationViewModel: Stateable, ObservableObject {
         guard let uri = callService.outgoingCallURI(for: conversation) else { return }
         let name = getContactNameForCall()
         self.closeAllPlayers()
-        self.swiftUIModel.voiceRecording.interrupt()
+        self.content.messagePane.voiceRecording.interrupt()
         self.stateSubject.onNext(ConversationState.startAudioCall(contactRingId: uri, userName: name))
     }
 
@@ -300,7 +280,7 @@ class ConversationViewModel: Stateable, ObservableObject {
     }
 
     func showContactInfo() {
-        if self.swiftUIModel.isTemporary {
+        if self.content.isTemporary {
             return
         }
         self.closeAllPlayers()
@@ -317,9 +297,9 @@ class ConversationViewModel: Stateable, ObservableObject {
         closeAllPlayers()
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
-            let messagePanel = self.swiftUIModel.messagePanel
+            let messagePanel = self.content.messagePane.composer
             let replyingTo = messagePanel.messageToReply == nil ? nil : messagePanel.inReplyTo
-            let presenter = self.swiftUIModel.actionHandler.mediaPreviewPresentationHost?()
+            let presenter = self.content.messagePane.actionHandler.mediaPreviewPresentationHost?()
             self.stateSubject.onNext(ConversationState.recordFile(conversation: self.conversation,
                                                                   replyingTo: replyingTo,
                                                                   presenter: presenter,

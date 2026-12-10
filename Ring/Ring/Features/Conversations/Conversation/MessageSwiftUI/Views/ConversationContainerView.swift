@@ -41,19 +41,19 @@ struct ConversationContainerView: View {
     }
 
     var body: some View {
-        MessagesListView(model: viewModel.swiftUIModel)
+        ConversationContentView(model: viewModel.content)
             .onPreferenceChange(MessagePanelTopPreferenceKey.self) { value in
                 if let top = value {
                     mediaPreviewPresenter.messagePanelTopY = top
-                    viewModel.swiftUIModel.messagePanelTopY = top
+                    viewModel.content.messagePane.composerTopY = top
                 }
             }
             .onAppear {
                 let presenter = mediaPreviewPresenter
-                viewModel.swiftUIModel.actionHandler.presentMediaPreview = { [weak presenter] model, frame, provider in
+                viewModel.content.messagePane.actionHandler.presentMediaPreview = { [weak presenter] model, frame, provider in
                     presenter?.present(model: model, sourceFrame: frame, sourceFrameProvider: provider)
                 }
-                viewModel.swiftUIModel.actionHandler.mediaPreviewPresentationHost = { [weak presenter] in
+                viewModel.content.messagePane.actionHandler.mediaPreviewPresentationHost = { [weak presenter] in
                     presenter?.presentationHost
                 }
             }
