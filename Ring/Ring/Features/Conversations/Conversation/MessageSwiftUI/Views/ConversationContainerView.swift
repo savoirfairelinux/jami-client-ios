@@ -68,8 +68,30 @@ struct ConversationContainerView: View {
 
     @ViewBuilder private var conversationTitleView: some View {
         Button(action: viewModel.showContactInfo) {
-            titleViewContent
+            if viewModel.isThread {
+                threadTitleView
+            } else {
+                titleViewContent
+            }
         }
+    }
+
+    private var threadTitleView: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(L10n.Conversation.threadTitle)
+                .bold()
+                .foregroundColor(.jami)
+                .lineLimit(1)
+            if !viewModel.name.isEmpty {
+                Text(viewModel.name)
+                    .font(.footnote)
+                    .foregroundColor(.jami)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+            }
+        }
+        .frame(maxWidth: titleMaxWidth, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 
     private var titleViewContent: some View {

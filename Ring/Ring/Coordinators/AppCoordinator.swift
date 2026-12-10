@@ -36,6 +36,7 @@ public enum AppState: State {
 
 public enum VCType: String {
     case conversation
+    case thread
     case contact
     case blockList
     case log

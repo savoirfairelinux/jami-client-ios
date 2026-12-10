@@ -130,8 +130,13 @@ final class MessageTimelineVM: ObservableObject {
         self.reset()
         // Reading the loaded messages and subscribing to new ones on the store's
         // queue leaves no gap in which a batch could be missed.
+        let threadRootId = self.threadRootId
         conversationService.readMessages(of: conversation) { [weak self] snapshot in
             self?.invalidateAndSetupConversationSubscriptions(conversation: conversation, snapshot: snapshot)
+            // A thread lists messages from its root on, so loading up to the root loads all of it.
+            if let rootId = threadRootId, !snapshot.contains(where: { $0.id == rootId }) {
+                self?.conversationService.loadMessages(of: conversation, until: rootId)
+            }
         }
         let localJamiId = self.accountService.getAccount(fromAccountId: conversation.accountId)?.jamiId
         self.reactionActions.configure(conversation: conversation, localJamiId: localJamiId)
@@ -167,6 +172,11 @@ final class MessageTimelineVM: ObservableObject {
         self.scrollToReplyTarget = nil
         self.lastMessageBeforeScroll = nil
         self.numberOfNewMessages = 0
+    }
+
+    private var threadRootId: String? {
+        if case .thread(let rootId) = self.filter { return rootId }
+        return nil
     }
 
     private func subscribeThreadedView(conversation: ConversationModel) {
@@ -219,6 +229,14 @@ final class MessageTimelineVM: ObservableObject {
     }
 
     private func updateThreadSummaries() {
+        if let rootId = self.threadRootId, let root = self.getMessage(messageId: rootId) {
+            let dividerText = self.threads.summary(of: rootId).map { summary in
+                summary.replyCount == 1 ? L10n.Conversation.threadOneReply : L10n.Conversation.threadReplies(summary.replyCount)
+            }
+            if root.messageRow.threadDividerText != dividerText {
+                root.messageRow.threadDividerText = dividerText
+            }
+        }
         for container in self.messagesModels {
             let summary = self.filter == .threadedView ? self.threads.summary(of: container.id) : nil
             if container.stackViewModel.threadSummary != summary {
@@ -422,7 +440,8 @@ final class MessageTimelineVM: ObservableObject {
 
         let newContainers = newMessages.map { newMessage -> MessageContainerModel in
 
-            let isHistory = newMessage.isReply()
+            // In a thread, a direct reply to the root does not quote it: the root is shown above.
+            let isHistory = newMessage.isReply() && newMessage.reply != self.threadRootId
             let container = MessageContainerModel(
                 message: newMessage,
                 contextMenuState: self.contextStateSubject,
@@ -535,7 +554,7 @@ final class MessageTimelineVM: ObservableObject {
     // MARK: last read message
 
     func loadMore() {
-        guard !self.conversation.isLoadingOlderMessages, !self.conversation.allMessagesLoaded else { return }
+        guard self.threadRootId == nil, !self.conversation.isLoadingOlderMessages, !self.conversation.allMessagesLoaded else { return }
         self.conversationService.loadOlderMessages(of: self.conversation)
     }
 

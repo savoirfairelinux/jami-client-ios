@@ -139,7 +139,8 @@ class MessagesListVM: ObservableObject {
 
     @Published var typingIndicatorText = ""
 
-    init (injectionBag: InjectionBag, transferHelper: TransferHelper, conversation: BehaviorRelay<ConversationModel?>) {
+    init (injectionBag: InjectionBag, transferHelper: TransferHelper, conversation: BehaviorRelay<ConversationModel?>,
+          filter: TimelineFilter = .conversation) {
         self.injectionBag = injectionBag
         self.requestsService = injectionBag.requestsService
         self.conversationSource = conversation
@@ -160,7 +161,7 @@ class MessagesListVM: ObservableObject {
         self.actionHandler = MessageActionHandler(injectionBag: injectionBag, conversation: conversation,
                                                   composer: self.messagePanel, voiceRecording: self.voiceRecording)
         self.timeline = MessageTimelineVM(injectionBag: injectionBag, transferHelper: transferHelper,
-                                          actionHandler: self.actionHandler, conversation: conversation)
+                                          actionHandler: self.actionHandler, conversation: conversation, filter: filter)
         self.callBannerViewModel = CallBannerViewModel(injectionBag: injectionBag,
                                                        conversation: conversation.asObservable(),
                                                        state: self.callBannerStateSubject)
