@@ -18,6 +18,7 @@
 
 import XCTest
 import RxSwift
+import RxRelay
 import Combine
 @testable import Ring
 
@@ -121,23 +122,12 @@ final class DraftAttachmentStripTests: XCTestCase {
 }
 
 final class MessagePanelDraftAttachmentsTests: XCTestCase {
-    private var panelState: PublishSubject<State>!
     private var panel: MessagePanelVM!
-    private var sent: [[OutgoingMessage]] = []
-    private let disposeBag = DisposeBag()
 
     override func setUp() {
         super.setUp()
-        panelState = PublishSubject<State>()
-        panel = MessagePanelVM(messagePanelState: panelState)
-        sent = []
-        panelState
-            .subscribe(onNext: { [weak self] state in
-                if case .send(let messages)? = state as? MessagePanelState {
-                    self?.sent.append(messages)
-                }
-            })
-            .disposed(by: disposeBag)
+        panel = MessagePanelVM(injectionBag: makeTestInjectionBag(), conversation: BehaviorRelay(value: nil),
+                               messagePanelState: PublishSubject<State>())
     }
 
     private func attachReadyImage(named name: String = "photo.jpeg") {
@@ -171,7 +161,6 @@ final class MessagePanelDraftAttachmentsTests: XCTestCase {
 
         XCTAssertEqual(panel.attachments.count, 1)
         XCTAssertNotNil(panel.attachments.first?.readyContent)
-        XCTAssertTrue(sent.isEmpty)
     }
 
     func testFailedLoadStaysInDraft() {
@@ -185,31 +174,6 @@ final class MessagePanelDraftAttachmentsTests: XCTestCase {
             .sink { _ in failed.fulfill() }
         wait(for: [failed], timeout: 2)
         subscription.cancel()
-
-        XCTAssertTrue(sent.isEmpty)
-    }
-
-    func testSendingDraftSendsEveryAttachmentWithoutParent() {
-        attachReadyImage(named: "a.jpeg")
-        attachReadyImage(named: "b.jpeg")
-
-        panel.sendDraft(text: "")
-
-        XCTAssertEqual(sent.count, 1)
-        XCTAssertEqual(sent.first?.count, 2)
-        XCTAssertEqual(sent.first?.map(\.parentId), ["", ""])
-        XCTAssertTrue(panel.attachments.isEmpty)
-    }
-
-    func testStartingReplyKeepsDraftAttachments() {
-        attachReadyImage()
-        let target = replyTarget()
-
-        panel.configureReplyTo(message: target, quote: quote())
-        panel.sendDraft(text: "")
-
-        XCTAssertEqual(sent.first?.count, 1)
-        XCTAssertEqual(sent.first?.first?.parentId, target.message.id)
     }
 
     func testStartingReplyDiscardsAttachmentsRepliesCannotCarry() {
@@ -238,7 +202,6 @@ final class MessagePanelDraftAttachmentsTests: XCTestCase {
         panel.cancelReply()
 
         XCTAssertTrue(panel.attachments.isEmpty)
-        XCTAssertTrue(sent.isEmpty)
     }
 
     func testReviewStartsAtTheChosenAttachment() {

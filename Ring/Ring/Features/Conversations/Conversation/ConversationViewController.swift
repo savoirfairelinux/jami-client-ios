@@ -201,18 +201,13 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
 
     // MARK: - State subscriptions
 
-    // swiftlint:disable cyclomatic_complexity
     private func subscribeMessagePanelState() {
         viewModel.swiftUIModel.messagePanelState
             .subscribe(onNext: { [weak self] (state) in
                 guard let self = self, let state = state as? MessagePanelState else { return }
                 switch state {
-                case .send(let messages):
-                    self.viewModel.send(messages)
                 case .sendPhoto:
                     self.takePicture()
-                case .editMessage(content: let content, messageId: let messageId):
-                    self.viewModel.editMessage(content: content, messageId: messageId)
                 case .openGalery:
                     self.selectItemsFromPhotoLibrary()
                 case .shareLocation:
@@ -223,15 +218,12 @@ class ConversationViewController: UIHostingController<ConversationContainerView>
                     self.importDocument()
                 case .newCollabDocument:
                     self.promptNewCollabDocument()
-                case .registerTypingIndicator(let typingStatus):
-                    self.viewModel.setIsComposingMsg(isComposing: typingStatus)
                 case .microphonePermissionDenied:
                     self.showNoPermissionsAlert(title: L10n.Alerts.noMediaPermissionsTitle)
                 }
             })
             .disposed(by: disposeBag)
     }
-    // swiftlint:enable cyclomatic_complexity
 
     private func subscribeContextMenuState() {
         viewModel.swiftUIModel.timeline.contextMenuState

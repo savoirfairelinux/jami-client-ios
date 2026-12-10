@@ -251,18 +251,6 @@ class ConversationViewModel: Stateable, ObservableObject {
             .disposed(by: permissionsDisposeBag)
     }
 
-    func editMessage(content: String, messageId: String) {
-        self.conversationsService.editSwarmMessage(conversationId: conversation.id, accountId: conversation.accountId, message: content, parentId: messageId)
-    }
-
-    func setIsComposingMsg(isComposing: Bool) {
-        conversationsService.setIsComposingMsg(
-            to: conversation.getConversationURI(),
-            from: conversation.accountId,
-            isComposing: isComposing
-        )
-    }
-
     func startCall() {
         guard let uri = callService.outgoingCallURI(for: conversation) else { return }
         let name = getContactNameForCall()
@@ -488,25 +476,6 @@ extension ConversationViewModel {
     func fileContent(copying url: URL, displayName: String) -> OutgoingMessage.Content? {
         guard let copy = self.dataTransferService.copyFileForSending(from: url, displayName: displayName, conversation: self.conversation) else { return nil }
         return .file(path: copy.path, displayName: displayName)
-    }
-
-    func send(_ messages: [OutgoingMessage]) {
-        let dataTransferService = self.dataTransferService
-        let conversation = self.conversation
-        for message in messages {
-            switch message.content {
-            case .text(let text):
-                self.sendMessage(withContent: text, parentId: message.parentId)
-            case .data(let displayName, let data):
-                DispatchQueue.global(qos: .userInitiated).async {
-                    dataTransferService.sendAndSaveFile(displayName: displayName, conversation: conversation, imageData: data, replyTo: message.parentId)
-                }
-            case .file(let path, let displayName, let readyAfter):
-                DispatchQueue.main.asyncAfter(deadline: .now() + readyAfter) {
-                    dataTransferService.sendFile(conversation: conversation, filePath: path, displayName: displayName, replyTo: message.parentId)
-                }
-            }
-        }
     }
 }
 

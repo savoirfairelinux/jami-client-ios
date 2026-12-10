@@ -20,6 +20,7 @@
 import Foundation
 import SwiftUI
 import RxSwift
+import RxRelay
 import Combine
 
 struct OutgoingMessage {
@@ -132,7 +133,15 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
     @Published var permissions = ConversationPermissions.unrestricted
     var styling: MessageStyling = MessageStyling()
 
+    private let conversationSource: BehaviorRelay<ConversationModel?>
+    private var conversation: ConversationModel? {
+        return conversationSource.value
+    }
     private let messagePanelState: PublishSubject<State>
+    private let conversationsService: ConversationsService
+    private let dataTransferService: DataTransferService
+    private let accountService: AccountsService
+    private let callService: CallService
     private var replyNameSubscription: AnyCancellable?
 
     let disposeBag = DisposeBag()
@@ -161,8 +170,14 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
         attachments.contains(where: { $0.isLoading })
     }
 
-    init(messagePanelState: PublishSubject<State>) {
+    init(injectionBag: InjectionBag, conversation: BehaviorRelay<ConversationModel?>,
+         messagePanelState: PublishSubject<State>) {
+        self.conversationSource = conversation
         self.messagePanelState = messagePanelState
+        self.conversationsService = injectionBag.conversationsService
+        self.dataTransferService = injectionBag.dataTransferService
+        self.accountService = injectionBag.accountService
+        self.callService = injectionBag.callService
     }
 
     deinit {
@@ -220,16 +235,52 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
         if messageToReply != nil {
             endReply()
         }
-        messagePanelState.onNext(MessagePanelState.send(messages: contents.map { OutgoingMessage(content: $0, parentId: parentId) }))
+        deliver(contents.map { OutgoingMessage(content: $0, parentId: parentId) })
         UIAccessibility.post(notification: .announcement, argument: L10n.Accessibility.conversationMessageSent)
     }
 
     func editMessage(text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !trimmed.isEmpty, let message = messageToEdit {
-            messagePanelState.onNext(MessagePanelState.editMessage(content: trimmed, messageId: message.message.id))
+        if !trimmed.isEmpty, let message = messageToEdit, let conversation = conversation {
+            conversationsService.editSwarmMessage(conversationId: conversation.id, accountId: conversation.accountId,
+                                                  message: trimmed, parentId: message.message.id)
         }
         cancelEdit()
+    }
+
+    private func deliver(_ messages: [OutgoingMessage]) {
+        guard let conversation = conversation else { return }
+        let dataTransferService = self.dataTransferService
+        for message in messages {
+            switch message.content {
+            case .text(let text):
+                sendText(text, parentId: message.parentId, to: conversation)
+            case .data(let displayName, let data):
+                DispatchQueue.global(qos: .userInitiated).async {
+                    dataTransferService.sendAndSaveFile(displayName: displayName, conversation: conversation,
+                                                        imageData: data, replyTo: message.parentId)
+                }
+            case .file(let path, let displayName, let readyAfter):
+                DispatchQueue.main.asyncAfter(deadline: .now() + readyAfter) {
+                    dataTransferService.sendFile(conversation: conversation, filePath: path,
+                                                 displayName: displayName, replyTo: message.parentId)
+                }
+            }
+        }
+    }
+
+    private func sendText(_ text: String, parentId: String, to conversation: ConversationModel) {
+        guard let account = accountService.getAccount(fromAccountId: conversation.accountId) else { return }
+        // During a call with a SIP contact, text goes through the call.
+        if !conversation.isSwarm(),
+           let participantJamiId = conversation.getParticipants().first?.jamiId,
+           let call = callService.call(participantId: participantJamiId, accountId: conversation.accountId) {
+            callService.sendInCallMessage(callId: call, message: text, accountId: account)
+            conversationsService.saveOutgoingNonSwarmMessage(withId: "", content: text, status: .unknown,
+                                                             from: account, jamiId: participantJamiId)
+            return
+        }
+        conversationsService.sendText(text, to: conversation, parentId: parentId, from: account)
     }
 
     func attach(displayName: String, kind: DraftAttachment.Kind, load: (@escaping (OutgoingMessage.Content?) -> Void) -> Void) {
@@ -373,10 +424,8 @@ class MessagePanelVM: ObservableObject, MessageAppearanceProtocol {
     }
 
     func handleTyping(message: String) {
-        if !message.isEmpty {
-            messagePanelState.onNext(MessagePanelState.registerTypingIndicator(typingStatus: true))
-        } else {
-            messagePanelState.onNext(MessagePanelState.registerTypingIndicator(typingStatus: false))
-        }
+        guard let conversation = conversation else { return }
+        conversationsService.setIsComposingMsg(to: conversation.getConversationURI(), from: conversation.accountId,
+                                               isComposing: !message.isEmpty)
     }
 }
