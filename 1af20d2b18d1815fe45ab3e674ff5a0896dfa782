@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba42d151_85ea1128",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessagePanelVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T14:40:09Z",
+      "side": 1,
+      "message": "[error] Line 250: 🔴 `deliver(_:)` now bails out unless both `conversation` and `account` are available, which can silently drop sends for `.data`/`.file` payloads that previously did not depend on account lookup. `sendDraft` still continues and posts a “message sent” accessibility announcement, so users can lose a message with success feedback. Split the preconditions: require `conversation` for all sends, require `account` only for text/in-call paths, and surface/send-failure state when prerequisites are missing.",
+      "revId": "1af20d2b18d1815fe45ab3e674ff5a0896dfa782",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f65b841_5718bf43",
+        "filename": "Ring/RingTests/DraftAttachmentsTests.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T14:40:09Z",
+      "side": 1,
+      "message": "[warning] Line 172: 🟡 Coverage regressed for composer send behavior: tests that asserted `sendDraft` emits all attachments and preserves reply parent IDs were removed with no replacement after moving send logic into `MessagePanelVM`. Add unit tests around `deliver(_:)`/`sendDraft` to validate attachment send count, `parentId` propagation for replies, and no-send behavior when prerequisites are missing.",
+      "revId": "1af20d2b18d1815fe45ab3e674ff5a0896dfa782",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50436da_6338b84c",
+        "filename": "Ring/RingTests/TestableModels/TestInjectionBag.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T14:40:09Z",
+      "side": 1,
+      "message": "[warning] Line 26: 🟡 `makeTestInjectionBag()` builds `DaemonService(dRingAdaptor: DRingAdapter())` and multiple concrete adapters in unit tests. That increases risk of hidden runtime side effects and test flakiness. Prefer test doubles/stubs for daemon-facing adapters (or a lightweight test-only `InjectionBag` factory with mocks) so tests stay hermetic.",
+      "revId": "1af20d2b18d1815fe45ab3e674ff5a0896dfa782",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
