@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88b620b_85791915",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/MessagesListVM.swift",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T16:32:59Z",
+      "side": 1,
+      "message": "[error] Line 353: 🔴 `subscribeToTypingStatus` reads `self.conversation.id` inside the stream filter before `load(_:)` guarantees a non-nil conversation. Since this observer is installed in `init`, any typing event delivered while `conversationSource.value \u003d\u003d nil` will crash due to force-unwrapping the IUO computed property. Guard the relay value first (e.g. `guard let conversation \u003d self.conversationSource.value else { return false }`) and use that local `conversation` for both filtering and account lookups.",
+      "revId": "3ee729c8bdcf22f494595f5df39da87a73d33fec",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
