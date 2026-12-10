@@ -53,11 +53,11 @@ private struct ComposerDepthReader<Content: View>: View {
     }
 }
 
-/// A screen's messages with the composer under them and the long-press menu
-/// over them. With the contact blocked, a way to unblock replaces the
-/// composer and stays on top; with the conversation ended, a way to remove
-/// it. `listFooter` is drawn below the newest message and `overlay` over the
-/// messages, below the unblock bar, with the width the screen spans.
+/// A screen's messages with the composer under them, and the long-press menu
+/// and media previews over them. With the contact blocked, a way to unblock
+/// replaces the composer and stays on top; with the conversation ended, a way
+/// to remove it. `listFooter` is drawn below the newest message and `overlay`
+/// over the messages, below the unblock bar, with the width the screen spans.
 struct MessagePaneView<ListFooter: View, Overlay: View>: View {
     @ObservedObject var model: MessagePaneVM
     // Not observed here: only the parts that show the timeline redraw when it changes.
@@ -78,6 +78,7 @@ struct MessagePaneView<ListFooter: View, Overlay: View>: View {
     @SwiftUI.State private var keyboardWasActiveBeforeMenu: Bool = false
 
     @ObservedObject private var dimensionsManager = ScreenDimensionsManager.shared
+    @StateObject private var mediaPreviewPresenter = MediaPreviewPresenter()
 
     init(model: MessagePaneVM,
          @ViewBuilder listFooter: @escaping () -> ListFooter,
@@ -152,6 +153,21 @@ struct MessagePaneView<ListFooter: View, Overlay: View>: View {
         }
         .background(ConversationColorBackground(color: model.color))
         .environment(\.avatarProviderFactory, timeline.makeAvatarFactory() as AvatarProviderFactory?)
+        .onPreferenceChange(MessagePanelTopPreferenceKey.self) { value in
+            if let top = value {
+                mediaPreviewPresenter.messagePanelTopY = top
+                model.composerTopY = top
+            }
+        }
+        .onAppear {
+            let presenter = mediaPreviewPresenter
+            model.actionHandler.presentMediaPreview = { [weak presenter] model, frame, provider in
+                presenter?.present(model: model, sourceFrame: frame, sourceFrameProvider: provider)
+            }
+            model.actionHandler.mediaPreviewPresentationHost = { [weak presenter] in
+                presenter?.presentationHost
+            }
+        }
         .onChange(of: model.screenTapped, perform: { _ in
             /* We cannot use SwiftUI's onTapGesture here because it would
              interfere with the interactions of the buttons in the player view.

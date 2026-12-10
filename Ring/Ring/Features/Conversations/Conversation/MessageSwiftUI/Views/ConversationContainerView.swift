@@ -20,7 +20,6 @@ import SwiftUI
 
 struct ConversationContainerView: View {
     @ObservedObject var viewModel: ConversationViewModel
-    @StateObject private var mediaPreviewPresenter = MediaPreviewPresenter()
 
     private var titleMaxWidth: CGFloat {
         ConversationNavBarLayout.titleMaxWidth(
@@ -42,21 +41,6 @@ struct ConversationContainerView: View {
 
     var body: some View {
         ConversationContentView(model: viewModel.content)
-            .onPreferenceChange(MessagePanelTopPreferenceKey.self) { value in
-                if let top = value {
-                    mediaPreviewPresenter.messagePanelTopY = top
-                    viewModel.content.messagePane.composerTopY = top
-                }
-            }
-            .onAppear {
-                let presenter = mediaPreviewPresenter
-                viewModel.content.messagePane.actionHandler.presentMediaPreview = { [weak presenter] model, frame, provider in
-                    presenter?.present(model: model, sourceFrame: frame, sourceFrameProvider: provider)
-                }
-                viewModel.content.messagePane.actionHandler.mediaPreviewPresentationHost = { [weak presenter] in
-                    presenter?.presentationHost
-                }
-            }
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarItems(leading: conversationTitleView)
             .sheet(item: peerSharingSheet) { peerVM in
