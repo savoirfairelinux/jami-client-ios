@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0989e97e_99c71959",
+        "filename": "Ring/Ring/Models/MessageThreads.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-10T15:12:19Z",
+      "side": 1,
+      "message": "[warning] Line 54: 🟡 `waiting[parentId, default: []].append(messageId)` can enqueue the same reply ID multiple times if duplicate loads happen before its root is known. When the root later appears, `attachWaiting` will increment `replyCount` once per duplicate entry, inflating thread summaries. Store waiting children as a `Set` (or check for existing membership before append) to keep counts stable under duplicate deliveries.",
+      "revId": "33458c2af472de0b66672e74e3619219e57d0434",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
