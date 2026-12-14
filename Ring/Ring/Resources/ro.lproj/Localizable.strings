@@ -150,6 +150,9 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Conversații";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Contacte";
+"smartlist.categoryGroups" = "Groups";
 "smartlist.conversationsSearchHint" = "Încă nu ai conversații.";
 "smartlist.publicDirectoryHint" = "Utilizatori Jami care nu sunt în lista ta de contacte.";
 "smartlist.jamsDirectoryHint" = "Utilizatori din organizația ta care nu sunt în lista ta de contacte.";
@@ -214,6 +217,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ a șters mesajul";
 "conversation.contactBlocked" = "Contact blocat";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Răspunde în grup";
+"conversation.threadTitle" = "Grup";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -504,6 +512,8 @@
 "accountPage.chats" = "Discuții";
 "accountPage.typingIndicator" = "Indicator de scriere";
 "accountPage.typingIndicatorExplanation" = "Arată că se scrie un mesaj.";
+"accountPage.threadedView" = "Gruparea mesajelor";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Acest cont Jami există doar în acest aparat. Contul va fi pierdut dacă acest aparat este pierdut sau dacă aplicația este dezinstalată. Se recomandă efectuarea unei copii de rezervă a contului.";

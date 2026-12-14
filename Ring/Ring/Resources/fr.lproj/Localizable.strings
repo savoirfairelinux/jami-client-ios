@@ -150,6 +150,9 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Conversations";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Contacts";
+"smartlist.categoryGroups" = "Groups";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -214,6 +217,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ a supprimé un message";
 "conversation.contactBlocked" = "Contact bloqué";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -504,6 +512,8 @@
 "accountPage.chats" = "Clavardage";
 "accountPage.typingIndicator" = "Indicateur de frappe";
 "accountPage.typingIndicatorExplanation" = "Indique lors de l'écriture d'un message.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Ce compte Jami n'existe que sur cet appareil.\nLe compte sera perdu si cet appareil est perdu ou si l'application est désinstallée. Il est recommandé de faire une sauvegarde de ce compte.";
@@ -621,10 +631,10 @@
 "generalSettings.enableDonationCampaign" = "Activer la campagne de dons";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Sons";
 "sounds.messageSound" = "Message sound";
 "sounds.ringtone" = "Sonnerie";
-"sounds.systemDefault" = "Default";
+"sounds.systemDefault" = "Défaut";
 "sounds.none" = "Aucun";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";

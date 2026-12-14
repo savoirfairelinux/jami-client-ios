@@ -150,6 +150,9 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "वार्तालाप";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "संपर्क";
+"smartlist.categoryGroups" = "Groups";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -214,6 +217,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ ने एक संदेश हटाया";
 "conversation.contactBlocked" = "संपर्क अवरुद्ध किया गया";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -504,6 +512,8 @@
 "accountPage.chats" = "चैट";
 "accountPage.typingIndicator" = "टाइपिंग सूचक";
 "accountPage.typingIndicatorExplanation" = "संदेश टाइप किए जाने पर संकेत दें।";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "यह Jami खाता केवल इस डिवाइस पर मौजूद है। यदि यह डिवाइस खो जाता है या अनुप्रयोग अनइंस्टॉल कर दिया जाता है तो खाता खो जाएगा। इस खाते का बैकअप बनाने की अनुशंसा की जाती है।";
@@ -621,10 +631,10 @@
 "generalSettings.enableDonationCampaign" = "दान अभियान सक्षम करें";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "ध्वनि";
 "sounds.messageSound" = "Message sound";
 "sounds.ringtone" = "रिंगटोन";
-"sounds.systemDefault" = "Default";
+"sounds.systemDefault" = "डिफ़ॉल्ट";
 "sounds.none" = "कोई नहीं";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";

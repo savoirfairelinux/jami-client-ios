@@ -150,6 +150,9 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "대화";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "연락처";
+"smartlist.categoryGroups" = "Groups";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -214,6 +217,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@님이 메시지를 삭제했습니다";
 "conversation.contactBlocked" = "연락처 차단됨";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -504,6 +512,8 @@
 "accountPage.chats" = "대화";
 "accountPage.typingIndicator" = "타이핑 지표";
 "accountPage.typingIndicatorExplanation" = "메시지가 입력 중일 때 표시합니다.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "이 Jami 계정은 이 기기에만 존재합니다. 이 기기를 분실하거나 애플리케이션을 제거하면 계정이 손실됩니다. 이 계정을 백업하는 것이 좋습니다.";

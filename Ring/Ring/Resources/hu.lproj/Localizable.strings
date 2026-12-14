@@ -150,6 +150,9 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Beszélgetések";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Kapcsolattartók";
+"smartlist.categoryGroups" = "Groups";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -214,6 +217,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ törölt egy üzenetet";
 "conversation.contactBlocked" = "Kapcsolattartó letiltva";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -504,6 +512,8 @@
 "accountPage.chats" = "Csevegések";
 "accountPage.typingIndicator" = "Gépelésjelző";
 "accountPage.typingIndicatorExplanation" = "Jelezze amikor begépelik az üzeneteket.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Ez a Jami-fiók csak ezen az eszközön létezik. A fiók elveszik, ha ez az eszköz elveszik, vagy az alkalmazást eltávolítják. Javasoljuk, hogy készítsen biztonsági másolatot erről a fiókról.";
@@ -621,7 +631,7 @@
 "generalSettings.enableDonationCampaign" = "Adományozási kampány engedélyezése";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Hangok";
 "sounds.messageSound" = "Message sound";
 "sounds.ringtone" = "Csengőhang";
 "sounds.systemDefault" = "Alapértelmezett";
