@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37162982_3943578c",
+        "filename": "Ring/Ring/Resources/de.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-14T08:24:55Z",
+      "side": 1,
+      "message": "[warning] Line 220: 🟡 `conversation.threadReplies` remains in English (`\"%d replies\"`) while adjacent thread strings are localized. Localize this key to German as well to avoid mixed-language UI in the same feature.",
+      "revId": "6696413e67cfa6096e5732edef38a87e65ac2de1",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb62b32b_1540fdd3",
+        "filename": "Ring/Ring/Resources/pl_PL.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-14T08:24:55Z",
+      "side": 1,
+      "message": "[error] Line 218: 🔴 The format string for `conversation.deletedMessage` is now `\"1%@ usunął wiadomość\"`, which introduces an unintended literal `1` before the username. This is a user-visible text regression; restore it to `\"%@ usunął wiadomość\"` (or correct localized wording) while keeping the `%@` placeholder intact.",
+      "revId": "6696413e67cfa6096e5732edef38a87e65ac2de1",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90b8e98_e9b566c2",
+        "filename": "Ring/Ring/Resources/sq-AL.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-14T08:24:55Z",
+      "side": 1,
+      "message": "[warning] Line 646: 🟡 `sounds.soundTooLong` contains a typo: `3o` (letter o) instead of `30`. Replace with `30` to avoid confusing users in a constraint message.",
+      "revId": "6696413e67cfa6096e5732edef38a87e65ac2de1",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2572b4_bba19ea1",
+        "filename": "Ring/Ring/Resources/zh-Hant.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-14T08:24:55Z",
+      "side": 1,
+      "message": "[warning] Line 513: 🟡 `accountPage.threadedViewExplanation` is introduced in Simplified Chinese inside the Traditional Chinese locale file. Convert this value to Traditional Chinese to keep locale consistency and prevent script-mismatch in UI.",
+      "revId": "6696413e67cfa6096e5732edef38a87e65ac2de1",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
