@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd53c67_28126385",
+        "filename": "Ring/Ring/Bridging/AudioAdapter.mm",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-15T22:13:53Z",
+      "side": 1,
+      "message": "[warning] Line 49: 🟡 A permanent call-audio startup failure is only logged, so the call remains apparently connected while neither party can hear the other. Forward this failure to the call layer and surface it to the user or end the affected call.",
+      "revId": "1e7448d768a87971f603f4a2399580fb5bb1e5cc",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c279bb_a2f91b9e",
+        "filename": "Ring/Ring/Services/CallsManager.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-15T22:13:53Z",
+      "side": 1,
+      "message": "[error] Line 236: 🔴 A newly answered or outgoing call can have audio prepared before its asynchronous store event reaches `stateMirror`. If the preceding call\u0027s queued `.callEnded` is handled in that window, this sees no live calls and releases the new session; for a pending answer, the subsequent CallKit activation is ignored because the session is idle, leaving the call without audio. Track in-flight preparations as well as mirrored calls before releasing the session.",
+      "revId": "1e7448d768a87971f603f4a2399580fb5bb1e5cc",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
