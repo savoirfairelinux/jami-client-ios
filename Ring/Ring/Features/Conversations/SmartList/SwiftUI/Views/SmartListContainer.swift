@@ -181,12 +181,12 @@ struct SmartListTrailingBarItems: View {
         NavBarIconButton(accessibilityLabel: SmartListMenuAction.contacts.title,
                          accessibilityIdentifier: SmartListAccessibilityIdentifiers.bookButton,
                          action: { perform(.contacts) }, icon: {
-            if let uiImage = SmartListMenuAction.contacts.image {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .frame(width: NavBarIcon.glyphSize, height: NavBarIcon.glyphSize)
-            }
-        })
+                            if let uiImage = SmartListMenuAction.contacts.image {
+                                Image(uiImage: uiImage)
+                                    .resizable()
+                                    .frame(width: NavBarIcon.glyphSize, height: NavBarIcon.glyphSize)
+                            }
+                         })
     }
 
     private var menuButton: some View {

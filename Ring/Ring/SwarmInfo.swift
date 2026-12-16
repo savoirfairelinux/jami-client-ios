@@ -350,8 +350,8 @@ class SwarmInfo: SwarmInfoProtocol, Identifiable {
         currentValue.append(contentsOf: participants)
         currentValue = currentValue.filter({ [.invited, .member, .admin, .left].contains($0.role) })
         self.bannedParticipants.accept(participants
-            .filter { $0.role == .banned }
-            .sorted { $0.finalName.value > $1.finalName.value })
+                                        .filter { $0.role == .banned }
+                                        .sorted { $0.finalName.value > $1.finalName.value })
         currentValue.sort { participant1, participant2 in
             if participant1.role == participant2.role {
                 return participant1.finalName.value > participant2.finalName.value

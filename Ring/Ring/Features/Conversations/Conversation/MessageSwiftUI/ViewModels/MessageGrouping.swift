@@ -101,11 +101,11 @@ struct MessageGrouping {
         let message = messages[index]
         let startsSequence = index + 1 < messages.count
             ? boundaries[index].startsNewGroup || endingGroups.contains(messages[index + 1].id)
-                || isBreakingSequence(older: messages[index + 1], newer: message)
+            || isBreakingSequence(older: messages[index + 1], newer: message)
             : true
         let endsSequence = index > 0
             ? boundaries[index - 1].startsNewGroup || endingGroups.contains(message.id)
-                || isBreakingSequence(older: message, newer: messages[index - 1])
+            || isBreakingSequence(older: message, newer: messages[index - 1])
             : true
         return sequencing(startsSequence: startsSequence, endsSequence: endsSequence)
     }

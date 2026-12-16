@@ -40,14 +40,14 @@ struct VideoPreviewScreen: View {
                           allowsDismissDrag: true,
                           menuActions: model.menuActions(onDelete: { overlayState.deleteAndDismiss(model) }),
                           media: { onTap in
-                              VideoPreviewContent(coordinator: coordinator,
-                                                  showsPlayButton: showsControls,
-                                                  onTap: onTap,
-                                                  onTogglePause: player.togglePause,
-                                                  onClose: { overlayState.dismiss() })
+                            VideoPreviewContent(coordinator: coordinator,
+                                                showsPlayButton: showsControls,
+                                                onTap: onTap,
+                                                onTogglePause: player.togglePause,
+                                                onClose: { overlayState.dismiss() })
                           },
                           controls: {
-                              VideoPreviewControls(coordinator: coordinator, player: player)
+                            VideoPreviewControls(coordinator: coordinator, player: player)
                           })
             .onAppear {
                 coordinator.displayLayer.videoGravity = .resizeAspectFill

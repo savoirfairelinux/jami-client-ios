@@ -137,8 +137,8 @@ struct CallScreenView: View {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.trailing, headerTrailingInset(in: geometry.size))
-                        .transition(.move(edge: .top).combined(with: .opacity))
+                    .padding(.trailing, headerTrailingInset(in: geometry.size))
+                    .transition(.move(edge: .top).combined(with: .opacity))
                 }
                 Spacer(minLength: 0)
                 if model.showsChrome {

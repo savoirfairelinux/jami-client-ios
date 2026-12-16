@@ -133,7 +133,7 @@ final class MessageModelTests: XCTestCase {
     func testLocalContactEventsHaveTextWithoutNameLookup() {
         for action in [ContactAction.add, .join, .remove, .ban, .unban] {
             let message = MessageModel(withInfo: ["type": "member", "action": action.rawValue,
-                                                 "uri": jamiId1, "author": jamiId1],
+                                                  "uri": jamiId1, "author": jamiId1],
                                        localJamiId: jamiId1)
             let model = ContactMessageVM(message: message)
             model.setInfoState(state: PublishSubject<State>())
@@ -148,7 +148,7 @@ final class MessageModelTests: XCTestCase {
         for uri in [jamiId2, ""] {
             for action in [ContactAction.add, .join, .remove, .ban, .unban] {
                 let message = MessageModel(withInfo: ["type": "member", "action": action.rawValue,
-                                                     "uri": uri, "author": jamiId2],
+                                                      "uri": uri, "author": jamiId2],
                                            localJamiId: jamiId1)
                 let model = ContactMessageVM(message: message)
 
@@ -161,7 +161,7 @@ final class MessageModelTests: XCTestCase {
 
     func testContactEventTextUsesResolvedNameAndFallsBackToMemberURI() {
         let message = MessageModel(withInfo: ["type": "member", "action": "join",
-                                             "uri": jamiId2, "author": jamiId1],
+                                              "uri": jamiId2, "author": jamiId1],
                                    localJamiId: jamiId1)
         let model = ContactMessageVM(message: message)
         model.username = "Alice"

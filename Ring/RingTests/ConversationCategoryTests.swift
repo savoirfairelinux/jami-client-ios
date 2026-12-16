@@ -62,19 +62,19 @@ final class ConversationCategoryTests: XCTestCase {
 
     func testUnreadGroupMarksGroupsAndAll() {
         let unread = ConversationCategory.withUnread([(type: .oneToOne, unreadMessages: 0),
-                                                     (type: .invitesOnly, unreadMessages: 3)])
+                                                      (type: .invitesOnly, unreadMessages: 3)])
         XCTAssertEqual(unread, [.all, .groups])
     }
 
     func testUnreadDirectConversationMarksContactsAndAll() {
         let unread = ConversationCategory.withUnread([(type: .oneToOne, unreadMessages: 1),
-                                                     (type: .publicChat, unreadMessages: 0)])
+                                                      (type: .publicChat, unreadMessages: 0)])
         XCTAssertEqual(unread, [.all, .contacts])
     }
 
     func testNothingUnreadMarksNothing() {
         let unread = ConversationCategory.withUnread([(type: .oneToOne, unreadMessages: 0),
-                                                     (type: .adminInvitesOnly, unreadMessages: 0)])
+                                                      (type: .adminInvitesOnly, unreadMessages: 0)])
         XCTAssertEqual(unread, [])
     }
 

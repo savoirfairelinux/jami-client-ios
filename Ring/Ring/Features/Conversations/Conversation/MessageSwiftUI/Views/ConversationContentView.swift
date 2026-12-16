@@ -147,12 +147,12 @@ struct ConversationColorBackground: View {
     private func gradient(for glow: Glow, extent: CGFloat) -> some View {
         let glowColor = Color(color.rotatingHue(by: glow.hueShift))
         return RadialGradient(stops: Self.falloffLocations.map { location in
-                                  Gradient.Stop(color: glowColor.opacity(glow.peakOpacity * Self.falloff(at: location)),
-                                                location: CGFloat(location))
-                              },
-                              center: glow.center,
-                              startRadius: 0,
-                              endRadius: extent * glow.radiusScale)
+            Gradient.Stop(color: glowColor.opacity(glow.peakOpacity * Self.falloff(at: location)),
+                          location: CGFloat(location))
+        },
+        center: glow.center,
+        startRadius: 0,
+        endRadius: extent * glow.radiusScale)
     }
 }
 

@@ -123,9 +123,9 @@ final class MessageActionHandler {
         guard message.message.type == .text || message.message.type == .fileTransfer else { return }
         navigationSubject.onNext(ConversationState.showContactPicker(callID: "", contactSelectedCB: nil,
                                                                      conversationSelectedCB: { [weak self] selected in
-            guard let selected = selected else { return }
-            self?.forward(message, to: selected)
-        }))
+                                                                        guard let selected = selected else { return }
+                                                                        self?.forward(message, to: selected)
+                                                                     }))
     }
 
     private func openCollabDocument(documentId: String, name: String) {

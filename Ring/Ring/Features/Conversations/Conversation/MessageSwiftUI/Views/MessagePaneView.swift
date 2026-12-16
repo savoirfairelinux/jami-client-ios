@@ -330,7 +330,7 @@ private struct EndedConversationView: View {
             Alert(title: Text(model.removeConversationTitle),
                   message: Text(model.removeConversationConfirmation),
                   primaryButton: .destructive(Text(model.removeConversationButtonTitle)) {
-                      model.removeConversation()
+                    model.removeConversation()
                   },
                   secondaryButton: .cancel())
         }

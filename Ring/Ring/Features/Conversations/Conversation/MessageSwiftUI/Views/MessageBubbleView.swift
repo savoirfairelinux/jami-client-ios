@@ -292,7 +292,7 @@ struct MessageBubbleWithTimeWrapper<Content: View>: View {
         // Stronger than the time and joined to its chevron, so it reads as the tappable part.
         (Text(model.editIndicator + "\u{2009}")
             .font(.system(size: editedFontSize, weight: .medium))
-         + Text(Image(systemName: "chevron.forward"))
+            + Text(Image(systemName: "chevron.forward"))
             .font(.system(size: editedChevronSize, weight: .bold)))
             .foregroundColor(model.styling.textColor.opacity(TimeLayout.editedOpacity))
             .lineLimit(1)

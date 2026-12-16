@@ -38,26 +38,26 @@ struct ImagePreviewScreen: View {
                           menuActions: model.menuActions(includesLiveText: supportsLiveText && !voiceOverEnabled,
                                                          onDelete: { overlayState.deleteAndDismiss(model) }),
                           media: { onTap in
-                              ZoomableImageView(image: image,
-                                                collapsedSize: overlayState.hasSourceFrame ? overlayState.sourceFrame.size : nil,
-                                                expandedSize: size,
-                                                analyzesText: model.isLiveTextRequested && !overlayState.isDismissing,
-                                                showsText: model.isShowingText,
-                                                isZoomed: $isZoomed,
-                                                onTextAvailable: textAvailabilityChanged,
-                                                onSingleTap: onTap)
-                                  .accessibilityElement()
-                                  .accessibilityLabel(L10n.Conversation.replyQuotePhoto)
-                                  .accessibilityAddTraits([.isButton, .isImage])
-                                  .accessibilityAction(named: L10n.Global.close) { overlayState.dismiss() }
+                            ZoomableImageView(image: image,
+                                              collapsedSize: overlayState.hasSourceFrame ? overlayState.sourceFrame.size : nil,
+                                              expandedSize: size,
+                                              analyzesText: model.isLiveTextRequested && !overlayState.isDismissing,
+                                              showsText: model.isShowingText,
+                                              isZoomed: $isZoomed,
+                                              onTextAvailable: textAvailabilityChanged,
+                                              onSingleTap: onTap)
+                                .accessibilityElement()
+                                .accessibilityLabel(L10n.Conversation.replyQuotePhoto)
+                                .accessibilityAddTraits([.isButton, .isImage])
+                                .accessibilityAction(named: L10n.Global.close) { overlayState.dismiss() }
                           },
                           controls: {
-                              if model.canShowText && !model.isReacting && !voiceOverEnabled {
-                                  MediaPreviewLiveTextButton(isActive: model.isShowingText,
-                                                             action: model.toggleShowingText)
-                                      .frame(maxWidth: .infinity, alignment: .trailing)
-                                      .transition(.opacity)
-                              }
+                            if model.canShowText && !model.isReacting && !voiceOverEnabled {
+                                MediaPreviewLiveTextButton(isActive: model.isShowingText,
+                                                           action: model.toggleShowingText)
+                                    .frame(maxWidth: .infinity, alignment: .trailing)
+                                    .transition(.opacity)
+                            }
                           })
             .onChange(of: overlayState.isDismissing) { dismissing in
                 if dismissing {

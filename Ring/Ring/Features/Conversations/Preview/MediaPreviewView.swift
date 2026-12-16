@@ -244,8 +244,8 @@ struct MediaPreviewShell<Media: View, Controls: View>: View {
             MediaPreviewReactionPicker(choices: choices,
                                        maxWidth: size.width - 2 * MediaPreviewLayout.sideInset,
                                        onPick: { emoji in
-                                           playReactionHaptic()
-                                           model.react(emoji)
+                                        playReactionHaptic()
+                                        model.react(emoji)
                                        })
                 .transition(.scale(scale: 0.9).combined(with: .opacity))
         }
