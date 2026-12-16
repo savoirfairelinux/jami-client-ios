@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a092705_973a8f29",
+        "filename": "Ring/Ring/Resources/be.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-16T16:42:53Z",
+      "side": 1,
+      "message": "[warning] Line 639: 🟡 `Заняткі` means classes or activities, not ringtone, so this setting is misleading. Use a ringtone translation in both `be` and `be_BY`.",
+      "revId": "643bc0a75d5364c666f65a08e96586207a50fd1a",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c12cb2a_7a782499",
+        "filename": "Ring/Ring/Resources/et.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-16T16:42:53Z",
+      "side": 1,
+      "message": "[warning] Line 643: 🟡 This says the device\u0027s ringtones are used by default, but the account actually inherits the app\u0027s selected sounds. Translate the fallback as the app\u0027s sounds so users can predict their notifications.",
+      "revId": "643bc0a75d5364c666f65a08e96586207a50fd1a",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6d51e0_ae33f352",
+        "filename": "Ring/Ring/Resources/ja.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-16T16:42:53Z",
+      "side": 1,
+      "message": "[warning] Line 637: 🟡 `スピーカー` means speaker, but this menu configures notification sounds and ringtones, not audio output. Use a sound-settings label such as `サウンド`.",
+      "revId": "643bc0a75d5364c666f65a08e96586207a50fd1a",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37cacdd5_ec4a71fd",
+        "filename": "Ring/Ring/Resources/ml.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-16T16:42:53Z",
+      "side": 1,
+      "message": "[warning] Line 154: 🟡 `ബന്ധുക്കൾ` means relatives, not contacts; this filter includes all one-to-one conversations. Use the existing contact terminology instead, so users can find those conversations.",
+      "revId": "643bc0a75d5364c666f65a08e96586207a50fd1a",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c9db6d_d30de4cc",
+        "filename": "Ring/Ring/Resources/ro.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-16T16:42:53Z",
+      "side": 1,
+      "message": "[warning] Line 225: 🟡 This says “Reply in the group”, and the thread title below says “Group”, although threads also exist in one-to-one conversations. Use Romanian terms for a message thread in both strings, including `ro_RO`.",
+      "revId": "643bc0a75d5364c666f65a08e96586207a50fd1a",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2526b67f_a199c920",
+        "filename": "Ring/Ring/Resources/zh-Hant.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-16T16:42:53Z",
+      "side": 1,
+      "message": "[warning] Line 642: 🟡 These new sound-setting strings are in simplified Chinese despite this being the Traditional Chinese locale. Provide Traditional Chinese translations here and for the corresponding additions in `zh_HK`, so users receive the requested script.",
+      "revId": "643bc0a75d5364c666f65a08e96586207a50fd1a",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
