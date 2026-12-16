@@ -274,6 +274,9 @@
 		264EA8842977085C00B6FB6F /* LogUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264EA8832977085C00B6FB6F /* LogUI.swift */; };
 		264FB66229775B1C00BEFBBF /* SystemService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264FB66129775B1C00BEFBBF /* SystemService.swift */; };
 		264FB66629775B9B00BEFBBF /* SystemAdapterDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264FB66529775B9B00BEFBBF /* SystemAdapterDelegate.swift */; };
+		2652616E30D2FF84008C51AA /* libtasn1.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2652616D30D2FF84008C51AA /* libtasn1.xcframework */; };
+		2652617030D2FFAB008C51AA /* libtasn1.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2652616D30D2FF84008C51AA /* libtasn1.xcframework */; };
+		2652617330D30026008C51AA /* libtasn1.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2652616D30D2FF84008C51AA /* libtasn1.xcframework */; };
 		2657CBA72B858CF20078D6B1 /* AccessibilityIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2657CBA62B858CF20078D6B1 /* AccessibilityIdentifiers.swift */; };
 		2657CBA82B858CF20078D6B1 /* AccessibilityIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2657CBA62B858CF20078D6B1 /* AccessibilityIdentifiers.swift */; };
 		2657CBAA2B8596290078D6B1 /* XCTestCase + Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2657CBA92B8595F80078D6B1 /* XCTestCase + Helpers.swift */; };
@@ -968,6 +971,7 @@
 		264EA8832977085C00B6FB6F /* LogUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogUI.swift; sourceTree = "<group>"; };
 		264FB66129775B1C00BEFBBF /* SystemService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemService.swift; sourceTree = "<group>"; };
 		264FB66529775B9B00BEFBBF /* SystemAdapterDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemAdapterDelegate.swift; sourceTree = "<group>"; };
+		2652616D30D2FF84008C51AA /* libtasn1.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libtasn1.xcframework; path = ../xcframework/libtasn1.xcframework; sourceTree = "<group>"; };
 		2657CBA62B858CF20078D6B1 /* AccessibilityIdentifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityIdentifiers.swift; sourceTree = "<group>"; };
 		2657CBA92B8595F80078D6B1 /* XCTestCase + Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCTestCase + Helpers.swift"; sourceTree = "<group>"; };
 		2658071F2B0FBE2900CDE196 /* PreferencesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesManager.swift; sourceTree = "<group>"; };
@@ -2038,6 +2042,7 @@
 				26001C2C2D78E1A2009A8E23 /* libswresample.xcframework in Frameworks */,
 				26001CCB2D79248B009A8E23 /* RxSwift.xcframework in Frameworks */,
 				26001C3E2D78E1A3009A8E23 /* libpjlib-util.xcframework in Frameworks */,
+				2652616E30D2FF84008C51AA /* libtasn1.xcframework in Frameworks */,
 				26001C0E2D78E1A1009A8E23 /* libsrtp.xcframework in Frameworks */,
 				26001C0C2D78E1A1009A8E23 /* libpjsua.xcframework in Frameworks */,
 				26001C642D78E1A4009A8E23 /* libpjmedia-videodev.xcframework in Frameworks */,
@@ -2087,6 +2092,7 @@
 				261A90862F1FF77D00438171 /* libjami-core.xcframework in Frameworks */,
 				26BB43842670144800019CF6 /* libz.1.2.8.tbd in Frameworks */,
 				26001C942D78E3E6009A8E23 /* libpjlib-util.xcframework in Frameworks */,
+				2652617030D2FFAB008C51AA /* libtasn1.xcframework in Frameworks */,
 				26001CAC2D78E3E7009A8E23 /* libspeex.xcframework in Frameworks */,
 				26001C7C2D78E3E5009A8E23 /* libgmp.xcframework in Frameworks */,
 				26001C902D78E3E6009A8E23 /* libopus.xcframework in Frameworks */,
@@ -2152,6 +2158,7 @@
 				3D4181892DDE312F001BAD76 /* libgmp.xcframework in Frameworks */,
 				3D4181B32DDE3163001BAD76 /* libpjsip.xcframework in Frameworks */,
 				3D4181C12DDE3174001BAD76 /* libssl.xcframework in Frameworks */,
+				2652617330D30026008C51AA /* libtasn1.xcframework in Frameworks */,
 				3D4181A12DDE314C001BAD76 /* libpj.xcframework in Frameworks */,
 				3D4181D12DDE3188001BAD76 /* libyuv.xcframework in Frameworks */,
 				3D4181BD2DDE316F001BAD76 /* libspeexdsp.xcframework in Frameworks */,
@@ -2230,6 +2237,7 @@
 		02AED8171DD4C4B000F740BA /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				2652616D30D2FF84008C51AA /* libtasn1.xcframework */,
 				26159D083035EA7100553450 /* libyrs.xcframework */,
 				261A90832F1FF75B00438171 /* libjami-core.xcframework */,
 				26B4C49A2EDD225400273727 /* libsimdutf.xcframework */,
