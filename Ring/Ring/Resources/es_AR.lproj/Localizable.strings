@@ -150,6 +150,12 @@
 "smartlist.results" = "Búsqueda de Jami";
 "smartlist.jamsResults" = "Búsqueda de organizaciones";
 "smartlist.conversations" = "Conversaciones";
+"smartlist.categoryAll" = "Todo";
+"smartlist.categoryContacts" = "Contactos";
+"smartlist.categoryGroups" = "Grupos";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
 "smartlist.conversationsSearchHint" = "Aún no tienes conversaciones.";
 "smartlist.publicDirectoryHint" = "Usuarios de Jami que no son contactos tuyos.";
 "smartlist.jamsDirectoryHint" = "Personas de tu organización que no son contactos tuyos.";
@@ -214,6 +220,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ Eliminar mensaje";
 "conversation.contactBlocked" = "Contacto bloqueado";
+"conversation.threadOneReply" = "1 respuesta";
+"conversation.threadReplies" = "%d respuestas";
+"conversation.threadReplyPlaceholder" = "Responder en el hilo";
+"conversation.threadTitle" = "Hilo";
+"conversation.threadOpenHint" = "Abre el hilo";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -222,7 +233,7 @@
 "conversation.typingIndicatorOtherUsers" = "%1@, %2@ y otros %3@ están escribiendo";
 "conversation.typingIndicatorOthersUsers" = "%1@, %2@ y otros %3@ están escribiendo";
 "conversation.lastMessageDeleted" = "(mensaje eliminado)";
-"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsTitle" = "Adjuntos";
 "conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
@@ -366,8 +377,8 @@
 "calls.raiseHand" = "Levanta tu mano";
 "calls.moreOptions" = "Más opciones";
 "calls.speaker" = "altavoz";
-"calls.headphones" = "Headphones";
-"calls.audioOutput" = "Audio output";
+"calls.headphones" = "Cascos";
+"calls.audioOutput" = "Salida de audio";
 "calls.hold" = "En espera";
 "calls.showFullVideo" = "Mostrar video completo";
 "calls.lowerHand" = "Bajar la mano";
@@ -504,6 +515,8 @@
 "accountPage.chats" = "Chats";
 "accountPage.typingIndicator" = "Indicadores de tipeo";
 "accountPage.typingIndicatorExplanation" = "Indique cuándo se están escribiendo los mensajes.";
+"accountPage.threadedView" = "Vista enlazada";
+"accountPage.threadedViewExplanation" = "Mostrar respuestas en los hilos. Abre un hilo para leerlo y responder a él.";
 
 // Backup Account
 "backupAccount.explanation" = "Esta cuenta Jami existe solo en este dispositivo. La cuenta se perderá si se pierde este dispositivo o si se desinstala la aplicación. Se recomienda hacer una copia de seguridad de esta cuenta.";
@@ -583,8 +596,8 @@
 "notifications.newFile" = "Nuevo archivo";
 "notifications.locationSharingStarted" = "Comenzó la compartición de ubicación entrante";
 "notifications.locationSharingStopped" = "Se ha detenido la compartición de ubicación entrante";
-"notifications.contactRequestAccepted" = "Accepted your contact request";
-"notifications.reply" = "Replied: %@";
+"notifications.contactRequestAccepted" = "Aceptada tu solicitud de contacto";
+"notifications.reply" = "Respondió: %@";
 "dataTransfer.readableStatusDecline" = "Rechazar";
 "dataTransfer.readableStatusAccept" = "Aceptar";
 "dataTransfer.sendMessage" = "Enviar";
@@ -621,21 +634,21 @@
 "generalSettings.enableDonationCampaign" = "Habilitar campaña de donación";
 
 // Sounds
-"sounds.title" = "Sounds";
-"sounds.messageSound" = "Message sound";
-"sounds.ringtone" = "Ringtone";
-"sounds.systemDefault" = "Default";
-"sounds.none" = "None";
-"sounds.sameAsApp" = "Same as app";
-"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
-"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
-"sounds.chooseSound" = "Choose sound";
-"sounds.replaceSound" = "Replace sound";
-"sounds.addFailed" = "Can't add this sound";
-"sounds.fileTooBig" = "This file is too big.";
-"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
-"sounds.fileNotSound" = "This file can't be used as a sound.";
-"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
+"sounds.title" = "Sonidos";
+"sounds.messageSound" = "Sonido de mensaje";
+"sounds.ringtone" = "Tonos de llamada";
+"sounds.systemDefault" = "Predeterminado";
+"sounds.none" = "Ninguno";
+"sounds.sameAsApp" = "Igual que la aplicación";
+"sounds.accountExplanation" = "Elige diferentes sonidos para esta cuenta. De lo contrario, se utilizan los sonidos de la aplicación.";
+"sounds.customFooter" = "El sonido debe ser menor de 30 segundos. Sólo se guarda en este dispositivo.";
+"sounds.chooseSound" = "Elige sonido";
+"sounds.replaceSound" = "Reemplazar sonido";
+"sounds.addFailed" = "No se pudo añadir este sonido";
+"sounds.fileTooBig" = "Este archivo es demasiado grande.";
+"sounds.soundTooLong" = "Elige un sonido que dure menos de 30 segundos.";
+"sounds.fileNotSound" = "Este archivo no se puede utilizar como sonido.";
+"sounds.saveFailed" = "No se pudo guardar el sonido. Comprueba que tu dispositivo tiene espacio libre.";
 
 // Log View
 "logView.title" = "Diagnósticos";
@@ -706,7 +719,7 @@
 "accessibility.draftAttachmentLoading" = "%@, cargando";
 "accessibility.draftAttachmentFailed" = "%@, no se puede cargar";
 "accessibility.draftAttachmentsDiscarded" = "Archivos adjuntos eliminados";
-"accessibility.draftAttachmentsMore" = "%d more attachments";
+"accessibility.draftAttachmentsMore" = "%d más archivos adjuntos";
 "accessibility.conversationRowUnreadCount" = "%@ mensajes no leídos.";
 "accessibility.conversationRowBlocked" = "Conversación bloqueada";
 "accessibility.conversationRowSyncing" = "Sincronización en curso";
@@ -929,7 +942,7 @@
 "mediaPreview.moreActions" = "Más";
 "mediaPreview.moreEmoji" = "Más emoji";
 "mediaPreview.liveText" = "Texto en directo";
-"mediaPreview.noTextFound" = "No text found";
+"mediaPreview.noTextFound" = "No se ha encontrado texto";
 "mediaPreview.replyTo" = "Responder a%@";
 "mediaPreview.voice" = "Voz";
 "mediaPreview.video" = "Video";

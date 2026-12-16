@@ -150,6 +150,12 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Converses";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Contactes";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -214,6 +220,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ ha suprimit un missatge";
 "conversation.contactBlocked" = "Contacte bloquejat";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -504,6 +515,8 @@
 "accountPage.chats" = "Xats";
 "accountPage.typingIndicator" = "Indicador de mecanització";
 "accountPage.typingIndicatorExplanation" = "Indica quan s'estan escrivint missatges.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Aquest compte de Jami només existeix en aquest dispositiu. El compte es perdrà si es perd aquest dispositiu o si es desinstal·la l'aplicació. Es recomana fer una còpia de seguretat d'aquest compte.";
@@ -621,11 +634,11 @@
 "generalSettings.enableDonationCampaign" = "Activa la campanya de donacions";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Sons";
 "sounds.messageSound" = "Message sound";
-"sounds.ringtone" = "Ringtone";
-"sounds.systemDefault" = "Default";
-"sounds.none" = "None";
+"sounds.ringtone" = "Tòn de la part";
+"sounds.systemDefault" = "Per defecte";
+"sounds.none" = "Ningú";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
 "sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";

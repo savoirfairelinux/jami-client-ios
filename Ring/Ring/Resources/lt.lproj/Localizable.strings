@@ -150,6 +150,12 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Pokalbiai";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Adresatai";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -214,6 +220,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "Žinutę ištrynė: %@";
 "conversation.contactBlocked" = "Adresatas užblokuotas";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -504,6 +515,8 @@
 "accountPage.chats" = "Pokalbiai";
 "accountPage.typingIndicator" = "Rašymo indikatorius";
 "accountPage.typingIndicatorExplanation" = "Rodyti, kai yra rašomos žinutės";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Ši Jami paskyra yra tik šiame įrenginyje. Paskyra bus prarasta, jei šis įrenginys bus prarastas arba programa bus pašalinta. Rekomenduojama sukurti šios paskyros atsarginę kopiją.";

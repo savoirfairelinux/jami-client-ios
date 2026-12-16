@@ -150,6 +150,12 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Conversas";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Contactos";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -214,6 +220,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ eliminou unha mensaxe";
 "conversation.contactBlocked" = "Contacto bloqueado";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -504,6 +515,8 @@
 "accountPage.chats" = "Conversas";
 "accountPage.typingIndicator" = "Indicador de tipografía";
 "accountPage.typingIndicatorExplanation" = "Indicar cando se están a escribir mensaxes.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Esta conta de Jami só existe neste dispositivo. A conta perderase se se perde este dispositivo ou se se desinstala a aplicación. Recoméndase facer unha copia de seguranza desta conta.";
@@ -621,10 +634,10 @@
 "generalSettings.enableDonationCampaign" = "Activar campaña de doazóns";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Sons";
 "sounds.messageSound" = "Message sound";
 "sounds.ringtone" = "Tón de anillo";
-"sounds.systemDefault" = "Default";
+"sounds.systemDefault" = "Por defecto";
 "sounds.none" = "Ningún";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
