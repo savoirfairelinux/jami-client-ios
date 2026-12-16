@@ -1553,6 +1553,8 @@ internal enum L10n {
   internal enum Notifications {
     /// Accepted your contact request
     internal static let contactRequestAccepted = L10n.tr("Localizable", "notifications.contactRequestAccepted", fallback: "Accepted your contact request")
+    /// You may have new messages. Unlock your device to receive them.
+    internal static let deviceLocked = L10n.tr("Localizable", "notifications.deviceLocked", fallback: "You may have new messages. Unlock your device to receive them.")
     /// Incoming location sharing started
     internal static let locationSharingStarted = L10n.tr("Localizable", "notifications.locationSharingStarted", fallback: "Incoming location sharing started")
     /// Incoming location sharing stopped

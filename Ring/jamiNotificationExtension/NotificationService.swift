@@ -240,6 +240,7 @@ private enum RequestExit: String {
     case resubscribed
     case appGroupUnavailable
     case proxyURLUnavailable
+    case deviceLocked
     case streaming
 }
 
@@ -374,7 +375,23 @@ class NotificationService: UNNotificationServiceExtension {
               let proxyURL = getProxyCaches(data: requestData) else {
             return .appGroupUnavailable
         }
-        guard let url = getRequestURL(data: requestData, path: proxyURL) else {
+        let proxyCache: Data
+        switch ProtectedFileReader.read(proxyURL) {
+        case .data(let data):
+            proxyCache = data
+            removeDeviceLockedNotice()
+        case .locked:
+            // Files stay encrypted until the first unlock after a restart:
+            // nothing can be decrypted, so tell the user to unlock instead.
+            presentDeviceLockedNoticeIfNeeded()
+            return .deviceLocked
+        case .missing:
+            return .proxyURLUnavailable
+        case .failed(let domain, let code):
+            notificationLogger.notice("Proxy cache read failed domain: \(domain, privacy: .public) code: \(code, privacy: .public)")
+            return .proxyURLUnavailable
+        }
+        guard let url = getRequestURL(data: requestData, proxyCache: proxyCache) else {
             return .proxyURLUnavailable
         }
 
@@ -849,12 +866,11 @@ extension NotificationService {
         return proxyURL.appendingPathComponent(key)
     }
 
-    private func getRequestURL(data: [String: String], path: URL) -> URL? {
-        guard let key = data[NotificationField.key.rawValue],
-              let jsonData = NSData(contentsOf: path) as? Data else {
+    private func getRequestURL(data: [String: String], proxyCache: Data) -> URL? {
+        guard let key = data[NotificationField.key.rawValue] else {
             return nil
         }
-        guard let map = try? JSONSerialization.jsonObject(with: jsonData, options: .allowFragments) as? [String: String],
+        guard let map = try? JSONSerialization.jsonObject(with: proxyCache, options: .allowFragments) as? [String: String],
               var proxyAddress = map.first?.value else {
             return nil
         }
@@ -1076,6 +1092,34 @@ extension NotificationService {
             self.taskPropertyQueue.sync { self.itemsToPresent -= 1 }
             self.verifyTasksStatus()
         }
+    }
+
+    // Shown once per locked period: the fixed identifier lets later pushes see
+    // that it is already delivered. The extension waits until it is added.
+    private func presentDeviceLockedNoticeIfNeeded() {
+        let taskId = UUID().uuidString
+        autoDispatchGroup.enter(id: taskId)
+        let center = UNUserNotificationCenter.current()
+        center.getDeliveredNotifications { [weak self] delivered in
+            guard DeviceLockedNotice.shouldPresent(deliveredIdentifiers: delivered.map { $0.request.identifier }) else {
+                self?.autoDispatchGroup.leave(id: taskId)
+                return
+            }
+            let content = UNMutableNotificationContent()
+            content.body = L10n.Notifications.deviceLocked
+            content.sound = .default
+            let request = UNNotificationRequest(identifier: DeviceLockedNotice.identifier, content: content, trigger: nil)
+            center.add(request) { error in
+                if let error = error as NSError? {
+                    notificationLogger.notice("Device locked notice error domain: \(error.domain, privacy: .public) code: \(error.code, privacy: .public)")
+                }
+                self?.autoDispatchGroup.leave(id: taskId)
+            }
+        }
+    }
+
+    private func removeDeviceLockedNotice() {
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [DeviceLockedNotice.identifier])
     }
 
     private func presentCall(info: [AnyHashable: Any]) {

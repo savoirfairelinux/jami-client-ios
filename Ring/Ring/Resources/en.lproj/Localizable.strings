@@ -597,6 +597,7 @@
 "notifications.locationSharingStarted" = "Incoming location sharing started";
 "notifications.locationSharingStopped" = "Incoming location sharing stopped";
 "notifications.contactRequestAccepted" = "Accepted your contact request";
+"notifications.deviceLocked" = "You may have new messages. Unlock your device to receive them.";
 "notifications.reply" = "Replied: %@";
 "dataTransfer.readableStatusDecline" = "Decline";
 "dataTransfer.readableStatusAccept" = "Accept";
