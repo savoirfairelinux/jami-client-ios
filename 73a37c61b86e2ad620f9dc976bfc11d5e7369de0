@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e16b840_204e1ecf",
+        "filename": "daemon",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-16T16:19:39Z",
+      "side": 1,
+      "message": "[error] Line 1: 🔴 This revision upgrades GnuTLS to 3.8.14, which now depends on a separate libtasn1. Although `compile-ios.sh` generates `libtasn1.xcframework`, the Xcode project does not link it in any of the three targets that link GnuTLS, so rebuilding the app produces undefined ASN.1 symbols. Add the new XCFramework to each affected target\u0027s Frameworks build phase.",
+      "revId": "73a37c61b86e2ad620f9dc976bfc11d5e7369de0",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
