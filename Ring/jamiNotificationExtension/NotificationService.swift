@@ -518,7 +518,7 @@ class NotificationService: UNNotificationServiceExtension {
         self.adapterService.pushNotificationReceived(accountId: accountId, data: data)
         // TODO: comment this a bit more
         // wait to proceed pushNotificationReceived
-        sleep(5)
+        sleep(10)
         return true
     }
 
