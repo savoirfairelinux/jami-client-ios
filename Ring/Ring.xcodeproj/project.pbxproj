@@ -618,6 +618,9 @@
 		AA0003020000000000000003 /* MediaPreviewModelSaveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0003010000000000000003 /* MediaPreviewModelSaveTests.swift */; };
 		AA01CAFE000000000000FF02 /* IncomingCallFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA01CAFE000000000000FF01 /* IncomingCallFilter.swift */; };
 		AA01CAFE000000000000FF03 /* IncomingCallFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA01CAFE000000000000FF01 /* IncomingCallFilter.swift */; };
+		AA03B0F0000000000000FF02 /* ProtectedFileReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA03B0F0000000000000FF01 /* ProtectedFileReader.swift */; };
+		AA03B0F0000000000000FF03 /* ProtectedFileReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA03B0F0000000000000FF01 /* ProtectedFileReader.swift */; };
+		AA03B0F0000000000000FF05 /* ProtectedFileReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA03B0F0000000000000FF04 /* ProtectedFileReaderTests.swift */; };
 		AA01CAFE000000000000FF05 /* IncomingCallFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA01CAFE000000000000FF04 /* IncomingCallFilterTests.swift */; };
 		AA01CAFE000000000000FF13 /* PendingPostCallSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA01CAFE000000000000FF12 /* PendingPostCallSyncTests.swift */; };
 		AA01CAFE000000000000FF42 /* ContactsFileReader.mm in Sources */ = {isa = PBXBuildFile; fileRef = AA01CAFE000000000000FF41 /* ContactsFileReader.mm */; };
@@ -1909,6 +1912,8 @@
 		AA0003010000000000000003 /* MediaPreviewModelSaveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPreviewModelSaveTests.swift; sourceTree = "<group>"; };
 		AA01CAFE000000000000FF01 /* IncomingCallFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IncomingCallFilter.swift; sourceTree = "<group>"; };
 		AA01CAFE000000000000FF04 /* IncomingCallFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IncomingCallFilterTests.swift; sourceTree = "<group>"; };
+		AA03B0F0000000000000FF01 /* ProtectedFileReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtectedFileReader.swift; sourceTree = "<group>"; };
+		AA03B0F0000000000000FF04 /* ProtectedFileReaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtectedFileReaderTests.swift; sourceTree = "<group>"; };
 		AA01CAFE000000000000FF12 /* PendingPostCallSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingPostCallSyncTests.swift; sourceTree = "<group>"; };
 		AA01CAFE000000000000FF40 /* ContactsFileReader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ContactsFileReader.h; sourceTree = "<group>"; };
 		AA01CAFE000000000000FF41 /* ContactsFileReader.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ContactsFileReader.mm; sourceTree = "<group>"; };
@@ -3523,6 +3528,7 @@
 				AA11BB22CC33DD44EE550001 /* AccountSettingsTests.swift */,
 				2617A1202C493BC5002CFD4A /* AccountsServiceTest.swift */,
 				AA01CAFE000000000000FF04 /* IncomingCallFilterTests.swift */,
+				AA03B0F0000000000000FF04 /* ProtectedFileReaderTests.swift */,
 				AA02D0C5000000000000FF04 /* CollabDocumentAnnouncementTests.swift */,
 				AA02D0C5000000000000FF09 /* CollabDocumentDownloadsTests.swift */,
 				AA02D0C6000000000000FF04 /* FileUploadHoldTests.swift */,
@@ -3739,6 +3745,7 @@
 				26BB438A2670191E00019CF6 /* AdapterDelegate.swift */,
 				26BB438C267019FC00019CF6 /* AdapterService.swift */,
 				AA01CAFE000000000000FF01 /* IncomingCallFilter.swift */,
+				AA03B0F0000000000000FF01 /* ProtectedFileReader.swift */,
 				AA02D0C5000000000000FF01 /* CollabDocumentAnnouncement.swift */,
 				AA02D0C5000000000000FF06 /* CollabDocumentDownloads.swift */,
 				AA02D0C6000000000000FF01 /* FileUploadHold.swift */,
@@ -4800,6 +4807,8 @@
 				26BA01030000000000000001 /* CollabExportTests.swift in Sources */,
 				2617A1212C493BC5002CFD4A /* AccountsServiceTest.swift in Sources */,
 				AA01CAFE000000000000FF03 /* IncomingCallFilter.swift in Sources */,
+				AA03B0F0000000000000FF03 /* ProtectedFileReader.swift in Sources */,
+				AA03B0F0000000000000FF05 /* ProtectedFileReaderTests.swift in Sources */,
 				AA01CAFE000000000000FF05 /* IncomingCallFilterTests.swift in Sources */,
 				AA02D0C5000000000000FF03 /* CollabDocumentAnnouncement.swift in Sources */,
 				AA02D0C5000000000000FF05 /* CollabDocumentAnnouncementTests.swift in Sources */,
@@ -4881,6 +4890,7 @@
 				267CC6FC29D5B27600505E56 /* Data+Helpers.swift in Sources */,
 				26BB438D267019FC00019CF6 /* AdapterService.swift in Sources */,
 				AA01CAFE000000000000FF02 /* IncomingCallFilter.swift in Sources */,
+				AA03B0F0000000000000FF02 /* ProtectedFileReader.swift in Sources */,
 				AA02D0C5000000000000FF02 /* CollabDocumentAnnouncement.swift in Sources */,
 				AA02D0C5000000000000FF07 /* CollabDocumentDownloads.swift in Sources */,
 				AA02D0C6000000000000FF02 /* FileUploadHold.swift in Sources */,
