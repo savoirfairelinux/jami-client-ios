@@ -22,11 +22,62 @@ import SwiftUI
 
 struct ManageAccountView: View {
     @ObservedObject var model: AccountSummaryVM
+    @StateObject private var profile: EditProfileVM
     let state: AccountStatePublisher
     @SwiftUI.State private var showRemovalAlert = false
+    @SwiftUI.State private var didEditName = false
+    @SwiftUI.State private var didEditAvatar = false
+
+    init(model: AccountSummaryVM, state: AccountStatePublisher) {
+        self.model = model
+        self.state = state
+        _profile = StateObject(wrappedValue: EditProfileVM(injectionBag: model.injectionBag,
+                                                          account: model.account,
+                                                          profileImage: model.avatar,
+                                                          profileName: model.profileName,
+                                                          username: model.registeredName))
+    }
+
     var body: some View {
         ZStack {
             Form {
+                Section {
+                    Toggle(isOn: Binding(
+                        get: { model.accountEnabled },
+                        set: { model.enableAccount(enable: $0) }
+                    )) {
+                        VStack(alignment: .leading) {
+                            Text(L10n.Identity.enable)
+                            Text(model.accountStatus)
+                                .font(.footnote)
+                                .foregroundColor(Color(UIColor.secondaryLabel))
+                        }
+                    }
+                    .tint(.jami)
+                    .accessibilityIdentifier(AccessibilityIdentifiers.identityEnabled)
+                }
+
+                Section {
+                    IdentityProfileFields(
+                        name: Binding(
+                            get: { profile.profileName },
+                            set: {
+                                didEditName = true
+                                profile.profileName = $0
+                            }
+                        ),
+                        image: Binding(
+                            get: { profile.avatar },
+                            set: {
+                                didEditAvatar = true
+                                profile.avatar = $0
+                            }
+                        )
+                    )
+                    Button(L10n.Global.save, action: saveProfile)
+                        .disabled(!didEditName && !didEditAvatar)
+                }
+
                 Section {
                     NavigationLink(destination: BlockedContactsView(account: model.account, injectionBag: model.injectionBag)) {
                         HStack {
@@ -35,14 +86,14 @@ struct ManageAccountView: View {
                     }
                     NavigationLink(destination: EncryptAccount(account: model.account, accountService: model.accountService)) {
                         HStack {
-                            Text(L10n.AccountPage.encryptAccount)
+                            Text(L10n.Identity.encrypt)
                         }
                     }
 
                     NavigationLink(destination: BackupAccount(account: model.account, accountService: model.accountService)
                                     .background(Color(UIColor.systemGroupedBackground))) {
                         HStack {
-                            Text(L10n.BackupAccount.title)
+                            Text(L10n.Identity.backup)
                         }
                     }
                 }
@@ -53,7 +104,7 @@ struct ManageAccountView: View {
                     } label: {
                         HStack {
                             Spacer()
-                            Text(L10n.Global.removeAccount)
+                            Text(L10n.Identity.remove)
                                 .foregroundColor(Color.jamiFailure)
                             Spacer()
                         }
@@ -65,7 +116,26 @@ struct ManageAccountView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .navigationTitle(L10n.AccountPage.manageAccount)
+        .navigationTitle(L10n.Identity.manage)
+        .onReceive(model.$profileName) { name in
+            if !didEditName && profile.profileName != name {
+                profile.profileName = name
+            }
+        }
+        .onReceive(model.$avatar) { avatar in
+            if !didEditAvatar && profile.avatar !== avatar {
+                profile.avatar = avatar
+            }
+        }
+    }
+
+    @MainActor private func saveProfile() {
+        profile.profileName = profile.profileName.trimmingCharacters(in: .whitespacesAndNewlines)
+        profile.updateProfile(avatarChanged: didEditAvatar)
+        model.profileName = profile.profileName
+        model.avatar = profile.avatar
+        didEditName = false
+        didEditAvatar = false
     }
 
     func removalAlert() -> some View {
@@ -74,9 +144,9 @@ struct ManageAccountView: View {
 
     func removalAlertContent() -> some View {
         VStack(spacing: 20) {
-            Text(L10n.Global.removeAccount)
+            Text(L10n.Identity.remove)
                 .font(.headline)
-            Text(L10n.AccountPage.removeAccountMessage)
+            Text(L10n.Identity.removeWarning)
                 .font(.subheadline)
                 .multilineTextAlignment(.center)
                 .accessibilityAutoFocusOnAppear()

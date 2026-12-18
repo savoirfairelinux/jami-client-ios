@@ -22,6 +22,14 @@ import RxSwift
 import RxRelay
 @testable import Ring
 
+private final class ProfileRecordingAccountsService: AccountsService {
+    var onProfileUpdate: ((String, String, String) -> Void)?
+
+    override func updateProfile(accountId: String, displayName: String, avatar: String, fileType: String) async {
+        onProfileUpdate?(displayName, avatar, fileType)
+    }
+}
+
 final class AvatarProviderTests: XCTestCase {
 
     var injectionBag: InjectionBag!
@@ -40,7 +48,7 @@ final class AvatarProviderTests: XCTestCase {
         let callService = CallService()
         let systemService = SystemService(withSystemAdapter: SystemAdapter())
         let networkService = NetworkService()
-        let accountService: AccountsService = AccountsService(withAccountAdapter: AccountAdapter(), dbManager: dBManager)
+        let accountService = ProfileRecordingAccountsService(withAccountAdapter: AccountAdapter(), dbManager: dBManager)
         let contactsService: ContactsService = ContactsService(withContactsAdapter: ContactsAdapter(), dbManager: dBManager)
         let profileService: ProfilesService =
             ProfilesService(withProfilesAdapter: ProfilesAdapter())
@@ -154,6 +162,46 @@ final class AvatarProviderTests: XCTestCase {
         avatarData.onNext(createTestImageData())
 
         wait(for: [resolved], timeout: 1)
+    }
+
+    @MainActor
+    func testQueuedProfileSavesPreserveUntouchedPhotoAndStillAllowRemoval() async throws {
+        let accountService = try XCTUnwrap(injectionBag.accountService as? ProfileRecordingAccountsService)
+        let image = try XCTUnwrap(UIImage(data: createTestImageData()))
+        let profile = EditProfileVM(injectionBag: injectionBag,
+                                    account: AccountModel(withAccountId: UUID().uuidString),
+                                    profileImage: image, profileName: "Photo", username: nil)
+        let replaced = expectation(description: "save replacement photo")
+        let renamed = expectation(description: "save name without writing the photo")
+        let removed = expectation(description: "remove photo")
+
+        accountService.onProfileUpdate = { name, avatar, fileType in
+            switch name {
+            case "Photo":
+                XCTAssertFalse(avatar.isEmpty)
+                XCTAssertEqual(fileType, "JPEG")
+                replaced.fulfill()
+            case "New name":
+                XCTAssertTrue(avatar.isEmpty)
+                XCTAssertTrue(fileType.isEmpty)
+                renamed.fulfill()
+            case "No photo":
+                XCTAssertTrue(avatar.isEmpty)
+                XCTAssertEqual(fileType, "JPEG")
+                removed.fulfill()
+            default:
+                XCTFail("Unexpected profile name: \(name)")
+            }
+        }
+
+        profile.updateProfile()
+        profile.profileName = "New name"
+        profile.updateProfile(avatarChanged: false)
+        profile.profileName = "No photo"
+        profile.avatar = nil
+        profile.updateProfile(avatarChanged: true)
+
+        await fulfillment(of: [replaced, renamed, removed], timeout: 5, enforceOrder: true)
     }
 
     // MARK: - Display Participant Selection

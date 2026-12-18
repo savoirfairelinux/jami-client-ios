@@ -38,23 +38,21 @@ struct AccountSummaryView: View {
     var body: some View {
         ZStack {
             Form {
-                profileSection()
-
-                Section(header: Text(L10n.AccountPage.accountHeader)) {
-                    HStack {
-                        Text(model.accountStatus)
-                        Spacer()
-                        Toggle("", isOn: Binding(
-                            get: { model.accountEnabled },
-                            set: { newValue in model.enableAccount(enable: newValue) }
-                        ))
-                        .labelsHidden()
-                        .toggleStyle(SwitchToggleStyle(tint: Color.jami))
-                    }
-                    .accessibilityElement(children: .combine)
-                }
-
                 if model.account.type == .sip {
+                    profileSection()
+                    Section(header: Text(L10n.AccountPage.accountHeader)) {
+                        HStack {
+                            Text(model.accountStatus)
+                            Spacer()
+                            Toggle("", isOn: Binding(
+                                get: { model.accountEnabled },
+                                set: { newValue in model.enableAccount(enable: newValue) }
+                            ))
+                            .labelsHidden()
+                            .toggleStyle(SwitchToggleStyle(tint: Color.jami))
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
                     Section {
                         NavigationLink(destination: ManageSipAccountView(injectionBag: model.injectionBag, account: model.account, removeAccount: {
                             model.removeAccount(statePublisher: self.state)
@@ -66,7 +64,7 @@ struct AccountSummaryView: View {
                     userIdentitySection()
                     Section {
                         NavigationLink(destination: ManageAccountView(model: model, state: self.state)) {
-                            SettingsRow(iconName: "person.crop.circle", title: L10n.AccountPage.manageAccount)
+                            SettingsRow(iconName: "person.crop.circle", title: L10n.Identity.manage)
                         }
                         NavigationLink(destination: LinkedDevicesView(account: model.account, accountService: model.accountService)) {
                             SettingsRow(iconName: "link", title: L10n.AccountPage.linkedDevices)
@@ -96,7 +94,7 @@ struct AccountSummaryView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .navigationTitle(L10n.AccountPage.accountHeader)
+        .navigationTitle(model.account.type == .sip ? L10n.AccountPage.accountHeader : L10n.Identity.title)
         .navigationBarItems(leading: Button(action: {[weak state] in
             state?.dismiss()
         }, label: {

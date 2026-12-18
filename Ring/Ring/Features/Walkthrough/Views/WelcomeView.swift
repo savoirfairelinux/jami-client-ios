@@ -36,11 +36,13 @@ struct WelcomeView: View, StateEmittingView {
 
     @Environment(\.verticalSizeClass)
     var verticalSizeClass
+    @Environment(\.dynamicTypeSize)
+    private var dynamicTypeSize
 
     var body: some View {
         ZStack {
             Group {
-                if verticalSizeClass == .compact {
+                if verticalSizeClass == .compact && !dynamicTypeSize.isAccessibilitySize {
                     HorizontalView(showImportOptions: $showImportOptions,
                                    showAdvancedOptions: $showAdvancedOptions,
                                    model: viewModel,
@@ -65,7 +67,18 @@ struct WelcomeView: View, StateEmittingView {
                 }
             }
         }
-        .applyJamiBackground()
+        .background {
+            GeometryReader { proxy in
+                Image("welcomeSunset")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+                    .clipped()
+                    .overlay(Color.black.opacity(0.6))
+                    .accessibilityHidden(true)
+            }
+            .ignoresSafeArea()
+        }
     }
 
     @ViewBuilder
@@ -147,7 +160,6 @@ struct HorizontalView: View {
     @Binding var showAdvancedOptions: Bool
     var model: WelcomeVM
     let stateEmitter: StatePublisher<WalkthroughState>
-    @SwiftUI.State private var height: CGFloat = 1
     var body: some View {
         HStack(spacing: 30) {
             VStack {
@@ -157,28 +169,14 @@ struct HorizontalView: View {
                             stateEmitter: stateEmitter)
                 Spacer()
             }
-            VStack {
-                Spacer()
-                ScrollView(showsIndicators: false) {
-                    ButtonsView(showImportOptions: $showImportOptions,
-                                showAdvancedOptions: $showAdvancedOptions,
-                                model: model,
-                                stateEmitter: stateEmitter)
-                        .background(
-                            GeometryReader { proxy in
-                                Color.clear
-                                    .onChange(of: [showAdvancedOptions, showImportOptions]) { _ in
-                                        height = proxy.size.height
-                                    }
-                                    .onAppear {
-                                        height = proxy.size.height
-                                    }
-                            }
-                        )
-                }
-                .frame(height: height + 10)
-                Spacer()
+            ScrollView {
+                ButtonsView(showImportOptions: $showImportOptions,
+                            showAdvancedOptions: $showAdvancedOptions,
+                            model: model,
+                            stateEmitter: stateEmitter)
+                    .padding(.vertical, 16)
             }
+            .frame(maxWidth: 500)
         }
     }
 }
@@ -189,17 +187,20 @@ struct PortraitView: View {
     var model: WelcomeVM
     let stateEmitter: StatePublisher<WalkthroughState>
     var body: some View {
-        VStack {
-            Spacer(minLength: 80)
-            HeaderView()
-            ScrollView(showsIndicators: false) {
+        ScrollView {
+            VStack(spacing: 0) {
+                HeaderView()
+                    .padding(.top, 48)
+                    .padding(.bottom, 40)
                 ButtonsView(showImportOptions: $showImportOptions,
                             showAdvancedOptions: $showAdvancedOptions,
                             model: model,
                             stateEmitter: stateEmitter)
+                AboutButton(model: model,
+                            stateEmitter: stateEmitter)
             }
-            AboutButton(model: model,
-                        stateEmitter: stateEmitter)
+            .frame(maxWidth: 500)
+            .frame(maxWidth: .infinity)
         }
     }
 }
@@ -213,12 +214,12 @@ struct HeaderView: View {
                 .frame(height: 80)
                 .accessibilityLabel(L10n.Accessibility.welcomeToJamiTitle)
                 .accessibilityHidden(true)
-            Text(L10n.Welcome.title)
-                .font(.headline)
+            Text(L10n.Identity.welcomeTitle)
+                .font(.largeTitle.bold())
+                .foregroundColor(.white)
                 .multilineTextAlignment(.center)
-                .frame(maxWidth: 250)
-                .padding(.bottom, 30)
                 .padding(.top, 20)
+                .accessibilityAddTraits(.isHeader)
         }
     }
 }
@@ -231,7 +232,7 @@ struct ButtonsView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            button(L10n.CreateAccount.createAccountFormTitle,
+            button(L10n.Identity.getStarted,
                    action: {[weak model, weak stateEmitter] in
                     guard let model = model,
                           let stateEmitter = stateEmitter else { return }
@@ -239,7 +240,7 @@ struct ButtonsView: View {
                    })
                 .accessibilityIdentifier(AccessibilityIdentifiers.joinJamiButton)
 
-            button(L10n.Welcome.haveAccount, action: {
+            advancedButton(L10n.Identity.alreadyOnJami, action: {
                 withAnimation {
                     showImportOptions.toggle()
                 }
@@ -256,28 +257,47 @@ struct ButtonsView: View {
                           let stateEmitter = stateEmitter else { return }
                     model.openImportArchive(stateHandler: stateEmitter)
                 })
+                expandedbutton(L10n.Welcome.connectToJAMS, action: {[weak model, weak stateEmitter] in
+                    guard let model = model,
+                          let stateEmitter = stateEmitter else { return }
+                    model.openJAMS(stateHandler: stateEmitter)
+                })
             }
 
-            advancedButton(L10n.Account.advancedFeatures, action: {
+            advancedButton(L10n.Identity.advanced, action: {
                 withAnimation {
                     showAdvancedOptions.toggle()
                 }
             })
 
             if showAdvancedOptions {
-                expandedbutton(L10n.Welcome.connectToJAMS, action: {[weak model, weak stateEmitter] in
-                    guard let model = model,
-                          let stateEmitter = stateEmitter else { return }
-                    model.openJAMS(stateHandler: stateEmitter)
-                })
                 expandedbutton(L10n.Account.createSipAccount, action: {[weak model, weak stateEmitter] in
                     guard let model = model,
                           let stateEmitter = stateEmitter else { return }
                     model.openSIP(stateHandler: stateEmitter)
                 })
             }
+            claims
+                .padding(.top, 36)
         }
-        .transition(AnyTransition.move(edge: .top))
+    }
+
+    private var claims: some View {
+        let claims = [L10n.Identity.noPhone, L10n.Identity.noEmail, L10n.Identity.noAds,
+                      L10n.Identity.noStolenData, L10n.Identity.noAlgorithm,
+                      L10n.Identity.noServer, L10n.Identity.free]
+        return LazyVGrid(columns: [GridItem(.adaptive(minimum: 135))], spacing: 8) {
+            ForEach(claims.indices, id: \.self) { index in
+                Text(claims[index])
+                    .font(.footnote.weight(.medium))
+                    .foregroundColor(.white)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 6)
+                    .background(Color.black.opacity(0.35))
+                    .cornerRadius(12)
+            }
+        }
     }
 
     private func button(_ title: String,
@@ -285,7 +305,7 @@ struct ButtonsView: View {
         Button(action: action) {
             Text(title)
                 .padding(12)
-                .frame(maxWidth: 500)
+                .frame(maxWidth: 500, minHeight: 44)
                 .background(Color.jamiButtonPrimary)
                 .foregroundColor(Color(UIColor.systemBackground))
                 .cornerRadius(12)
@@ -298,14 +318,14 @@ struct ButtonsView: View {
             Text(title)
                 .padding(12)
                 .frame(maxWidth: 500)
-                .background(Color.jamiButtonWithOpacity)
-                .foregroundColor(Color.jamiButtonPrimary)
-                .frame(maxWidth: 500)
+                .foregroundColor(.white)
+                .frame(maxWidth: 500, minHeight: 44)
+                .background(Color.black.opacity(0.35))
                 .cornerRadius(12)
                 .overlay(
                     RoundedRectangle(cornerRadius: 12)
                         .inset(by: 1)
-                        .stroke(Color.jamiButtonPrimary, lineWidth: 1)
+                        .stroke(Color.white.opacity(0.5), lineWidth: 1)
                 )
         }
     }
@@ -315,8 +335,8 @@ struct ButtonsView: View {
         Button(action: action) {
             Text(title)
                 .padding(12)
-                .frame(maxWidth: 500)
-                .foregroundColor(Color.jami)
+                .frame(maxWidth: 500, minHeight: 44)
+                .foregroundColor(.white)
         }
     }
 }
@@ -332,20 +352,8 @@ struct AboutButton: View {
         }, label: {
             Text(L10n.Smartlist.aboutJami)
                 .padding(12)
-                .foregroundColor(.jami)
+                .foregroundColor(.white)
+                .frame(minHeight: 44)
         })
-    }
-}
-
-extension View {
-    func applyJamiBackground() -> some View {
-        self.background(
-            Image("backgroundLogin")
-                .resizable()
-                .ignoresSafeArea()
-                .scaledToFill()
-                .accessibilityIdentifier(AccessibilityIdentifiers.welcomeWindow)
-                .accessibilityHidden(true)
-        )
     }
 }
