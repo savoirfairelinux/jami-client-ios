@@ -23,60 +23,56 @@ struct CreateAccountView: View {
     let dismissHandler = DismissHandler()
     let createAction: (String, String, String, UIImage?) -> Void
 
-    @SwiftUI.State private var isTextFieldFocused = true
-    @SwiftUI.State private var name: String = ""
-    @SwiftUI.State private var showEncryptView = false
-    @SwiftUI.State private var showProfileView = false
-    @SwiftUI.State private var encryptionEnabled = false
-    @SwiftUI.State private var password = ""
-    @SwiftUI.State private var passwordConfirm = ""
+    @SwiftUI.State private var name = ""
     @SwiftUI.State private var profileImage: UIImage?
-    @SwiftUI.State private var profileName: String = ""
+    @SwiftUI.State private var profileName = ""
 
     init(injectionBag: InjectionBag,
          createAction: @escaping (String, String, String, UIImage?) -> Void) {
-        _viewModel = StateObject(wrappedValue:
-                                    CreateAccountVM(with: injectionBag))
+        _viewModel = StateObject(wrappedValue: CreateAccountVM(with: injectionBag))
         self.createAction = createAction
     }
 
     var body: some View {
-        ZStack {
-            VStack {
+        ScrollView {
+            VStack(spacing: 0) {
                 header
-                ScrollView(showsIndicators: false) {
-                    if profileCustomized() {
-                        profileStatus
+                Text(L10n.Identity.createSubtitle)
+                    .font(.subheadline)
+                    .foregroundColor(Color(UIColor.secondaryLabel))
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 36)
+                    .padding(.bottom, 16)
+                VStack(alignment: .leading, spacing: 12) {
+                    IdentityProfileFields(name: $profileName, image: $profileImage)
+                    TextField(L10n.Global.username, text: $name)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .textContentType(.username)
+                        .padding(12)
+                        .background(Color(UIColor.tertiarySystemGroupedBackground))
+                        .cornerRadius(8)
+                        .accessibilityIdentifier(AccessibilityIdentifiers.usernameTextField)
+                    Text(L10n.Identity.usernameHelp)
+                        .font(.footnote)
+                        .foregroundColor(Color(UIColor.secondaryLabel))
+                    if !viewModel.usernameValidationState.message.isEmpty {
+                        Text(viewModel.usernameValidationState.message)
+                            .font(.footnote)
+                            .foregroundColor(Color(viewModel.usernameValidationState.textColor))
+                            .accessibilityIdentifier(AccessibilityIdentifiers.createAccountErrorLabel)
                     }
-                    if encryptionEnabled {
-                        encryptionStatus
-                    }
-                    Text(L10n.CreateAccount.nameExplanation)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                    userNameView
-                    footerView
-                    buttons
                 }
-                .frame(maxWidth: 500)
-                .sheet(isPresented: $showProfileView) {
-                    ProfileView(isPresented: $showProfileView,
-                                initialName: profileName,
-                                initialImage: $profileImage) { (name, photo) in
-                        // Do not reset the photo if it was taken previously
-                        withAnimation {
-                            if photo != nil {
-                                profileImage = photo
-                            }
-                            profileName = name
-                        }
-                    }
-                }
-                .padding(.horizontal)
+                .padding()
+                .background(Color(UIColor.secondarySystemGroupedBackground))
+                .cornerRadius(12)
+                createButton
+                    .padding(.top, 20)
             }
-            if showEncryptView {
-                encryptViewAlert()
-            }
+            .padding()
+            .frame(maxWidth: 500)
+            .frame(maxWidth: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(UIColor.systemGroupedBackground).ignoresSafeArea())
@@ -86,234 +82,39 @@ struct CreateAccountView: View {
     }
 
     private var header: some View {
-        ZStack {
-            HStack {
-                cancelButton
-                Spacer()
-                createButton
+        VStack(spacing: 8) {
+            Button(L10n.Global.cancel) {
+                dismissHandler.dismissView()
             }
-            Text(L10n.CreateAccount.newAccount)
-                .font(.headline)
-                .accessibilityIdentifier( AccessibilityIdentifiers.createAccountTitle)
+            .foregroundColor(.jami)
+            .frame(minHeight: 44)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier(AccessibilityIdentifiers.cancelCreatingAccount)
+
+            Text(L10n.Identity.createTitle)
+                .font(.title2.bold())
+                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier(AccessibilityIdentifiers.createAccountTitle)
         }
-        .padding()
-    }
-
-    private var encryptionStatus: some View {
-        HStack {
-            Image(systemName: "checkmark.circle.fill")
-                .foregroundColor(Color.jamiSuccess)
-            Text(L10n.CreateAccount.encryptionEnabled)
-                .font(.footnote)
-                .foregroundColor(Color.jamiSuccess)
-                .padding(.horizontal, 5)
-            Spacer()
-        }
-        .padding(.bottom)
-    }
-
-    private var profileStatus: some View {
-        HStack {
-            Text(L10n.AccountPage.profileHeader)
-                .font(.headline)
-            HStack {
-                if let image = self.profileImage {
-                    Image(uiImage: image)
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
-                        .frame(width: 20, height: 20)
-                        .clipShape(Circle())
-                }
-                if !self.profileName.isEmpty {
-                    Text(self.profileName)
-                }
-                Button(action: {
-                    resetProfile()
-                }, label: {
-                    Image(systemName: "xmark")
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
-                        .foregroundColor(Color(UIColor.tertiaryLabel))
-                        .frame(width: 10, height: 10)
-                        .padding(.horizontal)
-                })
-            }
-            .padding(.leading)
-            .padding(.vertical, 10)
-            .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .inset(by: 1)
-                    .stroke(Color(UIColor.tertiaryLabel), lineWidth: 1)
-            )
-            Spacer()
-        }
-        .padding(.bottom)
-    }
-
-    private var buttons: some View {
-        HStack {
-            Spacer()
-            encryptButton
-            customizeButton
-        }
-    }
-
-    private var userNameView: some View {
-        WalkthroughFocusableTextView(text: $name,
-                                     isTextFieldFocused: $isTextFieldFocused, placeholder: L10n.Global.username,
-                                     identifier: AccessibilityIdentifiers.usernameTextField)
-    }
-
-    @ViewBuilder private var footerView: some View {
-        if viewModel.usernameValidationState.message.isEmpty {
-            Text("valid name")
-                .foregroundColor(.clear)
-                .font(.footnote)
-                .accessibilityLabel(L10n.Accessibility.createAccountVerifyUsernamePrompt)
-        } else {
-            Text(viewModel.usernameValidationState.message)
-                .foregroundColor(Color(viewModel.usernameValidationState.textColor))
-                .font(.footnote)
-                .accessibilityIdentifier(AccessibilityIdentifiers.createAccountErrorLabel)
-        }
-    }
-
-    private var cancelButton: some View {
-        Button(action: {[weak dismissHandler] in
-            dismissHandler?.dismissView()
-        }, label: {
-            Text(L10n.Global.cancel)
-                .foregroundColor(Color(UIColor.label))
-        })
-        .accessibilityIdentifier(AccessibilityIdentifiers.cancelCreatingAccount)
     }
 
     private var createButton: some View {
-        Button(action: {[weak dismissHandler] in
-            dismissHandler?.dismissView()
-            createAction(name, password, profileName, profileImage)
-        }, label: {
-            Text(L10n.Global.create)
-                .foregroundColor(viewModel.isJoinButtonDisabled ?
-                                    Color(UIColor.secondaryLabel) :
-                                    .jami)
-        })
+        Button {
+            dismissHandler.dismissView()
+            createAction(name, "", profileName.trimmingCharacters(in: .whitespacesAndNewlines), profileImage)
+        } label: {
+            Text(L10n.Identity.createAction)
+                .fontWeight(.semibold)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .foregroundColor(Color(UIColor.systemBackground))
+                .background(Color.jamiButtonPrimary)
+                .cornerRadius(12)
+        }
         .disabled(viewModel.isJoinButtonDisabled)
+        .opacity(viewModel.isJoinButtonDisabled ? 0.5 : 1)
         .accessibilityIdentifier(AccessibilityIdentifiers.joinButton)
-    }
-
-    private var encryptButton: some View {
-        Button(action: {
-            isTextFieldFocused = false
-            withAnimation {
-                showEncryptView = true
-            }
-        }, label: {
-            Text(encryptionEnabled ?
-                    L10n.AccountPage.changePassword :
-                    L10n.CreateAccount.encrypt)
-                .foregroundColor(.jami)
-                .padding()
-        })
-    }
-
-    private var customizeButton: some View {
-        Button(action: {
-            withAnimation {
-                showProfileView = true
-            }
-        }, label: {
-            Text(L10n.CreateAccount.customize)
-                .foregroundColor(.jami)
-        })
-    }
-
-    @ViewBuilder
-    func encryptViewAlert() -> some View {
-        CustomAlert(content: { encryptView() })
-    }
-
-    func encryptView() -> some View {
-        VStack(spacing: 20) {
-            Text(L10n.CreateAccount.encryptTitle)
-                .font(.headline)
-            Text(L10n.CreateAccount.encryptExplanation)
-                .font(.subheadline)
-            passwordFieldsSection()
-            actionButtons()
-        }
-    }
-
-    @ViewBuilder
-    private func passwordFieldsSection() -> some View {
-        VStack {
-            PasswordFieldView(text: $password,
-                              placeholder: L10n.Global.enterPassword)
-                .textFieldStyleInAlert()
-
-            PasswordFieldView(text: $passwordConfirm,
-                              placeholder: L10n.Global.confirmPassword)
-                .textFieldStyleInAlert()
-
-            if passwordsDoNotMatch {
-                Text(L10n.AccountPage.passwordsDoNotMatch)
-                    .foregroundColor(.red)
-                    .font(.footnote)
-                    .padding(.bottom)
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func actionButtons() -> some View {
-        HStack {
-            Button(action: {
-                showEncryptView = false
-                if !passwordValidated {
-                    resetPasswords()
-                }
-            }, label: {
-                Text(L10n.Global.cancel)
-                    .foregroundColor(.jami)
-            })
-
-            Spacer()
-
-            Button(action: {
-                showEncryptView = false
-                withAnimation {
-                    encryptionEnabled = true
-                }
-            }, label: {
-                Text(L10n.Global.save)
-                    .foregroundColor(.jami)
-            })
-            .disabled(!passwordValidated)
-            .opacity(passwordValidated ? 1 : 0.5)
-        }
-    }
-
-    private var passwordValidated: Bool {
-        !password.isEmpty && password == passwordConfirm
-    }
-
-    private var passwordsDoNotMatch: Bool {
-        !passwordConfirm.isEmpty && passwordConfirm != password
-    }
-
-    private func resetPasswords() {
-        password = ""
-        passwordConfirm = ""
-    }
-
-    private func resetProfile() {
-        withAnimation {
-            self.profileName = ""
-            self.profileImage = nil
-        }
-    }
-
-    private func profileCustomized() -> Bool {
-        return !profileName.isEmpty || profileImage != nil
     }
 }

@@ -34,7 +34,7 @@ final class AccountCreationTest: JamiBaseNoAccountUITest {
     }
 
     func openWelcomeViewFromConversation() {
-        let welcomeWindow = app.images[AccessibilityIdentifiers.welcomeWindow]
+        let welcomeWindow = app.buttons[AccessibilityIdentifiers.joinJamiButton]
         if welcomeWindow.exists && welcomeWindow.isHittable {
             return
         }
@@ -54,17 +54,12 @@ final class AccountCreationTest: JamiBaseNoAccountUITest {
             addAccount.tap()
         } else {
             // Fallback to finding by exact label if identifier doesn't work
-            let addAccountByLabel = app.buttons[L10n.Smartlist.addAccountButton]
+            let addAccountByLabel = app.buttons[L10n.Identity.add]
             if addAccountByLabel.waitForExistence(timeout: 3) {
                 addAccountByLabel.tap()
             } else {
                 // Try by accessibility label
-                let addAccountByAccessibilityLabel = app.buttons[L10n.Accessibility.smartListAddAccount]
-                if addAccountByAccessibilityLabel.waitForExistence(timeout: 3) {
-                    addAccountByAccessibilityLabel.tap()
-                } else {
-                    XCTFail("addAccount button did not appear in time")
-                }
+                XCTFail("Add an identity button did not appear in time")
             }
         }
     }
@@ -90,7 +85,7 @@ final class AccountCreationTest: JamiBaseNoAccountUITest {
             return
         }
         cancelButton.tap()
-        let createAccountWindow = app.otherElements[AccessibilityIdentifiers.createAccountView]
+        let createAccountWindow = app.staticTexts[AccessibilityIdentifiers.createAccountTitle]
         waitForElementToDisappear(createAccountWindow)
     }
 
@@ -118,18 +113,18 @@ final class AccountCreationTest: JamiBaseNoAccountUITest {
         cancelButton.tap()
 
         // Verify that account creation view dismissed
-        let createAccountWindow = app.otherElements[AccessibilityIdentifiers.createAccountView]
+        let createAccountWindow = app.staticTexts[AccessibilityIdentifiers.createAccountTitle]
         waitForElementToDisappear(createAccountWindow)
 
         // Verify that welcome view is presented
-        let welcomeWindow = app.images[AccessibilityIdentifiers.welcomeWindow]
+        let welcomeWindow = app.buttons[AccessibilityIdentifiers.joinJamiButton]
         waitForElementToAppear(welcomeWindow)
     }
 
     func testJoinTitle() {
         openAccountCreation()
         let title = app.staticTexts[AccessibilityIdentifiers.createAccountTitle]
-        let expectedText = L10n.CreateAccount.newAccount
+        let expectedText = L10n.Identity.createTitle
 
         // Check the title of the navigation bar
         XCTAssertEqual(title.label, expectedText, "Navigation title is not correct")
@@ -157,6 +152,37 @@ final class AccountCreationTest: JamiBaseNoAccountUITest {
         let joinButton = app.buttons[AccessibilityIdentifiers.joinButton]
         XCTAssertTrue(joinButton.isEnabled, "The Join button is not enabled")
         closeAccountCreationView()
+    }
+
+    func testGetStartedShowsProfileAndUsernameTogether() {
+        openAccountCreation()
+
+        XCTAssertTrue(app.buttons[AccessibilityIdentifiers.identityAvatarPicker].exists)
+        XCTAssertTrue(app.textFields[AccessibilityIdentifiers.identityDisplayName].exists)
+        XCTAssertTrue(app.textFields[AccessibilityIdentifiers.usernameTextField].exists)
+        XCTAssertTrue(app.buttons[AccessibilityIdentifiers.joinButton].isEnabled)
+    }
+
+    func testDisplayNameCarriesOverToManageIdentity() {
+        openAccountCreation()
+
+        let displayNameField = app.textFields[AccessibilityIdentifiers.identityDisplayName]
+        tapWhenReady(displayNameField)
+        displayNameField.typeText("Jami Display Name\n")
+        let createButton = app.buttons[AccessibilityIdentifiers.joinButton]
+        if !createButton.isHittable {
+            app.swipeUp()
+        }
+        tapWhenReady(createButton)
+
+        handleNotificationAlertIfPresent()
+        tapWhenReady(app.navigationBars.buttons[SmartListAccessibilityIdentifiers.openMenuInSmartList])
+        tapWhenReady(app.collectionViews.buttons[L10n.AccountPage.settingsHeader])
+        tapWhenReady(app.buttons[L10n.Identity.manage])
+        XCTAssertTrue(app.switches[AccessibilityIdentifiers.identityEnabled].waitForExistence(timeout: 5))
+        let savedName = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "Jami Display Name"),
+                                                  object: displayNameField)
+        XCTAssertEqual(XCTWaiter.wait(for: [savedName], timeout: 5), .completed)
     }
 
     func testStateOnAlreadyRegisteredName() {

@@ -1377,6 +1377,60 @@ internal enum L10n {
     /// Video
     internal static let video = L10n.tr("Localizable", "global.video", fallback: "Video")
   }
+  internal enum Identity {
+    /// Add an identity
+    internal static let add = L10n.tr("Localizable", "identity.add", fallback: "Add an identity")
+    /// Advanced
+    internal static let advanced = L10n.tr("Localizable", "identity.advanced", fallback: "Advanced")
+    /// I am already on Jami
+    internal static let alreadyOnJami = L10n.tr("Localizable", "identity.alreadyOnJami", fallback: "I am already on Jami")
+    /// Back up identity
+    internal static let backup = L10n.tr("Localizable", "identity.backup", fallback: "Back up identity")
+    /// Create my identity
+    internal static let createAction = L10n.tr("Localizable", "identity.createAction", fallback: "Create my identity")
+    /// Everything is optional. You can change it anytime.
+    internal static let createSubtitle = L10n.tr("Localizable", "identity.createSubtitle", fallback: "Everything is optional. You can change it anytime.")
+    /// Create your identity
+    internal static let createTitle = L10n.tr("Localizable", "identity.createTitle", fallback: "Create your identity")
+    /// Display name
+    internal static let displayName = L10n.tr("Localizable", "identity.displayName", fallback: "Display name")
+    /// Enable identity
+    internal static let enable = L10n.tr("Localizable", "identity.enable", fallback: "Enable identity")
+    /// Encrypt identity
+    internal static let encrypt = L10n.tr("Localizable", "identity.encrypt", fallback: "Encrypt identity")
+    /// Totally free
+    internal static let free = L10n.tr("Localizable", "identity.free", fallback: "Totally free")
+    /// Get started
+    internal static let getStarted = L10n.tr("Localizable", "identity.getStarted", fallback: "Get started")
+    /// Manage identity
+    internal static let manage = L10n.tr("Localizable", "identity.manage", fallback: "Manage identity")
+    /// No ads
+    internal static let noAds = L10n.tr("Localizable", "identity.noAds", fallback: "No ads")
+    /// No algorithm
+    internal static let noAlgorithm = L10n.tr("Localizable", "identity.noAlgorithm", fallback: "No algorithm")
+    /// No email
+    internal static let noEmail = L10n.tr("Localizable", "identity.noEmail", fallback: "No email")
+    /// No phone number
+    internal static let noPhone = L10n.tr("Localizable", "identity.noPhone", fallback: "No phone number")
+    /// No server
+    internal static let noServer = L10n.tr("Localizable", "identity.noServer", fallback: "No server")
+    /// No stolen data
+    internal static let noStolenData = L10n.tr("Localizable", "identity.noStolenData", fallback: "No stolen data")
+    /// Remove identity
+    internal static let remove = L10n.tr("Localizable", "identity.remove", fallback: "Remove identity")
+    /// Without a backup or another linked device, the identity and its registered username will be permanently lost.
+    internal static let removeWarning = L10n.tr("Localizable", "identity.removeWarning", fallback: "Without a backup or another linked device, the identity and its registered username will be permanently lost.")
+    /// Identity settings
+    internal static let settings = L10n.tr("Localizable", "identity.settings", fallback: "Identity settings")
+    /// These settings apply only to this identity.
+    internal static let settingsExplanation = L10n.tr("Localizable", "identity.settingsExplanation", fallback: "These settings apply only to this identity.")
+    /// Identity
+    internal static let title = L10n.tr("Localizable", "identity.title", fallback: "Identity")
+    /// Public name so people can find you
+    internal static let usernameHelp = L10n.tr("Localizable", "identity.usernameHelp", fallback: "Public name so people can find you")
+    /// By word of mouth.
+    internal static let welcomeTitle = L10n.tr("Localizable", "identity.welcomeTitle", fallback: "By word of mouth.")
+  }
   internal enum ImportFromArchive {
     /// Import
     internal static let buttonTitle = L10n.tr("Localizable", "importFromArchive.buttonTitle", fallback: "Import")
