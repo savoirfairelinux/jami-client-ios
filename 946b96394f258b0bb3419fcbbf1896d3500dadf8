@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a45e1e_88fa940f",
+        "filename": "Ring/Ring/Features/Settings/Me/ManageAccountView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-18T01:52:40Z",
+      "side": 1,
+      "message": "[warning] Line 134: 🟡 A name-only save re-encodes `model.avatar`, which `AccountSummaryVM` loads as a resized thumbnail, and writes it back as the account\u0027s avatar. This can permanently reduce the shared profile picture\u0027s resolution. Preserve the original photo data when the avatar was not edited.",
+      "revId": "946b96394f258b0bb3419fcbbf1896d3500dadf8",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e9c64c_f7828d41",
+        "filename": "Ring/Ring/Features/Walkthrough/Views/ProfileView.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-18T01:52:40Z",
+      "side": 1,
+      "message": "[error] Line 24: 🔴 The private `@State` properties make the synthesized memberwise initializer private, so `IdentityProfileFields(name:image:)` is inaccessible from both `CreateAccountView.swift` and `ManageAccountView.swift` and the app does not build. Add an explicit initializer accepting the two bindings.",
+      "revId": "946b96394f258b0bb3419fcbbf1896d3500dadf8",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00384d63_535a598c",
+        "filename": "Ring/Ring/Resources/en.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-18T01:52:40Z",
+      "side": 1,
+      "message": "[warning] Line 309: 🟡 This promises that every field can be changed later, but a registered username has no change action; the settings screen only offers registration when no username exists. Clarify that the display name and picture can be changed, and that a registered username cannot, in both translations.",
+      "revId": "946b96394f258b0bb3419fcbbf1896d3500dadf8",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
