@@ -18,113 +18,67 @@
 
 import SwiftUI
 
-struct ProfileView: View {
-    @Binding var isPresented: Bool
-    @Binding var initialImage: UIImage?
-    let saveProfile: (String, UIImage?) -> Void
-
-    init(isPresented: Binding<Bool>,
-         initialName: String,
-         initialImage: Binding<UIImage?>,
-         saveProfile: @escaping (String, UIImage?) -> Void) {
-        self._isPresented = isPresented
-        self._initialImage = initialImage
-        self.saveProfile = saveProfile
-        self.profileName = initialName
-    }
-
-    @SwiftUI.State private var takenImage: UIImage?
-    @SwiftUI.State private var profileName: String
-
-    @SwiftUI.State private var showingImagePicker = false
+struct IdentityProfileFields: View {
+    @Binding var name: String
+    @Binding var image: UIImage?
+    @SwiftUI.State private var showingImageOptions = false
     @SwiftUI.State private var imagePickerType: PhotoSheetType?
 
+    init(name: Binding<String>, image: Binding<UIImage?>) {
+        _name = name
+        _image = image
+    }
+
     var body: some View {
-        NavigationView {
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .center) {
-                    Button(action: {
-                        showingImagePicker = true
-                    }, label: {
-                        ZStack {
-                            if let image = takenImage {
-                                Image(uiImage: image)
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fill)
-                                    .frame(width: 100, height: 100)
-                                    .clipShape(Circle())
-                            } else if let image = initialImage {
-                                Image(uiImage: image)
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fill)
-                                    .frame(width: 100, height: 100)
-                                    .clipShape(Circle())
-                            }
-                            Circle()
-                                .fill(Color.black.opacity(0.5))
-                                .frame(width: 100, height: 100)
-
-                            Image(systemName: "camera.fill")
-                                .foregroundColor(.white)
-                                .padding(8)
-                        }
-                        .accessibilityLabel(L10n.Accessibility.profilePicturePicker)
-                        .accessibilityHint(L10n.Accessibility.profilePicturePickerHint)
-
-                    })
-                    .actionSheet(isPresented: $showingImagePicker) {
-                        ActionSheet(
-                            title: Text(""),
-                            buttons: [
-                                .default(Text(L10n.Alerts.profileTakePhoto)) {
-                                    imagePickerType = .picture
-                                },
-                                .default(Text(L10n.Alerts.profileUploadPhoto)) {
-                                    imagePickerType = .gallery
-                                },
-                                .cancel()
-                            ]
-                        )
+        VStack(alignment: .leading, spacing: 8) {
+            Button {
+                hideKeyboard()
+                showingImageOptions = true
+            } label: {
+                Group {
+                    if let image = image {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFill()
+                    } else {
+                        Image(systemName: "person.crop.circle.badge.plus")
+                            .resizable()
+                            .scaledToFit()
+                            .foregroundColor(.jami)
                     }
-                    .sheet(item: $imagePickerType) { type in
-                        let sourceType: UIImagePickerController.SourceType = type == .picture ? .camera : .photoLibrary
-                        ImagePicker(sourceType: sourceType, showingType: $imagePickerType, image: $takenImage)
-                    }
-
-                    Spacer()
-                        .frame(height: 40)
-
-                    Text(L10n.AccountPage.profileName)
-
-                    TextField(L10n.AccountPage.profileNamePlaceholder,
-                              text: $profileName)
-                        .padding()
-                        .autocorrectionDisabled(true)
-                        .autocapitalization(.none)
-                        .background(Color(.secondarySystemBackground))
-                        .cornerRadius(8)
-                        .padding(.bottom, 20)
-
-                    Spacer()
                 }
+                .frame(width: 80, height: 80)
+                .clipShape(Circle())
             }
-            .padding()
-            .navigationBarTitle(L10n.AccountPage.editProfile,
-                                displayMode: .inline)
-            .navigationBarItems(
-                leading: Button(action: {
-                    isPresented = false
-                }, label: {
-                    Text(L10n.Global.cancel)
-                }),
-                trailing: Button(action: {
-                    saveProfile(profileName, takenImage)
-                    isPresented = false
-                }, label: {
-                    Text(L10n.Global.save)
-                })
-            )
+            .buttonStyle(.plain)
+            .frame(maxWidth: .infinity)
+            .accessibilityLabel(L10n.Accessibility.profilePicturePicker)
+            .accessibilityIdentifier(AccessibilityIdentifiers.identityAvatarPicker)
+            .confirmationDialog(L10n.Accessibility.profilePicturePicker, isPresented: $showingImageOptions) {
+                if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                    Button(L10n.Alerts.profileTakePhoto) { imagePickerType = .picture }
+                }
+                Button(L10n.Alerts.profileUploadPhoto) { imagePickerType = .gallery }
+                if image != nil {
+                    Button(L10n.Global.remove, role: .destructive) { image = nil }
+                }
+                Button(L10n.Global.cancel, role: .cancel) {}
+            }
+            .sheet(item: $imagePickerType) { type in
+                ImagePicker(sourceType: type == .picture ? .camera : .photoLibrary,
+                            showingType: $imagePickerType, image: $image)
+            }
+
+            Text(L10n.Identity.displayName)
+            TextField(L10n.Identity.displayName, text: $name)
+                .textContentType(.name)
+                .autocorrectionDisabled()
+                .submitLabel(.done)
+                .onSubmit { hideKeyboard() }
+                .padding(12)
+                .background(Color(UIColor.tertiarySystemGroupedBackground))
+                .cornerRadius(8)
+                .accessibilityIdentifier(AccessibilityIdentifiers.identityDisplayName)
         }
-        .accentColor(.jami)
     }
 }

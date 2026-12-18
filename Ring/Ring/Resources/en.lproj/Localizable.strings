@@ -301,6 +301,33 @@
 "linkToAccount.alertMessage" = "Stopping will cancel the import account operation.";
 
 // Import from Archive
+"identity.add" = "Add an identity";
+"identity.advanced" = "Advanced";
+"identity.alreadyOnJami" = "I am already on Jami";
+"identity.backup" = "Back up identity";
+"identity.createAction" = "Create my identity";
+"identity.createSubtitle" = "Everything is optional. You can change your display name and profile photo at any time.";
+"identity.createTitle" = "Create your identity";
+"identity.displayName" = "Display name";
+"identity.enable" = "Enable identity";
+"identity.encrypt" = "Encrypt identity";
+"identity.free" = "Totally free";
+"identity.getStarted" = "Get started";
+"identity.manage" = "Manage identity";
+"identity.noAds" = "No ads";
+"identity.noAlgorithm" = "No algorithm";
+"identity.noEmail" = "No email";
+"identity.noPhone" = "No phone number";
+"identity.noServer" = "No server";
+"identity.noStolenData" = "No stolen data";
+"identity.remove" = "Remove identity";
+"identity.removeWarning" = "Without a backup or another linked device, the identity and its registered username will be permanently lost.";
+"identity.settings" = "Identity settings";
+"identity.settingsExplanation" = "These settings apply only to this identity.";
+"identity.title" = "Identity";
+"identity.usernameHelp" = "Your username is public so others can find you. Once registered, it cannot be changed.";
+"identity.welcomeTitle" = "By word of mouth.";
+
 "importFromArchive.explanation" = "Import Jami account from local archive file.";
 "importFromArchive.passwordExplanation" = "If the account is password protected, please fill the following field.";
 "importFromArchive.title" = "Import from archive";
@@ -519,7 +546,7 @@
 "accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
-"backupAccount.explanation" = "This Jami account exists only on this device. The account will be lost if this device is lost or if the application is uninstalled. It is recommended to make a backup of this account.";
+"backupAccount.explanation" = "This Jami identity exists only on this device. Make a backup to restore the identity if you lose this device or uninstall the app.";
 "backupAccount.title" = "Backup account";
 "backupAccount.creating" = "Creating backup";
 "backupAccount.archiveName" = "Select a name for the archive.";

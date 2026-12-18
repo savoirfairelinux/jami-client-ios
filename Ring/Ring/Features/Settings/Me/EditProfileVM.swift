@@ -22,6 +22,8 @@ import SwiftUI
 import UIKit
 
 class EditProfileVM: AvatarProvider {
+    @MainActor private static var pendingSaves: [String: (id: UUID, task: Task<Void, Never>)] = [:]
+
     let account: AccountModel
     let accountService: AccountsService
     let profileService: ProfilesService
@@ -36,19 +38,30 @@ class EditProfileVM: AvatarProvider {
         self.registeredName = username ?? ""
     }
 
-    func updateProfile() {
-        // Run on a background thread
-        Task {
-            var photo: String?
-
-            if let image = self.avatar?.fixOrientation(),
-               let imageData = image.convertToData(ofMaxSize: 40000) {
-                photo = imageData.base64EncodedString()
+    @MainActor func updateProfile(avatarChanged: Bool = true) {
+        let accountId = account.id
+        let image = avatar
+        let displayName = profileName
+        let previous = Self.pendingSaves[accountId]?.task
+        let id = UUID()
+        let task = Task {
+            await previous?.value
+            await persistProfile(image: image, displayName: displayName, avatarChanged: avatarChanged)
+            if Self.pendingSaves[accountId]?.id == id {
+                Self.pendingSaves[accountId] = nil
             }
-
-            let avatar: String = photo ?? ""
-
-            await self.accountService.updateProfile(accountId: self.account.id, displayName: self.profileName, avatar: avatar, fileType: "JPEG")
         }
+        Self.pendingSaves[accountId] = (id, task)
+    }
+
+    private func persistProfile(image: UIImage?, displayName: String, avatarChanged: Bool) async {
+        var photo: String?
+        if avatarChanged, let image = image?.fixOrientation(),
+           let imageData = image.convertToData(ofMaxSize: 40000) {
+            photo = imageData.base64EncodedString()
+        }
+        // An empty file type preserves the daemon's photo; an empty JPEG payload clears it.
+        await accountService.updateProfile(accountId: account.id, displayName: displayName,
+                                           avatar: photo ?? "", fileType: avatarChanged ? "JPEG" : "")
     }
 }

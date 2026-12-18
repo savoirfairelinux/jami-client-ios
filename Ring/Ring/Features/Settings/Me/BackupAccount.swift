@@ -48,7 +48,7 @@ struct BackupAccount: View {
         }
         .background(Color(UIColor.systemBackground))
         .navigationBarTitleDisplayMode(.inline)
-        .navigationTitle(L10n.BackupAccount.title)
+        .navigationTitle(L10n.Identity.backup)
     }
 
     @ViewBuilder
