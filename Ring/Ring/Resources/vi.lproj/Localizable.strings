@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "- Anh nghe thấy...";
-"calls.connecting" = "Kết nối...";
+"calls.connecting" = "Kết nối";
+"calls.searching" = "Tìm kiếm";
 "calls.callFinished" = "Tiếp tục cuộc gọi";
 "calls.currentCallWith" = "Gọi với ";
 "calls.maximize" = "Tăng tối đa";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

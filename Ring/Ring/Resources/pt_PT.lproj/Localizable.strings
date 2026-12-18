@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "A tocar…";
-"calls.connecting" = "A conectar…";
+"calls.connecting" = "A conectar";
+"calls.searching" = "A pesquisar";
 "calls.callFinished" = "Chamada terminada";
 "calls.currentCallWith" = "Chamada com";
 "calls.maximize" = "Maximizar";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "A gravar";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

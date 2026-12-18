@@ -171,6 +171,14 @@ final class ConferenceParticipantsTests: XCTestCase {
         XCTAssertEqual(pending.first?.status, .ringing)
     }
 
+    func testPendingInviteShowsSearchingBeforeTheDaemonConnects() {
+        let invite = PendingConferenceInvite(callId: CallTestFixtures.callId,
+                                             peerUri: remoteId, status: .connecting,
+                                             isSearching: true)
+        let pending = ConferenceParticipants.pendingRows(from: [invite])
+        XCTAssertEqual(pending.first?.progressText, L10n.Calls.searching)
+    }
+
     func testPendingRowUsesCallOrientedPresentation() {
         let connecting = PendingParticipantRow(id: CallTestFixtures.callId.raw,
                                                callId: CallTestFixtures.callId,
@@ -183,7 +191,7 @@ final class ConferenceParticipantsTests: XCTestCase {
                                              uri: remoteId, status: .incoming)
 
         XCTAssertEqual(connecting.progressText, L10n.Calls.connecting)
-        XCTAssertEqual(ringing.progressText, L10n.Calls.ringing)
+        XCTAssertEqual(ringing.progressText, L10n.Calls.calling)
         XCTAssertEqual(fallback.progressText, L10n.Calls.calling)
         XCTAssertEqual(fallback.stopCallingLabel(displayName: "Bob"),
                        L10n.Calls.stopCalling("Bob"))

@@ -353,6 +353,7 @@
 // Calls
 "calls.ringing" = "રિંગિંગ.";
 "calls.connecting" = "કનેક્ટિંગ.";
+"calls.searching" = "શોધો.";
 "calls.callFinished" = "કૉલ સમાપ્ત";
 "calls.currentCallWith" = " સાથે કૉલ કરો";
 "calls.maximize" = "મહત્તમ કરો";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

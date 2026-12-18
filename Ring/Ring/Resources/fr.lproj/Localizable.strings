@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Sonne...";
-"calls.connecting" = "En cours de connexion ...";
+"calls.connecting" = "En cours de connexion";
+"calls.searching" = "Recherche";
 "calls.callFinished" = "Appel terminé";
 "calls.currentCallWith" = "Appel  avec";
 "calls.maximize" = "Maximiser";
@@ -375,8 +376,8 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Enregistrement";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
-"calls.callingParticipants" = "Calling (%@)";
+"calls.calling" = "Appel en cours";
+"calls.callingParticipants" = "Appel en cours (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
 "calls.inviting" = "Inviting…";

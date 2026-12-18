@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Skambinama…";
-"calls.connecting" = "Jungiamasi…";
+"calls.connecting" = "Jungiamasi";
+"calls.searching" = "Ieškoma";
 "calls.callFinished" = "Skambutis užbaigtas";
 "calls.currentCallWith" = "Skambutis su ";
 "calls.maximize" = "Išskleisti";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

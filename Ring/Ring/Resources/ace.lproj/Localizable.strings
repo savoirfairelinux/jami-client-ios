@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "...تڠه...";
-"calls.connecting" = "ارتباط...";
+"calls.connecting" = "ارتباط";
+"calls.searching" = "دالم ڤرچاي";
 "calls.callFinished" = "ڤڠاجين تله دڤرچايا?? ي";
 "calls.currentCallWith" = "كاو دڠن ";
 "calls.maximize" = "ممبنتو ڤڠاجرن";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

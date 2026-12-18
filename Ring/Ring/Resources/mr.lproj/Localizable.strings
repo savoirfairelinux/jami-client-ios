@@ -353,6 +353,7 @@
 // Calls
 "calls.ringing" = "- गप्पा मारत आहे.";
 "calls.connecting" = "जोडणी.";
+"calls.searching" = "शोधत आहे.";
 "calls.callFinished" = "कॉल पूर्ण";
 "calls.currentCallWith" = "फोन करा ";
 "calls.maximize" = "जास्तीत जास्त";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

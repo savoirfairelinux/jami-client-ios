@@ -65,6 +65,8 @@ struct CallState: Sendable, Identifiable, Equatable {
     var displayName: String = ""
     var registeredName: String?
     var status: CallStatus
+    // Outgoing progress to show until the daemon reports its first call state.
+    var isSearching = false
     /// libjami-confirmed media list — flips only on MediaNegotiationStatus.
     var media: [MediaItem] = []
     /// Re-invite we sent and are waiting on; cleared on negotiation result.
@@ -149,6 +151,7 @@ struct PendingConferenceInvite: Sendable, Equatable {
     let callId: CallId
     let peerUri: String
     let status: CallStatus
+    var isSearching = false
 }
 
 struct ConferenceState: Sendable, Identifiable, Equatable {

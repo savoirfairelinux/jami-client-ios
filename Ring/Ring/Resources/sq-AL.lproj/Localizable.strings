@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Po thirret…";
-"calls.connecting" = "Po lidhet…";
+"calls.connecting" = "Po lidhet";
+"calls.searching" = "Po kërkohet";
 "calls.callFinished" = "Thirrja përfundoi";
 "calls.currentCallWith" = "Thirre me";
 "calls.maximize" = "Maksimizoje";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ në thirrje";
 "calls.peerRecording" = "Incizim";
 "calls.gridLayout" = "Pamje si mozaik";
-"calls.calling" = "Po thirret…";
+"calls.calling" = "Po thirret";
 "calls.callingParticipants" = "Po thirret (%@)";
 "calls.stopCalling" = "Ndale thirrjen e %@";
 "calls.participantOptions" = "Mundësi për %@";

@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "울리는 중...";
-"calls.connecting" = "연결 중...";
+"calls.connecting" = "연결 중";
+"calls.searching" = "찾는 중";
 "calls.callFinished" = "전화 종료";
 "calls.currentCallWith" = "전화";
 "calls.maximize" = "최대화";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

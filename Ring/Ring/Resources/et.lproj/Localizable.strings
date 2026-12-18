@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Heliseb...";
-"calls.connecting" = "Ühendame...";
+"calls.connecting" = "Ühendame";
+"calls.searching" = "Otsime";
 "calls.callFinished" = "Kõne on lõppenud";
 "calls.currentCallWith" = "Helista kasutajale";
 "calls.maximize" = "Maksimeeri";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ on helistamas";
 "calls.peerRecording" = "Salvestan";
 "calls.gridLayout" = "Ruudustikuvaade";
-"calls.calling" = "Helistan…";
+"calls.calling" = "Helistan";
 "calls.callingParticipants" = "Helistan (%@)";
 "calls.stopCalling" = "Lõpeta helistamine:%@";
 "calls.participantOptions" = "Valikud: %@";

@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "बज रहा है...";
-"calls.connecting" = "कनेक्टिंग...";
+"calls.connecting" = "कनेक्टिंग";
+"calls.searching" = "खोज";
 "calls.callFinished" = "कॉल समाप्त";
 "calls.currentCallWith" = "";
 "calls.maximize" = "बड़ा करें";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

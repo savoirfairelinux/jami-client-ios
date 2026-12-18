@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "در حال زنگ خوردن...";
-"calls.connecting" = "در حال اتصال...";
+"calls.connecting" = "در حال اتصال";
+"calls.searching" = "در حال جستجو";
 "calls.callFinished" = "تماس پایان یافت";
 "calls.currentCallWith" = "تماس با";
 "calls.maximize" = "به حداکثر رساندن";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "در حال ضبط";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

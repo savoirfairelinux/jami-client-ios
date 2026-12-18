@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Dzwonienie...";
-"calls.connecting" = "Łączenie...";
+"calls.connecting" = "Łączenie";
+"calls.searching" = "Szukanie";
 "calls.callFinished" = "Rozmowa zakończona";
 "calls.currentCallWith" = "Zadzwoń z";
 "calls.maximize" = "Maksymalizuj";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Nagranie";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

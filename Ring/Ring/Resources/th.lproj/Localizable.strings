@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "เสียงร้อง";
-"calls.connecting" = "การเชื่อมต่อ...";
+"calls.connecting" = "การเชื่อมต่อ";
+"calls.searching" = "ค้นหา";
 "calls.callFinished" = "โทรศัพท์เสร็จ";
 "calls.currentCallWith" = "โทรมา ";
 "calls.maximize" = "ทำให้สูงสุด";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

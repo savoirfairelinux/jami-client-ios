@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Soi...";
-"calls.connecting" = "Yhdistää...";
+"calls.connecting" = "Yhdistää";
+"calls.searching" = "Haetaan";
 "calls.callFinished" = "Puhelu päättynyt";
 "calls.currentCallWith" = "Soita";
 "calls.maximize" = "Suurenna";
@@ -375,8 +376,8 @@
 "calls.participantsInCall" = "%@ puhelussa";
 "calls.peerRecording" = "Tallenne";
 "calls.gridLayout" = "Ruutunäkymä";
-"calls.calling" = "Soitetaan…";
-"calls.callingParticipants" = " Soitetaan (%@)";
+"calls.calling" = "Soitetaan";
+"calls.callingParticipants" = "Soitetaan (%@)";
 "calls.stopCalling" = "Lopeta puhelu %@";
 "calls.participantOptions" = "Vaihtoehdot %@";
 "calls.inviting" = "Kutsutaan…";

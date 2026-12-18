@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "זה מצלצל...";
-"calls.connecting" = "חיבור...";
+"calls.connecting" = "חיבור";
+"calls.searching" = "בחיפוש";
 "calls.callFinished" = "שיחת הודעה נגמרה.";
 "calls.currentCallWith" = "תתקשר עם ";
 "calls.maximize" = "שימו את האפס";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

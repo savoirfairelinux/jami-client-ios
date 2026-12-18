@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Çalıyor...";
-"calls.connecting" = "Bağlanıyor...";
+"calls.connecting" = "Bağlanıyor";
+"calls.searching" = "Aranıyor";
 "calls.callFinished" = "Çağrı sonlandırıldı";
 "calls.currentCallWith" = "İle çağrı yap";
 "calls.maximize" = "En büyük";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Kayıt";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "- রিং...";
-"calls.connecting" = "সংযোগ...";
+"calls.connecting" = "সংযোগ";
+"calls.searching" = "খোঁজ";
 "calls.callFinished" = "কল শেষ";
 "calls.currentCallWith" = "কল করুন ";
 "calls.maximize" = "সর্বাধিক";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

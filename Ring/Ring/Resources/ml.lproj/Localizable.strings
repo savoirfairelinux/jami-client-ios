@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "- വിളിക്കുന്നു.";
-"calls.connecting" = "ബന്ധിപ്പിക്കുന്ന...";
+"calls.connecting" = "ബന്ധിപ്പിക്കുന്ന";
+"calls.searching" = "തിരയുന്ന";
 "calls.callFinished" = "വിളി പൂർത്തിയായി";
 "calls.currentCallWith" = " വിളിക്കുക";
 "calls.maximize" = "പരമാവധി";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

@@ -747,14 +747,14 @@ internal enum L10n {
     internal static let audioOutput = L10n.tr("Localizable", "calls.audioOutput", fallback: "Audio output")
     /// Call finished
     internal static let callFinished = L10n.tr("Localizable", "calls.callFinished", fallback: "Call finished")
-    /// Calling…
-    internal static let calling = L10n.tr("Localizable", "calls.calling", fallback: "Calling…")
+    /// Calling
+    internal static let calling = L10n.tr("Localizable", "calls.calling", fallback: "Calling")
     /// Calling (%@)
     internal static func callingParticipants(_ p1: Any) -> String {
       return L10n.tr("Localizable", "calls.callingParticipants", String(describing: p1), fallback: "Calling (%@)")
     }
-    /// Connecting…
-    internal static let connecting = L10n.tr("Localizable", "calls.connecting", fallback: "Connecting…")
+    /// Connecting
+    internal static let connecting = L10n.tr("Localizable", "calls.connecting", fallback: "Connecting")
     /// Call with 
     internal static let currentCallWith = L10n.tr("Localizable", "calls.currentCallWith", fallback: "Call with ")
     /// Grid view
@@ -797,6 +797,8 @@ internal enum L10n {
     internal static let returnToCall = L10n.tr("Localizable", "calls.returnToCall", fallback: "Return to call")
     /// Ringing…
     internal static let ringing = L10n.tr("Localizable", "calls.ringing", fallback: "Ringing…")
+    /// Searching
+    internal static let searching = L10n.tr("Localizable", "calls.searching", fallback: "Searching")
     /// Set moderator
     internal static let setModerator = L10n.tr("Localizable", "calls.setModerator", fallback: "Set moderator")
     /// Show full video

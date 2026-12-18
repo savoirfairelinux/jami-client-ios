@@ -256,7 +256,8 @@
 "calls.callItemTitle" = "Helista";
 "calls.incomingCallInfo" = "Ta tahab sinuga rääkida.";
 "calls.ringing" = "Kõnab...";
-"calls.connecting" = "Võrreldes...";
+"calls.connecting" = "Võrreldes";
+"calls.searching" = "Otsime";
 "calls.callFinished" = "Helistamine lõpetatud";
 "calls.currentCallWith" = "Helistage ";
 "calls.haghUp" = "Pane kinni.";

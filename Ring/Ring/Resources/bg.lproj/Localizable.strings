@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Звъня...";
-"calls.connecting" = "Свързваме...";
+"calls.connecting" = "Свързваме";
+"calls.searching" = "Търсене";
 "calls.callFinished" = "Обаждането приключи.";
 "calls.currentCallWith" = "Обади се с ";
 "calls.maximize" = "Максимизирайте";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Запис";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

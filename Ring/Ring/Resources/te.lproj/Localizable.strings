@@ -353,6 +353,7 @@
 // Calls
 "calls.ringing" = "రింగ్.";
 "calls.connecting" = "కనెక్ట్.";
+"calls.searching" = "శోధన.";
 "calls.callFinished" = "కాల్ పూర్తయింది";
 "calls.currentCallWith" = " తో కాల్";
 "calls.maximize" = "గరిష్టంగా";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

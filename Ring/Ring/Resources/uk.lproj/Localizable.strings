@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Звон...";
-"calls.connecting" = "З'єднавши...";
+"calls.connecting" = "З'єднавши";
+"calls.searching" = "Пошук";
 "calls.callFinished" = "Зов'язок завершений";
 "calls.currentCallWith" = "Звони з ";
 "calls.maximize" = "Збільшити";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Записування";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

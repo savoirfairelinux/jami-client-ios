@@ -230,19 +230,23 @@ final class CallStoreTests: XCTestCase {
         XCTAssertEqual(callAPI.placedCalls[0].media[1].muted, true)
     }
 
-    func testRingingStateEmitsCallUpdated() async throws {
+    func testOutgoingCallShowsSearchingConnectingAndCalling() async throws {
         callAPI.placeCallReturn = CallTestFixtures.secondaryCallId.raw
-        _ = try await store.placeCall(accountId: accountId1, to: "p",
-                                      audioOnly: true, videoSource: "")
+        let placed = try await store.placeCall(accountId: accountId1, to: "p",
+                                               audioOnly: true, videoSource: "")
+        XCTAssertEqual(CallHeaderModel.statusLine(for: placed), L10n.Calls.searching)
 
-        sendEvent(.callStateChanged(callId: CallTestFixtures.secondaryCallId.raw, state: LibJamiCallState.ringing.rawValue,
+        sendEvent(.callStateChanged(callId: placed.id.raw, state: LibJamiCallState.connecting.rawValue,
                                     accountId: accountId1, code: 0))
+        await expectEvent { if case .callUpdated = $0 { return true }; return false }
+        let connecting = await store.snapshot().call(placed.id)
+        XCTAssertEqual(CallHeaderModel.statusLine(for: connecting), L10n.Calls.connecting)
 
-        let event = await expectEvent { event in
-            if case let .callUpdated(call) = event { return call.status == .ringing }
-            return false
-        }
-        XCTAssertNotNil(event)
+        sendEvent(.callStateChanged(callId: placed.id.raw, state: LibJamiCallState.ringing.rawValue,
+                                    accountId: accountId1, code: 0))
+        await expectEvent { if case .callUpdated = $0 { return true }; return false }
+        let ringing = await store.snapshot().call(placed.id)
+        XCTAssertEqual(CallHeaderModel.statusLine(for: ringing), L10n.Calls.calling)
     }
 
     func testCurrentStateSetsStartDateAndFetchesMedia() async throws {

@@ -94,21 +94,30 @@ extension CallHeaderModel {
     /// The header's second line: what the call is doing, or how long it has been doing it.
     static func statusLine(for call: CallState?, now: Date = Date()) -> String {
         guard let call = call else { return "" }
-        let description = statusDescription(for: call.status)
+        let description = statusDescription(for: call.status, isSearching: call.isSearching)
         guard description.isEmpty else { return description }
         guard let startedAt = call.startedAt else { return "" }
         return String.durationFormatted(seconds: Int(now.timeIntervalSince(startedAt)))
     }
 
-    private static func statusDescription(for status: CallStatus) -> String {
+    private static func statusDescription(for status: CallStatus, isSearching: Bool) -> String {
         switch status {
         case .incoming: return L10n.Global.incomingCall
-        case .connecting: return L10n.Calls.connecting
-        case .ringing: return L10n.Calls.ringing
+        case .connecting, .ringing: return status.progressText(isSearching: isSearching) ?? ""
         case .current: return ""
         case .held: return L10n.Accessibility.Calls.Default.pauseCall
         case .terminated(.endedLocally): return ""
         case .terminated: return L10n.Calls.callFinished
+        }
+    }
+}
+
+extension CallStatus {
+    func progressText(isSearching: Bool) -> String? {
+        switch self {
+        case .connecting: return isSearching ? L10n.Calls.searching : L10n.Calls.connecting
+        case .ringing: return L10n.Calls.calling
+        default: return nil
         }
     }
 }

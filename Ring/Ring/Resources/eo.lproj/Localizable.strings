@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Sonoras...";
-"calls.connecting" = "Konekti...";
+"calls.connecting" = "Konekti";
+"calls.searching" = "Serĉante";
 "calls.callFinished" = "La voko finiĝis";
 "calls.currentCallWith" = "Voku kun ";
 "calls.maximize" = "Maksimumi";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Registraĵo";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

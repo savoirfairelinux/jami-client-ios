@@ -353,6 +353,7 @@
 // Calls
 "calls.ringing" = "- ஒலிக்கிறது.";
 "calls.connecting" = "இணைப்பு.";
+"calls.searching" = "தேடுவது.";
 "calls.callFinished" = "அழைப்பு முடிந்தது";
 "calls.currentCallWith" = " உடன் அழைப்பு";
 "calls.maximize" = "அதிகபட்சமாக";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

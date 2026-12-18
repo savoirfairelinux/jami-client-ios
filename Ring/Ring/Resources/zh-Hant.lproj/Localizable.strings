@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "正在響鈴…";
-"calls.connecting" = "正在連線…";
+"calls.connecting" = "正在連線";
+"calls.searching" = "正在搜索";
 "calls.callFinished" = "通話結束";
 "calls.currentCallWith" = "通話對象：";
 "calls.maximize" = "最大化";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@正在通话";
 "calls.peerRecording" = "記錄";
 "calls.gridLayout" = "网格视图";
-"calls.calling" = "呼叫中…";
+"calls.calling" = "呼叫中";
 "calls.callingParticipants" = "正在呼叫（%@）";
 "calls.stopCalling" = "停止呼叫%@";
 "calls.participantOptions" = "%@的选项";

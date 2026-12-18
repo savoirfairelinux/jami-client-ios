@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Berdering...";
-"calls.connecting" = "Menghubungkan...";
+"calls.connecting" = "Menghubungkan";
+"calls.searching" = "Mencari";
 "calls.callFinished" = "Panggilan selesai";
 "calls.currentCallWith" = "Telepon dengan";
 "calls.maximize" = "Maksimalkan";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Merekam";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

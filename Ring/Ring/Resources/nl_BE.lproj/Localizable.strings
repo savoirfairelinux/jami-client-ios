@@ -189,8 +189,8 @@
 "calls.unknown" = "Onbekend";
 "calls.incomingCallInfo" = "wilt met u praten";
 "calls.ringing" = "Gaat over…";
-"calls.connecting" = "Bezig met verbinden…";
-"calls.searching" = "Bezig met zoeken…";
+"calls.connecting" = "Bezig met verbinden";
+"calls.searching" = "Bezig met zoeken";
 "calls.callFinished" = "Oproep beëindigd";
 "calls.currentCallWith" = "Bellen met";
 "calls.haghUp" = "hang up";

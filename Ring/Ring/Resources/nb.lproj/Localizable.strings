@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Ringer...";
-"calls.connecting" = "Kobler opp...";
+"calls.connecting" = "Kobler opp";
+"calls.searching" = "Søker";
 "calls.callFinished" = "Samtale fullført";
 "calls.currentCallWith" = "Samtale med";
 "calls.maximize" = "Maksimer";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Tar opp";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

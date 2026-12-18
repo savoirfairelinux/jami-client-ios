@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Ringer...";
-"calls.connecting" = "Opretter forbindelse…";
+"calls.connecting" = "Opretter forbindelse";
+"calls.searching" = "Søger";
 "calls.callFinished" = "Opkald afsluttet";
 "calls.currentCallWith" = "Opkald med";
 "calls.maximize" = "Maksimer";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Optagelse";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

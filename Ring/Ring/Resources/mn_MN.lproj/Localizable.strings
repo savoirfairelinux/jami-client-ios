@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "-Хэрэгтээ...";
-"calls.connecting" = "Байгууллага...";
+"calls.connecting" = "Байгууллага";
+"calls.searching" = "Танд хайж байна";
 "calls.callFinished" = "Зудлага дууссан";
 "calls.currentCallWith" = "Тэнд нь дуудлаа";
 "calls.maximize" = "Хамгийн их хэмжээний";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

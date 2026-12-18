@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Sună...";
-"calls.connecting" = "Se conectează...";
+"calls.connecting" = "Se conectează";
+"calls.searching" = "Se caută";
 "calls.callFinished" = "Apel terminat";
 "calls.currentCallWith" = "Apel cu ";
 "calls.maximize" = "Maximizează";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ în apel";
 "calls.peerRecording" = "Se înregistrează";
 "calls.gridLayout" = "Grilă";
-"calls.calling" = "Sună…";
+"calls.calling" = "Sună";
 "calls.callingParticipants" = "Se apelează (%@)";
 "calls.stopCalling" = "Oprește apelul către %@";
 "calls.participantOptions" = "Opțiuni pentru %@";

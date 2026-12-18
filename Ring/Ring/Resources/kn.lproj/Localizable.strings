@@ -353,6 +353,7 @@
 // Calls
 "calls.ringing" = "ರಿಂಗಿಂಗ್.";
 "calls.connecting" = "ಸಂಪರ್ಕಿಸುವಿಕೆ.";
+"calls.searching" = "ಹುಡುಕುತ್ತಿರುವ.";
 "calls.callFinished" = "ಕರೆ ಮುಗಿದ";
 "calls.currentCallWith" = "";
 "calls.maximize" = "ಗರಿಷ್ಠ ಮಟ್ಟದಲ್ಲಿ";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

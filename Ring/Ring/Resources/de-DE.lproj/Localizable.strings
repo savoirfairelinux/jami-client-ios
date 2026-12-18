@@ -312,7 +312,8 @@
 
 // Calls
 "calls.ringing" = "Klingelt...";
-"calls.connecting" = "Verbinden…";
+"calls.connecting" = "Verbinden";
+"calls.searching" = "Suche";
 "calls.callFinished" = "Call finished";
 "calls.currentCallWith" = "Call with ";
 "calls.maximize" = "Maximale Größe";

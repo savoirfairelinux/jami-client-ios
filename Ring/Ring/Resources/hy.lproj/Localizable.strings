@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Զանգում է...";
-"calls.connecting" = "Կապակցում...";
+"calls.connecting" = "Կապակցում";
+"calls.searching" = "Փնտրում եմ";
 "calls.callFinished" = "Հանգիստը ավարտված է";
 "calls.currentCallWith" = "Զանգահարեք ";
 "calls.maximize" = "Մաքսիմալացնել";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

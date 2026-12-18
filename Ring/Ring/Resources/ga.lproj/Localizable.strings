@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Ag glaoch...";
-"calls.connecting" = "Ceangal...";
+"calls.connecting" = "Ceangal";
+"calls.searching" = "Ag lorg";
 "calls.callFinished" = "Glao críochnaithe";
 "calls.currentCallWith" = "Déan teagmháil le ";
 "calls.maximize" = "A mhéadú";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

@@ -50,13 +50,10 @@ struct PendingParticipantRow: Identifiable, Equatable {
     let callId: CallId
     let uri: String
     let status: CallStatus
+    var isSearching = false
 
     var progressText: String {
-        switch status {
-        case .connecting: return L10n.Calls.connecting
-        case .ringing: return L10n.Calls.ringing
-        default: return L10n.Calls.calling
-        }
+        status.progressText(isSearching: isSearching) ?? L10n.Calls.calling
     }
 
     func stopCallingLabel(displayName: String) -> String {
@@ -69,7 +66,8 @@ enum ConferenceParticipants {
     static func pendingRows(from invites: [PendingConferenceInvite]) -> [PendingParticipantRow] {
         return invites.map { invite in
             PendingParticipantRow(id: invite.callId.raw, callId: invite.callId,
-                                  uri: invite.peerUri, status: invite.status)
+                                  uri: invite.peerUri, status: invite.status,
+                                  isSearching: invite.isSearching)
         }
     }
 

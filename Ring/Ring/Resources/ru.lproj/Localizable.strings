@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Вызов…";
-"calls.connecting" = "Соединение…";
+"calls.connecting" = "Соединение";
+"calls.searching" = "Поиск";
 "calls.callFinished" = "Вызов завершен";
 "calls.currentCallWith" = "Вызов с";
 "calls.maximize" = "Максимизировать";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Запись";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

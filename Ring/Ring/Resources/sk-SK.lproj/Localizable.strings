@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Zvoní...";
-"calls.connecting" = "Pripájanie...";
+"calls.connecting" = "Pripájanie";
+"calls.searching" = "Vyhľadávanie";
 "calls.callFinished" = "Hovor bol ukončený";
 "calls.currentCallWith" = "Hovor s";
 "calls.maximize" = "Maximálne";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Hlasové nahrávky";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

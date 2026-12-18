@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Gaat over…";
-"calls.connecting" = "Bezig met verbinden…";
+"calls.connecting" = "Bezig met verbinden";
+"calls.searching" = "Bezig met zoeken";
 "calls.callFinished" = "Oproep beëindigd";
 "calls.currentCallWith" = "Bellen met";
 "calls.maximize" = "Maximaliseren";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Opname";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

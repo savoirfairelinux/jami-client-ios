@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "鳴ってる";
-"calls.connecting" = "接続中…";
+"calls.connecting" = "接続中";
+"calls.searching" = "検索中";
 "calls.callFinished" = "呼び出し終了";
 "calls.currentCallWith" = "連絡する";
 "calls.maximize" = "最大化";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "記録中";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

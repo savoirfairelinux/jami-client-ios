@@ -218,6 +218,7 @@ actor CallStore { // swiftlint:disable:this type_body_length
                              direction: .outgoing,
                              peerUri: peerUri,
                              status: .connecting,
+                             isSearching: true,
                              media: media,
                              isAudioOnly: isAudioOnly)
         call.joinsExistingCall = joinsExistingCall
@@ -568,7 +569,7 @@ actor CallStore { // swiftlint:disable:this type_body_length
             .compactMap { subId, _ -> PendingConferenceInvite? in
                 guard let sub = state.calls[subId] else { return nil }
                 return PendingConferenceInvite(callId: subId, peerUri: sub.peerUri,
-                                               status: sub.status)
+                                               status: sub.status, isSearching: sub.isSearching)
             }
             .sorted { $0.callId.raw < $1.callId.raw }
         guard state.calls[hostId]?.pendingInvites != invites else { return }
@@ -735,6 +736,7 @@ actor CallStore { // swiftlint:disable:this type_body_length
             return
         }
 
+        call.isSearching = false
         var newStatus = CallStatus(libJami: libJamiState)
         // Merge libjami's hold notion with the separately-signalled peer hold.
         switch newStatus {

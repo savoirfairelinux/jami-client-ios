@@ -275,7 +275,8 @@
 // Calls
 "calls.incomingCallInfo" = "wants to talk to you";
 "calls.ringing" = "Ringing…";
-"calls.connecting" = "Connecting…";
+"calls.connecting" = "Connecting";
+"calls.searching" = "Haetaan";
 "calls.callFinished" = "Call finished";
 "calls.currentCallWith" = "Call with ";
 "calls.maximize" = "Maximize";

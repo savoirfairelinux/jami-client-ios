@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Csörögni…";
-"calls.connecting" = "Kapcsolódás…";
+"calls.connecting" = "Kapcsolódás";
+"calls.searching" = "Keresés";
 "calls.callFinished" = "A hívás befejeződött";
 "calls.currentCallWith" = "Hívás:";
 "calls.maximize" = "Teljes méret";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Felvétel";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";

@@ -352,7 +352,8 @@
 
 // Calls
 "calls.ringing" = "Kupiga simu...";
-"calls.connecting" = "Kuunganisha...";
+"calls.connecting" = "Kuunganisha";
+"calls.searching" = "Kutafuta";
 "calls.callFinished" = "Wito umekamilika";
 "calls.currentCallWith" = "Piga simu na ";
 "calls.maximize" = "Kufanya yote uwezayo";
@@ -375,7 +376,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
