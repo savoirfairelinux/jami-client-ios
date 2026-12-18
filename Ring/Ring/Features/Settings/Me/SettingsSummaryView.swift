@@ -25,7 +25,8 @@ struct SettingsSummaryView: View {
 
     var body: some View {
         List {
-            Section(header: Text(L10n.Global.accountSettings), footer: Text(L10n.AccountPage.accountSettingsExplanation)) {
+            Section(header: Text(model.account.type == .sip ? L10n.Global.accountSettings : L10n.Identity.settings),
+                    footer: Text(model.account.type == .sip ? L10n.AccountPage.accountSettingsExplanation : L10n.Identity.settingsExplanation)) {
                 if model.account.type == .sip {
                     NavigationLink(destination: SecuritySettingsView(injectionBag: model.injectionBag, account: model.account)) {
                         SettingsRow(iconName: "shield", title: L10n.AccountPage.security)

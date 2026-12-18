@@ -290,6 +290,33 @@
 "linkToAccount.alertMessage" = "Interrompre annulera l'importation du compte.";
 
 // Import from Archive
+"identity.add" = "Ajouter une identité";
+"identity.advanced" = "Avancé";
+"identity.alreadyOnJami" = "J’utilise déjà Jami";
+"identity.backup" = "Sauvegarder l’identité";
+"identity.createAction" = "Créer mon identité";
+"identity.createSubtitle" = "Tout est facultatif. Vous pouvez modifier votre nom d’affichage et votre photo de profil à tout moment.";
+"identity.createTitle" = "Créez votre identité";
+"identity.displayName" = "Nom d’affichage";
+"identity.enable" = "Activer l’identité";
+"identity.encrypt" = "Chiffrer l’identité";
+"identity.free" = "Entièrement gratuit";
+"identity.getStarted" = "Commencer";
+"identity.manage" = "Gérer l’identité";
+"identity.noAds" = "Pas de publicité";
+"identity.noAlgorithm" = "Pas d’algorithme";
+"identity.noEmail" = "Pas d’adresse courriel";
+"identity.noPhone" = "Pas de numéro de téléphone";
+"identity.noServer" = "Pas de serveur";
+"identity.noStolenData" = "Pas de données volées";
+"identity.remove" = "Supprimer l’identité";
+"identity.removeWarning" = "Sans sauvegarde ni autre appareil associé, l’identité et son nom d’utilisateur enregistré seront définitivement perdus.";
+"identity.settings" = "Paramètres de l’identité";
+"identity.settingsExplanation" = "Ces paramètres s’appliquent uniquement à cette identité.";
+"identity.title" = "Identité";
+"identity.usernameHelp" = "Votre nom d’utilisateur est public pour que les autres puissent vous trouver. Une fois enregistré, il ne peut plus être modifié.";
+"identity.welcomeTitle" = "De bouche à oreille.";
+
 "importFromArchive.explanation" = "Importer un compte Jami à partir d'un fichier d'archives local.";
 "importFromArchive.passwordExplanation" = "Si le compte est chiffré avec un mot de passe, veuillez compléter le champ suivant.";
 "importFromArchive.title" = "Importer à partir d'une sauvegarde";
@@ -506,7 +533,7 @@
 "accountPage.typingIndicatorExplanation" = "Indique lors de l'écriture d'un message.";
 
 // Backup Account
-"backupAccount.explanation" = "Ce compte Jami n'existe que sur cet appareil.\nLe compte sera perdu si cet appareil est perdu ou si l'application est désinstallée. Il est recommandé de faire une sauvegarde de ce compte.";
+"backupAccount.explanation" = "Cette identité Jami n’existe que sur cet appareil. Sauvegardez-la pour pouvoir la restaurer si vous perdez cet appareil ou désinstallez l’application.";
 "backupAccount.title" = "Sauvegarder le compte";
 "backupAccount.creating" = "Création d'une sauvegarde";
 "backupAccount.archiveName" = "Choisir le nom de cette archive";

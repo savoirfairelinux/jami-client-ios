@@ -139,7 +139,7 @@ struct AccountLists: View {
         Button(action: {
             createAccountCallback()
         }, label: {
-            Text(L10n.Smartlist.addAccountButton)
+            Text(L10n.Identity.add)
                 .foregroundColor(Color.jamiButtonPrimary)
                 .lineLimit(1)
                 .padding()
@@ -150,7 +150,7 @@ struct AccountLists: View {
         .cornerRadius(cornerRadius)
         .shadow(radius: shadowRadius)
         .accessibility(identifier: SmartListAccessibilityIdentifiers.addAccountButton)
-        .accessibilityLabel(L10n.Accessibility.smartListAddAccount)
+        .accessibilityLabel(L10n.Identity.add)
     }
 
     @ViewBuilder

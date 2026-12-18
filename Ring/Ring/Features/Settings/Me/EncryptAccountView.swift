@@ -110,7 +110,7 @@ struct EncryptAccount: View {
                 .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
-        .navigationTitle(L10n.AccountPage.encryptAccount)
+        .navigationTitle(L10n.Identity.encrypt)
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: model.newPassword) { _ in model.validatePasswords() }
         .onChange(of: model.confirmPassword) { _ in model.validatePasswords() }
