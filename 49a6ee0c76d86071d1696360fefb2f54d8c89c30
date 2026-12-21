@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d870cc_440932e5",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/FeedPostVM.swift",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-21T21:50:55Z",
+      "side": 1,
+      "message": "[warning] Line 29: 🟡 Outgoing messages have an empty `authorId` by design, and their `uri` can also be empty; this now passes an empty ID to the avatar provider. The previous initializer explicitly fell back to `localJamiId`, so outgoing feed cards can lose the author\u0027s avatar. Preserve that fallback by passing the local Jami ID into `FeedPostVM` or resolving it from the account/container.",
+      "revId": "49a6ee0c76d86071d1696360fefb2f54d8c89c30",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326db7db_cf183c6e",
+        "filename": "Ring/Ring/Resources/en.lproj/Localizable.strings",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-21T21:50:55Z",
+      "side": 1,
+      "message": "[warning] Line 387: 🟡 This key labels the `.ringing` call state, but changing it from “Ringing…” to “Calling” makes the UI report the wrong state and removes the distinction from the calling phase. Keep a ringing-specific label here; the feed-card change does not require changing this call-status string.",
+      "revId": "49a6ee0c76d86071d1696360fefb2f54d8c89c30",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
