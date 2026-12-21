@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb1e1874_d7d56a3f",
+        "filename": "Ring/Ring/Models/ConversationCategory.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-21T14:57:06Z",
+      "side": 1,
+      "message": "[warning] Line 101: 🟡 A feed loaded before its daemon metadata arrives initially has the fallback `.invitesOnly` type. When `conversationReady` later updates its type to `.feed`, the smart-list filter observes only the rows array, not type changes, so an already-selected Feeds list can remain empty until another list/category update. Observe conversation type changes when filtering and computing unread categories, and cover this synchronization transition.",
+      "revId": "13486b8ea2d09cd4ac3d5e9128b96c60dba0d342",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
