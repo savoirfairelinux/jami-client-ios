@@ -150,6 +150,12 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Συνομιλίες";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Επαφές";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -214,6 +220,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "Ο/Η %@ διέγραψε ένα μήνυμα";
 "conversation.contactBlocked" = "Η επαφή αποκλείστηκε";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -504,6 +515,8 @@
 "accountPage.chats" = "Συνομιλίες";
 "accountPage.typingIndicator" = "Δείκτης τυπογραφίας";
 "accountPage.typingIndicatorExplanation" = "Υποδεικνύει πότε πληκτρολογούνται μηνύματα.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Αυτός ο λογαριασμός Jami υπάρχει μόνο σε αυτή τη συσκευή. Ο λογαριασμός θα χαθεί αν χαθεί αυτή η συσκευή ή αν απεγκατασταθεί η εφαρμογή. Συνιστάται να δημιουργήσετε αντίγραφο ασφαλείας αυτού του λογαριασμού.";
@@ -621,11 +634,11 @@
 "generalSettings.enableDonationCampaign" = "Ενεργοποίηση εκστρατείας δωρεών";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Ήχοι";
 "sounds.messageSound" = "Message sound";
-"sounds.ringtone" = "Ringtone";
-"sounds.systemDefault" = "Default";
-"sounds.none" = "None";
+"sounds.ringtone" = "Χρονόφωνο";
+"sounds.systemDefault" = "Προεπιλογή";
+"sounds.none" = "Κανένα";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
 "sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";

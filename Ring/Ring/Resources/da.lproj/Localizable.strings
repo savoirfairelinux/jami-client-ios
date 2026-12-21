@@ -150,6 +150,12 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Samtaler";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Kontakter";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -214,6 +220,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ slettede en besked";
 "conversation.contactBlocked" = "Kontakt blokeret";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -504,6 +515,8 @@
 "accountPage.chats" = "Chats";
 "accountPage.typingIndicator" = "Indikator til indtydning";
 "accountPage.typingIndicatorExplanation" = "Viser når der bliver indtastet beskeder.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Denne Jami-konto findes kun på denne enhed. Kontoen går tabt, hvis denne enhed mistes, eller hvis appen afinstalleres. Det anbefales at lave en sikkerhedskopi af denne konto.";
@@ -621,11 +634,11 @@
 "generalSettings.enableDonationCampaign" = "Aktivér donationskampagne";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Lyder";
 "sounds.messageSound" = "Message sound";
-"sounds.ringtone" = "Ringtone";
-"sounds.systemDefault" = "Default";
-"sounds.none" = "None";
+"sounds.ringtone" = "Ringetone";
+"sounds.systemDefault" = "Standard";
+"sounds.none" = "Ingen";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
 "sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";

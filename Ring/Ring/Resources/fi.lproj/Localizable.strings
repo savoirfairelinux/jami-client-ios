@@ -150,6 +150,12 @@
 "smartlist.results" = "Jami haku";
 "smartlist.jamsResults" = "Organisaatiohaku";
 "smartlist.conversations" = "Keskustelu";
+"smartlist.categoryAll" = "Kaikki";
+"smartlist.categoryContacts" = "Yhteystiedot";
+"smartlist.categoryGroups" = "Ryhmät";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
 "smartlist.conversationsSearchHint" = "Sinulla ei ole vielä keskusteluja.";
 "smartlist.publicDirectoryHint" = "Henkilöt Jami-yhteystietojen ulkopuolella.";
 "smartlist.jamsDirectoryHint" = "Henkilöt organisaatiosi ulkopuolella.";
@@ -214,6 +220,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ poisti viestin";
 "conversation.contactBlocked" = "Henkilö estetty";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -367,7 +378,7 @@
 "calls.moreOptions" = "Lisää vaihtoehtoja";
 "calls.speaker" = "Kaiutin";
 "calls.headphones" = "Headphones";
-"calls.audioOutput" = "Audio output";
+"calls.audioOutput" = "Äänilähtö";
 "calls.hold" = "Pidossa";
 "calls.showFullVideo" = "Näytä koko video";
 "calls.lowerHand" = "Käsi alas";
@@ -504,6 +515,8 @@
 "accountPage.chats" = "Keskustelut";
 "accountPage.typingIndicator" = "Typpintason indikaattori";
 "accountPage.typingIndicatorExplanation" = "Ilmaisee, milloin viestejä kirjoitetaan.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Tämä Jami-tili on olemassa vain tässä laitteessa. Tilin voi menetetää, jos laite katoaa tai sovellus poistetaan. Suositeltavaa on tehdä tilistä varmuuskopio.";
@@ -621,10 +634,10 @@
 "generalSettings.enableDonationCampaign" = "Lahjoituskampanja käyttöön";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Äänet";
 "sounds.messageSound" = "Message sound";
 "sounds.ringtone" = "Soittoääni";
-"sounds.systemDefault" = "Default";
+"sounds.systemDefault" = "Oletus";
 "sounds.none" = "Ei mitään";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
