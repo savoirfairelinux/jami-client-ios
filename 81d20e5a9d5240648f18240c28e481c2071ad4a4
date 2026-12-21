@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88eba482_2a053aa5",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/Views/FeedPostView.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-21T21:13:01Z",
+      "side": 1,
+      "message": "[error] Line 192: 🔴 The feed filters replies out of its timeline, but this count button only starts a reply and never opens the thread; there is no other thread-opening control on the card. Consequently nobody can read existing comments. Add a way to call `stack.openThread()` for the post, including when commenting is unavailable.",
+      "revId": "81d20e5a9d5240648f18240c28e481c2071ad4a4",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad1dc66_303b57d3",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/Views/MessageTimelineView.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-21T21:13:01Z",
+      "side": 1,
+      "message": "[warning] Line 80: 🟡 Replacing `MessageRowView` with the card also drops its sent/delivered indicator and reader avatars, although the timeline still populates those values. Render the relevant delivery and read state on feed cards so authors can tell whether a post was sent and seen.",
+      "revId": "81d20e5a9d5240648f18240c28e481c2071ad4a4",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
