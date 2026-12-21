@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91cc7f0c_d37c65e9",
+        "filename": "Ring/Ring/SwarmCreation/FeedCreationView.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-21T19:27:09Z",
+      "side": 1,
+      "message": "[warning] Line 85: 🟡 This always offers the camera, but `ImagePicker` assigns `.camera` without checking availability, which raises an exception on devices or simulators without a camera. Hide or disable this option when `UIImagePickerController.isSourceTypeAvailable(.camera)` is false.",
+      "revId": "d6cf2cbca754a761ec9366f5f4c5fce8a848db17",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
