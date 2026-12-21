@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf7221f_639201b0",
+        "filename": "Ring/Ring/Resources/ja.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-21T08:24:54Z",
+      "side": 1,
+      "message": "[warning] Line 637: 🟡 スピーカー means “speaker”, but this labels the settings page for message sounds and ringtones, not audio output. Use a sound-settings label such as サウンド so users can find the correct settings.",
+      "revId": "376dc2d2e45ce2af0c84e9d07794f19bb89f944f",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16d053c_e4f336dd",
+        "filename": "Ring/Ring/Resources/ro.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-21T08:24:54Z",
+      "side": 1,
+      "message": "[warning] Line 225: 🟡 This says “Reply in a group”, and the following title says “Group”, although a thread can exist in a one-to-one conversation. Translate both as a message thread (also in ro_RO) so users aren\u0027t misled about where replies go.",
+      "revId": "376dc2d2e45ce2af0c84e9d07794f19bb89f944f",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
