@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5cbf57b_6e00cacf",
+        "filename": "Ring/Ring/Features/Walkthrough/Models/CreateAccountVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-22T02:15:27Z",
+      "side": 1,
+      "message": "[warning] Line 241: 🟡 If Create is tapped while a lookup is pending, `showUsernameError` remains true after the lookup succeeds, so the available message and field stay red even though creation is allowed. Clear the attempted-creation error when the current username becomes available.",
+      "revId": "42dd8f7a902b4edb374a86477730018ec4144c38",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c0144a_5b3a83df",
+        "filename": "Ring/Ring/Services/NameService.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-22T02:15:27Z",
+      "side": 1,
+      "message": "[error] Line 103: 🔴 `NameService` is shared with contact search and call lookups, so another lookup replaces this global name and its result is broadcast to the account-creation subscriber. For example, a call lookup for an available name can mark the username being created as available, or cancel its pending lookup. Isolate validation requests per consumer and correlate each result with that consumer\u0027s name.",
+      "revId": "42dd8f7a902b4edb374a86477730018ec4144c38",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f851f4_27f35343",
+        "filename": "Ring/Ring/Services/NameService.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-22T02:15:27Z",
+      "side": 1,
+      "message": "[error] Line 232: 🔴 This check happens before the status is delivered to the main-thread subscriber. If the user edits the name after this check but before the queued `.valid` is processed, the old result marks the new name available and creation can proceed without validating it. Include the requested name or a request token in each status and verify it against the current input when applying it on the main thread.",
+      "revId": "42dd8f7a902b4edb374a86477730018ec4144c38",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
