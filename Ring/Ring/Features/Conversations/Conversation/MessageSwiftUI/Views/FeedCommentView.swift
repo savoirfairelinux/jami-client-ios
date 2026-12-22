@@ -53,6 +53,7 @@ struct FeedCommentView: View {
             VStack(alignment: .leading, spacing: Layout.metaSpacing) {
                 FeedCommentBubble(container: container, postId: postId, requestMenu: requestMenu)
                     .presentsMenu(for: container, on: $menuRequest, present: onLongPress)
+                    .scaleEffect(content.scale)
                 Group {
                     if content.hasReactions {
                         reactions
@@ -162,17 +163,15 @@ struct FeedCommentBubble: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Layout.lineSpacing) {
-            VStack(alignment: .leading, spacing: Layout.lineSpacing) {
-                Text(stack.username)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundColor(Color(UIColor.label))
-                    .lineLimit(1)
-                if container.message.reply != postId {
-                    ReplyingToLabel(target: container.replyTarget)
-                }
+            Text(stack.username)
+                .font(.footnote.weight(.semibold))
+                .foregroundColor(Color(UIColor.label))
+                .lineLimit(1)
+                .contentShape(Rectangle())
+                .messageGesture(onLongPress: { requestMenu?(.actions) })
+            if container.message.reply != postId {
+                ReplyingToLabel(target: container.replyTarget) { requestMenu?(.actions) }
             }
-            .contentShape(Rectangle())
-            .messageGesture(onLongPress: { requestMenu?(.actions) })
             commentContent
                 .modifier(MessageMenuAccessibilityActions(besidesReplyOn: content, requestMenu: requestMenu))
         }
@@ -222,8 +221,13 @@ private extension EdgeInsets {
     }
 }
 
+/// Tapping it shows the comment that was answered.
 private struct ReplyingToLabel: View {
     @ObservedObject var target: MessageReplyTargetVM
+    let onLongPress: () -> Void
+
+    // Mostly above the text, over the name: the comment below has its own gestures.
+    private let tapInsets = EdgeInsets(top: 24, leading: 11, bottom: 6, trailing: 11)
 
     var body: some View {
         if !target.authorName.isEmpty {
@@ -231,6 +235,15 @@ private struct ReplyingToLabel: View {
                 .font(.caption)
                 .foregroundColor(.conversationSecondaryText)
                 .lineLimit(1)
+                .padding(tapInsets)
+                .contentShape(Rectangle())
+                .messageGesture(onLongPress: onLongPress, onTap: target.canShowTarget ? { _, _ in target.scrollToReplyTarget() } : nil)
+                .padding(tapInsets.negated)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(L10n.Feed.replyingTo(target.authorName))
+                .conditionalModifier(AccessibilityActionModifier(actionName: L10n.Accessibility.showReplyTarget,
+                                                                 action: target.scrollToReplyTarget),
+                                     apply: target.canShowTarget)
         }
     }
 }
