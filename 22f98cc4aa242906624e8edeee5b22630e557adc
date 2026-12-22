@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c76b71d_39133690",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/FeedPostVM.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-22T17:49:26Z",
+      "side": 1,
+      "message": "[warning] Line 37: 🟡 This removes the prior fallback to the local Jami ID when both `uri` and `authorId` are empty. `MessageTimelineVM.getName` still accounts for legacy outgoing messages with no author ID, so their feed posts/comments now request an avatar for `\"\"` and render without the author\u0027s avatar. Preserve a local-ID fallback when constructing this model.",
+      "revId": "22f98cc4aa242906624e8edeee5b22630e557adc",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
