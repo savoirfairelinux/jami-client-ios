@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9cbb5a_814306fb",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/Views/FeedCommentView.swift",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-22T22:04:42Z",
+      "side": 1,
+      "message": "[warning] Line 244: 🟡 This advertises the label as a button, but its tap handler lives in an ignored accessibility child and the only action on this element is a named custom action. VoiceOver users cannot activate it with the usual double-tap. Add a default accessibility action that calls `target.scrollToReplyTarget()` (or use an accessible `Button`).",
+      "revId": "ae44c1620139e52f9f66b7cee8e251c18b32fcd2",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
