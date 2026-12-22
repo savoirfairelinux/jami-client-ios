@@ -18,6 +18,24 @@
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ba7cd9_cb4350a4",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/FeedPostVM.swift",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 225
+      },
+      "writtenOn": "2026-12-22T15:52:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55d870cc_440932e5",
+      "revId": "49a6ee0c76d86071d1696360fefb2f54d8c89c30",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "326db7db_cf183c6e",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-21T21:50:55Z",
       "side": 1,
       "message": "[warning] Line 387: 🟡 This key labels the `.ringing` call state, but changing it from “Ringing…” to “Calling” makes the UI report the wrong state and removes the distinction from the calling phase. Keep a ringing-specific label here; the feed-card change does not require changing this call-status string.",
+      "revId": "49a6ee0c76d86071d1696360fefb2f54d8c89c30",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0e9932_52e46e08",
+        "filename": "Ring/Ring/Resources/en.lproj/Localizable.strings",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 225
+      },
+      "writtenOn": "2026-12-22T15:52:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326db7db_cf183c6e",
       "revId": "49a6ee0c76d86071d1696360fefb2f54d8c89c30",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
