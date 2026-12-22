@@ -304,13 +304,16 @@
 "identity.add" = "Add an identity";
 "identity.advanced" = "Advanced";
 "identity.alreadyOnJami" = "I am already on Jami";
+"identity.anonymousCreationSubtitle" = "You can change your display name and picture later. A random 40-digit number will be assigned to you.";
 "identity.backup" = "Back up identity";
 "identity.createAction" = "Create my identity";
-"identity.createSubtitle" = "Everything is optional. You can change your display name and profile photo at any time.";
+"identity.createAnonymous" = "Create an anonymous identity";
 "identity.createTitle" = "Create your identity";
+"identity.creationSubtitle" = "You can change your display name and picture later, but not a registered username.";
 "identity.displayName" = "Display name";
 "identity.enable" = "Enable identity";
 "identity.encrypt" = "Encrypt identity";
+"identity.encryptMyIdentity" = "Encrypt my identity";
 "identity.free" = "Totally free";
 "identity.getStarted" = "Get started";
 "identity.manage" = "Manage identity";
@@ -320,13 +323,13 @@
 "identity.noPhone" = "No phone number";
 "identity.noServer" = "No server";
 "identity.noStolenData" = "No stolen data";
+"identity.registerUsernameHelp" = "Register a username in the Jami public directory";
 "identity.remove" = "Remove identity";
 "identity.removeWarning" = "Without a backup or another linked device, the identity and its registered username will be permanently lost.";
 "identity.settings" = "Identity settings";
 "identity.settingsExplanation" = "These settings apply only to this identity.";
 "identity.title" = "Identity";
-"identity.usernameHelp" = "Your username is public so others can find you. Once registered, it cannot be changed.";
-"identity.welcomeTitle" = "By word of mouth.";
+"identity.usernameRequired" = "A username is required";
 
 "importFromArchive.explanation" = "Import Jami account from local archive file.";
 "importFromArchive.passwordExplanation" = "If the account is password protected, please fill the following field.";

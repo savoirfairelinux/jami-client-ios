@@ -183,12 +183,34 @@ extension AccountCreationError: LocalizedError {
 }
 
 class CreateAccountVM: ObservableObject, ViewModel {
-    @Published var isJoinButtonDisabled = false
     @Published var usernameValidationState: UsernameValidationState = .unknown
     @Published var username: String = ""
+    @Published private(set) var isAnonymous = false
+    /// Set when creation was attempted without a confirmed available username.
+    @Published private(set) var showUsernameError = false
 
     private let disposeBag = DisposeBag()
     private let nameService: NameService
+
+    var subtitle: String {
+        isAnonymous ? L10n.Identity.anonymousCreationSubtitle : L10n.Identity.creationSubtitle
+    }
+
+    var usernameMessage: String {
+        if showUsernameError && username.isEmpty {
+            return L10n.Identity.usernameRequired
+        }
+        return usernameValidationState.message
+    }
+
+    var usernameHasError: Bool {
+        switch usernameValidationState {
+        case .invalid, .unavailable:
+            return true
+        default:
+            return showUsernameError
+        }
+    }
 
     required init(with injectionBag: InjectionBag) {
         self.nameService = injectionBag.nameService
@@ -199,9 +221,7 @@ class CreateAccountVM: ObservableObject, ViewModel {
         nameService.usernameValidationStatus.asObservable()
             .observe(on: MainScheduler.instance)
             .subscribe(onNext: { [weak self] status in
-                guard let self = self else { return }
-                self.updateValidationState(with: status)
-                self.updateJoinButtonAvailability()
+                self?.updateValidationState(with: status)
             })
             .disposed(by: disposeBag)
     }
@@ -225,20 +245,37 @@ class CreateAccountVM: ObservableObject, ViewModel {
         }
     }
 
-    private func updateJoinButtonAvailability() {
-        isJoinButtonDisabled = !username.isEmpty && !usernameValidationState.isAvailable
-    }
-
     func usernameUpdated(to newUsername: String) {
         guard username != newUsername else { return }
         username = newUsername
+        showUsernameError = false
         if username.isEmpty {
-            self.usernameValidationState = .unknown
-            self.updateJoinButtonAvailability()
+            usernameValidationState = .unknown
         } else {
+            // Invalidate the previous result before the delayed lookup completes.
+            usernameValidationState = .lookingForAvailability(message: L10n.CreateAccount.lookingForUsernameAvailability)
             nameService.lookupName(withAccount: "",
                                    nameserver: "",
                                    name: username)
         }
+    }
+
+    func setAnonymous(_ anonymous: Bool) {
+        guard isAnonymous != anonymous else { return }
+        isAnonymous = anonymous
+        showUsernameError = false
+        usernameUpdated(to: "")
+    }
+
+    /// Returns the username to register, or nil when creation must be blocked.
+    func usernameForCreation() -> String? {
+        if isAnonymous {
+            return ""
+        }
+        guard usernameValidationState.isAvailable else {
+            showUsernameError = true
+            return nil
+        }
+        return username
     }
 }

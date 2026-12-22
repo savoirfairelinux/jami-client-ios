@@ -1384,20 +1384,26 @@ internal enum L10n {
     internal static let advanced = L10n.tr("Localizable", "identity.advanced", fallback: "Advanced")
     /// I am already on Jami
     internal static let alreadyOnJami = L10n.tr("Localizable", "identity.alreadyOnJami", fallback: "I am already on Jami")
+    /// You can change your display name and picture later. A random 40-digit number will be assigned to you.
+    internal static let anonymousCreationSubtitle = L10n.tr("Localizable", "identity.anonymousCreationSubtitle", fallback: "You can change your display name and picture later. A random 40-digit number will be assigned to you.")
     /// Back up identity
     internal static let backup = L10n.tr("Localizable", "identity.backup", fallback: "Back up identity")
     /// Create my identity
     internal static let createAction = L10n.tr("Localizable", "identity.createAction", fallback: "Create my identity")
-    /// Everything is optional. You can change your display name and profile photo at any time.
-    internal static let createSubtitle = L10n.tr("Localizable", "identity.createSubtitle", fallback: "Everything is optional. You can change your display name and profile photo at any time.")
+    /// Create an anonymous identity
+    internal static let createAnonymous = L10n.tr("Localizable", "identity.createAnonymous", fallback: "Create an anonymous identity")
     /// Create your identity
     internal static let createTitle = L10n.tr("Localizable", "identity.createTitle", fallback: "Create your identity")
+    /// You can change your display name and picture later, but not a registered username.
+    internal static let creationSubtitle = L10n.tr("Localizable", "identity.creationSubtitle", fallback: "You can change your display name and picture later, but not a registered username.")
     /// Display name
     internal static let displayName = L10n.tr("Localizable", "identity.displayName", fallback: "Display name")
     /// Enable identity
     internal static let enable = L10n.tr("Localizable", "identity.enable", fallback: "Enable identity")
     /// Encrypt identity
     internal static let encrypt = L10n.tr("Localizable", "identity.encrypt", fallback: "Encrypt identity")
+    /// Encrypt my identity
+    internal static let encryptMyIdentity = L10n.tr("Localizable", "identity.encryptMyIdentity", fallback: "Encrypt my identity")
     /// Totally free
     internal static let free = L10n.tr("Localizable", "identity.free", fallback: "Totally free")
     /// Get started
@@ -1416,6 +1422,8 @@ internal enum L10n {
     internal static let noServer = L10n.tr("Localizable", "identity.noServer", fallback: "No server")
     /// No stolen data
     internal static let noStolenData = L10n.tr("Localizable", "identity.noStolenData", fallback: "No stolen data")
+    /// Register a username in the Jami public directory
+    internal static let registerUsernameHelp = L10n.tr("Localizable", "identity.registerUsernameHelp", fallback: "Register a username in the Jami public directory")
     /// Remove identity
     internal static let remove = L10n.tr("Localizable", "identity.remove", fallback: "Remove identity")
     /// Without a backup or another linked device, the identity and its registered username will be permanently lost.
@@ -1426,10 +1434,8 @@ internal enum L10n {
     internal static let settingsExplanation = L10n.tr("Localizable", "identity.settingsExplanation", fallback: "These settings apply only to this identity.")
     /// Identity
     internal static let title = L10n.tr("Localizable", "identity.title", fallback: "Identity")
-    /// Your username is public so others can find you. Once registered, it cannot be changed.
-    internal static let usernameHelp = L10n.tr("Localizable", "identity.usernameHelp", fallback: "Your username is public so others can find you. Once registered, it cannot be changed.")
-    /// By word of mouth.
-    internal static let welcomeTitle = L10n.tr("Localizable", "identity.welcomeTitle", fallback: "By word of mouth.")
+    /// A username is required
+    internal static let usernameRequired = L10n.tr("Localizable", "identity.usernameRequired", fallback: "A username is required")
   }
   internal enum ImportFromArchive {
     /// Import

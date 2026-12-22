@@ -146,11 +146,63 @@ final class AccountCreationTest: JamiBaseNoAccountUITest {
         closeAccountCreationView()
     }
 
-    func testJoinButtonEnabledOnEmptyName() {
+    func setSwitch(_ identifier: String, on: Bool) {
+        let toggle = app.switches[identifier]
+        if !toggle.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5), "\(identifier) did not appear in time")
+        if (toggle.value as? String == "1") != on {
+            // Tap the switch itself, not its label.
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
+    }
+
+    func tapCreateButton() {
+        let createButton = app.buttons[AccessibilityIdentifiers.joinButton]
+        if !createButton.isHittable {
+            app.swipeUp()
+        }
+        tapWhenReady(createButton)
+    }
+
+    func testCreateWithEmptyUsernameShowsRequiredError() {
         openAccountCreation()
-        // Verify the state of the "Join" button
         let joinButton = app.buttons[AccessibilityIdentifiers.joinButton]
         XCTAssertTrue(joinButton.isEnabled, "The Join button is not enabled")
+
+        tapCreateButton()
+
+        // The identity is not created without a username.
+        let label = app.staticTexts[AccessibilityIdentifiers.createAccountErrorLabel]
+        waitForLabel(label, toEqual: L10n.Identity.usernameRequired)
+        XCTAssertTrue(app.staticTexts[AccessibilityIdentifiers.createAccountTitle].exists)
+        XCTAssertFalse(app.staticTexts[AccessibilityIdentifiers.registerUsernameHelp].exists)
+
+        // Typing clears the required error.
+        enterName(getRandomName())
+        XCTAssertFalse(app.staticTexts[L10n.Identity.usernameRequired].exists)
+        closeAccountCreationView()
+    }
+
+    func testAnonymousSwitchHidesUsernameAndSwapsSubtitle() {
+        openAccountCreation()
+        let subtitle = app.staticTexts[AccessibilityIdentifiers.createAccountSubtitle]
+        XCTAssertEqual(subtitle.label, L10n.Identity.creationSubtitle)
+        XCTAssertTrue(app.staticTexts[AccessibilityIdentifiers.registerUsernameHelp].exists)
+        let typedName = getRandomName()
+        enterName(typedName)
+
+        setSwitch(AccessibilityIdentifiers.anonymousIdentitySwitch, on: true)
+        waitForElementToDisappear(app.textFields[AccessibilityIdentifiers.usernameTextField])
+        XCTAssertFalse(app.staticTexts[AccessibilityIdentifiers.registerUsernameHelp].exists)
+        XCTAssertEqual(subtitle.label, L10n.Identity.anonymousCreationSubtitle)
+
+        setSwitch(AccessibilityIdentifiers.anonymousIdentitySwitch, on: false)
+        let usernameField = app.textFields[AccessibilityIdentifiers.usernameTextField]
+        waitForElementToAppear(usernameField)
+        XCTAssertNotEqual(usernameField.value as? String, typedName, "Username was not cleared")
+        XCTAssertEqual(subtitle.label, L10n.Identity.creationSubtitle)
         closeAccountCreationView()
     }
 
@@ -169,11 +221,8 @@ final class AccountCreationTest: JamiBaseNoAccountUITest {
         let displayNameField = app.textFields[AccessibilityIdentifiers.identityDisplayName]
         tapWhenReady(displayNameField)
         displayNameField.typeText("Jami Display Name\n")
-        let createButton = app.buttons[AccessibilityIdentifiers.joinButton]
-        if !createButton.isHittable {
-            app.swipeUp()
-        }
-        tapWhenReady(createButton)
+        setSwitch(AccessibilityIdentifiers.anonymousIdentitySwitch, on: true)
+        tapCreateButton()
 
         handleNotificationAlertIfPresent()
         tapWhenReady(app.navigationBars.buttons[SmartListAccessibilityIdentifiers.openMenuInSmartList])
@@ -211,9 +260,12 @@ final class AccountCreationTest: JamiBaseNoAccountUITest {
         let label = app.staticTexts[AccessibilityIdentifiers.createAccountErrorLabel]
         waitForLabel(label, toEqual: L10n.CreateAccount.usernameAlreadyTaken)
 
-        // Verify the state of the "Join" button
+        // A taken username blocks creation without disabling the button.
         let secondJoinButton = app.buttons[AccessibilityIdentifiers.joinButton]
-        XCTAssertFalse(secondJoinButton.isEnabled, "The Join button is enabled")
+        XCTAssertTrue(secondJoinButton.isEnabled, "The Join button is not enabled")
+        secondJoinButton.tap()
+        XCTAssertTrue(app.staticTexts[AccessibilityIdentifiers.createAccountTitle].exists)
+        waitForLabel(label, toEqual: L10n.CreateAccount.usernameAlreadyTaken)
         closeAccountCreationView()
     }
 

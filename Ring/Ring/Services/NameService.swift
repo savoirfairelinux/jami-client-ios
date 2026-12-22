@@ -36,6 +36,9 @@ class NameService {
     private let nameRegistrationAdapter: NameRegistrationAdapter
 
     private var delayedLookupNameCall: DispatchWorkItem?
+    /// Name whose lookup result drives usernameValidationStatus; results for other names are stale.
+    private var validatedName: String?
+    private let validatedNameLock = NSLock()
 
     private let lookupNameCallDelay = 0.5
 
@@ -96,6 +99,9 @@ class NameService {
 
         // Cancel previous lookups...
         delayedLookupNameCall?.cancel()
+        validatedNameLock.lock()
+        validatedName = name.isEmpty ? nil : name
+        validatedNameLock.unlock()
 
         if name.isEmpty {
             usernameValidationStatus.onNext(.empty)
@@ -222,14 +228,20 @@ extension NameService: NameRegistrationAdapterDelegate {
 
     internal func registeredNameFound(with response: LookupNameResponse) {
 
-        if response.state == .notFound {
-            usernameValidationStatus.onNext(.valid)
-        } else if response.state == .found {
-            usernameValidationStatus.onNext(.alreadyTaken)
-        } else if response.state == .invalidName || response.state == .error {
-            usernameValidationStatus.onNext(.invalid)
-        } else {
-            log.error("Lookup name error")
+        validatedNameLock.lock()
+        let isCurrentName = response.requestedName == validatedName
+        validatedNameLock.unlock()
+
+        if isCurrentName {
+            if response.state == .notFound {
+                usernameValidationStatus.onNext(.valid)
+            } else if response.state == .found {
+                usernameValidationStatus.onNext(.alreadyTaken)
+            } else if response.state == .invalidName || response.state == .error {
+                usernameValidationStatus.onNext(.invalid)
+            } else {
+                log.error("Lookup name error")
+            }
         }
 
         addressLookupFinished(with: response)

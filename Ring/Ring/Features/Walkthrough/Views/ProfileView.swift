@@ -21,55 +21,81 @@ import SwiftUI
 struct IdentityProfileFields: View {
     @Binding var name: String
     @Binding var image: UIImage?
-    @SwiftUI.State private var showingImageOptions = false
-    @SwiftUI.State private var imagePickerType: PhotoSheetType?
+    let subtitle: String?
 
-    init(name: Binding<String>, image: Binding<UIImage?>) {
+    init(name: Binding<String>, image: Binding<UIImage?>, subtitle: String? = nil) {
         _name = name
         _image = image
+        self.subtitle = subtitle
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Button {
-                hideKeyboard()
-                showingImageOptions = true
-            } label: {
-                Group {
-                    if let image = image {
-                        Image(uiImage: image)
-                            .resizable()
-                            .scaledToFill()
-                    } else {
-                        Image(systemName: "person.crop.circle.badge.plus")
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundColor(.jami)
-                    }
-                }
-                .frame(width: 80, height: 80)
-                .clipShape(Circle())
-            }
-            .buttonStyle(.plain)
-            .frame(maxWidth: .infinity)
-            .accessibilityLabel(L10n.Accessibility.profilePicturePicker)
-            .accessibilityIdentifier(AccessibilityIdentifiers.identityAvatarPicker)
-            .confirmationDialog(L10n.Accessibility.profilePicturePicker, isPresented: $showingImageOptions) {
-                if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                    Button(L10n.Alerts.profileTakePhoto) { imagePickerType = .picture }
-                }
-                Button(L10n.Alerts.profileUploadPhoto) { imagePickerType = .gallery }
-                if image != nil {
-                    Button(L10n.Global.remove, role: .destructive) { image = nil }
-                }
-                Button(L10n.Global.cancel, role: .cancel) {}
-            }
-            .sheet(item: $imagePickerType) { type in
-                ImagePicker(sourceType: type == .picture ? .camera : .photoLibrary,
-                            showingType: $imagePickerType, image: $image)
-            }
+            IdentityAvatarPicker(image: $image)
+            IdentityDisplayNameField(name: $name, subtitle: subtitle)
+        }
+    }
+}
 
+struct IdentityAvatarPicker: View {
+    @Binding var image: UIImage?
+    @SwiftUI.State private var showingImageOptions = false
+    @SwiftUI.State private var imagePickerType: PhotoSheetType?
+
+    var body: some View {
+        Button {
+            hideKeyboard()
+            showingImageOptions = true
+        } label: {
+            Group {
+                if let image = image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    Image(systemName: "person.crop.circle.badge.plus")
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundColor(.jami)
+                }
+            }
+            .frame(width: 80, height: 80)
+            .clipShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
+        .accessibilityLabel(L10n.Accessibility.profilePicturePicker)
+        .accessibilityIdentifier(AccessibilityIdentifiers.identityAvatarPicker)
+        .confirmationDialog(L10n.Accessibility.profilePicturePicker, isPresented: $showingImageOptions) {
+            if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                Button(L10n.Alerts.profileTakePhoto) { imagePickerType = .picture }
+            }
+            Button(L10n.Alerts.profileUploadPhoto) { imagePickerType = .gallery }
+            if image != nil {
+                Button(L10n.Global.remove, role: .destructive) { image = nil }
+            }
+            Button(L10n.Global.cancel, role: .cancel) {}
+        }
+        .sheet(item: $imagePickerType) { type in
+            ImagePicker(sourceType: type == .picture ? .camera : .photoLibrary,
+                        showingType: $imagePickerType, image: $image)
+        }
+    }
+}
+
+struct IdentityDisplayNameField: View {
+    @Binding var name: String
+    var subtitle: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
             Text(L10n.Identity.displayName)
+            if let subtitle = subtitle {
+                Text(subtitle)
+                    .font(.footnote)
+                    .foregroundColor(Color(UIColor.secondaryLabel))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             TextField(L10n.Identity.displayName, text: $name)
                 .textContentType(.name)
                 .autocorrectionDisabled()

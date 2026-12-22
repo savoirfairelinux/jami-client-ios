@@ -55,6 +55,10 @@ struct WelcomeView: View, StateEmittingView {
                 }
             }
             .padding()
+            AboutButton(model: viewModel,
+                        stateEmitter: stateEmitter)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                .padding(.horizontal)
             alertView()
                 .ignoresSafeArea()
         }
@@ -170,8 +174,6 @@ struct HorizontalView: View {
             VStack {
                 Spacer()
                 HeaderView()
-                AboutButton(model: model,
-                            stateEmitter: stateEmitter)
                 Spacer()
             }
             ScrollView {
@@ -201,8 +203,7 @@ struct PortraitView: View {
                             showAdvancedOptions: $showAdvancedOptions,
                             model: model,
                             stateEmitter: stateEmitter)
-                AboutButton(model: model,
-                            stateEmitter: stateEmitter)
+                    .padding(.bottom, 44)
             }
             .frame(maxWidth: 500)
             .frame(maxWidth: .infinity)
@@ -219,12 +220,6 @@ struct HeaderView: View {
                 .frame(height: 80)
                 .accessibilityLabel(L10n.Accessibility.welcomeToJamiTitle)
                 .accessibilityHidden(true)
-            Text(L10n.Identity.welcomeTitle)
-                .font(.largeTitle.bold())
-                .foregroundColor(.primary)
-                .multilineTextAlignment(.center)
-                .padding(.top, 20)
-                .accessibilityAddTraits(.isHeader)
         }
     }
 }
@@ -245,7 +240,7 @@ struct ButtonsView: View {
                    })
                 .accessibilityIdentifier(AccessibilityIdentifiers.joinJamiButton)
 
-            advancedButton(L10n.Identity.alreadyOnJami, action: {
+            secondaryButton(L10n.Identity.alreadyOnJami, action: {
                 withAnimation {
                     showImportOptions.toggle()
                 }
@@ -285,6 +280,7 @@ struct ButtonsView: View {
             claims
                 .padding(.top, 36)
         }
+        .padding(.horizontal)
     }
 
     private var claims: some View {
@@ -314,6 +310,23 @@ struct ButtonsView: View {
                 .background(Color.jamiButtonPrimary)
                 .foregroundColor(Color(UIColor.systemBackground))
                 .cornerRadius(12)
+        }
+    }
+
+    private func secondaryButton(_ title: String,
+                                 action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .padding(12)
+                .frame(maxWidth: 500, minHeight: 44)
+                .foregroundColor(.primary)
+                .background(Color(UIColor.secondarySystemGroupedBackground))
+                .cornerRadius(12)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .inset(by: 0.5)
+                        .stroke(Color.primary, lineWidth: 1)
+                )
         }
     }
 
@@ -355,10 +368,11 @@ struct AboutButton: View {
                   let stateEmitter = stateEmitter else { return }
             model.openAboutJami(stateHandler: stateEmitter)
         }, label: {
-            Text(L10n.Smartlist.aboutJami)
-                .padding(12)
-                .foregroundColor(.primary)
-                .frame(minHeight: 44)
+            Image(systemName: "info.circle")
+                .font(.title2)
+                .foregroundColor(.jami)
+                .frame(width: 44, height: 44)
         })
+        .accessibilityLabel(L10n.Smartlist.aboutJami)
     }
 }

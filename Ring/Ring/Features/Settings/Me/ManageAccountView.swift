@@ -72,7 +72,8 @@ struct ManageAccountView: View {
                                 didEditAvatar = true
                                 profile.avatar = $0
                             }
-                        )
+                        ),
+                        subtitle: L10n.CreateProfile.subtitle
                     )
                     Button(L10n.Global.save, action: saveProfile)
                         .disabled(!didEditName && !didEditAvatar)

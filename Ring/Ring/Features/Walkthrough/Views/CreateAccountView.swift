@@ -26,6 +26,10 @@ struct CreateAccountView: View {
     @SwiftUI.State private var name = ""
     @SwiftUI.State private var profileImage: UIImage?
     @SwiftUI.State private var profileName = ""
+    @SwiftUI.State private var encryptionEnabled = false
+    @SwiftUI.State private var password = ""
+    @SwiftUI.State private var passwordConfirm = ""
+    @FocusState private var isUsernameFocused: Bool
 
     init(injectionBag: InjectionBag,
          createAction: @escaping (String, String, String, UIImage?) -> Void) {
@@ -33,42 +37,41 @@ struct CreateAccountView: View {
         self.createAction = createAction
     }
 
+    private var passwordsDoNotMatch: Bool {
+        !passwordConfirm.isEmpty && password != passwordConfirm
+    }
+
+    private var isCreateButtonDisabled: Bool {
+        encryptionEnabled && (password.isEmpty || password != passwordConfirm)
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
                 header
-                Text(L10n.Identity.createSubtitle)
+                Text(viewModel.subtitle)
                     .font(.subheadline)
                     .foregroundColor(Color(UIColor.secondaryLabel))
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
                     .padding(.top, 36)
                     .padding(.bottom, 16)
+                    .accessibilityIdentifier(AccessibilityIdentifiers.createAccountSubtitle)
                 VStack(alignment: .leading, spacing: 12) {
-                    IdentityProfileFields(name: $profileName, image: $profileImage)
-                    TextField(L10n.Global.username, text: $name)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .textContentType(.username)
-                        .padding(12)
-                        .background(Color(UIColor.tertiarySystemGroupedBackground))
-                        .cornerRadius(8)
-                        .accessibilityIdentifier(AccessibilityIdentifiers.usernameTextField)
-                    Text(L10n.Identity.usernameHelp)
-                        .font(.footnote)
-                        .foregroundColor(Color(UIColor.secondaryLabel))
-                    if !viewModel.usernameValidationState.message.isEmpty {
-                        Text(viewModel.usernameValidationState.message)
-                            .font(.footnote)
-                            .foregroundColor(Color(viewModel.usernameValidationState.textColor))
-                            .accessibilityIdentifier(AccessibilityIdentifiers.createAccountErrorLabel)
+                    IdentityAvatarPicker(image: $profileImage)
+                    if !viewModel.isAnonymous {
+                        usernameField
                     }
+                    IdentityDisplayNameField(name: $profileName)
                 }
                 .padding()
                 .background(Color(UIColor.secondarySystemGroupedBackground))
                 .cornerRadius(12)
                 createButton
                     .padding(.top, 20)
+                options
+                    .padding(.top, 12)
+                    .padding(.horizontal)
             }
             .padding()
             .frame(maxWidth: 500)
@@ -78,6 +81,96 @@ struct CreateAccountView: View {
         .background { OnboardingBackground() }
         .onChange(of: name) { newValue in
             viewModel.usernameUpdated(to: newValue)
+        }
+    }
+
+    private var usernameField: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            TextField(L10n.Global.username, text: $name)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .textContentType(.username)
+                .focused($isUsernameFocused)
+                .padding(12)
+                .background(Color(UIColor.tertiarySystemGroupedBackground))
+                .cornerRadius(8)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(Color.jamiFailure, lineWidth: 1)
+                        .opacity(viewModel.usernameHasError ? 1 : 0)
+                )
+                .accessibilityIdentifier(AccessibilityIdentifiers.usernameTextField)
+            // The validation message replaces the helper to avoid two stacked texts.
+            if viewModel.usernameMessage.isEmpty {
+                Text(L10n.Identity.registerUsernameHelp)
+                    .font(.footnote)
+                    .foregroundColor(Color(UIColor.secondaryLabel))
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityIdentifier(AccessibilityIdentifiers.registerUsernameHelp)
+            } else {
+                Text(viewModel.usernameMessage)
+                    .font(.footnote)
+                    .foregroundColor(usernameMessageColor)
+                    .accessibilityIdentifier(AccessibilityIdentifiers.createAccountErrorLabel)
+            }
+        }
+    }
+
+    private var usernameMessageColor: Color {
+        if viewModel.usernameHasError {
+            return Color.jamiFailure
+        }
+        if viewModel.usernameValidationState.isAvailable {
+            return Color.jamiSuccess
+        }
+        return Color(UIColor.secondaryLabel)
+    }
+
+    private var options: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Toggle(L10n.Identity.encryptMyIdentity, isOn: $encryptionEnabled)
+                .tint(.jami)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier(AccessibilityIdentifiers.encryptIdentitySwitch)
+            if encryptionEnabled {
+                VStack(alignment: .leading, spacing: 12) {
+                    PasswordFieldView(text: $password,
+                                      placeholder: L10n.Global.enterPassword)
+                        .padding(12)
+                        .background(Color(UIColor.tertiarySystemGroupedBackground))
+                        .cornerRadius(8)
+                    PasswordFieldView(text: $passwordConfirm,
+                                      placeholder: L10n.Global.confirmPassword)
+                        .padding(12)
+                        .background(Color(UIColor.tertiarySystemGroupedBackground))
+                        .cornerRadius(8)
+                    if passwordsDoNotMatch {
+                        Text(L10n.AccountPage.passwordsDoNotMatch)
+                            .font(.footnote)
+                            .foregroundColor(Color.jamiFailure)
+                    }
+                }
+                .padding(.vertical, 8)
+            }
+            Toggle(L10n.Identity.createAnonymous, isOn: Binding(
+                get: { viewModel.isAnonymous },
+                set: { anonymous in
+                    withAnimation {
+                        name = ""
+                        viewModel.setAnonymous(anonymous)
+                    }
+                }
+            ))
+            .tint(.jami)
+            .frame(minHeight: 44)
+            .accessibilityIdentifier(AccessibilityIdentifiers.anonymousIdentitySwitch)
+        }
+        .onChange(of: encryptionEnabled) { enabled in
+            if !enabled {
+                password = ""
+                passwordConfirm = ""
+            }
         }
     }
 
@@ -101,8 +194,15 @@ struct CreateAccountView: View {
 
     private var createButton: some View {
         Button {
+            guard let username = viewModel.usernameForCreation() else {
+                isUsernameFocused = true
+                return
+            }
             dismissHandler.dismissView()
-            createAction(name, "", profileName.trimmingCharacters(in: .whitespacesAndNewlines), profileImage)
+            createAction(username,
+                         encryptionEnabled ? password : "",
+                         profileName.trimmingCharacters(in: .whitespacesAndNewlines),
+                         profileImage)
         } label: {
             Text(L10n.Identity.createAction)
                 .fontWeight(.semibold)
@@ -113,8 +213,8 @@ struct CreateAccountView: View {
                 .background(Color.jamiButtonPrimary)
                 .cornerRadius(12)
         }
-        .disabled(viewModel.isJoinButtonDisabled)
-        .opacity(viewModel.isJoinButtonDisabled ? 0.5 : 1)
+        .disabled(isCreateButtonDisabled)
+        .opacity(isCreateButtonDisabled ? 0.5 : 1)
         .accessibilityIdentifier(AccessibilityIdentifiers.joinButton)
     }
 }
