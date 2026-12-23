@@ -60,6 +60,10 @@ extension ConversationDestructiveAction {
                 return L10n.Swarm.removeConversation
             case .leave:
                 return L10n.Swarm.leaveConversation
+            case .unsubscribe:
+                return L10n.Swarm.unsubscribe
+            case .removeFeed:
+                return L10n.Swarm.removeFeed
             }
         }
     }
@@ -82,6 +86,10 @@ extension ConversationDestructiveAction {
                 return L10n.Alerts.confirmDeleteConversation
             case .leave:
                 return L10n.Alerts.confirmLeaveConversation
+            case .unsubscribe:
+                return L10n.Alerts.confirmUnsubscribe
+            case .removeFeed:
+                return L10n.Alerts.confirmRemoveFeed
             }
         }
     }
@@ -98,6 +106,10 @@ extension ConversationDestructiveAction {
                 return L10n.Global.remove
             case .leave:
                 return L10n.Global.leave
+            case .unsubscribe:
+                return L10n.Swarm.unsubscribe
+            case .removeFeed:
+                return L10n.Global.remove
             }
         }
     }
@@ -114,6 +126,10 @@ extension ConversationDestructiveAction {
                 return L10n.Actions.deleteAction
             case .leave:
                 return L10n.Global.leave
+            case .unsubscribe:
+                return L10n.Swarm.unsubscribe
+            case .removeFeed:
+                return L10n.Actions.deleteAction
             }
         }
     }
@@ -130,6 +146,10 @@ extension ConversationDestructiveAction {
                 return "trash"
             case .leave:
                 return "arrow.right.circle"
+            case .unsubscribe:
+                return "minus.circle"
+            case .removeFeed:
+                return "trash"
             }
         }
     }
@@ -138,8 +158,14 @@ extension ConversationDestructiveAction {
 private enum ConversationRemovalPresentation {
     case remove
     case leave
+    case unsubscribe
+    case removeFeed
 
     init(for conversation: ConversationModel) {
+        if conversation.type == .feed {
+            self = conversation.getLocalParticipants()?.role == .admin ? .removeFeed : .unsubscribe
+            return
+        }
         self = conversation.isSip() || conversation.isDialog() || conversation.isOnlyLocalParticipant()
             ? .remove
             : .leave

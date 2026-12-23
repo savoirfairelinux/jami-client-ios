@@ -107,3 +107,42 @@ enum ConversationCategory: String, CaseIterable {
         return Set(allCases.filter { category in unreadTypes.contains(where: category.includes) })
     }
 }
+
+enum ConversationProfileKind {
+    case contact
+    case group
+    case feed
+
+    var editTitle: String {
+        switch self {
+        case .contact:
+            return L10n.ProfileEditor.editContact
+        case .group:
+            return L10n.ProfileEditor.editGroup
+        case .feed:
+            return L10n.ProfileEditor.editFeed
+        }
+    }
+
+    var editHint: String {
+        switch self {
+        case .contact:
+            return L10n.ProfileEditor.editContactHint
+        case .group:
+            return L10n.ProfileEditor.editGroupHint
+        case .feed:
+            return L10n.ProfileEditor.editFeedHint
+        }
+    }
+
+    var namePlaceholder: String {
+        switch self {
+        case .contact:
+            return L10n.ProfileEditor.contactNamePlaceholder
+        case .group:
+            return L10n.ProfileEditor.groupNamePlaceholder
+        case .feed:
+            return L10n.FeedCreation.namePlaceholder
+        }
+    }
+}

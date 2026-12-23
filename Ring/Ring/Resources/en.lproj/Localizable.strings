@@ -64,6 +64,7 @@
 // ProfileEditor
 "profileEditor.editGroup" = "Edit group";
 "profileEditor.editContact" = "Edit contact";
+"profileEditor.editFeed" = "Edit feed";
 "profileEditor.name" = "Name";
 "profileEditor.groupNamePlaceholder" = "Enter a group name";
 "profileEditor.contactNamePlaceholder" = "Enter a name";
@@ -84,6 +85,7 @@
 "profileEditor.saveError" = "The changes could not be saved. Please try again.";
 "profileEditor.editGroupHint" = "Opens the group editor";
 "profileEditor.editContactHint" = "Opens the contact editor";
+"profileEditor.editFeedHint" = "Opens the feed editor";
 // Scan
 "scan.badQrCode" = "Bad QR code";
 
@@ -93,6 +95,8 @@
 // Swarm
 "swarm.muteConversation" = "Mute conversation";
 "swarm.leaveConversation" = "Leave conversation";
+"swarm.unsubscribe" = "Unsubscribe";
+"swarm.removeFeed" = "Remove feed";
 "swarm.removeConversation" = "Remove conversation";
 "swarm.removeContact" = "Remove contact";
 "swarm.restartConversation" = "Restart conversation";
@@ -119,6 +123,7 @@
 "swarm.invitesOnly" = "Private group";
 "swarm.publicChat" = "Public group";
 "swarm.others" = "Others";
+"swarm.feed" = "Feed";
 "swarm.member" = "Member";
 "swarm.invited" = "Invited";
 "swarm.admin" = "Administrator";
@@ -233,6 +238,8 @@
 "conversation.sendRequestTitle" = "Send conversation invitation";
 "conversation.synchronizationTitle" = "You have accepted the conversation invitation.";
 "conversation.syncingTitle" = "Syncing conversation";
+"feed.syncingTitle" = "Syncing feed";
+"feed.syncingMessage" = "Posts from %@ will appear when synchronization completes.";
 "conversation.synchronizationMessage" = "Waiting for %@ to connect to synchronize the conversation…";
 "conversation.inReplyTo" = "In reply to";
 "conversation.replyQuotePhoto" = "Photo";
@@ -359,6 +366,8 @@
 "alerts.confirmBlockContact" = "Do you want to block this contact? The conversation history with this contact will also be deleted permanently.";
 "alerts.confirmDeleteConversation" = "Do you want to remove this conversation permanently?";
 "alerts.confirmLeaveConversation" = "Do you want to leave this conversation?";
+"alerts.confirmUnsubscribe" = "Do you want to unsubscribe from this feed? You can subscribe again later.";
+"alerts.confirmRemoveFeed" = "Do you want to remove this feed permanently? You will no longer be able to post in it.";
 "alerts.confirmRemoveOneToOneConversation" = "Do you want to remove this conversation? The existing history will be deleted. A new conversation may be started if you do not have other conversations with this contact.";
 "alerts.confimRemoveContact" = "Do you want to remove this contact? The existing history will be deleted.";
 "alerts.confirmDeleteConversationFromContact" = "Do you want to delete the conversation with this contact?";

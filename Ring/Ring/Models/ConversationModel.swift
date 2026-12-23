@@ -46,6 +46,8 @@ enum ConversationType: Int {
             return L10n.Swarm.invitesOnly
         case .publicChat:
             return L10n.Swarm.publicChat
+        case .feed:
+            return L10n.Swarm.feed
         default:
             return L10n.Swarm.others
         }
@@ -258,6 +260,11 @@ struct ConversationInfo {
     var isCoredialog: Bool {
         if self.participants.count > 2 { return false }
         return self.type == .oneToOne || self.type == .sip
+    }
+
+    var profileKind: ConversationProfileKind {
+        if self.type == .feed { return .feed }
+        return self.isCoredialog ? .contact : .group
     }
 
     static func parseType(from info: [String: String]) -> ConversationType {
@@ -478,6 +485,10 @@ class ConversationModel: Equatable {
 
     func isCoredialog() -> Bool {
         return info.isCoredialog
+    }
+
+    var profileKind: ConversationProfileKind {
+        return info.profileKind
     }
 
     func isCoreDialogMatch(conversation: ConversationModel) -> Bool {

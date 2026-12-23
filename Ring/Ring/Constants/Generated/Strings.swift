@@ -673,8 +673,12 @@ internal enum L10n {
     internal static let confirmDeleteConversationTitle = L10n.tr("Localizable", "alerts.confirmDeleteConversationTitle", fallback: "Delete conversation")
     /// Do you want to leave this conversation?
     internal static let confirmLeaveConversation = L10n.tr("Localizable", "alerts.confirmLeaveConversation", fallback: "Do you want to leave this conversation?")
+    /// Do you want to remove this feed permanently? You will no longer be able to post in it.
+    internal static let confirmRemoveFeed = L10n.tr("Localizable", "alerts.confirmRemoveFeed", fallback: "Do you want to remove this feed permanently? You will no longer be able to post in it.")
     /// Do you want to remove this conversation? The existing history will be deleted. A new conversation may be started if you do not have other conversations with this contact.
     internal static let confirmRemoveOneToOneConversation = L10n.tr("Localizable", "alerts.confirmRemoveOneToOneConversation", fallback: "Do you want to remove this conversation? The existing history will be deleted. A new conversation may be started if you do not have other conversations with this contact.")
+    /// Do you want to unsubscribe from this feed? You can subscribe again later.
+    internal static let confirmUnsubscribe = L10n.tr("Localizable", "alerts.confirmUnsubscribe", fallback: "Do you want to unsubscribe from this feed? You can subscribe again later.")
     /// Please close application and try to open it again
     internal static let dbFailedMessage = L10n.tr("Localizable", "alerts.dbFailedMessage", fallback: "Please close application and try to open it again")
     /// An error happened when launching Jami
@@ -1248,6 +1252,12 @@ internal enum L10n {
     internal static func replyingTo(_ p1: Any) -> String {
       return L10n.tr("Localizable", "feed.replyingTo", String(describing: p1), fallback: "Replying to %@")
     }
+    /// Posts from %@ will appear when synchronization completes.
+    internal static func syncingMessage(_ p1: Any) -> String {
+      return L10n.tr("Localizable", "feed.syncingMessage", String(describing: p1), fallback: "Posts from %@ will appear when synchronization completes.")
+    }
+    /// Syncing feed
+    internal static let syncingTitle = L10n.tr("Localizable", "feed.syncingTitle", fallback: "Syncing feed")
     /// Write a comment
     internal static let writeComment = L10n.tr("Localizable", "feed.writeComment", fallback: "Write a comment")
     /// Write a post
@@ -1675,6 +1685,10 @@ internal enum L10n {
     internal static let editContact = L10n.tr("Localizable", "profileEditor.editContact", fallback: "Edit contact")
     /// Opens the contact editor
     internal static let editContactHint = L10n.tr("Localizable", "profileEditor.editContactHint", fallback: "Opens the contact editor")
+    /// Edit feed
+    internal static let editFeed = L10n.tr("Localizable", "profileEditor.editFeed", fallback: "Edit feed")
+    /// Opens the feed editor
+    internal static let editFeedHint = L10n.tr("Localizable", "profileEditor.editFeedHint", fallback: "Opens the feed editor")
     /// Edit group
     internal static let editGroup = L10n.tr("Localizable", "profileEditor.editGroup", fallback: "Edit group")
     /// Opens the group editor
@@ -1909,6 +1923,8 @@ internal enum L10n {
     internal static let customizeProfile = L10n.tr("Localizable", "swarm.customizeProfile", fallback: "Customize group profile")
     /// Members can be invited at any time after the group has been created.
     internal static let explanationText = L10n.tr("Localizable", "swarm.explanationText", fallback: "Members can be invited at any time after the group has been created.")
+    /// Feed
+    internal static let feed = L10n.tr("Localizable", "swarm.feed", fallback: "Feed")
     /// Identifier
     internal static let identifier = L10n.tr("Localizable", "swarm.identifier", fallback: "Identifier")
     /// Invite
@@ -1961,6 +1977,8 @@ internal enum L10n {
     internal static let removeContact = L10n.tr("Localizable", "swarm.removeContact", fallback: "Remove contact")
     /// Remove conversation
     internal static let removeConversation = L10n.tr("Localizable", "swarm.removeConversation", fallback: "Remove conversation")
+    /// Remove feed
+    internal static let removeFeed = L10n.tr("Localizable", "swarm.removeFeed", fallback: "Remove feed")
     /// Restart conversation
     internal static let restartConversation = L10n.tr("Localizable", "swarm.restartConversation", fallback: "Restart conversation")
     /// Select contacts
@@ -1979,6 +1997,8 @@ internal enum L10n {
     internal static let typeOfSwarm = L10n.tr("Localizable", "swarm.typeOfSwarm", fallback: "Conversation type")
     /// Unknown
     internal static let unknown = L10n.tr("Localizable", "swarm.unknown", fallback: "Unknown")
+    /// Unsubscribe
+    internal static let unsubscribe = L10n.tr("Localizable", "swarm.unsubscribe", fallback: "Unsubscribe")
   }
   internal enum SwarmColors {
     /// Amber

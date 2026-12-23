@@ -286,7 +286,7 @@ private struct SyncingConversationView: View {
                 .foregroundColor(Color.jami)
                 .accessibilityHidden(true)
             VStack(spacing: textSpacing) {
-                Text(L10n.Conversation.syncingTitle)
+                Text(model.syncTitle)
                     .font(.body.weight(.semibold))
                     .foregroundColor(Color(UIColor.label))
                 Text(model.syncMessage)

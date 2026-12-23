@@ -84,11 +84,11 @@ final class ConversationProfileEditorVM: ObservableObject {
     }
 
     var navigationTitle: String {
-        isSwarm ? L10n.ProfileEditor.editGroup : L10n.ProfileEditor.editContact
+        conversation.profileKind.editTitle
     }
 
     var namePlaceholder: String {
-        isSwarm ? L10n.ProfileEditor.groupNamePlaceholder : L10n.ProfileEditor.contactNamePlaceholder
+        conversation.profileKind.namePlaceholder
     }
 
     var hasChanges: Bool {
