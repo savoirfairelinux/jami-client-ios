@@ -41,6 +41,7 @@ class ConversationViewModel: Stateable, ObservableObject {
     @Published private(set) var peerSharingSheet: PeerSharingViewModel?
     @Published private(set) var trailingButtons: [ConversationTrailingButton] = []
     @Published private(set) var navBarAvatarProvider: AvatarProvider
+    @Published private(set) var isFeed = false
 
     let row: ConversationRowVM
     var conversation: ConversationModel {
@@ -151,6 +152,10 @@ class ConversationViewModel: Stateable, ObservableObject {
                 self?.content.isSyncing = isSyncing
             }
             .store(in: &cancellables)
+
+        row.$isFeed
+            .removeDuplicates()
+            .assign(to: &$isFeed)
 
         row.swarmInfoChanges
             .observe(on: MainScheduler.instance)

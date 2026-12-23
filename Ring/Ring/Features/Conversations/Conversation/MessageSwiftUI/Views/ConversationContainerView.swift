@@ -64,11 +64,19 @@ struct ConversationContainerView: View {
 
             VStack(alignment: .leading, spacing: 0) {
                 if !viewModel.name.isEmpty {
-                    Text(viewModel.name)
-                        .bold()
-                        .foregroundColor(.jami)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
+                    HStack(spacing: 4) {
+                        if viewModel.isFeed {
+                            Image(systemName: ConversationProfileKind.feed.symbol)
+                                .font(.footnote)
+                                .foregroundColor(.jami)
+                                .accessibilityLabel(L10n.Swarm.feed)
+                        }
+                        Text(viewModel.name)
+                            .bold()
+                            .foregroundColor(.jami)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                    }
                 }
 
                 if !viewModel.navUserName.isEmpty,

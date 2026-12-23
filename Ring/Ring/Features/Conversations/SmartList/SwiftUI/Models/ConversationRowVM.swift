@@ -33,6 +33,8 @@ class ConversationRowVM: ObservableObject, Identifiable {
     @Published var nameWithSuffix: String = ""
     @Published var lastMessage: String = ""
     @Published var lastMessageDate: String = ""
+    @Published private(set) var isFeed = false
+    @Published private(set) var feedDescription = ""
     @Published var unreadMessages: Int = 0
     @Published var presence: PresenceStatus = .offline
     @Published var isBlocked: Bool = false
@@ -148,10 +150,13 @@ class ConversationRowVM: ObservableObject, Identifiable {
     private let disposeBag = DisposeBag()
     private var conversationBindingsDisposeBag = DisposeBag()
     private var lastMessageDisposeBag = DisposeBag()
+    private var newMessagesDisposeBag = DisposeBag()
     private var messageUnreadCount = 0
     private var documentUnreadCount = 0
     private var lastMessageIds = Set<String>()
     private var lastMessageAuthor: ParticipantInfo?
+    private static let postSearchLimit = 200
+    private var messagesSearchedForPost = 0
 
     init(with injectionBag: InjectionBag) {
         self.injectionBag = injectionBag
@@ -452,18 +457,41 @@ class ConversationRowVM: ObservableObject, Identifiable {
     }
 
     private func subscribeLastMessage() {
+        conversation.infoChanges
+            .map { $0.type == .feed }
+            .distinctUntilChanged()
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] isFeed in
+                self?.isFeed = isFeed
+                self?.subscribeNewMessages()
+            })
+            .disposed(by: conversationBindingsDisposeBag)
+        conversation.infoChanges
+            .map { $0.type == .feed ? $0.description.trimmingCharacters(in: .whitespacesAndNewlines) : "" }
+            .distinctUntilChanged()
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] description in
+                self?.feedDescription = description
+            })
+            .disposed(by: conversationBindingsDisposeBag)
+    }
+
+    private func subscribeNewMessages() {
         let conversation: ConversationModel = self.conversation
+        let disposeBag = DisposeBag()
+        newMessagesDisposeBag = disposeBag
+        clearLastMessage()
         conversationsService.readMessages(of: conversation) { [weak self, weak conversation] snapshot in
             DispatchQueue.main.async {
                 guard let self = self, let conversation = conversation,
-                      self.conversation === conversation else { return }
+                      self.newMessagesDisposeBag === disposeBag else { return }
                 conversation.newMessages
                     .startWith(LoadedMessages(messages: snapshot, fromHistory: true, reset: snapshot.isEmpty))
                     .observe(on: MainScheduler.instance)
                     .subscribe(onNext: { [weak self] messages in
                         self?.lastMessageCandidates(messages)
                     })
-                    .disposed(by: self.conversationBindingsDisposeBag)
+                    .disposed(by: disposeBag)
             }
         }
     }
@@ -471,14 +499,39 @@ class ConversationRowVM: ObservableObject, Identifiable {
     private func lastMessageCandidates(_ messages: LoadedMessages) {
         if messages.reset {
             lastMessageIds = []
+            messagesSearchedForPost = 0
             return
         }
         let hadMessages = !lastMessageIds.isEmpty
-        let newMessages = messages.messages.filter { !lastMessageIds.contains($0.id) }
+        let newMessages = messages.messages.filter { !lastMessageIds.contains($0.id) && isListed($0) }
+        if isFeed, !hadMessages, newMessages.isEmpty {
+            loadOlderPosts(afterSearching: messages.messages.count)
+        }
         lastMessageIds.formUnion(newMessages.map { $0.id })
         guard let newest = newMessages.first,
               !(hadMessages && messages.fromHistory) else { return }
         showLastMessage(newest)
+    }
+
+    private func loadOlderPosts(afterSearching count: Int) {
+        messagesSearchedForPost += count
+        guard messagesSearchedForPost < Self.postSearchLimit, !conversation.allMessagesLoaded else { return }
+        conversationsService.loadOlderMessages(of: conversation)
+    }
+
+    private func isListed(_ message: MessageModel) -> Bool {
+        return !isFeed || TimelineFilter.feed.lists(message, in: .empty)
+    }
+
+    private func clearLastMessage() {
+        lastMessageDisposeBag = DisposeBag()
+        lastMessageAuthor = nil
+        lastMessageIds = []
+        messagesSearchedForPost = 0
+        if !lastMessage.isEmpty {
+            lastMessage = ""
+            lastMessageDate = ""
+        }
     }
 
     private func showLastMessage(_ message: MessageModel) {

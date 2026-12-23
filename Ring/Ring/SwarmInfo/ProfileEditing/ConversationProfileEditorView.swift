@@ -36,7 +36,7 @@ struct ConversationProfileEditorView: View {
                     HStack {
                         Spacer()
                         ConversationProfileEditorAvatar(avatar: model.avatar,
-                                                        placeholderSystemName: model.isSwarm ? "person.2.fill" : "person.fill",
+                                                        placeholderSystemName: model.placeholderSymbol,
                                                         showingOptions: $showingAvatarOptions)
                         Spacer()
                     }

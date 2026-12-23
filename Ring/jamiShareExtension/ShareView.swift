@@ -578,15 +578,27 @@ struct ConversationSelectableRow: View {
     let isSelected: Bool
     let toggleAction: () -> Void
 
+    private var isFeed: Bool {
+        conversation.avatarType == .feed
+    }
+
     var body: some View {
         HStack(spacing: 12) {
             ConversationAvatarView(conversation: conversation, size: 45)
 
-            Text(conversation.name)
-                .foregroundColor(.primary)
-                .multilineTextAlignment(.leading)
-                .truncationMode(.middle)
-                .lineLimit(1)
+            HStack(spacing: 4) {
+                if isFeed {
+                    Image(systemName: "dot.radiowaves.left.and.right")
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                        .accessibilityHidden(true)
+                }
+                Text(conversation.name)
+                    .foregroundColor(.primary)
+                    .multilineTextAlignment(.leading)
+                    .truncationMode(.middle)
+                    .lineLimit(1)
+            }
             Spacer()
 
             if isSelected {
@@ -608,7 +620,7 @@ struct ConversationSelectableRow: View {
         .onTapGesture {
             toggleAction()
         }
-        .accessibilityLabel(Text(conversation.name))
+        .accessibilityLabel(Text(isFeed ? "\(conversation.name). \(L10n.Swarm.feed)" : conversation.name))
         .accessibilityHint(L10n.ShareExtension.accessibilitySelectConversation)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .onAppear {
@@ -773,7 +785,7 @@ struct UnifiedAvatarView: View {
             Circle()
                 .stroke(Color(borderUIColor), lineWidth: AvatarMetrics.borderWidth)
 
-            if avatarType == .single {
+            if avatarType == .single || avatarType == .feed {
                 Text(String(name.prefix(1)).uppercased())
                     .font(.system(size: AvatarMetrics.monogramFontSize(for: size), weight: .semibold))
                     .foregroundColor(.white)

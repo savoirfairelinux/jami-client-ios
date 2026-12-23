@@ -45,6 +45,17 @@ enum ConversationProfileKind {
         }
     }
 
+    var symbol: String {
+        switch self {
+        case .contact:
+            return "person.fill"
+        case .group:
+            return "person.2.fill"
+        case .feed:
+            return "dot.radiowaves.left.and.right"
+        }
+    }
+
     var namePlaceholder: String {
         switch self {
         case .contact:
@@ -124,6 +135,10 @@ final class ConversationProfileEditorVM: ObservableObject {
 
     var navigationTitle: String {
         conversation.profileKind.editTitle
+    }
+
+    var placeholderSymbol: String {
+        conversation.profileKind.symbol
     }
 
     var namePlaceholder: String {

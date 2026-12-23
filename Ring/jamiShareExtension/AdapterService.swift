@@ -460,12 +460,16 @@ public final class AdapterService: AdapterDelegate {
         }
     }
 
+    private static let feedMode = 5
+
     func getConversationName(accountId: String, conversationId: String) -> Single<(name: String, avatarType: AvatarType)> {
         let conversationInfo = adapter?.getConversationInfo(forAccount: accountId, conversationId: conversationId) as? [String: String]
         let title = conversationInfo?["title"]
+        let mode = conversationInfo?["mode"].flatMap { Int($0) } ?? 0
+        let groupAvatarType: AvatarType = mode == Self.feedMode ? .feed : .group
 
         if let title = title, !title.isEmpty {
-            return .just((title, .group))
+            return .just((title, groupAvatarType))
         }
 
         guard let members = adapter?.getConversationMembers(accountId, conversationId: conversationId),
@@ -479,7 +483,6 @@ public final class AdapterService: AdapterDelegate {
         }
 
         let selfJamiId = ProfilePathHelper.jamiHash(from: username)
-        let mode = conversationInfo?["mode"].flatMap { Int($0) } ?? 0
         let isGroup = mode > 0
 
         if !isGroup {
@@ -487,6 +490,7 @@ public final class AdapterService: AdapterDelegate {
         }
 
         return buildGroupName(members: members, selfJamiId: selfJamiId, accountId: accountId)
+            .map { name in (name, groupAvatarType) }
     }
 
     private func buildCoreDialogName(members: [[String: String]], selfJamiId: String, accountId: String) -> Single<(name: String, avatarType: AvatarType)> {
@@ -510,7 +514,7 @@ public final class AdapterService: AdapterDelegate {
             }
     }
 
-    private func buildGroupName(members: [[String: String]], selfJamiId: String, accountId: String) -> Single<(name: String, avatarType: AvatarType)> {
+    private func buildGroupName(members: [[String: String]], selfJamiId: String, accountId: String) -> Single<String> {
         let selfSuffix = " (\(L10n.Conversation.yourself))"
         let activeMembers = members.filter { ParticipantRole(rawValue: $0["role"] ?? "")?.isActive ?? true }
         let activeCount = activeMembers.count
@@ -543,11 +547,11 @@ public final class AdapterService: AdapterDelegate {
         }
 
         guard !nameLookups.isEmpty else {
-            return .just(("", .group))
+            return .just("")
         }
 
         return Single.zip(nameLookups)
-            .map { names in (buildGroupTitle(resolvedNames: names, totalActiveCount: activeCount), AvatarType.group) }
+            .map { names in buildGroupTitle(resolvedNames: names, totalActiveCount: activeCount) }
     }
 
     func getConversationAvatar(accountId: String, conversationId: String) -> Single<String?> {

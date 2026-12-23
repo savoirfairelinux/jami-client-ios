@@ -17,11 +17,13 @@
  */
 
 import XCTest
+import Combine
 @testable import Ring
 
 final class ConversationLoadingTests: XCTestCase {
     private var adapter: ObjCMockConversationsAdapter!
     private var service: ConversationsService!
+    private var cancellables = Set<AnyCancellable>()
 
     override func setUp() {
         super.setUp()
@@ -168,6 +170,103 @@ final class ConversationLoadingTests: XCTestCase {
         service.loadOlderMessages(of: conversation)
         service.loadMessages(of: conversation, until: "a")
         wait(for: [requested], timeout: 2)
+    }
+
+    func testFeedRowLoadsOlderMessagesUntilAPost() throws {
+        adapter.info = ["mode": "5", "title": title1]
+        let conversation = try readyConversation { service, conversationId in
+            self.insert([self.comment("c", parent: "b")], fromLoaded: true, into: conversationId, service: service)
+        }
+        let requested = expectation(description: "Older messages requested")
+        adapter.requestId = 1
+        adapter.onLoad = { from, _ in
+            guard !from.isEmpty else { return }
+            XCTAssertEqual(from, "c")
+            requested.fulfill()
+        }
+
+        let row = makeRow(for: conversation)
+        wait(for: [requested], timeout: 2)
+        deliverPage([post("b", parent: "a")], requestId: 1)
+
+        waitForLastMessage("b", in: row)
+    }
+
+    func testFeedRowStopsLoadingAfterManyComments() throws {
+        adapter.info = ["mode": "5", "title": title1]
+        let conversation = try readyConversation { service, conversationId in
+            let comments = (1...200).reversed().map { self.comment("\($0)", parent: "\($0 - 1)") }
+            self.insert(comments, fromLoaded: true, into: conversationId, service: service)
+        }
+        let requested = expectation(description: "Older messages requested")
+        requested.isInverted = true
+        adapter.onLoad = { from, _ in
+            guard !from.isEmpty else { return }
+            requested.fulfill()
+        }
+
+        let row = makeRow(for: conversation)
+        wait(for: [requested], timeout: 0.5)
+        XCTAssertTrue(row.isFeed)
+        XCTAssertEqual(row.lastMessage, "")
+    }
+
+    func testRowShowsThePostOnceTheConversationBecomesAFeed() throws {
+        adapter.info = ["mode": "2", "title": title1]
+        let conversation = try readyConversation { service, conversationId in
+            self.insert([self.comment("c", parent: "b"), self.post("b", parent: "")],
+                        fromLoaded: true, into: conversationId, service: service)
+        }
+        let row = makeRow(for: conversation)
+        waitForLastMessage("c", in: row)
+
+        adapter.info = ["mode": "5", "title": title1]
+        _ = try readyConversation { _, _ in }
+
+        waitForLastMessage("b", in: row)
+    }
+
+    private func post(_ id: String, parent: String) -> MessageModel {
+        return message(id, parent: parent).updating { $0.content = id }
+    }
+
+    private func comment(_ id: String, parent: String) -> MessageModel {
+        return post(id, parent: parent).updating { $0.reply = "post" }
+    }
+
+    private func waitForLastMessage(_ text: String, in row: ConversationRowVM) {
+        let shown = expectation(description: "\(text) shown")
+        row.$lastMessage
+            .first { $0 == text }
+            .sink { _ in shown.fulfill() }
+            .store(in: &cancellables)
+        wait(for: [shown], timeout: 2)
+    }
+
+    private func makeRow(for conversation: ConversationModel) -> ConversationRowVM {
+        let dbManager = DBManager(conversationHelper: ConversationDataHelper(),
+                                  interactionHepler: InteractionDataHelper(), dbConnections: DBContainer())
+        let injectionBag = InjectionBag(
+            withDaemonService: DaemonService(dRingAdaptor: DRingAdapter()),
+            withAccountService: AccountsService(withAccountAdapter: AccountAdapter(), dbManager: dbManager),
+            withNameService: NameService(withNameRegistrationAdapter: NameRegistrationAdapter()),
+            withConversationService: service,
+            withContactsService: ContactsService(withContactsAdapter: ContactsAdapter(), dbManager: dbManager),
+            withPresenceService: PresenceService(withPresenceAdapter: PresenceAdapter()),
+            withNetworkService: NetworkService(),
+            withCallService: CallService(),
+            withVideoService: VideoService(),
+            withAudioService: AudioService(),
+            withDataTransferService: DataTransferService(withDataTransferAdapter: DataTransferAdapter()),
+            withProfileService: ProfilesService(withProfilesAdapter: ProfilesAdapter()),
+            withLocationSharingService: LocationSharingService(),
+            withRequestsService: RequestsService(withRequestsAdapter: RequestsAdapter()),
+            withSystemService: SystemService(withSystemAdapter: SystemAdapter()),
+            withPeerSharingService: TestPeerSharingFactory.createService(),
+            withCollaborationService: CollaborationService(withCollaborationAdapter: ObjCMockCollaborationAdapter()))
+        let row = ConversationRowVM(with: injectionBag)
+        row.conversation = conversation
+        return row
     }
 
     // Inserts a loaded page on the service's queue, as the daemon's answer would be.

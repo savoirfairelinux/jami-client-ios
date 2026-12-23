@@ -147,6 +147,10 @@ class ConversationsViewModel: ObservableObject {
         self.resetCategory(for: self.accountsService.currentAccount)
     }
 
+    var listsEveryCategory: Bool {
+        return category == .all || searchFlow.isActive
+    }
+
     private func setupFilteredConversations() {
         Publishers.CombineLatest4($searchQuery,
                                   conversationsSource.$rows,

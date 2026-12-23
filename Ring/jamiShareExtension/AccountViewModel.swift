@@ -31,6 +31,7 @@ enum AvatarType: String {
     case jamiid
     case single
     case group
+    case feed
 }
 
 class AccountViewModel: ObservableObject, Identifiable, Equatable {
