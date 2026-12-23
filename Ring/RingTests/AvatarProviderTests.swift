@@ -107,6 +107,39 @@ final class AvatarProviderTests: XCTestCase {
         }
     }
 
+    func testFeedTypeArrivingLateReplacesTheMemberCollage() {
+        let swarmInfo = TestableSwarmInfo(participants: [], containsSearchQuery: false, hasParticipantWithRegisteredName: false)
+        swarmInfo.type.accept(.invitesOnly)
+        let provider = createGroupProvider(swarmInfo: swarmInfo)
+        XCTAssertTrue(provider.usesMemberCollage)
+
+        swarmInfo.type.accept(.feed)
+
+        XCTAssertFalse(provider.usesMemberCollage)
+    }
+
+    func testRemovingTheFeedPictureClearsTheAvatar() {
+        let swarmInfo = TestableSwarmInfo(participants: [], containsSearchQuery: false, hasParticipantWithRegisteredName: false)
+        swarmInfo.type.accept(.feed)
+        swarmInfo.avatarData.accept(createTestImageData())
+        swarmInfo.finalAvatarData = swarmInfo.avatarData.asObservable()
+        let provider = createGroupProvider(swarmInfo: swarmInfo)
+        let shown = expectation(description: "picture shown")
+        provider.$avatar
+            .first { $0 != nil }
+            .sink { _ in shown.fulfill() }
+            .store(in: &cancellables)
+        wait(for: [shown], timeout: 1)
+
+        let cleared = expectation(description: "picture cleared")
+        provider.$avatar
+            .first { $0 == nil }
+            .sink { _ in cleared.fulfill() }
+            .store(in: &cancellables)
+        swarmInfo.avatarData.accept(nil)
+        wait(for: [cleared], timeout: 1)
+    }
+
     func testDeferredAvatarRemainsUnresolvedUntilFirstResult() {
         let avatarData = PublishSubject<Data?>()
         let provider = AvatarProvider(

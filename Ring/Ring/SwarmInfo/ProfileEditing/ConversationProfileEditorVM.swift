@@ -87,6 +87,10 @@ final class ConversationProfileEditorVM: ObservableObject {
         conversation.profileKind.editTitle
     }
 
+    var placeholderSymbol: String {
+        conversation.profileKind.symbol
+    }
+
     var namePlaceholder: String {
         conversation.profileKind.namePlaceholder
     }

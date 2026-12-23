@@ -86,7 +86,8 @@ struct ConversationsView: View {
                     // withSeparator: false — the in-content Divider() slides with the
                     // row during a swipe (native separators stay pinned), which makes
                     // the swipe reveal jumpy. Separator is handled by the List instead.
-                    ConversationRowView(model: conversation, withSeparator: false)
+                    ConversationRowView(model: conversation, withSeparator: false,
+                                        marksFeeds: model.listsEveryCategory)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
                 })
@@ -168,6 +169,7 @@ struct ActiveCallIndicator: View {
 struct ConversationRowView: View {
     @ObservedObject var model: ConversationRowVM
     var withSeparator: Bool = true
+    var marksFeeds: Bool = false
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
@@ -206,10 +208,17 @@ struct ConversationRowView: View {
 
     private var nameAndStatus: some View {
         VStack(alignment: .leading) {
-            Text(model.nameWithSuffix)
-                .fontWeight(model.unreadMessages > 0 ? .bold : .regular)
-                .foregroundColor(.primary)
-                .lineLimit(1)
+            HStack(spacing: 4) {
+                if marksFeeds && model.isFeed {
+                    Image(systemName: ConversationProfileKind.feed.symbol)
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                }
+                Text(model.nameWithSuffix)
+                    .fontWeight(model.unreadMessages > 0 ? .bold : .regular)
+                    .foregroundColor(.primary)
+                    .lineLimit(1)
+            }
             if model.isBlocked {
                 Spacer()
                     .frame(height: 5)
@@ -237,6 +246,13 @@ struct ConversationRowView: View {
                     .frame(height: 5)
                 Text(L10n.Smartlist.inSynchronization)
                     .italic()
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                    .lineLimit(1)
+            } else if !model.feedDescription.isEmpty {
+                Spacer()
+                    .frame(height: 5)
+                Text(model.feedDescription)
                     .font(.footnote)
                     .foregroundColor(.secondary)
                     .lineLimit(1)
@@ -270,6 +286,10 @@ struct ConversationRowView: View {
     private func constreuctChatRowAccessibilityLabel() -> String {
         var label = "\(model.name)"
 
+        if marksFeeds && model.isFeed {
+            label += ". " + L10n.Swarm.feed
+        }
+
         if model.unreadMessages > 0 {
             label += ". " + L10n.Accessibility.conversationRowUnreadCount(model.unreadMessages)
         }
@@ -280,6 +300,8 @@ struct ConversationRowView: View {
             label += ". " + L10n.Accessibility.conversationRowSyncing
         } else if !model.lastMessage.isEmpty {
             label += ". " + L10n.Accessibility.conversationRowLastMessage(model.lastMessageDate) + ": \(model.lastMessage)"
+        } else if !model.feedDescription.isEmpty {
+            label += ". " + model.feedDescription
         }
 
         switch model.presence {

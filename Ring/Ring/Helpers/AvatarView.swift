@@ -84,6 +84,7 @@ class AvatarProvider: ObservableObject {
     @Published var profileName: String = ""
     @Published var registeredName: String = ""
     @Published private(set) var isGroup: Bool = false
+    @Published private(set) var isFeed: Bool = false
     @Published var jamiId: String = ""
     @Published var displayParticipants: [ParticipantInfo] = []
     @Published var overflowCount: Int = 0
@@ -117,7 +118,8 @@ class AvatarProvider: ObservableObject {
         self.supportsExpansion = supportsExpansion
         self.isAvatarResolved = !waitForFirstAvatar
         self.subscribeAvatar(observable: avatarStream,
-                             resolvesOnFirstEmission: waitForFirstAvatar)
+                             resolvesOnFirstEmission: waitForFirstAvatar,
+                             clearsWhenRemoved: isGroup)
         self.subscribeProfileName(observable: nameStream.map { Optional($0) })
         self.isGroup = isGroup
     }
@@ -146,9 +148,10 @@ class AvatarProvider: ObservableObject {
     }
 
     private func subscribeAvatar(observable: Observable<Data?>,
-                                 resolvesOnFirstEmission: Bool = false) {
+                                 resolvesOnFirstEmission: Bool = false,
+                                 clearsWhenRemoved: Bool = false) {
         observable
-            .filter { resolvesOnFirstEmission || $0 != nil }
+            .filter { resolvesOnFirstEmission || clearsWhenRemoved || $0 != nil }
             .distinctUntilChanged()
             .observe(on: ConcurrentDispatchQueueScheduler(qos: .userInitiated))
             .map { [weak self] data -> (data: Data?, image: UIImage?) in
@@ -212,6 +215,21 @@ class AvatarProvider: ObservableObject {
         if expandedAvatar != nil {
             expandedAvatar = nil
         }
+    }
+
+    private func subscribeFeed(swarmInfo: SwarmInfoProtocol) {
+        swarmInfo.type
+            .map { $0 == .feed }
+            .distinctUntilChanged()
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] isFeed in
+                self?.isFeed = isFeed
+            })
+            .disposed(by: disposeBag)
+    }
+
+    var usesMemberCollage: Bool {
+        return isGroup && !isFeed
     }
 
     private func subscribeGroupParticipants(swarmInfo: SwarmInfoProtocol) {
@@ -315,6 +333,7 @@ extension AvatarProvider {
             supportsExpansion: supportsExpansion
         )
         if isGroup {
+            provider.subscribeFeed(swarmInfo: swarmInfo)
             provider.subscribeGroupParticipants(swarmInfo: swarmInfo)
         }
         return provider
@@ -336,7 +355,7 @@ struct AvatarSwiftUIView: View {
     }
 
     var body: some View {
-        if source.isGroup && !source.hasCustomAvatar, let snapshot = source.groupAvatarSnapshot {
+        if source.usesMemberCollage && !source.hasCustomAvatar, let snapshot = source.groupAvatarSnapshot {
             Image(uiImage: snapshot)
                 .resizable()
                 .interpolation(.high)
@@ -378,7 +397,7 @@ struct AvatarSwiftUIView: View {
             Circle()
                 .stroke(borderColor, lineWidth: AvatarMetrics.borderWidth)
 
-            if !displayText.isSHA1() && !displayText.isEmpty && !source.isGroup {
+            if !displayText.isSHA1() && !displayText.isEmpty && !source.usesMemberCollage {
                 Text(String(displayText.prefix(1)).uppercased())
                     .font(.system(size: AvatarMetrics.monogramFontSize(for: effectiveSize), weight: .semibold))
                     .foregroundColor(.white)

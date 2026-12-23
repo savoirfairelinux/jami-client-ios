@@ -210,9 +210,17 @@ struct RequestsRowView: View {
             avatarView
             Spacer().frame(width: spacerWidth)
             VStack(alignment: .leading, spacing: 5) {
-                Text(nameResolver.bestName)
-                    .foregroundColor(foregroundColor)
-                    .lineLimit(1)
+                HStack(spacing: 4) {
+                    if isFeedInvitation {
+                        Image(systemName: ConversationProfileKind.feed.symbol)
+                            .font(.footnote)
+                            .foregroundColor(foregroundColor)
+                            .accessibilityLabel(L10n.Swarm.feed)
+                    }
+                    Text(nameResolver.bestName)
+                        .foregroundColor(foregroundColor)
+                        .lineLimit(1)
+                }
                 Text(requestRow.receivedDate)
                     .font(.footnote)
                     .foregroundColor(foregroundColor)

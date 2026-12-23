@@ -312,7 +312,7 @@ class RequestRowViewModel: ObservableObject, Identifiable, Hashable {
     private func createAvatar() -> UIImage {
         if let avatarData = nameResolver.request.avatar, let image = UIImage(data: avatarData) {
             return image
-        } else if request.isCoredialog() {
+        } else if request.isCoredialog() || request.conversationType == .feed {
             return UIImage.createContactAvatar(username: nameResolver.bestName, size: CGSize(width: avatarSize, height: avatarSize))
         } else {
             let members = [senderMember, selfMember].compactMap { $0 }
