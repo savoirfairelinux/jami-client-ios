@@ -27,6 +27,7 @@ enum ContextMenu: State {
     case saveFile(url: URL)
     case openDocument(url: URL)
     case reply(message: MessageContentVM)
+    case react(message: MessageContentVM, emoji: String)
     case delete(message: MessageContentVM)
     case edit(message: MessageContentVM)
     case scrollToReplyTarget(messageId: String)
@@ -85,6 +86,8 @@ final class MessageActionHandler {
         switch action {
         case .reply(let message):
             reply(to: message)
+        case .react(let message, let emoji):
+            timeline?.react(toMessage: message.message.id, with: emoji)
         case .edit(let message):
             guard let quote = quote(of: message) else { return }
             composer.configureEdit(message: message, quote: quote)

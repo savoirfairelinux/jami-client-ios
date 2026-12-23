@@ -107,6 +107,41 @@ final class FeedTimelineTests: XCTestCase {
         XCTAssertEqual(readers, ["post": ["reader"]])
     }
 
+    func testLikingTwiceBeforeTheFirstIsSentLikesOnce() {
+        var sent = [String]()
+        let actions = reactionActions(resendDelay: 60) { sent.append($0) }
+        let post = message()
+
+        actions.toggle(ReactionActions.like, on: post)
+        actions.toggle(ReactionActions.like, on: post)
+        XCTAssertEqual(sent, [ReactionActions.like])
+
+        actions.reactionsUpdated(post)
+        actions.toggle(ReactionActions.like, on: post)
+        XCTAssertEqual(sent.count, 2)
+    }
+
+    func testLikeThatWasNotSentCanBeRetried() {
+        var sent = [String]()
+        let actions = reactionActions(resendDelay: 0) { sent.append($0) }
+        let post = message()
+
+        actions.toggle(ReactionActions.like, on: post)
+        actions.toggle(ReactionActions.like, on: post)
+        XCTAssertEqual(sent.count, 2)
+    }
+
+    private func reactionActions(resendDelay: TimeInterval, onSend: @escaping (String) -> Void) -> ReactionActions {
+        let adapter = ObjCMockConversationsAdapter()
+        adapter.onSendSwarmMessage = { _, message, _ in onSend(message) }
+        let dbManager = DBManager(conversationHelper: ConversationDataHelper(),
+                                  interactionHepler: InteractionDataHelper(), dbConnections: DBContainer())
+        let service = ConversationsService(withConversationsAdapter: adapter, dbManager: dbManager)
+        let actions = ReactionActions(conversationService: service, resendDelay: resendDelay)
+        actions.configure(conversation: ConversationModel(type: .feed), localJamiId: "reader")
+        return actions
+    }
+
     func testFormattedTextUsesTheRequestedFont() {
         let post = FeedPostVM(message: message())
 

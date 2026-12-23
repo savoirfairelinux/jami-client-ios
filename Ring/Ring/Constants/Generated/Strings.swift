@@ -1238,6 +1238,8 @@ internal enum L10n {
     internal static func comments(_ p1: Int) -> String {
       return L10n.tr("Localizable", "feed.comments", p1, fallback: "%d comments")
     }
+    /// Like
+    internal static let like = L10n.tr("Localizable", "feed.like", fallback: "Like")
     /// There are no posts in this feed yet.
     internal static let noPosts = L10n.tr("Localizable", "feed.noPosts", fallback: "There are no posts in this feed yet.")
     /// There are no posts in this feed yet. Write your first post below.

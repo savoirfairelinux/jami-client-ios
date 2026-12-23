@@ -145,6 +145,7 @@
 "feed.comment" = "Comment";
 "feed.oneComment" = "1 comment";
 "feed.comments" = "%d comments";
+"feed.like" = "Like";
 "feed.react" = "React";
 "feed.postTitle" = "Post";
 "feed.writePost" = "Write a post";

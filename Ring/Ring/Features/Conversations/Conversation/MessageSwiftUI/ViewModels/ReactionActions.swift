@@ -27,23 +27,38 @@ struct ReactionChoices {
 }
 
 final class ReactionActions {
+    static let like = "👍"
+
+    private struct Addition: Hashable {
+        let messageId: String
+        let emoji: String
+    }
+
     @Published private(set) var pendingRemovals = [String: String]()
+
+    /// When each reaction still being sent was sent, so that a failed one can be sent again.
+    private var pendingAdditions = [Addition: Date]()
 
     private(set) var conversation: ConversationModel?
     private(set) var localJamiId: String?
 
     private let conversationService: ConversationsService
     private let recentReactions: RecentReactions
+    private let resendDelay: TimeInterval
 
-    init(conversationService: ConversationsService, recentReactions: RecentReactions = RecentReactions()) {
+    init(conversationService: ConversationsService,
+         recentReactions: RecentReactions = RecentReactions(),
+         resendDelay: TimeInterval = 3) {
         self.conversationService = conversationService
         self.recentReactions = recentReactions
+        self.resendDelay = resendDelay
     }
 
     func configure(conversation: ConversationModel, localJamiId: String?) {
         self.conversation = conversation
         self.localJamiId = localJamiId
         pendingRemovals = [:]
+        pendingAdditions = [:]
     }
 
     func ownEmojis(on message: MessageModel) -> Set<String> {
@@ -73,6 +88,7 @@ final class ReactionActions {
     }
 
     func reactionsUpdated(_ message: MessageModel) {
+        pendingAdditions = pendingAdditions.filter { $0.key.messageId != message.id }
         let current = Set(message.reactions.map(\.id))
         let settled = pendingRemovals.filter { $0.value == message.id && !current.contains($0.key) }
         guard !settled.isEmpty else { return }
@@ -88,6 +104,9 @@ final class ReactionActions {
 
     private func add(_ emoji: String, to message: MessageModel) {
         guard let conversation = conversation, !emoji.isEmpty else { return }
+        let addition = Addition(messageId: message.id, emoji: emoji)
+        if let sent = pendingAdditions[addition], Date().timeIntervalSince(sent) < resendDelay { return }
+        pendingAdditions[addition] = Date()
         recentReactions.record(emoji)
         conversationService.sendEmojiReactionMessage(conversationId: conversation.id, accountId: conversation.accountId, message: emoji, parentId: message.id)
     }

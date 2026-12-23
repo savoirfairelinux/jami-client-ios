@@ -1036,6 +1036,10 @@ extension MessageContentVM {
         self.contextMenuState.onNext(ContextMenu.reply(message: self))
     }
 
+    func toggleLike() {
+        self.contextMenuState.onNext(ContextMenu.react(message: self, emoji: ReactionActions.like))
+    }
+
     func saveFile() {
         guard let fileURL = self.url else { return }
         self.contextMenuState.onNext(ContextMenu.saveFile(url: fileURL))

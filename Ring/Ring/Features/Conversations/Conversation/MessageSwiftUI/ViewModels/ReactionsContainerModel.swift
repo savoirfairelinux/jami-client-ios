@@ -87,6 +87,10 @@ class ReactionsContainerModel: ObservableObject {
         self.updateSegments()
     }
 
+    var isLiked: Bool {
+        segments.contains { $0.emoji == ReactionActions.like && $0.includesLocalAccount }
+    }
+
     func setInfoState(state: PublishSubject<State>) {
         self.infoState = state
         reactionsRow.forEach { reaction in

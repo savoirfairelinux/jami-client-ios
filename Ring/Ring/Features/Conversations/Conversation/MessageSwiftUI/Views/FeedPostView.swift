@@ -30,6 +30,8 @@ struct FeedPostView: View {
     private var avatarFactory: AvatarProviderFactory?
     @Environment(\.messageListWidth)
     private var messageListWidth
+    @Environment(\.dynamicTypeSize)
+    private var dynamicTypeSize
     @SwiftUI.State private var menuRequest: ContextMenuMode?
     @ScaledMetric(relativeTo: .subheadline)
     private var reactionsHeight = MessageReactionsCapsule.defaultHeight
@@ -193,26 +195,45 @@ struct FeedPostView: View {
     private var actionBar: some View {
         VStack(spacing: 0) {
             Divider()
-            HStack(spacing: 0) {
-                if showsCommentButton {
-                    actionButton(title: commentTitle(count: commentCount), symbol: "bubble.left") {
-                        if commentCount > 0 {
-                            stack.openThread()
-                        } else {
-                            content.contextMenuSelect(item: .reply)
-                        }
+            Group {
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 0) {
+                        actions
+                    }
+                } else {
+                    HStack(spacing: 0) {
+                        actions
                     }
                 }
-                if content.offersReaction {
-                    actionButton(title: L10n.Feed.react, symbol: "face.smiling") {
-                        requestMenu(.actions)
-                    }
-                }
-                Spacer(minLength: 0)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, Layout.cardPadding - Layout.actionHorizontalPadding)
         }
         .padding(.horizontal, -Layout.cardPadding)
+    }
+
+    @ViewBuilder private var actions: some View {
+        if showsCommentButton {
+            Button {
+                if commentCount > 0 {
+                    stack.openThread()
+                } else {
+                    content.contextMenuSelect(item: .reply)
+                }
+            } label: {
+                FeedActionLabel(title: commentTitle(count: commentCount), symbol: "bubble.left")
+            }
+            .buttonStyle(.plain)
+        }
+        if content.offersReaction {
+            LikeButton(reactions: container.reactionsModel, action: content.toggleLike)
+            Button {
+                requestMenu(.actions)
+            } label: {
+                FeedActionLabel(title: L10n.Feed.react, symbol: "face.smiling")
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     private func commentTitle(count: Int) -> String {
@@ -224,18 +245,6 @@ struct FeedPostView: View {
         default:
             return L10n.Feed.comments(count)
         }
-    }
-
-    private func actionButton(title: String, symbol: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Label(title, systemImage: symbol)
-                .font(.subheadline.weight(.medium))
-                .foregroundColor(.conversationSecondaryText)
-                .padding(.horizontal, Layout.actionHorizontalPadding)
-                .frame(minHeight: Layout.actionHeight)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
     }
 
     private var menuAccessibilityActions: MessageMenuAccessibilityActions {
@@ -261,5 +270,37 @@ struct FeedPostView: View {
         static let actionHeight: CGFloat = 44
         static let cardSpacing: CGFloat = 10
         static let shownReaders = 8
+    }
+}
+
+private struct FeedActionLabel: View {
+    let title: String
+    let symbol: String
+    var color = Color.conversationSecondaryText
+
+    var body: some View {
+        Label(title, systemImage: symbol)
+            .font(.subheadline.weight(.medium))
+            .foregroundColor(color)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .padding(.horizontal, FeedPostView.Layout.actionHorizontalPadding)
+            .frame(minHeight: FeedPostView.Layout.actionHeight)
+            .contentShape(Rectangle())
+    }
+}
+
+private struct LikeButton: View {
+    @ObservedObject var reactions: ReactionsContainerModel
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            FeedActionLabel(title: L10n.Feed.like,
+                            symbol: reactions.isLiked ? "hand.thumbsup.fill" : "hand.thumbsup",
+                            color: reactions.isLiked ? .jami : .conversationSecondaryText)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(reactions.isLiked ? .isSelected : [])
     }
 }
