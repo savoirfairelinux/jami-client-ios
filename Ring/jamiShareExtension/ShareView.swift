@@ -766,6 +766,17 @@ struct UnifiedAvatarView: View {
         .accessibilityHidden(true)
     }
 
+    private var placeholderSymbol: String {
+        switch avatarType {
+        case .group:
+            return "person.2.fill"
+        case .feed:
+            return "dot.radiowaves.left.and.right"
+        case .jamiid, .single:
+            return "person.fill"
+        }
+    }
+
     @ViewBuilder private var monogramView: some View {
         ZStack {
             bgColor
@@ -778,8 +789,7 @@ struct UnifiedAvatarView: View {
                     .font(.system(size: AvatarMetrics.monogramFontSize(for: size), weight: .semibold))
                     .foregroundColor(.white)
             } else {
-                let systemName = avatarType == .group ? "person.2.fill" : "person.fill"
-                Image(systemName: systemName)
+                Image(systemName: placeholderSymbol)
                     .font(.system(size: AvatarMetrics.iconSize(for: size), weight: .semibold))
                     .foregroundColor(.white)
             }

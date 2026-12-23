@@ -84,6 +84,7 @@ class AvatarProvider: ObservableObject {
     @Published var profileName: String = ""
     @Published var registeredName: String = ""
     @Published private(set) var isGroup: Bool = false
+    @Published private(set) var isFeed: Bool = false
     @Published var jamiId: String = ""
     @Published var displayParticipants: [ParticipantInfo] = []
     @Published var overflowCount: Int = 0
@@ -214,6 +215,22 @@ class AvatarProvider: ObservableObject {
         }
     }
 
+    private func subscribeFeed(swarmInfo: SwarmInfoProtocol) {
+        swarmInfo.type
+            .map { $0 == .feed }
+            .distinctUntilChanged()
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] isFeed in
+                self?.isFeed = isFeed
+            })
+            .disposed(by: disposeBag)
+    }
+
+    var placeholderSymbol: String {
+        if isFeed { return ConversationProfileKind.feed.symbol }
+        return isGroup ? ConversationProfileKind.group.symbol : ConversationProfileKind.contact.symbol
+    }
+
     private func subscribeGroupParticipants(swarmInfo: SwarmInfoProtocol) {
         swarmInfo.avatarData.asObservable()
             .observe(on: MainScheduler.instance)
@@ -315,6 +332,7 @@ extension AvatarProvider {
             supportsExpansion: supportsExpansion
         )
         if isGroup {
+            provider.subscribeFeed(swarmInfo: swarmInfo)
             provider.subscribeGroupParticipants(swarmInfo: swarmInfo)
         }
         return provider
@@ -336,7 +354,7 @@ struct AvatarSwiftUIView: View {
     }
 
     var body: some View {
-        if source.isGroup && !source.hasCustomAvatar, let snapshot = source.groupAvatarSnapshot {
+        if source.isGroup && !source.isFeed && !source.hasCustomAvatar, let snapshot = source.groupAvatarSnapshot {
             Image(uiImage: snapshot)
                 .resizable()
                 .interpolation(.high)
@@ -383,7 +401,7 @@ struct AvatarSwiftUIView: View {
                     .font(.system(size: AvatarMetrics.monogramFontSize(for: effectiveSize), weight: .semibold))
                     .foregroundColor(.white)
             } else {
-                Image(systemName: source.isGroup ? "person.2.fill" : "person.fill")
+                Image(systemName: source.placeholderSymbol)
                     .font(.system(size: AvatarMetrics.iconSize(for: effectiveSize), weight: .semibold))
                     .foregroundColor(.white)
             }

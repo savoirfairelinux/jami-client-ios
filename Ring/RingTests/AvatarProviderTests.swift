@@ -107,6 +107,17 @@ final class AvatarProviderTests: XCTestCase {
         }
     }
 
+    func testFeedTypeArrivingLateReplacesTheGroupPlaceholder() {
+        let swarmInfo = TestableSwarmInfo(participants: [], containsSearchQuery: false, hasParticipantWithRegisteredName: false)
+        swarmInfo.type.accept(.invitesOnly)
+        let provider = createGroupProvider(swarmInfo: swarmInfo)
+        XCTAssertEqual(provider.placeholderSymbol, ConversationProfileKind.group.symbol)
+
+        swarmInfo.type.accept(.feed)
+
+        XCTAssertEqual(provider.placeholderSymbol, ConversationProfileKind.feed.symbol)
+    }
+
     func testDeferredAvatarRemainsUnresolvedUntilFirstResult() {
         let avatarData = PublishSubject<Data?>()
         let provider = AvatarProvider(

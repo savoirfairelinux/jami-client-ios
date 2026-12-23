@@ -314,6 +314,10 @@ class RequestRowViewModel: ObservableObject, Identifiable, Hashable {
             return image
         } else if request.isCoredialog() {
             return UIImage.createContactAvatar(username: nameResolver.bestName, size: CGSize(width: avatarSize, height: avatarSize))
+        } else if request.conversationType == .feed {
+            return GroupAvatarRenderer.renderIcon(ConversationProfileKind.feed.symbol,
+                                                  backgroundColor: avatarBackgroundColor(for: request.name),
+                                                  totalSize: avatarSize)
         } else {
             let members = [senderMember, selfMember].compactMap { $0 }
             return GroupAvatarRenderer.render(members: members, totalSize: avatarSize)

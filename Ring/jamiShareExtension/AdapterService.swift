@@ -460,12 +460,15 @@ public final class AdapterService: AdapterDelegate {
         }
     }
 
+    private static let feedMode = 5
+
     func getConversationName(accountId: String, conversationId: String) -> Single<(name: String, avatarType: AvatarType)> {
         let conversationInfo = adapter?.getConversationInfo(forAccount: accountId, conversationId: conversationId) as? [String: String]
         let title = conversationInfo?["title"]
+        let mode = conversationInfo?["mode"].flatMap { Int($0) } ?? 0
 
         if let title = title, !title.isEmpty {
-            return .just((title, .group))
+            return .just((title, mode == Self.feedMode ? .feed : .group))
         }
 
         guard let members = adapter?.getConversationMembers(accountId, conversationId: conversationId),
@@ -479,7 +482,6 @@ public final class AdapterService: AdapterDelegate {
         }
 
         let selfJamiId = ProfilePathHelper.jamiHash(from: username)
-        let mode = conversationInfo?["mode"].flatMap { Int($0) } ?? 0
         let isGroup = mode > 0
 
         if !isGroup {

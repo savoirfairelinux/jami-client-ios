@@ -102,7 +102,7 @@ enum GroupAvatarRenderer {
     static func render(members: [GroupAvatarMember], overflowCount: Int = 0,
                        totalSize: CGFloat) -> UIImage {
         guard !members.isEmpty else {
-            return renderEmptyGroupIcon(totalSize: totalSize)
+            return renderIcon("person.2.fill", backgroundColor: avatarColors[0], totalSize: totalSize)
         }
 
         let renderer = UIGraphicsImageRenderer(size: CGSize(width: totalSize, height: totalSize))
@@ -297,23 +297,23 @@ enum GroupAvatarRenderer {
         context.restoreGState()
     }
 
-    private static func renderEmptyGroupIcon(totalSize: CGFloat) -> UIImage {
+    static func renderIcon(_ systemName: String, backgroundColor: UIColor, totalSize: CGFloat) -> UIImage {
         let renderer = UIGraphicsImageRenderer(size: CGSize(width: totalSize, height: totalSize))
         return renderer.image { _ in
             let bounds = CGRect(x: 0, y: 0, width: totalSize, height: totalSize)
             let center = CGPoint(x: totalSize / 2, y: totalSize / 2)
             let path = UIBezierPath(ovalIn: bounds)
 
-            avatarColors[0].setFill()
+            backgroundColor.setFill()
             path.fill()
-            if let borderColor = avatarColors[0].darker(by: 1) {
+            if let borderColor = backgroundColor.darker(by: 1) {
                 borderColor.setStroke()
                 path.lineWidth = AvatarMetrics.borderWidth
                 path.stroke()
             }
 
             let config = UIImage.SymbolConfiguration(pointSize: AvatarMetrics.iconSize(for: totalSize), weight: .semibold)
-            if let icon = UIImage(systemName: "person.2.fill", withConfiguration: config)?
+            if let icon = UIImage(systemName: systemName, withConfiguration: config)?
                 .withTintColor(.white, renderingMode: .alwaysOriginal) {
                 icon.draw(at: CGPoint(x: center.x - icon.size.width / 2,
                                       y: center.y - icon.size.height / 2))
