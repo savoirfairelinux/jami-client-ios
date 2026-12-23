@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f466585_cdfae656",
+        "filename": "Ring/Ring.xcodeproj/project.pbxproj",
+        "patchSetId": 1
+      },
+      "lineNbr": 5156,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-23T20:08:58Z",
+      "side": 1,
+      "message": "[error] Line 5156: 🔴 Setting `CURRENT_PROJECT_VERSION` to `0` produces `CFBundleVersion` `0` for the app. Apple\u0027s bundle-version format requires the first integer to be greater than zero, so App Store validation will reject this build. Use a positive build number in all app configurations.",
+      "revId": "4c845fbc23ea769c626d630a48e07734ea762eb7",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
