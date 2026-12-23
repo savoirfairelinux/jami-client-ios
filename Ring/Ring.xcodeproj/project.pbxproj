@@ -110,8 +110,6 @@
 		1ABE07E21F0D924700D36361 /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ABE07E11F0D924700D36361 /* Strings.swift */; };
 		1D4EE844291EF9E000ED2010 /* SwarmCreation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4EE843291EF9E000ED2010 /* SwarmCreation.swift */; };
 		1D4EE84D29252AD000ED2010 /* SwarmCreationUIModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4EE84C29252AD000ED2010 /* SwarmCreationUIModel.swift */; };
-		1F0EED0000000000000000A4 /* FeedCreationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000A3 /* FeedCreationView.swift */; };
-		1F0EED0000000000000000A2 /* FeedCreationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000A1 /* FeedCreationModel.swift */; };
 		1DE93593291B119900E426CF /* SwarmCreationUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE9358D291B119700E426CF /* SwarmCreationUI.swift */; };
 		1DE93594291B119900E426CF /* SwarmCreationViewController.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1DE93590291B119700E426CF /* SwarmCreationViewController.storyboard */; };
 		1DE93595291B119900E426CF /* SwarmCreationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE93591291B119700E426CF /* SwarmCreationViewController.swift */; };
@@ -120,6 +118,13 @@
 		1DF75AC2296E09240055EA87 /* Button+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF75AC1296E09240055EA87 /* Button+Helpers.swift */; };
 		1DF75AC4296E0A940055EA87 /* View+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF75AC3296E0A940055EA87 /* View+Helpers.swift */; };
 		1DF75AC6296E0C2A0055EA87 /* AddMoreParticipantsInSwarm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF75AC5296E0C2A0055EA87 /* AddMoreParticipantsInSwarm.swift */; };
+		1F0EED0000000000000000A2 /* FeedCreationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000A1 /* FeedCreationModel.swift */; };
+		1F0EED0000000000000000A4 /* FeedCreationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000A3 /* FeedCreationView.swift */; };
+		1F0EED0000000000000000A6 /* FeedCreationModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000A5 /* FeedCreationModelTests.swift */; };
+		1F0EED0000000000000000B4 /* FeedTimelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000B3 /* FeedTimelineTests.swift */; };
+		1F0EED0000000000000000C2 /* FeedPostVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000C1 /* FeedPostVM.swift */; };
+		1F0EED0000000000000000C4 /* FeedPostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000C3 /* FeedPostView.swift */; };
+		1F0EED0000000000000000D2 /* FeedCommentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000D1 /* FeedCommentView.swift */; };
 		26001BDB2D6FF5F6009A8E23 /* Video+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26001BDA2D6FF5F6009A8E23 /* Video+Helpers.swift */; };
 		26001C0C2D78E1A1009A8E23 /* libpjsua.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 26001BDF2D78E198009A8E23 /* libpjsua.xcframework */; };
 		26001C0E2D78E1A1009A8E23 /* libsrtp.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 26001BE02D78E198009A8E23 /* libsrtp.xcframework */; };
@@ -535,7 +540,6 @@
 		5D11A0000000000000000008 /* ConversationSplitNavigatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A0000000000000000007 /* ConversationSplitNavigatorTests.swift */; };
 		5D11A000000000000000000A /* SmartListNavigationItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A0000000000000000009 /* SmartListNavigationItems.swift */; };
 		5D11A000000000000000000C /* SmartListMenuActionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A000000000000000000B /* SmartListMenuActionTests.swift */; };
-		1F0EED0000000000000000A6 /* FeedCreationModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000A5 /* FeedCreationModelTests.swift */; };
 		5D11A0000000000000000011 /* NavigationBarItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A0000000000000000010 /* NavigationBarItems.swift */; };
 		5D11A0000000000000000013 /* ConversationTrailingButtonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D11A0000000000000000012 /* ConversationTrailingButtonTests.swift */; };
 		5D1A0C0DE000000000000002 /* SoundImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D1A0C0DE000000000000001 /* SoundImporter.swift */; };
@@ -602,14 +606,12 @@
 		A7MD00102F20000300000004 /* MessageTimeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7MD00102F20000300000003 /* MessageTimeView.swift */; };
 		A7MG00102F20000300000002 /* MessageGrouping.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7MG00102F20000300000001 /* MessageGrouping.swift */; };
 		A7MG00102F20000300000004 /* MessageGroupingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7MG00102F20000300000003 /* MessageGroupingTests.swift */; };
-		1F0EED0000000000000000B4 /* FeedTimelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000B3 /* FeedTimelineTests.swift */; };
 		A7MG00102F20000300000006 /* ReactionsContainerModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7MG00102F20000300000005 /* ReactionsContainerModelTests.swift */; };
 		A7MM00102F20000200000001 /* MessageModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7MM00102F20000100000001 /* MessageModelTests.swift */; };
 		A7RR00152F20000100000002 /* ConversationReadReceiptsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7RR00152F20000100000001 /* ConversationReadReceiptsTests.swift */; };
 		A7TH00102F20000100000002 /* MessageThreads.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TH00102F20000100000001 /* MessageThreads.swift */; };
 		A7TH00102F20000100000004 /* MessageThreadsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TH00102F20000100000003 /* MessageThreadsTests.swift */; };
 		A7TL00102F20000100000002 /* MessageTimelineVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00102F20000100000001 /* MessageTimelineVM.swift */; };
-		1F0EED0000000000000000C2 /* FeedPostVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000C1 /* FeedPostVM.swift */; };
 		A7TL00112F20000100000002 /* MessageTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00112F20000100000001 /* MessageTimelineView.swift */; };
 		A7TL00142F20000100000002 /* ConversationLoadingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00142F20000100000001 /* ConversationLoadingTests.swift */; };
 		A7TL00152F20000100000002 /* ConversationTextSendingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00152F20000100000001 /* ConversationTextSendingTests.swift */; };
@@ -618,8 +620,6 @@
 		A7TL00182F20000100000002 /* MessageActionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00182F20000100000001 /* MessageActionHandler.swift */; };
 		A7TL00192F20000100000002 /* MessageActionPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TL00192F20000100000001 /* MessageActionPresenter.swift */; };
 		A7TS00102F20000100000002 /* ThreadSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7TS00102F20000100000001 /* ThreadSummaryView.swift */; };
-		1F0EED0000000000000000C4 /* FeedPostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000C3 /* FeedPostView.swift */; };
-		1F0EED0000000000000000D2 /* FeedCommentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0EED0000000000000000D1 /* FeedCommentView.swift */; };
 		AA0001020000000000000001 /* PhotoLibrarySaving.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001010000000000000001 /* PhotoLibrarySaving.swift */; };
 		AA0002020000000000000002 /* MockPhotoLibrarySaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002010000000000000002 /* MockPhotoLibrarySaver.swift */; };
 		AA0003020000000000000003 /* MediaPreviewModelSaveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0003010000000000000003 /* MediaPreviewModelSaveTests.swift */; };
@@ -874,8 +874,6 @@
 		1ABE07E11F0D924700D36361 /* Strings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
 		1D4EE843291EF9E000ED2010 /* SwarmCreation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwarmCreation.swift; sourceTree = "<group>"; };
 		1D4EE84C29252AD000ED2010 /* SwarmCreationUIModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwarmCreationUIModel.swift; sourceTree = "<group>"; };
-		1F0EED0000000000000000A3 /* FeedCreationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedCreationView.swift; sourceTree = "<group>"; };
-		1F0EED0000000000000000A1 /* FeedCreationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedCreationModel.swift; sourceTree = "<group>"; };
 		1DE9358D291B119700E426CF /* SwarmCreationUI.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SwarmCreationUI.swift; sourceTree = "<group>"; };
 		1DE93590291B119700E426CF /* SwarmCreationViewController.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = SwarmCreationViewController.storyboard; sourceTree = "<group>"; };
 		1DE93591291B119700E426CF /* SwarmCreationViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SwarmCreationViewController.swift; sourceTree = "<group>"; };
@@ -884,6 +882,13 @@
 		1DF75AC1296E09240055EA87 /* Button+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Button+Helpers.swift"; sourceTree = "<group>"; };
 		1DF75AC3296E0A940055EA87 /* View+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Helpers.swift"; sourceTree = "<group>"; };
 		1DF75AC5296E0C2A0055EA87 /* AddMoreParticipantsInSwarm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddMoreParticipantsInSwarm.swift; sourceTree = "<group>"; };
+		1F0EED0000000000000000A1 /* FeedCreationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedCreationModel.swift; sourceTree = "<group>"; };
+		1F0EED0000000000000000A3 /* FeedCreationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedCreationView.swift; sourceTree = "<group>"; };
+		1F0EED0000000000000000A5 /* FeedCreationModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedCreationModelTests.swift; sourceTree = "<group>"; };
+		1F0EED0000000000000000B3 /* FeedTimelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedTimelineTests.swift; sourceTree = "<group>"; };
+		1F0EED0000000000000000C1 /* FeedPostVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPostVM.swift; sourceTree = "<group>"; };
+		1F0EED0000000000000000C3 /* FeedPostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPostView.swift; sourceTree = "<group>"; };
+		1F0EED0000000000000000D1 /* FeedCommentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedCommentView.swift; sourceTree = "<group>"; };
 		26001BDA2D6FF5F6009A8E23 /* Video+Helpers.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Video+Helpers.swift"; sourceTree = "<group>"; };
 		26001BDF2D78E198009A8E23 /* libpjsua.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libpjsua.xcframework; path = ../xcframework/libpjsua.xcframework; sourceTree = "<group>"; };
 		26001BE02D78E198009A8E23 /* libsrtp.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libsrtp.xcframework; path = ../xcframework/libsrtp.xcframework; sourceTree = "<group>"; };
@@ -1780,7 +1785,6 @@
 		5D11A0000000000000000007 /* ConversationSplitNavigatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationSplitNavigatorTests.swift; sourceTree = "<group>"; };
 		5D11A0000000000000000009 /* SmartListNavigationItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartListNavigationItems.swift; sourceTree = "<group>"; };
 		5D11A000000000000000000B /* SmartListMenuActionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartListMenuActionTests.swift; sourceTree = "<group>"; };
-		1F0EED0000000000000000A5 /* FeedCreationModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedCreationModelTests.swift; sourceTree = "<group>"; };
 		5D11A0000000000000000010 /* NavigationBarItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationBarItems.swift; sourceTree = "<group>"; };
 		5D11A0000000000000000012 /* ConversationTrailingButtonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationTrailingButtonTests.swift; sourceTree = "<group>"; };
 		5D1A0C0DE000000000000001 /* SoundImporter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SoundImporter.swift; sourceTree = "<group>"; };
@@ -1900,14 +1904,12 @@
 		A7MD00102F20000300000003 /* MessageTimeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageTimeView.swift; sourceTree = "<group>"; };
 		A7MG00102F20000300000001 /* MessageGrouping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageGrouping.swift; sourceTree = "<group>"; };
 		A7MG00102F20000300000003 /* MessageGroupingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageGroupingTests.swift; sourceTree = "<group>"; };
-		1F0EED0000000000000000B3 /* FeedTimelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedTimelineTests.swift; sourceTree = "<group>"; };
 		A7MG00102F20000300000005 /* ReactionsContainerModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReactionsContainerModelTests.swift; sourceTree = "<group>"; };
 		A7MM00102F20000100000001 /* MessageModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageModelTests.swift; sourceTree = "<group>"; };
 		A7RR00152F20000100000001 /* ConversationReadReceiptsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationReadReceiptsTests.swift; sourceTree = "<group>"; };
 		A7TH00102F20000100000001 /* MessageThreads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageThreads.swift; sourceTree = "<group>"; };
 		A7TH00102F20000100000003 /* MessageThreadsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageThreadsTests.swift; sourceTree = "<group>"; };
 		A7TL00102F20000100000001 /* MessageTimelineVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageTimelineVM.swift; sourceTree = "<group>"; };
-		1F0EED0000000000000000C1 /* FeedPostVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPostVM.swift; sourceTree = "<group>"; };
 		A7TL00112F20000100000001 /* MessageTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageTimelineView.swift; sourceTree = "<group>"; };
 		A7TL00142F20000100000001 /* ConversationLoadingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationLoadingTests.swift; sourceTree = "<group>"; };
 		A7TL00152F20000100000001 /* ConversationTextSendingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationTextSendingTests.swift; sourceTree = "<group>"; };
@@ -1916,8 +1918,6 @@
 		A7TL00182F20000100000001 /* MessageActionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageActionHandler.swift; sourceTree = "<group>"; };
 		A7TL00192F20000100000001 /* MessageActionPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageActionPresenter.swift; sourceTree = "<group>"; };
 		A7TS00102F20000100000001 /* ThreadSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadSummaryView.swift; sourceTree = "<group>"; };
-		1F0EED0000000000000000C3 /* FeedPostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPostView.swift; sourceTree = "<group>"; };
-		1F0EED0000000000000000D1 /* FeedCommentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedCommentView.swift; sourceTree = "<group>"; };
 		AA0001010000000000000001 /* PhotoLibrarySaving.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibrarySaving.swift; sourceTree = "<group>"; };
 		AA0002010000000000000002 /* MockPhotoLibrarySaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPhotoLibrarySaver.swift; sourceTree = "<group>"; };
 		AA0003010000000000000003 /* MediaPreviewModelSaveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPreviewModelSaveTests.swift; sourceTree = "<group>"; };
@@ -5153,7 +5153,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 0;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = MSHYCBXK85;
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
@@ -5170,7 +5170,7 @@
 					"@executable_path/Frameworks",
 				);
 				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/../fat/lib";
-				MARKETING_VERSION = 4.22;
+				MARKETING_VERSION = 4.23;
 				OTHER_CFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.savoirfairelinux.ring;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -5197,7 +5197,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 0;
 				DEVELOPMENT_TEAM = "";
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -5213,7 +5213,7 @@
 					"@executable_path/Frameworks",
 				);
 				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/../fat/lib";
-				MARKETING_VERSION = 4.22;
+				MARKETING_VERSION = 4.23;
 				OTHER_CFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.savoirfairelinux.ring;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -5393,7 +5393,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 0;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = MSHYCBXK85;
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
@@ -5415,7 +5415,7 @@
 					"@executable_path/Frameworks",
 				);
 				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/../fat/lib";
-				MARKETING_VERSION = 4.22;
+				MARKETING_VERSION = 4.23;
 				OTHER_CFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.savoirfairelinux.ring;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -5986,7 +5986,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 0;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = MSHYCBXK85;
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
@@ -6003,7 +6003,7 @@
 					"@executable_path/Frameworks",
 				);
 				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/../fat/lib";
-				MARKETING_VERSION = 4.22;
+				MARKETING_VERSION = 4.23;
 				OTHER_CFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.savoirfairelinux.ring;
 				PRODUCT_NAME = "$(TARGET_NAME)";
