@@ -110,9 +110,17 @@ class ConversationContentVM: ObservableObject {
         self.messagePane.composer.subscribeBestName(bestName: bestName)
     }
 
+    var syncTitle: String {
+        return isFeed ? L10n.Feed.syncingTitle : L10n.Conversation.syncingTitle
+    }
+
+    private var isFeed: Bool {
+        return conversation?.type == .feed
+    }
+
     func updateSyncMessageIfNeeded() {
         if name.isEmpty { return }
-        self.syncMessage = L10n.Conversation.synchronizationMessage(name)
+        self.syncMessage = isFeed ? L10n.Feed.syncingMessage(name) : L10n.Conversation.synchronizationMessage(name)
     }
 
     func sendRequest() {

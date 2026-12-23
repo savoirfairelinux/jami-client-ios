@@ -55,12 +55,7 @@ extension ConversationDestructiveAction {
         case .removeContact:
             return L10n.Swarm.removeContact
         case .removeConversation:
-            switch ConversationRemovalPresentation(for: conversation) {
-            case .remove:
-                return L10n.Swarm.removeConversation
-            case .leave:
-                return L10n.Swarm.leaveConversation
-            }
+            return ConversationRemovalPresentation(for: conversation).title
         }
     }
 
@@ -77,12 +72,7 @@ extension ConversationDestructiveAction {
             if conversation.isCoredialog() {
                 return L10n.Alerts.confirmRemoveOneToOneConversation
             }
-            switch ConversationRemovalPresentation(for: conversation) {
-            case .remove:
-                return L10n.Alerts.confirmDeleteConversation
-            case .leave:
-                return L10n.Alerts.confirmLeaveConversation
-            }
+            return ConversationRemovalPresentation(for: conversation).confirmationMessage
         }
     }
 
@@ -93,12 +83,7 @@ extension ConversationDestructiveAction {
         case .removeContact:
             return L10n.Global.remove
         case .removeConversation:
-            switch ConversationRemovalPresentation(for: conversation) {
-            case .remove:
-                return L10n.Global.remove
-            case .leave:
-                return L10n.Global.leave
-            }
+            return ConversationRemovalPresentation(for: conversation).confirmationButtonTitle
         }
     }
 
@@ -109,12 +94,7 @@ extension ConversationDestructiveAction {
         case .removeContact:
             return L10n.Global.remove
         case .removeConversation:
-            switch ConversationRemovalPresentation(for: conversation) {
-            case .remove:
-                return L10n.Actions.deleteAction
-            case .leave:
-                return L10n.Global.leave
-            }
+            return ConversationRemovalPresentation(for: conversation).swipeActionTitle
         }
     }
 
@@ -125,12 +105,7 @@ extension ConversationDestructiveAction {
         case .removeContact:
             return "person.crop.circle.badge.minus"
         case .removeConversation:
-            switch ConversationRemovalPresentation(for: conversation) {
-            case .remove:
-                return "trash"
-            case .leave:
-                return "arrow.right.circle"
-            }
+            return ConversationRemovalPresentation(for: conversation).icon
         }
     }
 }
@@ -138,11 +113,80 @@ extension ConversationDestructiveAction {
 private enum ConversationRemovalPresentation {
     case remove
     case leave
+    case unsubscribe
+    case removeFeed
 
     init(for conversation: ConversationModel) {
-        self = conversation.isSip() || conversation.isDialog() || conversation.isOnlyLocalParticipant()
-            ? .remove
-            : .leave
+        switch conversation.type {
+        case .feed where conversation.isSynchronizing:
+            // Member roles are unknown until the feed is synchronized.
+            self = .remove
+        case .feed:
+            self = conversation.getLocalParticipants()?.role == .admin ? .removeFeed : .unsubscribe
+        default:
+            self = conversation.isSip() || conversation.isDialog() || conversation.isOnlyLocalParticipant()
+                ? .remove
+                : .leave
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .remove:
+            return L10n.Swarm.removeConversation
+        case .leave:
+            return L10n.Swarm.leaveConversation
+        case .unsubscribe:
+            return L10n.Swarm.unsubscribe
+        case .removeFeed:
+            return L10n.Swarm.removeFeed
+        }
+    }
+
+    var confirmationMessage: String {
+        switch self {
+        case .remove:
+            return L10n.Alerts.confirmDeleteConversation
+        case .leave:
+            return L10n.Alerts.confirmLeaveConversation
+        case .unsubscribe:
+            return L10n.Alerts.confirmUnsubscribe
+        case .removeFeed:
+            return L10n.Alerts.confirmRemoveFeed
+        }
+    }
+
+    var confirmationButtonTitle: String {
+        switch self {
+        case .remove, .removeFeed:
+            return L10n.Global.remove
+        case .leave:
+            return L10n.Global.leave
+        case .unsubscribe:
+            return L10n.Swarm.unsubscribe
+        }
+    }
+
+    var swipeActionTitle: String {
+        switch self {
+        case .remove, .removeFeed:
+            return L10n.Actions.deleteAction
+        case .leave:
+            return L10n.Global.leave
+        case .unsubscribe:
+            return L10n.Swarm.unsubscribe
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .remove, .removeFeed:
+            return "trash"
+        case .leave:
+            return "arrow.right.circle"
+        case .unsubscribe:
+            return "minus.circle"
+        }
     }
 }
 

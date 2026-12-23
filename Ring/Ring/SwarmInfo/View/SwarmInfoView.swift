@@ -55,25 +55,25 @@ enum SwarmProfileAction: Hashable {
         }
     }
 
-    func accessibilityLabel(for profileName: String, isGroup: Bool) -> String {
+    func accessibilityLabel(for profileName: String, kind: ConversationProfileKind) -> String {
         switch self {
         case .audioCall:
             return L10n.Accessibility.conversationStartVoiceCall(profileName)
         case .videoCall:
             return L10n.Accessibility.conversationStartVideoCall(profileName)
         case .editProfile:
-            return isGroup ? L10n.ProfileEditor.editGroup : L10n.ProfileEditor.editContact
+            return kind.editTitle
         case .addParticipant:
             return L10n.Swarm.inviteMembers
         }
     }
 
-    func accessibilityHint(isGroup: Bool) -> String {
+    func accessibilityHint(kind: ConversationProfileKind) -> String {
         switch self {
         case .audioCall, .videoCall, .addParticipant:
             return ""
         case .editProfile:
-            return isGroup ? L10n.ProfileEditor.editGroupHint : L10n.ProfileEditor.editContactHint
+            return kind.editHint
         }
     }
 }
@@ -483,8 +483,8 @@ private extension SwarmInfoView {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(action.accessibilityLabel(for: viewModel.title,
-                                                      isGroup: viewModel.isGroupProfile))
-        .accessibilityHint(action.accessibilityHint(isGroup: viewModel.isGroupProfile))
+                                                      kind: viewModel.conversation.profileKind))
+        .accessibilityHint(action.accessibilityHint(kind: viewModel.conversation.profileKind))
     }
 
     func perform(_ action: SwarmProfileAction) {

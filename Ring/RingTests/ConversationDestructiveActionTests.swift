@@ -76,4 +76,37 @@ final class ConversationDestructiveActionTests: XCTestCase {
         XCTAssertEqual(ConversationDestructiveAction.removeConversation.title(for: conversation), L10n.Swarm.removeConversation)
         XCTAssertEqual(ConversationDestructiveAction.removeConversation.confirmationMessage(for: conversation), L10n.Alerts.confirmDeleteConversation)
     }
+
+    private func createFeed(localRole: ParticipantRole, isSynchronizing: Bool = false) -> ConversationModel {
+        var owner = ConversationParticipant(jamiId: jamiId1, isLocal: localRole == .admin)
+        owner.role = .admin
+        var subscriber = ConversationParticipant(jamiId: jamiId2, isLocal: localRole != .admin)
+        subscriber.role = .member
+        var info = ConversationInfo(type: .feed)
+        info.participants = [owner, subscriber]
+        info.isSynchronizing = isSynchronizing
+        return ConversationModel(id: conversationId1, accountId: accountId1, info: info)
+    }
+
+    func testSubscriberUnsubscribesFromAFeed() {
+        let feed = createFeed(localRole: .member)
+
+        XCTAssertEqual(ConversationDestructiveAction.availableActions(for: feed), [.removeConversation])
+        XCTAssertEqual(ConversationDestructiveAction.removeConversation.title(for: feed), L10n.Swarm.unsubscribe)
+        XCTAssertEqual(ConversationDestructiveAction.removeConversation.confirmationMessage(for: feed), L10n.Alerts.confirmUnsubscribe)
+    }
+
+    func testSynchronizingFeedIsRemovedWithoutAssumingTheRole() {
+        let feed = createFeed(localRole: .member, isSynchronizing: true)
+
+        XCTAssertEqual(ConversationDestructiveAction.removeConversation.title(for: feed), L10n.Swarm.removeConversation)
+        XCTAssertEqual(ConversationDestructiveAction.removeConversation.confirmationMessage(for: feed), L10n.Alerts.confirmDeleteConversation)
+    }
+
+    func testOwnerRemovesAFeed() {
+        let feed = createFeed(localRole: .admin)
+
+        XCTAssertEqual(ConversationDestructiveAction.removeConversation.title(for: feed), L10n.Swarm.removeFeed)
+        XCTAssertEqual(ConversationDestructiveAction.removeConversation.confirmationMessage(for: feed), L10n.Alerts.confirmRemoveFeed)
+    }
 }

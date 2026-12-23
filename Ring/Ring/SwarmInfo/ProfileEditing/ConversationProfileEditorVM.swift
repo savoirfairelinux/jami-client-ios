@@ -18,6 +18,45 @@
 
 import UIKit
 
+enum ConversationProfileKind {
+    case contact
+    case group
+    case feed
+
+    var editTitle: String {
+        switch self {
+        case .contact:
+            return L10n.ProfileEditor.editContact
+        case .group:
+            return L10n.ProfileEditor.editGroup
+        case .feed:
+            return L10n.ProfileEditor.editFeed
+        }
+    }
+
+    var editHint: String {
+        switch self {
+        case .contact:
+            return L10n.ProfileEditor.editContactHint
+        case .group:
+            return L10n.ProfileEditor.editGroupHint
+        case .feed:
+            return L10n.ProfileEditor.editFeedHint
+        }
+    }
+
+    var namePlaceholder: String {
+        switch self {
+        case .contact:
+            return L10n.ProfileEditor.contactNamePlaceholder
+        case .group:
+            return L10n.ProfileEditor.groupNamePlaceholder
+        case .feed:
+            return L10n.FeedCreation.namePlaceholder
+        }
+    }
+}
+
 final class ConversationProfileEditorVM: ObservableObject {
     @Published var name: String
     @Published var description: String
@@ -84,11 +123,11 @@ final class ConversationProfileEditorVM: ObservableObject {
     }
 
     var navigationTitle: String {
-        isSwarm ? L10n.ProfileEditor.editGroup : L10n.ProfileEditor.editContact
+        conversation.profileKind.editTitle
     }
 
     var namePlaceholder: String {
-        isSwarm ? L10n.ProfileEditor.groupNamePlaceholder : L10n.ProfileEditor.contactNamePlaceholder
+        conversation.profileKind.namePlaceholder
     }
 
     var hasChanges: Bool {

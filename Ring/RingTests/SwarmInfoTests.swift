@@ -293,22 +293,22 @@ final class SwarmInfoTests: XCTestCase {
     }
 
     func testEditActionLabelStandsAloneWithoutTheHint() {
-        XCTAssertEqual(SwarmProfileAction.editProfile.accessibilityLabel(for: title1, isGroup: true),
+        XCTAssertEqual(SwarmProfileAction.editProfile.accessibilityLabel(for: title1, kind: .group),
                        L10n.ProfileEditor.editGroup)
-        XCTAssertEqual(SwarmProfileAction.editProfile.accessibilityLabel(for: title1, isGroup: false),
+        XCTAssertEqual(SwarmProfileAction.editProfile.accessibilityLabel(for: title1, kind: .contact),
                        L10n.ProfileEditor.editContact)
     }
 
     func testEditActionHintDistinguishesGroupFromContact() {
-        XCTAssertEqual(SwarmProfileAction.editProfile.accessibilityHint(isGroup: true),
+        XCTAssertEqual(SwarmProfileAction.editProfile.accessibilityHint(kind: .group),
                        L10n.ProfileEditor.editGroupHint)
-        XCTAssertEqual(SwarmProfileAction.editProfile.accessibilityHint(isGroup: false),
+        XCTAssertEqual(SwarmProfileAction.editProfile.accessibilityHint(kind: .contact),
                        L10n.ProfileEditor.editContactHint)
     }
 
     func testCallActionsHaveNoAccessibilityHint() {
-        XCTAssertTrue(SwarmProfileAction.audioCall.accessibilityHint(isGroup: true).isEmpty)
-        XCTAssertTrue(SwarmProfileAction.videoCall.accessibilityHint(isGroup: false).isEmpty)
+        XCTAssertTrue(SwarmProfileAction.audioCall.accessibilityHint(kind: .group).isEmpty)
+        XCTAssertTrue(SwarmProfileAction.videoCall.accessibilityHint(kind: .contact).isEmpty)
     }
 
     func testWhitespaceOnlyTitleFallsBackToParticipantNames() {
@@ -320,6 +320,12 @@ final class SwarmInfoTests: XCTestCase {
         swarmInfo.title.accept("   ")
 
         XCTAssertEqual(swarmInfo.finalTitle.value, derivedTitle)
+    }
+
+    func testTypeFollowsTheConversation() {
+        let conversation = ConversationModel(id: conversationId1, accountId: accountId1, info: ConversationInfo(type: .feed))
+
+        XCTAssertEqual(SwarmInfo(injectionBag: injectionBag, conversation: conversation).type.value, .feed)
     }
 
     func testSurroundingWhitespaceIsStrippedFromTitle() {

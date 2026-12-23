@@ -317,6 +317,7 @@ class SwarmInfo: SwarmInfoProtocol, Identifiable {
             Self.accept(info.title, to: self.title)
             Self.accept(info.description, to: self.description)
         }
+        Self.accept(info.type, to: self.type)
         Self.accept(info.preferences.color, to: self.color)
         Self.accept(info.preferences.symbol, to: self.symbol)
         let members = Set(info.participants.map { ParticipantData(jamiId: $0.jamiId, role: $0.role) })
