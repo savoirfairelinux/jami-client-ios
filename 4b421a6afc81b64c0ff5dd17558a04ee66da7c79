@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0181308_a62e5419",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/ReactionActions.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-23T16:01:44Z",
+      "side": 1,
+      "message": "[warning] Line 107: 🟡 `reactionsUpdated` clears all pending additions for the message, including those of other emojis or other users\u0027 reaction updates. An unrelated reaction update arriving right after a like tap would re-enable a double tap before the own like arrives. Consider clearing only when the update contains the local account\u0027s reaction with that emoji.",
+      "revId": "4b421a6afc81b64c0ff5dd17558a04ee66da7c79",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d08e831_7d53304c",
+        "filename": "Ring/Ring/Features/Conversations/Conversation/MessageSwiftUI/ViewModels/ReactionActions.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-23T16:01:44Z",
+      "side": 1,
+      "message": "[warning] Line 108: 🟡 Dedup applies to every emoji added via the picker, not only Like, and the 3s resend window is a heuristic: a failed send is silently dropped for 3s, and a send slower than 3s can be duplicated. Also `pendingAdditions` entries are only cleared in `reactionsUpdated`; if a send fails permanently the entry lingers until `configure`. Acceptable, but consider documenting that this is intentional for all emojis.",
+      "revId": "4b421a6afc81b64c0ff5dd17558a04ee66da7c79",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
