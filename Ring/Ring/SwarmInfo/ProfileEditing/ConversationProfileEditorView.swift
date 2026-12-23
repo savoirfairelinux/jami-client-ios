@@ -160,14 +160,15 @@ struct ProfileDescriptionEditor: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            if text.isEmpty {
-                Text(L10n.ProfileEditor.descriptionPlaceholder)
-                    .foregroundColor(Color(UIColor.placeholderText))
-                    .padding(.leading, Layout.textEditorLineFragmentPadding)
-                    .padding(.top, Layout.textEditorTopInset)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
+            // Removing the placeholder makes the form animate, and iOS 18 then lays out
+            // the text editor on SwiftUI's rendering thread, which crashes.
+            Text(L10n.ProfileEditor.descriptionPlaceholder)
+                .foregroundColor(Color(UIColor.placeholderText))
+                .padding(.leading, Layout.textEditorLineFragmentPadding)
+                .padding(.top, Layout.textEditorTopInset)
+                .opacity(text.isEmpty ? 1 : 0)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
             TextEditor(text: $text)
                 .frame(minHeight: minHeight)
                 .accessibilityLabel(L10n.ProfileEditor.description)
