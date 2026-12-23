@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2b4f13_e28ea4c1",
+        "filename": "Ring/Ring/Features/Conversations/SmartList/SwiftUI/Models/ConversationRowVM.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-23T16:01:05Z",
+      "side": 1,
+      "message": "[warning] Line 497: 🟡 For a feed with no post yet, loadOlderMessages is called on every newMessages emission that contains only unlisted items. Emissions arriving before the page returns will fire overlapping loads. Consider an in-flight flag, reset when the load completes or the feed changes, so it fetches one page at a time.",
+      "revId": "3ae0badd7ae48fe70e3d014d615a47cd0274ea60",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed461364_72b16fc4",
+        "filename": "Ring/RingTests/AvatarProviderTests.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-23T16:01:05Z",
+      "side": 1,
+      "message": "[warning] Line 109: 🟡 Only AvatarProvider is tested. The behaviour change in ConversationRowVM (newest post as last message, ignoring comments and member events, loading older pages, description fallback) has no test. Per AGENTS.md, behaviour changes should come with tests.",
+      "revId": "3ae0badd7ae48fe70e3d014d615a47cd0274ea60",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0206ae_a6f9c62d",
+        "filename": "Ring/jamiShareExtension/AdapterService.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-23T16:01:05Z",
+      "side": 1,
+      "message": "[warning] Line 463: 🟡 `feedMode \u003d 5` is a magic number duplicated from the daemon\u0027s conversation mode enum. The extension\u0027s feed symbol string is also duplicated in ShareView. Reference the shared mode definition if the extension can import it, or at least note which enum value it mirrors. A feed without a title also falls through to the member-based path and is not tagged `.feed`.",
+      "revId": "3ae0badd7ae48fe70e3d014d615a47cd0274ea60",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
