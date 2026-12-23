@@ -79,4 +79,16 @@ final class ConversationsViewModelCategoryTests: XCTestCase {
         XCTAssertEqual(viewModel.category, .groups)
         XCTAssertEqual(viewModel.filteredConversations.map(\.id), [groupRow.id])
     }
+
+    func testSearchFindsAFeedWithOnlyItsOwnerByName() {
+        var info = ConversationInfo(type: .feed)
+        info.title = "Trail notes"
+        info.setParticipants(from: [["uri": "owner"]], accountURI: "owner")
+        groupRow.conversation = ConversationModel(info: info)
+        groupRow.swarmInfo = SwarmInfo(injectionBag: injectionBag, conversation: groupRow.conversation)
+
+        XCTAssertTrue(groupRow.matches("trail"))
+        XCTAssertTrue(groupRow.matches("owner"))
+        XCTAssertFalse(groupRow.matches("recipes"))
+    }
 }

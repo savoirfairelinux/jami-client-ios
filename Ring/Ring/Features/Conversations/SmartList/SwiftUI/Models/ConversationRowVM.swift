@@ -204,8 +204,8 @@ class ConversationRowVM: ObservableObject, Identifiable {
     }
 
     func matches(_ searchQuery: String) -> Bool {
-        let isSelfConversation = self.model().isOnlyLocalParticipant()
-        if isSelfConversation {
+        if self.model().isOnlyLocalParticipant() {
+            if self.swarmInfo?.contains(searchQuery: searchQuery) == true { return true }
             let localJamiId = self.model().getLocalParticipants()?.jamiId ?? ""
             let registeredName = self.accountService.getAccount(fromAccountId: self.model().accountId)?.registeredName ?? ""
             return localJamiId.containsCaseInsensitive(string: searchQuery) ||
