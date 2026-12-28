@@ -135,7 +135,11 @@ struct FileTransferSettingsView: View {
                         Spacer()
                         TextFieldWithDoneButton(
                             text: $model.downloadLimit,
-                            onEditingChanged: { _ in },
+                            onEditingChanged: { isEditing in
+                                if !isEditing {
+                                    model.saveDownloadLimit()
+                                }
+                            },
                             onDone: {
                                 model.saveDownloadLimit()
                                 UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
@@ -151,6 +155,9 @@ struct FileTransferSettingsView: View {
                     .accessibilityLabel(L10n.GeneralSettings.acceptTransferLimit)
                 }
             }
+        }
+        .onDisappear {
+            model.saveDownloadLimit()
         }
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitle(L10n.GeneralSettings.fileTransfer)

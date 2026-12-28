@@ -60,4 +60,35 @@ class AccountSettingsTests: XCTestCase {
         XCTAssertFalse(AccountSettings.isValidStunServer(":3478"))
         XCTAssertFalse(AccountSettings.isValidStunServer("\(testHost):0:0"))
     }
+
+    func testSanitizedDownloadLimitClampsAndPreservesFallbackOnInvalidInput() {
+        XCTAssertEqual(GeneralSettings.sanitizedDownloadLimit(from: "0", fallback: 20), 0)
+        XCTAssertEqual(GeneralSettings.sanitizedDownloadLimit(from: "20", fallback: 50), 20)
+        XCTAssertEqual(GeneralSettings.sanitizedDownloadLimit(from: " 150 ", fallback: 20), 150)
+        XCTAssertEqual(GeneralSettings.sanitizedDownloadLimit(from: "", fallback: 20), 20)
+        XCTAssertEqual(GeneralSettings.sanitizedDownloadLimit(from: "-5", fallback: 20), 20)
+        XCTAssertEqual(GeneralSettings.sanitizedDownloadLimit(from: "abc", fallback: 20), 20)
+        XCTAssertEqual(GeneralSettings.sanitizedDownloadLimit(from: "99999999999999999999", fallback: 20), 20)
+        XCTAssertEqual(GeneralSettings.sanitizedDownloadLimit(from: String(Int.max), fallback: 20),
+                       GeneralSettings.maxAcceptTransferLimitMB)
+    }
+
+    func testShouldAutoAcceptTransferHandlesLimitsAndOverflow() {
+        let megabyte = 1024 * 1024
+        XCTAssertFalse(ConversationsManager.shouldAutoAcceptTransfer(enabled: false, limitMB: 0, fileSize: 0))
+        XCTAssertTrue(ConversationsManager.shouldAutoAcceptTransfer(enabled: true, limitMB: 0, fileSize: Int.max))
+        XCTAssertTrue(ConversationsManager.shouldAutoAcceptTransfer(enabled: true, limitMB: 20, fileSize: 0))
+        XCTAssertTrue(ConversationsManager.shouldAutoAcceptTransfer(enabled: true, limitMB: 20, fileSize: 20 * megabyte))
+        XCTAssertFalse(ConversationsManager.shouldAutoAcceptTransfer(enabled: true, limitMB: 20, fileSize: 20 * megabyte + 1))
+        XCTAssertFalse(ConversationsManager.shouldAutoAcceptTransfer(enabled: true, limitMB: -1, fileSize: 0))
+        XCTAssertTrue(ConversationsManager.shouldAutoAcceptTransfer(enabled: true, limitMB: Int.max, fileSize: 500 * megabyte))
+    }
+
+    func testResolvedTransferStatusHandlesZeroByteFiles() {
+        XCTAssertEqual(ConversationsManager.resolvedTransferStatus(transferInfoAvailable: false, progress: 0, totalSize: 0), .awaiting)
+        XCTAssertEqual(ConversationsManager.resolvedTransferStatus(transferInfoAvailable: true, progress: 0, totalSize: 0), .success)
+        XCTAssertEqual(ConversationsManager.resolvedTransferStatus(transferInfoAvailable: false, progress: 0, totalSize: 100), .awaiting)
+        XCTAssertEqual(ConversationsManager.resolvedTransferStatus(transferInfoAvailable: true, progress: 50, totalSize: 100), .ongoing)
+        XCTAssertEqual(ConversationsManager.resolvedTransferStatus(transferInfoAvailable: true, progress: 100, totalSize: 100), .success)
+    }
 }
