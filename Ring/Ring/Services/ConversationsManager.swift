@@ -694,12 +694,21 @@ extension ConversationsManager {
         }
     }
 
+    static func transferStatus(fileExists: Bool, progress: Int, totalSize: Int) -> DataTransferStatus {
+        // An empty file has no progress, so only its presence tells that it is completed.
+        if fileExists && progress >= totalSize {
+            return .success
+        }
+        return progress == 0 ? .awaiting : .ongoing
+    }
+
     func updateTransferInfoIfNeed(newMessage: inout MessageModel, conversationId: String, accountId: String) {
         guard let account = self.accountsService.getAccount(fromAccountId: accountId) else { return }
         if newMessage.type == .fileTransfer {
-            let progress = self.dataTransferService.getTransferProgress(withId: newMessage.daemonId, accountId: accountId, conversationId: conversationId)
-            let transferStatus: DataTransferStatus = progress == 0 ? .awaiting
-                : progress == newMessage.totalSize ? .success : .ongoing
+            let info = self.dataTransferService.dataTransferInfo(withId: newMessage.daemonId, accountId: accountId, conversationId: conversationId)
+            let transferStatus = Self.transferStatus(fileExists: info?.path.map { FileManager.default.fileExists(atPath: $0) } ?? false,
+                                                     progress: Int(info?.bytesProgress ?? 0),
+                                                     totalSize: newMessage.totalSize)
             newMessage = newMessage.updating { $0.transferStatus = transferStatus }
             if newMessage.transferStatus == .awaiting &&
                 (isDownloadingEnabled(for: newMessage.totalSize) || newMessage.authorId == account.jamiId) {
