@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f707706_b03a03a4",
+        "filename": "Ring/Ring/Services/Video/VideoPipeline.swift",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T16:59:40Z",
+      "side": 1,
+      "message": "[warning] Line 105: 🟡 The fallback is always `.preferred`, but `setCaptureSize` silently rejects sizes absent from `offeredSizes`. If a device offers VGA but not 720p and its saved size is no longer supported, this leaves the stale setting in libjami instead of replacing it. Choose an offered fallback (for example, the offered size closest to 720p) so registration cannot retain an unsupported size.",
+      "revId": "4efe0d871c3d43d1174c7705f8e905166b0e1124",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
