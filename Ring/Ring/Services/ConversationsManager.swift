@@ -42,9 +42,6 @@ class ConversationsManager {
     private let disposeBag = DisposeBag()
     private let textPlainMIMEType = "text/plain"
     private let geoLocationMIMEType = "application/geo"
-    private var maxSizeForAutoaccept: Int {
-        return UserDefaults.standard.integer(forKey: acceptTransferLimitKey) * 1024 * 1024
-    }
     private let appState = PublishRelay<ServiceEventType>()
     private var pendingCallBackgroundTask: UIBackgroundTaskIdentifier = .invalid
     private let postCallSyncTimeout: TimeInterval = 3
@@ -694,15 +691,30 @@ extension ConversationsManager {
         }
     }
 
+    static func resolvedTransferStatus(transferInfoAvailable: Bool, progress: Int, totalSize: Int) -> DataTransferStatus {
+        guard transferInfoAvailable else {
+            return .awaiting
+        }
+        if totalSize == 0 {
+            return .success
+        }
+        if progress == 0 {
+            return .awaiting
+        }
+        return progress >= totalSize ? .success : .ongoing
+    }
+
     func updateTransferInfoIfNeed(newMessage: inout MessageModel, conversationId: String, accountId: String) {
         guard let account = self.accountsService.getAccount(fromAccountId: accountId) else { return }
         if newMessage.type == .fileTransfer {
-            let progress = self.dataTransferService.getTransferProgress(withId: newMessage.daemonId, accountId: accountId, conversationId: conversationId)
-            let transferStatus: DataTransferStatus = progress == 0 ? .awaiting
-                : progress == newMessage.totalSize ? .success : .ongoing
+            let transferInfo = self.dataTransferService.dataTransferInfo(withId: newMessage.daemonId, accountId: accountId, conversationId: conversationId)
+            let progress = transferInfo.map { Int($0.bytesProgress) } ?? 0
+            let transferStatus = Self.resolvedTransferStatus(transferInfoAvailable: transferInfo != nil,
+                                                             progress: progress,
+                                                             totalSize: newMessage.totalSize)
             newMessage = newMessage.updating { $0.transferStatus = transferStatus }
             if newMessage.transferStatus == .awaiting &&
-                (isDownloadingEnabled(for: newMessage.totalSize) || newMessage.authorId == account.jamiId) {
+                (self.isDownloadingEnabled(for: newMessage.totalSize) || newMessage.authorId == account.jamiId) {
                 var filename = ""
                 self.dataTransferService.downloadFile(withId: newMessage.daemonId,
                                                       interactionID: newMessage.id,
@@ -710,7 +722,6 @@ extension ConversationsManager {
                                                       conversationID: conversationId)
             }
         }
-
     }
 
     func conversationLoaded(conversationId: String, accountId: String, messages: [SwarmMessageWrap], requestId: Int) {
@@ -730,13 +741,27 @@ extension ConversationsManager {
         self.conversationService.messageUpdated(conversationId: conversationId, accountId: accountId, message: message, localJamiId: jamiId)
     }
 
-    func isDownloadingEnabled(for size: Int) -> Bool {
-        if !UserDefaults.standard.bool(forKey: automaticDownloadFilesKey) {
+    static func shouldAutoAcceptTransfer(enabled: Bool, limitMB: Int, fileSize: Int) -> Bool {
+        guard enabled else {
             return false
         }
+        if limitMB == 0 {
+            return true
+        }
+        guard limitMB > 0, fileSize >= 0 else {
+            return false
+        }
+        let (limitBytes, overflow) = limitMB.multipliedReportingOverflow(by: 1024 * 1024)
+        if overflow {
+            return true
+        }
+        return fileSize <= limitBytes
+    }
 
-        if maxSizeForAutoaccept == 0 { return true}
-        return Int(size) <= maxSizeForAutoaccept
+    func isDownloadingEnabled(for size: Int) -> Bool {
+        return Self.shouldAutoAcceptTransfer(enabled: UserDefaults.standard.bool(forKey: automaticDownloadFilesKey),
+                                             limitMB: UserDefaults.standard.integer(forKey: acceptTransferLimitKey),
+                                             fileSize: size)
     }
 
     func newInteraction(conversationId: String, accountId: String, message: SwarmMessageWrap) {

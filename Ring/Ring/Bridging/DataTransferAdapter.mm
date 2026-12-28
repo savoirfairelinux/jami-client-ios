@@ -92,8 +92,8 @@ static id <DataTransferAdapterDelegate> _delegate;
                                          accountId:(NSString*)accountId
                                           withInfo:(NSDataTransferInfo*)info {
     std::string filePath;
-    int64_t size;
-    int64_t progress;
+    int64_t size = 0;
+    int64_t progress = 0;
     auto error = (NSDataTransferError)fileTransferInfo(std::string([accountId UTF8String]), std::string([info.conversationId UTF8String]), std::string([fileId UTF8String]), filePath, size, progress);
     info.totalSize = size;
     info.bytesProgress = progress;
