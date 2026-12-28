@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1996c0f3_46b76168",
+        "filename": "Ring/Ring/Resources/de.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T08:25:35Z",
+      "side": 1,
+      "message": "[warning] Line 393: 🟡 This replaces the existing German ringing and connecting statuses with English in the call header. The same regression affects many other locales, including Spanish and French. Preserve the existing translations (and localized `calls.calling` values) when updating the source wording.",
+      "revId": "140e09e06ddddbb424315cbf645de1cf2fd0a279",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6772cdc_98edc586",
+        "filename": "Ring/Ring/Resources/es.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T08:25:35Z",
+      "side": 1,
+      "message": "[warning] Line 177: 🟡 “Alimentación” means nutrition or power supply, not a feed; Spanish users cannot identify the feed filter. Use a contextual translation such as “Canales”, consistent with the feed terminology elsewhere.",
+      "revId": "140e09e06ddddbb424315cbf645de1cf2fd0a279",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff76fa9_40f7474e",
+        "filename": "Ring/Ring/Resources/et.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T08:25:35Z",
+      "side": 1,
+      "message": "[warning] Line 671: 🟡 This says the device\u0027s ringtones are used by default, but the account actually inherits the app\u0027s configured sounds. Translate the fallback as app sounds so users do not mistake which notification settings apply.",
+      "revId": "140e09e06ddddbb424315cbf645de1cf2fd0a279",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad242e9_0feef67f",
+        "filename": "Ring/Ring/Resources/ja.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T08:25:35Z",
+      "side": 1,
+      "message": "[warning] Line 665: 🟡 “スピーカー” means “speaker”, so the settings entry appears to control audio output rather than message sounds and ringtones. Use a sound-settings label such as “サウンド”.",
+      "revId": "140e09e06ddddbb424315cbf645de1cf2fd0a279",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be59c574_10650919",
+        "filename": "Ring/Ring/Resources/ro.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T08:25:35Z",
+      "side": 1,
+      "message": "[warning] Line 251: 🟡 “Răspunde în grup” means “Reply in group”, and the following thread title also says “Group”. This misrepresents where a reply goes, including in one-to-one conversations. Translate both as a thread; `ro_RO` has the same issue.",
+      "revId": "140e09e06ddddbb424315cbf645de1cf2fd0a279",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507f3501_ab96a2d0",
+        "filename": "Ring/Ring/Resources/vi.lproj/Localizable.strings",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T08:25:35Z",
+      "side": 1,
+      "message": "[warning] Line 417: 🟡 “Đổi điện thoại” means “change phone”, not “calling”; pending conference participants are therefore shown an unrelated status. Translate it as a call in progress, and correct the analogous Mongolian value `Зураг` (“picture”).",
+      "revId": "140e09e06ddddbb424315cbf645de1cf2fd0a279",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
