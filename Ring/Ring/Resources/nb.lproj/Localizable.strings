@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "Vil du forlate denne samtalen?";
 "swarm.Leave" = "Gå bort";
 "swarm.newGroup" = "Opprett ny gruppe";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feed.comment" = "Comment";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comments";
+"feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "Gruppenavn";
 "swarm.explanationText" = "Medlemmer kan inviteres når som helst etter at gruppen er opprettet.";
 "swarm.customizeProfile" = "Tilpass gruppeprofil";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Samtaler";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Kontakter";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "Ingen samtaler samsvarer med søket.";
 "smartlist.newContact" = "Ny kontakt";
 "smartlist.newGroup" = "Ny gruppe";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "Invitasjoner mottatt";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "Ingen resultater";
 "smartlist.noConversation" = "Ingen samtaler";
 "smartlist.searchBarPlaceholder" = "Skriv inn navn…";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ slettet en melding";
 "conversation.contactBlocked" = "Kontakt blokkert";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -229,6 +266,8 @@
 "invitations.noInvitations" = "Ingen invitasjoner";
 "invitations.accepted" = "Godkjent";
 "invitations.declined" = "Avslått";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "Blokkert";
 "invitations.list" = "Invitasjoner mottatt";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "Stopp delingen";
 
 // Calls
-"calls.ringing" = "Ringer...";
-"calls.connecting" = "Kobler opp...";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "Samtale fullført";
 "calls.currentCallWith" = "Samtale med";
 "calls.maximize" = "Maksimer";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Tar opp";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Kaller opp";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "Chatter";
 "accountPage.typingIndicator" = "Typindikator";
 "accountPage.typingIndicatorExplanation" = "Angi når meldinger blir skrevet.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Denne Jami-kontoen finnes bare på denne enheten. Kontoen vil gå tapt hvis denne enheten mistes, eller hvis appen avinstalleres. Det anbefales å ta en sikkerhetskopi av denne kontoen.";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "Mottatte invitasjoner: %@ ventende invitasjoner";
 "accessibility.pendingRequestsRowSingular" = "Mottatt invitasjon: %@ ventende invitasjon";
 "accessibility.pendingRequestsRowHint" = "Trykk to ganger for å gå gjennom og svare på invitasjoner du har mottatt";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "Blokker invitasjonsavsender";
 "accessibility.pendingRequestsListRejectInvitation" = "Avslå invitasjon";
 "accessibility.pendingRequestsListAcceptInvitation" = "Godta invitasjon";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "Melding slettet";
 "accessibility.messageBubbleEdited" = "Redigert";
 "accessibility.messageBubbleRead" = "Lest";

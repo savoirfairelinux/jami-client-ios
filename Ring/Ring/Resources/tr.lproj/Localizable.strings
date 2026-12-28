@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "Sohbetten ayrılmak istiyor musun?";
 "swarm.Leave" = "Git.";
 "swarm.newGroup" = "Yeni grup oluştur";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feed.comment" = "Yorum";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comments";
+"feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "Grup adı";
 "swarm.explanationText" = "Grup oluşturulduktan sonra üyeler istenildiği zaman davet edilebilir.";
 "swarm.customizeProfile" = "Grup profilini özelleştir";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Görüşmeler";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Kişiler";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "Aramayla eşleşen görüşme yok.";
 "smartlist.newContact" = "Yeni kişi";
 "smartlist.newGroup" = "Yeni grup";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "Alınan davetler";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "Sonuç yok";
 "smartlist.noConversation" = "Görüşme yok";
 "smartlist.searchBarPlaceholder" = "Ad girin…";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ iletiyi sildi";
 "conversation.contactBlocked" = "Kişi engellendi";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -229,6 +266,8 @@
 "invitations.noInvitations" = "Davetiye yok";
 "invitations.accepted" = "Kabul edildi";
 "invitations.declined" = "Reddedildi";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "Engellendi";
 "invitations.list" = "Alınan davetler";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "Paylaşmayı durdur";
 
 // Calls
-"calls.ringing" = "Çalıyor...";
-"calls.connecting" = "Bağlanıyor...";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "Çağrı sonlandırıldı";
 "calls.currentCallWith" = "İle çağrı yap";
 "calls.maximize" = "En büyük";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Kayıt";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Çaldırılıyor";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "Sohbetler";
 "accountPage.typingIndicator" = "Tipleme göstergesi";
 "accountPage.typingIndicatorExplanation" = "İletilerin ne zaman yazıldığını belirt.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Bu Jami hesabı yalnızca bu aygıtta bulunur. Bu aygıt kaybolursa veya uygulama kaldırılırsa hesap kaybolur. Bu hesabın yedeğini almanız önerilir.";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "Alınan davetler: %@ bekleyen davet";
 "accessibility.pendingRequestsRowSingular" = "Alınan davet: %@ bekleyen davet";
 "accessibility.pendingRequestsRowHint" = "Aldığınız davetleri gözden geçirmek ve yanıtlamak için çift dokunun";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "Davet gönderenini engelle";
 "accessibility.pendingRequestsListRejectInvitation" = "Daveti reddet";
 "accessibility.pendingRequestsListAcceptInvitation" = "Daveti kabul et";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "İleti silindi";
 "accessibility.messageBubbleEdited" = "Düzenlendi";
 "accessibility.messageBubbleRead" = "Okundu";

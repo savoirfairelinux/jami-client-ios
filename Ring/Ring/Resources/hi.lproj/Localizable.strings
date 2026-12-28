@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "क्या आप इस बातचीत को छोड़ना चाहते हैं?";
 "swarm.Leave" = "छोड़ो";
 "swarm.newGroup" = "नया समूह बनाएँ";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feed.comment" = "Comment";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comments";
+"feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "समूह का नाम";
 "swarm.explanationText" = "समूह बनने के बाद सदस्यों को किसी भी समय आमंत्रित किया जा सकता है।";
 "swarm.customizeProfile" = "समूह प्रोफ़ाइल अनुकूलित करें";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "वार्तालाप";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "संपर्क";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "खोज से कोई बातचीत मेल नहीं खाती।";
 "smartlist.newContact" = "नया संपर्क";
 "smartlist.newGroup" = "नया समूह";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "आमंत्रण प्राप्त हुवा";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "कोई परिणाम नहीं";
 "smartlist.noConversation" = "कोई बातचीत नहीं";
 "smartlist.searchBarPlaceholder" = "नाम दर्ज करें…";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ ने एक संदेश हटाया";
 "conversation.contactBlocked" = "संपर्क अवरुद्ध किया गया";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -229,6 +266,8 @@
 "invitations.noInvitations" = "कोई निमंत्रण नहीं";
 "invitations.accepted" = "स्वीकार किया गया";
 "invitations.declined" = "अस्वीकृत";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "ब्लॉक किया गया";
 "invitations.list" = "आमंत्रण प्राप्त हुवा";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "साझा करना बंद";
 
 // Calls
-"calls.ringing" = "बज रहा है...";
-"calls.connecting" = "कनेक्टिंग...";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "कॉल समाप्त";
 "calls.currentCallWith" = "";
 "calls.maximize" = "बड़ा करें";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "चैट";
 "accountPage.typingIndicator" = "टाइपिंग सूचक";
 "accountPage.typingIndicatorExplanation" = "संदेश टाइप किए जाने पर संकेत दें।";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "यह Jami खाता केवल इस डिवाइस पर मौजूद है। यदि यह डिवाइस खो जाता है या अनुप्रयोग अनइंस्टॉल कर दिया जाता है तो खाता खो जाएगा। इस खाते का बैकअप बनाने की अनुशंसा की जाती है।";
@@ -621,10 +662,10 @@
 "generalSettings.enableDonationCampaign" = "दान अभियान सक्षम करें";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "ध्वनि";
 "sounds.messageSound" = "Message sound";
 "sounds.ringtone" = "रिंगटोन";
-"sounds.systemDefault" = "Default";
+"sounds.systemDefault" = "डिफ़ॉल्ट";
 "sounds.none" = "कोई नहीं";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "प्राप्त आमंत्रण: %@ लंबित आमंत्रण";
 "accessibility.pendingRequestsRowSingular" = "प्राप्त आमंत्रण: %@ लंबित आमंत्रण";
 "accessibility.pendingRequestsRowHint" = "आपके द्वारा प्राप्त आमंत्रणों की समीक्षा करने और उत्तर देने के लिए डबल-टैप करें";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "आमंत्रण भेजने वाले को अवरुद्ध करें";
 "accessibility.pendingRequestsListRejectInvitation" = "निमंत्रण अस्वीकार करें";
 "accessibility.pendingRequestsListAcceptInvitation" = "निमंत्रण स्वीकार करें";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "संदेश हटाया गया";
 "accessibility.messageBubbleEdited" = "सम्पादित";
 "accessibility.messageBubbleRead" = "पढ़ा गया";

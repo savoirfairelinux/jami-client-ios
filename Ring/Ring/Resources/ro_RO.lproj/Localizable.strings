@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "Vrei să părăsești această conversație?";
 "swarm.Leave" = "Părăsește";
 "swarm.newGroup" = "Creează un grup nou";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feed.comment" = "Comentariu";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comentarii";
+"feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "Numele grupului";
 "swarm.explanationText" = "Membrii pot fi invitați în orice moment după ce a fost creat grupul.";
 "swarm.customizeProfile" = "Personalizează profilul grupului";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Conversații";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Contacte";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "Încă nu ai conversații.";
 "smartlist.publicDirectoryHint" = "Persoane de pe Jami din afara contactelor tale.";
 "smartlist.jamsDirectoryHint" = "Persoane din organizația ta din afara contactelor tale.";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "Nicio conversație nu corespunde căutării.";
 "smartlist.newContact" = "Contact nou";
 "smartlist.newGroup" = "Grup nou";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "Invitații primite";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "Niciun rezultat";
 "smartlist.noConversation" = "Nicio conversație";
 "smartlist.searchBarPlaceholder" = "Introdu numele…";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ a șters mesajul";
 "conversation.contactBlocked" = "Contact blocat";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Răspunde în grup";
+"conversation.threadTitle" = "Grup";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -229,6 +266,8 @@
 "invitations.noInvitations" = "Nicio invitație";
 "invitations.accepted" = "Acceptat";
 "invitations.declined" = "Refuzat";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "Blocat";
 "invitations.list" = "Invitații primite";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "Oprește distribuirea";
 
 // Calls
-"calls.ringing" = "Sună...";
-"calls.connecting" = "Se conectează...";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "Apel terminat";
 "calls.currentCallWith" = "Apel cu ";
 "calls.maximize" = "Maximizează";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@ în apel";
 "calls.peerRecording" = "Se înregistrează";
 "calls.gridLayout" = "Grilă";
-"calls.calling" = "Sună…";
+"calls.calling" = "Sună";
 "calls.callingParticipants" = "Se apelează (%@)";
 "calls.stopCalling" = "Oprește apelul către %@";
 "calls.participantOptions" = "Opțiuni pentru %@";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "Discuții";
 "accountPage.typingIndicator" = "Indicator de scriere";
 "accountPage.typingIndicatorExplanation" = "Arată că se scrie un mesaj.";
+"accountPage.threadedView" = "Gruparea mesajelor";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Acest cont Jami există doar în acest aparat. Contul va fi pierdut dacă acest aparat este pierdut sau dacă aplicația este dezinstalată. Se recomandă efectuarea unei copii de rezervă a acestui cont.";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "Invitații primite: %@ invitații în așteptare";
 "accessibility.pendingRequestsRowSingular" = "Invitație primită: %@ invitație în așteptare";
 "accessibility.pendingRequestsRowHint" = "Atinge de două ori pentru a examina și a răspunde la invitațiile pe care le-ai primit";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "Blochează expeditorul invitației";
 "accessibility.pendingRequestsListRejectInvitation" = "Refuză invitația";
 "accessibility.pendingRequestsListAcceptInvitation" = "Acceptă invitația";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "Mesaj șters";
 "accessibility.messageBubbleEdited" = "Modificat";
 "accessibility.messageBubbleRead" = "Citit";

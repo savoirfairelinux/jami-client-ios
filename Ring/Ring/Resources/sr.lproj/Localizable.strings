@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "Да ли желите да напустите овај разговор?";
 "swarm.Leave" = "Napusti";
 "swarm.newGroup" = "Kreiraj novu grupu";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feed.comment" = "Comment";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comments";
+"feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "Naziv grupe";
 "swarm.explanationText" = "Članovi mogu biti pozvani u bilo koje vreme nakon što je grupa napravljena.";
 "swarm.customizeProfile" = "Prilagodi profil grupe";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Razgovori";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Kontakti";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "Ниједна преписка не одговара претрази.";
 "smartlist.newContact" = "Novi kontakt";
 "smartlist.newGroup" = "Nova grupa";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "Primljene pozivnice";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "Nema rezultata";
 "smartlist.noConversation" = "Nema razgovora";
 "smartlist.searchBarPlaceholder" = "Unesi ime…";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ obrisao poruku";
 "conversation.contactBlocked" = "Kontakt blokiran";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -229,6 +266,8 @@
 "invitations.noInvitations" = "Nema pozivnica";
 "invitations.accepted" = "Прихваћен";
 "invitations.declined" = "Одбијено";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "Blokiran";
 "invitations.list" = "Primljene pozivnice";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "Prestani da deliš";
 
 // Calls
-"calls.ringing" = "Zvoni…";
-"calls.connecting" = "Povezivanje…";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "Poziv je završen";
 "calls.currentCallWith" = "Pozovite sa ";
 "calls.maximize" = "Uvećaj";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Позивање";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "Ćaskanja";
 "accountPage.typingIndicator" = "Индикатор за типовање";
 "accountPage.typingIndicatorExplanation" = "Означи када се куцају поруке.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Ovaj Jami nalog postoji samo na ovom uređaju. Nalog će biti izgubljen ako se ovaj uređaj izgubi ili ako se aplikacija deinstalira. Preporučuje se da napravite rezervnu kopiju ovog naloga.";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "Primljene pozivnice: %@ pozivnica na čekanju";
 "accessibility.pendingRequestsRowSingular" = "Primljena pozivnica: %@ pozivnica na čekanju";
 "accessibility.pendingRequestsRowHint" = "Dvaput dodirnite da biste pregledali i odgovorili na pozivnice koje ste primili";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "Blokiraj pošiljaoca pozivnice";
 "accessibility.pendingRequestsListRejectInvitation" = "Одбиј позивницу";
 "accessibility.pendingRequestsListAcceptInvitation" = "Прихвати позивницу";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "Poruka je obrisana";
 "accessibility.messageBubbleEdited" = "Редактирана";
 "accessibility.messageBubbleRead" = "Pročitano";

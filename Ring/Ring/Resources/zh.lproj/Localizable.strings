@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "您要退出对话吗？";
 "swarm.Leave" = "离开";
 "swarm.newGroup" = "建立新群組";
+"swarm.newFeed" = "新建频道";
+"feedCreation.title" = "New feed";
+"feed.comment" = "评论";
+"feed.oneComment" = "1 条评论";
+"feed.comments" = "%d条评论";
+"feed.react" = "回应表情";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "此频道暂无帖子。";
+"feed.noPostsWriteFirst" = "此频道暂无帖子。请在下方发布您的第一条内容。";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "频道名称";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "群名";
 "swarm.explanationText" = "成员可在建群后任何时间被邀请入群";
 "swarm.customizeProfile" = "自定义群概况";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami搜索";
 "smartlist.jamsResults" = "机构搜索";
 "smartlist.conversations" = "對話";
+"smartlist.categoryAll" = "全部";
+"smartlist.categoryContacts" = "联系人";
+"smartlist.categoryGroups" = "群组";
+"smartlist.categoryFeeds" = "频道";
+"smartlist.categoryHasUnread" = "未读会话";
+"smartlist.noGroupConversations" = "暂无群组";
+"smartlist.noGroupConversationsSubtitle" = "创建群组，即可与多人同时聊天。";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "你还没有任何对话。";
 "smartlist.publicDirectoryHint" = "不在联系人列表中的jami用户。";
 "smartlist.jamsDirectoryHint" = "您组织中不在您的联系人列表中的人员。";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "无匹配的对话。";
 "smartlist.newContact" = "新联系人";
 "smartlist.newGroup" = "新群组";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "新建对话";
 "smartlist.accounts" = "你的账户";
 "smartlist.invitationReceived" = "邀请已发送";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "无结果";
 "smartlist.noConversation" = "沒有對話";
 "smartlist.searchBarPlaceholder" = "输入名字…";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "原文";
 "conversation.deletedMessage" = "%@刪除了一條消息";
 "conversation.contactBlocked" = "联系人被封锁";
+"conversation.threadOneReply" = "1条回复";
+"conversation.threadReplies" = "%d条回复";
+"conversation.threadReplyPlaceholder" = "在会话串中回复";
+"conversation.threadTitle" = "会话串";
+"conversation.threadOpenHint" = "打开话题‌";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -222,13 +259,15 @@
 "conversation.typingIndicatorOtherUsers" = "%1@、%2@ 与 %3@ 正在输入";
 "conversation.typingIndicatorOthersUsers" = "%1@、%2@ 与其他%3@人正在输入…";
 "conversation.lastMessageDeleted" = "（已删除邮件）";
-"conversation.draftAttachmentsTitle" = "Attachments";
+"conversation.draftAttachmentsTitle" = "附件";
 "conversation.draftAttachmentsMore" = "+%d";
 
 // Invitations
 "invitations.noInvitations" = "沒有邀請";
 "invitations.accepted" = "已接受";
 "invitations.declined" = "已拒絕<br>";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "已封鎖";
 "invitations.list" = "邀请已发送";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "停止分享";
 
 // Calls
-"calls.ringing" = "響鈴中……";
-"calls.connecting" = "正在连接…";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "通话已结束";
 "calls.currentCallWith" = "通话到";
 "calls.maximize" = "最大化";
@@ -366,7 +405,7 @@
 "calls.raiseHand" = "举手";
 "calls.moreOptions" = "更多选项";
 "calls.speaker" = "演讲者";
-"calls.headphones" = "Headphones";
+"calls.headphones" = "耳机";
 "calls.audioOutput" = "音频输出";
 "calls.hold" = "保持通話";
 "calls.showFullVideo" = "全屏显示视频";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@正在通话";
 "calls.peerRecording" = "記錄";
 "calls.gridLayout" = "网格视图";
-"calls.calling" = "呼叫中…";
+"calls.calling" = "撥打";
 "calls.callingParticipants" = "正在呼叫（%@）";
 "calls.stopCalling" = "停止呼叫%@";
 "calls.participantOptions" = "%@的选项";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "聊天";
 "accountPage.typingIndicator" = "类型指标";
 "accountPage.typingIndicatorExplanation" = "显示消息正在输入中。";
+"accountPage.threadedView" = "会话串视图";
+"accountPage.threadedViewExplanation" = "以线程形式显示回复。打开线程即可查看并回复。";
 
 // Backup Account
 "backupAccount.explanation" = "此 Jami 帳戶僅在本裝置上存在。如果裝置丟失或應用程式移除，賬戶將丟失。建議備份此帳戶。";
@@ -583,8 +624,8 @@
 "notifications.newFile" = "新文件";
 "notifications.locationSharingStarted" = "传入位置分享已开始";
 "notifications.locationSharingStopped" = "传入位置分享已停止";
-"notifications.contactRequestAccepted" = "Accepted your contact request";
-"notifications.reply" = "Replied: %@";
+"notifications.contactRequestAccepted" = "已接受你的联系人请求";
+"notifications.reply" = "已回复: %@";
 "dataTransfer.readableStatusDecline" = "拒接";
 "dataTransfer.readableStatusAccept" = "接受";
 "dataTransfer.sendMessage" = "發送";
@@ -622,20 +663,20 @@
 
 // Sounds
 "sounds.title" = "声音";
-"sounds.messageSound" = "Message sound";
+"sounds.messageSound" = "消息提示音";
 "sounds.ringtone" = "鈴聲";
 "sounds.systemDefault" = "默认";
 "sounds.none" = "无";
-"sounds.sameAsApp" = "Same as app";
-"sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
-"sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
-"sounds.chooseSound" = "Choose sound";
-"sounds.replaceSound" = "Replace sound";
-"sounds.addFailed" = "Can't add this sound";
-"sounds.fileTooBig" = "This file is too big.";
-"sounds.soundTooLong" = "Choose a sound shorter than 30 seconds.";
-"sounds.fileNotSound" = "This file can't be used as a sound.";
-"sounds.saveFailed" = "Couldn't save the sound. Check that your device has free storage.";
+"sounds.sameAsApp" = "与应用相同";
+"sounds.accountExplanation" = "为此账户选择不同的提示音，否则将使用应用提示音。";
+"sounds.customFooter" = "提示音时长须短于 30 秒，且仅保存在本设备上。";
+"sounds.chooseSound" = "选择提示音";
+"sounds.replaceSound" = "替换提示音";
+"sounds.addFailed" = "无法添加此提示音";
+"sounds.fileTooBig" = "此文件过大。";
+"sounds.soundTooLong" = "请选择短于 30 秒的提示音。";
+"sounds.fileNotSound" = "此文件无法用作提示音。";
+"sounds.saveFailed" = "无法保存提示音，请检查设备可用存储空间。";
 
 // Log View
 "logView.title" = "诊断";
@@ -706,7 +747,7 @@
 "accessibility.draftAttachmentLoading" = "%@,加载中";
 "accessibility.draftAttachmentFailed" = "%@, 无法加载";
 "accessibility.draftAttachmentsDiscarded" = "附件已移除";
-"accessibility.draftAttachmentsMore" = "%d more attachments";
+"accessibility.draftAttachmentsMore" = "另有%d个附件";
 "accessibility.conversationRowUnreadCount" = "%@ 個未讀訊息";
 "accessibility.conversationRowBlocked" = "已封鎖對話";
 "accessibility.conversationRowSyncing" = "同步進行中";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "收到邀請：%@ 個等候中邀請";
 "accessibility.pendingRequestsRowSingular" = "收到邀請：%@ 個等候中邀請";
 "accessibility.pendingRequestsRowHint" = "雙點以查看並回覆邀請";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "阻擋邀請發送人";
 "accessibility.pendingRequestsListRejectInvitation" = "拒绝邀请";
 "accessibility.pendingRequestsListAcceptInvitation" = "Accept invitation";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "已删除訊息";
 "accessibility.messageBubbleEdited" = "已编辑";
 "accessibility.messageBubbleRead" = "已閱讀";
@@ -929,7 +975,7 @@
 "mediaPreview.moreActions" = "更多";
 "mediaPreview.moreEmoji" = "更多表情";
 "mediaPreview.liveText" = "实况文本";
-"mediaPreview.noTextFound" = "No text found";
+"mediaPreview.noTextFound" = "未找到文本";
 "mediaPreview.replyTo" = "回复%@";
 "mediaPreview.voice" = "语音";
 "mediaPreview.video" = "影像";

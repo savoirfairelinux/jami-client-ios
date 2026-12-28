@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "Voleu abandonar aquesta conversa?";
 "swarm.Leave" = "Deixar";
 "swarm.newGroup" = "Crea un grup nou";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feed.comment" = "Comment";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comments";
+"feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "Nom del grup";
 "swarm.explanationText" = "Es pot convidar membres en qualsevol moment després de crear el grup.";
 "swarm.customizeProfile" = "Personalitza el perfil del grup";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Converses";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Contactes";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "No hi ha cap conversa que coincideixi amb la cerca.";
 "smartlist.newContact" = "Contacte nou";
 "smartlist.newGroup" = "Grup nou";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "Invitacions rebudes";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "Sense resultats";
 "smartlist.noConversation" = "No hi ha converses.";
 "smartlist.searchBarPlaceholder" = "Introduïu el nom...";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ ha suprimit un missatge";
 "conversation.contactBlocked" = "Contacte bloquejat";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -229,6 +266,8 @@
 "invitations.noInvitations" = "No hi ha invitacions";
 "invitations.accepted" = "Acceptada";
 "invitations.declined" = "Rebutjada";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "Bloquejat";
 "invitations.list" = "Invitacions rebudes";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "Para de compartir";
 
 // Calls
-"calls.ringing" = "- El son...";
-"calls.connecting" = "Connectant…";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "L' trucada acabada";
 "calls.currentCallWith" = "Llamem amb ";
 "calls.maximize" = "Maximitza";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "Xats";
 "accountPage.typingIndicator" = "Indicador de mecanització";
 "accountPage.typingIndicatorExplanation" = "Indica quan s'estan escrivint missatges.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Aquest compte de Jami només existeix en aquest dispositiu. El compte es perdrà si es perd aquest dispositiu o si es desinstal·la l'aplicació. Es recomana fer una còpia de seguretat d'aquest compte.";
@@ -621,11 +662,11 @@
 "generalSettings.enableDonationCampaign" = "Activa la campanya de donacions";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Sons";
 "sounds.messageSound" = "Message sound";
-"sounds.ringtone" = "Ringtone";
-"sounds.systemDefault" = "Default";
-"sounds.none" = "None";
+"sounds.ringtone" = "Tòn de la part";
+"sounds.systemDefault" = "Per defecte";
+"sounds.none" = "Ningú";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
 "sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "Invitacions rebudes: %@ invitacions pendents";
 "accessibility.pendingRequestsRowSingular" = "Invitació rebuda: %@ invitació pendent";
 "accessibility.pendingRequestsRowHint" = "Toqueu dues vegades per revisar i respondre les invitacions que heu rebut";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "Bloca el remitent de la invitació";
 "accessibility.pendingRequestsListRejectInvitation" = "Rebutja la invitació";
 "accessibility.pendingRequestsListAcceptInvitation" = "Accepta la invitació";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "Missatge eliminat";
 "accessibility.messageBubbleEdited" = "Edicions";
 "accessibility.messageBubbleRead" = "Llegit";

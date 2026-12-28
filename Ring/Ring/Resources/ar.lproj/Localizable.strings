@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "هل تريد مغادرة هذه المحادثة؟";
 "swarm.Leave" = "إرحل";
 "swarm.newGroup" = "إنشاء مجموعة جديدة";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feed.comment" = "Comment";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comments";
+"feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "اسم المجموعة";
 "swarm.explanationText" = "يمكن دعوة الأعضاء في أي وقت بعد إنشاء المجموعة.";
 "swarm.customizeProfile" = "تخصيص ملف المجموعة";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "محادثات";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "جهات الاتصال";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "لا توجد محادثات تطابق البحث.";
 "smartlist.newContact" = "جهة اتصال جديدة";
 "smartlist.newGroup" = "مجموعة جديدة";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "الدعوات المستلمة";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "لا يوجد نتائج";
 "smartlist.noConversation" = "لا يوجد محادثات";
 "smartlist.searchBarPlaceholder" = "أدخل الاسم…";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "حذف %@ رسالة";
 "conversation.contactBlocked" = "تم حظر جهة الاتصال";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -229,6 +266,8 @@
 "invitations.noInvitations" = "لم تــرد أي دعوة";
 "invitations.accepted" = "مقبول";
 "invitations.declined" = "مرفوضة";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "محظور";
 "invitations.list" = "الدعوات المستلمة";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "إيقاف مشاركة";
 
 // Calls
-"calls.ringing" = "... يرن";
-"calls.connecting" = "اتصال جاري...";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "المكالمة انتهت";
 "calls.currentCallWith" = "اتصل بـ";
 "calls.maximize" = "تكبير";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "تسجيل";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "المحادثات";
 "accountPage.typingIndicator" = "مؤشر التطبيق";
 "accountPage.typingIndicatorExplanation" = "يُظهر عند كتابة الرسائل.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "يوجد حساب جامي هذا على هذا الجهاز فقط. سيُفقد الحساب إذا فُقد هذا الجهاز أو أُزيل التطبيق. يُنصح بعمل نسخة احتياطية من هذا الحساب.";
@@ -621,11 +662,11 @@
 "generalSettings.enableDonationCampaign" = "تمكين حملة التبرعات";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "الأصوات";
 "sounds.messageSound" = "Message sound";
-"sounds.ringtone" = "Ringtone";
-"sounds.systemDefault" = "Default";
-"sounds.none" = "None";
+"sounds.ringtone" = "النغمات";
+"sounds.systemDefault" = "القيمة المبدئية";
+"sounds.none" = "لا يوجد";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
 "sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "الدعوات المستلمة: %@ دعوات معلّقة";
 "accessibility.pendingRequestsRowSingular" = "دعوة مستلمة: %@ دعوة معلّقة";
 "accessibility.pendingRequestsRowHint" = "انقر نقرًا مزدوجًا لمراجعة الدعوات التي استلمتها والرد عليها";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "حظر مُرسِل الدعوة";
 "accessibility.pendingRequestsListRejectInvitation" = "رفض الدعوة";
 "accessibility.pendingRequestsListAcceptInvitation" = "قبول الدعوة";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "تم حذف الرسالة";
 "accessibility.messageBubbleEdited" = "تحرير";
 "accessibility.messageBubbleRead" = "مقروءة";

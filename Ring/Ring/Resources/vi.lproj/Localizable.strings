@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "Bạn có muốn rời khỏi cuộc trò chuyện này không?";
 "swarm.Leave" = "Đi đi";
 "swarm.newGroup" = "Tạo nhóm mới";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feed.comment" = "Comment";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comments";
+"feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "Tên nhóm";
 "swarm.explanationText" = "Thành viên có thể được mời bất cứ lúc nào sau khi nhóm được tạo.";
 "swarm.customizeProfile" = "Tùy chỉnh hồ sơ nhóm";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Các cuộc trò chuyện";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Danh bạ";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "Không có cuộc trò chuyện nào khớp với tìm kiếm.";
 "smartlist.newContact" = "Liên hệ mới";
 "smartlist.newGroup" = "Nhóm mới";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "Lời mời nhận được";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "Không có kết quả";
 "smartlist.noConversation" = "Không có cuộc trò chuyện";
 "smartlist.searchBarPlaceholder" = "Nhập tên…";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ đã xóa một tin nhắn";
 "conversation.contactBlocked" = "Đã chặn liên hệ";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -229,6 +266,8 @@
 "invitations.noInvitations" = "Không có lời mời";
 "invitations.accepted" = "Được chấp nhận";
 "invitations.declined" = "Đã từ chối";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "Đã chặn";
 "invitations.list" = "Lời mời nhận được";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "Ngừng chia sẻ";
 
 // Calls
-"calls.ringing" = "- Anh nghe thấy...";
-"calls.connecting" = "Kết nối...";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "Tiếp tục cuộc gọi";
 "calls.currentCallWith" = "Gọi với ";
 "calls.maximize" = "Tăng tối đa";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Đổi điện thoại";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "Trò chuyện";
 "accountPage.typingIndicator" = "Chỉ số đánh máy";
 "accountPage.typingIndicatorExplanation" = "Cho biết khi nào tin nhắn đang được nhập.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Tài khoản Jami này chỉ tồn tại trên thiết bị này. Tài khoản sẽ bị mất nếu thiết bị này bị mất hoặc nếu ứng dụng bị gỡ cài đặt. Bạn nên sao lưu tài khoản này.";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "Lời mời đã nhận: %@ lời mời đang chờ";
 "accessibility.pendingRequestsRowSingular" = "Lời mời đã nhận: %@ lời mời đang chờ";
 "accessibility.pendingRequestsRowHint" = "Chạm hai lần để xem lại và trả lời các lời mời bạn đã nhận";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "Chặn người gửi lời mời";
 "accessibility.pendingRequestsListRejectInvitation" = "Từ chối lời mời";
 "accessibility.pendingRequestsListAcceptInvitation" = "Chấp nhận lời mời";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "Tin nhắn đã xóa";
 "accessibility.messageBubbleEdited" = "Được biên tập";
 "accessibility.messageBubbleRead" = "Đã đọc";

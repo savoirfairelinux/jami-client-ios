@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "Wilt u dit gesprek verlaten?";
 "swarm.Leave" = "Ga weg.";
 "swarm.newGroup" = "Nieuwe groep aanmaken";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feed.comment" = "Comment";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comments";
+"feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "Groepsnaam";
 "swarm.explanationText" = "Leden kunnen op elk moment na het aanmaken van de groep worden uitgenodigd.";
 "swarm.customizeProfile" = "Groepsprofiel aanpassen";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Gesprekken";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Contacten";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "Geen gesprekken komen overeen met de zoekopdracht.";
 "smartlist.newContact" = "Nieuw contact";
 "smartlist.newGroup" = "Nieuwe groep";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "Uitnodigingen ontvangen";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "Geen resultaten";
 "smartlist.noConversation" = "Geen gesprekken";
 "smartlist.searchBarPlaceholder" = "Voer naam in…";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ heeft een bericht verwijderd";
 "conversation.contactBlocked" = "Contact geblokkeerd";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -229,6 +266,8 @@
 "invitations.noInvitations" = "Geen uitnodigingen";
 "invitations.accepted" = "Geaccepteerd";
 "invitations.declined" = "Geweigerd";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "Geblokkeerd";
 "invitations.list" = "Uitnodigingen ontvangen";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "Stop met delen";
 
 // Calls
-"calls.ringing" = "Gaat over…";
-"calls.connecting" = "Bezig met verbinden…";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "Oproep beëindigd";
 "calls.currentCallWith" = "Bellen met";
 "calls.maximize" = "Maximaliseren";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Opname";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Bellen";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "Chats";
 "accountPage.typingIndicator" = "Typingsindicator";
 "accountPage.typingIndicatorExplanation" = "Aangeven wanneer berichten worden getypt.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Dit Jami-account bestaat alleen op dit apparaat. Het account gaat verloren als dit apparaat verloren gaat of als de applicatie wordt verwijderd. Het wordt aanbevolen een back-up van dit account te maken.";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "Ontvangen uitnodigingen: %@ openstaande uitnodigingen";
 "accessibility.pendingRequestsRowSingular" = "Ontvangen uitnodiging: %@ openstaande uitnodiging";
 "accessibility.pendingRequestsRowHint" = "Dubbeltik om ontvangen uitnodigingen te bekijken en te beantwoorden";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "Afzender van uitnodiging blokkeren";
 "accessibility.pendingRequestsListRejectInvitation" = "Uitnodiging weigeren";
 "accessibility.pendingRequestsListAcceptInvitation" = "Uitnodiging accepteren";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "Bericht verwijderd";
 "accessibility.messageBubbleEdited" = "Gecorrigeerd";
 "accessibility.messageBubbleRead" = "Gelezen";

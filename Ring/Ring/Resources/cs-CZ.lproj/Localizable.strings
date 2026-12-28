@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "Chcete opustit tuto konverzaci?";
 "swarm.Leave" = "Opustit";
 "swarm.newGroup" = "Vytvořit novou skupinu";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feed.comment" = "Comment";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comments";
+"feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "Název skupiny";
 "swarm.explanationText" = "Členy lze pozvat kdykoli po vytvoření skupiny.";
 "swarm.customizeProfile" = "Přizpůsobit profil skupiny";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Konverzace";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Kontakty";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "Hledání neodpovídají žádné konverzace.";
 "smartlist.newContact" = "Nový kontakt";
 "smartlist.newGroup" = "Nová skupina";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "Pozvání přijato";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "Žádné výsledky";
 "smartlist.noConversation" = "Žádné konverzace";
 "smartlist.searchBarPlaceholder" = "Zadejte jméno…";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ smazaná zpráva";
 "conversation.contactBlocked" = "Kontakt zablokován";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -229,6 +266,8 @@
 "invitations.noInvitations" = "Žádná pozvání";
 "invitations.accepted" = "Přijato";
 "invitations.declined" = "Odmítnuto";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "Blokováno";
 "invitations.list" = "Pozvání přijato";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "Přestat sdílet";
 
 // Calls
-"calls.ringing" = "Vyzvání…";
-"calls.connecting" = "Spojuje se…";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "Hovor ukončen";
 "calls.currentCallWith" = "Volat s ";
 "calls.maximize" = "Maximalizovat";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Nahrávka";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Calling";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "Chaty";
 "accountPage.typingIndicator" = "Indikátor psaní";
 "accountPage.typingIndicatorExplanation" = "Označovat, když se píší zprávy.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Tento účet Jami existuje pouze na tomto zařízení. Účet bude ztracen, pokud toto zařízení ztratíte nebo pokud bude aplikace odinstalována. Doporučuje se vytvořit zálohu tohoto účtu.";
@@ -621,11 +662,11 @@
 "generalSettings.enableDonationCampaign" = "Povolit dárcovskou kampaň";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Zvuky";
 "sounds.messageSound" = "Message sound";
-"sounds.ringtone" = "Ringtone";
-"sounds.systemDefault" = "Default";
-"sounds.none" = "None";
+"sounds.ringtone" = "Vyzvánění";
+"sounds.systemDefault" = "Výchozí";
+"sounds.none" = "Nic";
 "sounds.sameAsApp" = "Same as app";
 "sounds.accountExplanation" = "Choose different sounds for this account. Otherwise, the app sounds are used.";
 "sounds.customFooter" = "The sound must be shorter than 30 seconds. It is only saved on this device.";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "Přijaté pozvánky: %@ čekajících pozvánek";
 "accessibility.pendingRequestsRowSingular" = "Přijatá pozvánka: %@ čekající pozvánka";
 "accessibility.pendingRequestsRowHint" = "Dvojitým klepnutím zobrazíte a odpovíte na přijaté pozvánky";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "Blokovat odesílatele pozvánky";
 "accessibility.pendingRequestsListRejectInvitation" = "Odmítnout pozvání";
 "accessibility.pendingRequestsListAcceptInvitation" = "Přijmout pozvání";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "Zpráva smazána";
 "accessibility.messageBubbleEdited" = "Upraveno";
 "accessibility.messageBubbleRead" = "Přečteno";

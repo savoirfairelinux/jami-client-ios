@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "Vuoi abbandonare questa conversazione?";
 "swarm.Leave" = "Lascia";
 "swarm.newGroup" = "Crea un nuovo gruppo";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feed.comment" = "Comment";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comments";
+"feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "Nome del gruppo";
 "swarm.explanationText" = "Puoi invitare membri in qualsiasi momento dopo la creazione del gruppo.";
 "swarm.customizeProfile" = "Personalizza il profilo del gruppo";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "Conversazioni";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "Contatti";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "Nessuna conversazione corrisponde.";
 "smartlist.newContact" = "Nuovo contatto";
 "smartlist.newGroup" = "Nuovo gruppo";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "Inviti ricevuti";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "Nessun risultato";
 "smartlist.noConversation" = "Nessuna conversazione";
 "smartlist.searchBarPlaceholder" = "Inserire il nome…";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@ ha cancellato il messaggio";
 "conversation.contactBlocked" = "Contatto bloccato";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -229,6 +266,8 @@
 "invitations.noInvitations" = "Nessun invito";
 "invitations.accepted" = "Accettato";
 "invitations.declined" = "Rifiutato";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "Bloccato";
 "invitations.list" = "Inviti ricevuti";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "Ferma condivisione";
 
 // Calls
-"calls.ringing" = "Squilla...";
-"calls.connecting" = "Connessione in corso...";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "Chiamata terminata";
 "calls.currentCallWith" = "Chiamata con ";
 "calls.maximize" = "Massimizza";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Sto registrando";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "Stai chiamando";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "Chat";
 "accountPage.typingIndicator" = "Indicatori di scrittura";
 "accountPage.typingIndicatorExplanation" = "Indica quando si sta scrivendo un messaggio.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "Questo account Jami esiste solo in questo dispositivo. L'account andrà perso se il dispositivo viene smarrito o se l'applicazione viene disinstallata. Si consiglia di fare una copia dell'account.";
@@ -621,7 +662,7 @@
 "generalSettings.enableDonationCampaign" = "Attiva la campagna di donazione";
 
 // Sounds
-"sounds.title" = "Sounds";
+"sounds.title" = "Suono";
 "sounds.messageSound" = "Message sound";
 "sounds.ringtone" = "Suoneria";
 "sounds.systemDefault" = "Predefinito";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "Inviti ricevuti: %@ inviti in attesa";
 "accessibility.pendingRequestsRowSingular" = "Invito ricevuto: %@ invito in attesa";
 "accessibility.pendingRequestsRowHint" = "Doppio tocco per rivedere e rispondere agli inviti che hai ricevuto";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "Blocca il mittente dell'invito";
 "accessibility.pendingRequestsListRejectInvitation" = "Rifiuta l'invito";
 "accessibility.pendingRequestsListAcceptInvitation" = "Accetta l'invito";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "Messaggio cancellato";
 "accessibility.messageBubbleEdited" = "Modificato";
 "accessibility.messageBubbleRead" = "Letto";

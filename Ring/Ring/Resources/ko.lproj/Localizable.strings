@@ -135,6 +135,27 @@
 "swarm.confirmLeaveConversation" = "대화를 나가시겠습니까?";
 "swarm.Leave" = "떠나";
 "swarm.newGroup" = "새 그룹 만들기";
+"swarm.newFeed" = "Create new feed";
+"feedCreation.title" = "New feed";
+"feed.comment" = "Comment";
+"feed.oneComment" = "1 comment";
+"feed.comments" = "%d comments";
+"feed.react" = "React";
+"feed.postTitle" = "Post";
+"feed.writePost" = "Write a post";
+"feed.writeComment" = "Write a comment";
+"feed.noPosts" = "There are no posts in this feed yet.";
+"feed.noPostsWriteFirst" = "There are no posts in this feed yet. Write your first post below.";
+"feed.replyingTo" = "Replying to %@";
+"feedCreation.namePlaceholder" = "Feed name";
+"feedCreation.explanation" = "Only you can post in a feed. Followers can reply and react.";
+"feedCreation.audienceHeader" = "Who gets an invitation";
+"feedCreation.audienceSharedOnly" = "Only people I share with";
+"feedCreation.audienceSharedOnlyDetail" = "Start quietly and share the feed yourself.";
+"feedCreation.audienceAllContacts" = "All my contacts";
+"feedCreation.audienceAllContactsDetail" = "Includes contacts you add later.";
+"feedCreation.audienceFooter" = "Nobody joins until they choose to subscribe.";
+"feedCreation.error" = "The feed could not be created. Please try again.";
 "swarm.namePlaceholder" = "모임 이름";
 "swarm.explanationText" = "그룹이 생성된 후 언제든지 구성원을 초대할 수 있습니다.";
 "swarm.customizeProfile" = "그룹 프로필 사용자 지정";
@@ -150,6 +171,15 @@
 "smartlist.results" = "Jami search";
 "smartlist.jamsResults" = "Organization search";
 "smartlist.conversations" = "대화";
+"smartlist.categoryAll" = "All";
+"smartlist.categoryContacts" = "연락처";
+"smartlist.categoryGroups" = "Groups";
+"smartlist.categoryFeeds" = "Feeds";
+"smartlist.categoryHasUnread" = "Unread conversations";
+"smartlist.noGroupConversations" = "No groups yet";
+"smartlist.noGroupConversationsSubtitle" = "Create a group to chat with several people at once.";
+"smartlist.noFeedConversations" = "No feeds yet";
+"smartlist.noFeedConversationsSubtitle" = "Create a feed to share announcements, or subscribe to one.";
 "smartlist.conversationsSearchHint" = "You don't have any conversations yet.";
 "smartlist.publicDirectoryHint" = "People on Jami outside your contacts.";
 "smartlist.jamsDirectoryHint" = "People in your organization outside your contacts.";
@@ -157,9 +187,11 @@
 "smartlist.noConversationsFound" = "검색과 일치하는 대화가 없습니다.";
 "smartlist.newContact" = "새 연락처";
 "smartlist.newGroup" = "새 모임";
+"smartlist.newFeed" = "New feed";
 "smartlist.newConversation" = "New conversation";
 "smartlist.accounts" = "Your accounts";
 "smartlist.invitationReceived" = "초대 받음";
+"smartlist.availableFeeds" = "Available feeds";
 "smartlist.noResults" = "결과도 없습니다";
 "smartlist.noConversation" = "대화가 없다";
 "smartlist.searchBarPlaceholder" = "이름 입력...";
@@ -214,6 +246,11 @@
 "conversation.editHistoryOriginal" = "Original";
 "conversation.deletedMessage" = "%@님이 메시지를 삭제했습니다";
 "conversation.contactBlocked" = "연락처 차단됨";
+"conversation.threadOneReply" = "1 reply";
+"conversation.threadReplies" = "%d replies";
+"conversation.threadReplyPlaceholder" = "Reply in thread";
+"conversation.threadTitle" = "Thread";
+"conversation.threadOpenHint" = "Opens the thread";
 // An ellipsis is not directly shown in the following typing indicator strings.
 // An ellipsis animation is shown when messages are being typed in the view.
 // An ellipsis "…" is visually displayed as ".", "..", or "..." using a timer.
@@ -229,6 +266,8 @@
 "invitations.noInvitations" = "초대도 없습니다";
 "invitations.accepted" = "받아들여";
 "invitations.declined" = "거절됨";
+"invitations.subscribed" = "Subscribed";
+"invitations.dismissed" = "Dismissed";
 "invitations.blocked" = "차단됨";
 "invitations.list" = "초대 받음";
 
@@ -351,8 +390,8 @@
 "actions.stopLocationSharing" = "공유를 그만 두세요";
 
 // Calls
-"calls.ringing" = "울리는 소리...";
-"calls.connecting" = "연결...";
+"calls.ringing" = "Calling";
+"calls.connecting" = "Connecting";
 "calls.callFinished" = "전화 종료";
 "calls.currentCallWith" = "전화";
 "calls.maximize" = "최대한 활용";
@@ -375,7 +414,7 @@
 "calls.participantsInCall" = "%@ in call";
 "calls.peerRecording" = "Recording";
 "calls.gridLayout" = "Grid view";
-"calls.calling" = "Calling…";
+"calls.calling" = "통화 중";
 "calls.callingParticipants" = "Calling (%@)";
 "calls.stopCalling" = "Stop calling %@";
 "calls.participantOptions" = "Options for %@";
@@ -504,6 +543,8 @@
 "accountPage.chats" = "대화";
 "accountPage.typingIndicator" = "타이핑 지표";
 "accountPage.typingIndicatorExplanation" = "메시지가 입력 중일 때 표시합니다.";
+"accountPage.threadedView" = "Threaded view";
+"accountPage.threadedViewExplanation" = "Show replies in threads. Open a thread to read it and reply to it.";
 
 // Backup Account
 "backupAccount.explanation" = "이 Jami 계정은 이 기기에만 존재합니다. 이 기기를 분실하거나 애플리케이션을 제거하면 계정이 손실됩니다. 이 계정을 백업하는 것이 좋습니다.";
@@ -716,9 +757,14 @@
 "accessibility.pendingRequestsRowPlural" = "받은 초대: 대기 중인 초대 %@개";
 "accessibility.pendingRequestsRowSingular" = "받은 초대: 대기 중인 초대 %@개";
 "accessibility.pendingRequestsRowHint" = "두 번 탭하여 받은 초대를 검토하고 응답하세요";
+"accessibility.pendingFeedsRowPlural" = "Available feeds: %@ feed invitations";
+"accessibility.pendingFeedsRowSingular" = "Available feed: %@ feed invitation";
+"accessibility.pendingFeedsRowHint" = "Double-tap to review feeds you were invited to";
 "accessibility.pendingRequestsListBlockUser" = "초대 발신자 차단";
 "accessibility.pendingRequestsListRejectInvitation" = "초대 거절";
 "accessibility.pendingRequestsListAcceptInvitation" = "초대 수락";
+"accessibility.pendingRequestsListSubscribeFeed" = "Subscribe to feed";
+"accessibility.pendingRequestsListDismissFeed" = "Dismiss feed invitation";
 "accessibility.messageBubbleDeleted" = "메시지 삭제됨";
 "accessibility.messageBubbleEdited" = "편집";
 "accessibility.messageBubbleRead" = "읽음";
