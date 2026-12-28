@@ -16,6 +16,24 @@
       "message": "[error] Line 160: 🔴 The new 480p/720p/1080p options are not selectable anywhere in the iOS client: `captureSizes` and `setCaptureSize` have no callers outside this wrapper, while registration only restores the saved value or seeds the default. As a result, users remain at the existing saved/default size and cannot choose another option. Wire these options to a user-facing setting (or the existing device-settings flow) so this feature can actually be used.",
       "revId": "e2defc823d281957f51cb6e7113f24ef6a3c0eaa",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "960b4797_da8822a1",
+        "filename": "Ring/Ring/Services/Video/VideoService.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 225
+      },
+      "writtenOn": "2026-12-28T17:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1217f35b_0b5de834",
+      "revId": "e2defc823d281957f51cb6e7113f24ef6a3c0eaa",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
   ]
 }
