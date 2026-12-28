@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1126512_b23a1b2d",
+        "filename": "Ring/Ring/Features/Settings/Me/GeneralSettings.swift",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T17:33:27Z",
+      "side": 1,
+      "message": "[warning] Line 51: 🟡 This snapshots the offered sizes only once, but `setupDevices()` registers them asynchronously after camera permission and configuration. If this model is created before registration finishes, the resolution section stays hidden even after sizes become available. Publish the camera registration state and update this model when it changes.",
+      "revId": "92bd8f4b1a737a263c0d8f203da948d238cf7948",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
