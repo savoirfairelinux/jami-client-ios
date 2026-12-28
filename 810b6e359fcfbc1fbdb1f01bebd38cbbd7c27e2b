@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a66dc7_9844adad",
+        "filename": "Ring/Ring/Features/Settings/Me/GeneralSettings.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T15:04:23Z",
+      "side": 1,
+      "message": "[error] Line 80: 🔴 A negative limit persisted by an older version is converted to 0 here. Simply opening and leaving this screen then saves 0, which means unlimited automatic downloads, whereas a negative limit blocks them. Use the 20 MB default (or another bounded value) for a negative fallback, and cover migration of an existing negative setting.",
+      "revId": "810b6e359fcfbc1fbdb1f01bebd38cbbd7c27e2b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
