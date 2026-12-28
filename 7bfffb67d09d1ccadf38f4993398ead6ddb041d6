@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca7fb70_3b9d4057",
+        "filename": "Ring/Ring/Services/ConversationsManager.swift",
+        "patchSetId": 4
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T20:03:21Z",
+      "side": 1,
+      "message": "[error] Line 748: 🔴 A negative `totalSize` from message metadata now passes this comparison for every positive limit, so an invalid transfer is automatically requested. PS3 explicitly rejected negative sizes; restore that check before comparing and cover it with a regression test.",
+      "revId": "7bfffb67d09d1ccadf38f4993398ead6ddb041d6",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
