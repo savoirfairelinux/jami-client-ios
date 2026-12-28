@@ -16,6 +16,24 @@
       "message": "[warning] Line 80: 🔴 Invalid or negative input is converted to 0, but `shouldAutoAcceptTransfer` treats 0 as unlimited. Since this runs on focus loss/disappearance, a partially entered or malformed value can silently enable automatic downloads of files of any size. Preserve the previous valid limit (or use the default) for invalid input, and reserve 0 for an explicitly entered zero.",
       "revId": "4ef414c4fe702020981f8c006b0ff55f1f39f079",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd3c728_9032fd96",
+        "filename": "Ring/Ring/Features/Settings/Me/GeneralSettings.swift",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 225
+      },
+      "writtenOn": "2026-12-28T20:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82ddf057_5529f1f5",
+      "revId": "4ef414c4fe702020981f8c006b0ff55f1f39f079",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
   ]
 }
