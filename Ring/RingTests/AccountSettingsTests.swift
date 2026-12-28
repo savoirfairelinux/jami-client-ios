@@ -60,4 +60,45 @@ class AccountSettingsTests: XCTestCase {
         XCTAssertFalse(AccountSettings.isValidStunServer(":3478"))
         XCTAssertFalse(AccountSettings.isValidStunServer("\(testHost):0:0"))
     }
+
+    func testValidDownloadLimit() {
+        XCTAssertEqual(GeneralSettings.validDownloadLimit(0, fallback: 50), 0)
+        XCTAssertEqual(GeneralSettings.validDownloadLimit(150, fallback: 50), 150)
+        XCTAssertEqual(GeneralSettings.validDownloadLimit(nil, fallback: 50), 50)
+        XCTAssertEqual(GeneralSettings.validDownloadLimit(-5), defaultAcceptTransferLimitMB)
+        XCTAssertEqual(GeneralSettings.validDownloadLimit(Int.max), GeneralSettings.maxAcceptTransferLimitMB)
+        XCTAssertFalse(GeneralSettings.maxAcceptTransferLimitMB.multipliedReportingOverflow(by: 1024 * 1024).overflow)
+    }
+
+    func testAutomaticDownloadRejectsInvalidAndTooLargeFiles() {
+        let defaults = UserDefaults.standard
+        let savedEnabled = defaults.object(forKey: automaticDownloadFilesKey)
+        let savedLimit = defaults.object(forKey: acceptTransferLimitKey)
+        defer {
+            defaults.set(savedEnabled, forKey: automaticDownloadFilesKey)
+            defaults.set(savedLimit, forKey: acceptTransferLimitKey)
+        }
+        defaults.set(true, forKey: automaticDownloadFilesKey)
+
+        let limit = 20 * 1024 * 1024
+        defaults.set(20, forKey: acceptTransferLimitKey)
+        XCTAssertFalse(ConversationsManager.isDownloadingEnabled(for: -1))
+        XCTAssertTrue(ConversationsManager.isDownloadingEnabled(for: limit))
+        XCTAssertFalse(ConversationsManager.isDownloadingEnabled(for: limit + 1))
+
+        defaults.set(0, forKey: acceptTransferLimitKey)
+        XCTAssertFalse(ConversationsManager.isDownloadingEnabled(for: -1))
+        XCTAssertTrue(ConversationsManager.isDownloadingEnabled(for: limit + 1))
+    }
+
+    func testTransferStatusForEmptyFile() {
+        XCTAssertEqual(ConversationsManager.transferStatus(fileExists: false, progress: 0, totalSize: 0), .awaiting)
+        XCTAssertEqual(ConversationsManager.transferStatus(fileExists: true, progress: 0, totalSize: 0), .success)
+    }
+
+    func testTransferStatusFollowsProgress() {
+        XCTAssertEqual(ConversationsManager.transferStatus(fileExists: false, progress: 0, totalSize: 100), .awaiting)
+        XCTAssertEqual(ConversationsManager.transferStatus(fileExists: false, progress: 50, totalSize: 100), .ongoing)
+        XCTAssertEqual(ConversationsManager.transferStatus(fileExists: true, progress: 100, totalSize: 100), .success)
+    }
 }

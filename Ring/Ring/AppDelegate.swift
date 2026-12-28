@@ -135,6 +135,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         if UserDefaults.standard.value(forKey: automaticDownloadFilesKey) == nil {
             UserDefaults.standard.set(true, forKey: automaticDownloadFilesKey)
         }
+        let downloadLimit = UserDefaults.standard.object(forKey: acceptTransferLimitKey) as? Int
+        UserDefaults.standard.set(GeneralSettings.validDownloadLimit(downloadLimit), forKey: acceptTransferLimitKey)
         UserDefaults.standard.setValue(true, forKey: "usingGroupConatiner")
         UNUserNotificationCenter.current().delegate = self
         // initialize log format
@@ -270,11 +272,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
                 }
                 // set selected account if exists
                 if !self.accountService.hasAccounts() {
-                    // Set default download transfer limit to 20MB.
                     let userDefaults = UserDefaults.standard
-                    if userDefaults.object(forKey: acceptTransferLimitKey) == nil {
-                        userDefaults.set(20, forKey: acceptTransferLimitKey)
-                    }
                     if userDefaults.object(forKey: hardareAccelerationKey) == nil {
                         self.videoService.setHardwareAccelerated(withState: true)
                         UserDefaults.standard.set(true, forKey: hardareAccelerationKey)

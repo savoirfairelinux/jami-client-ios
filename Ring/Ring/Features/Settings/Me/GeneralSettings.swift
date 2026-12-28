@@ -23,6 +23,7 @@ import SwiftUI
 let hardareAccelerationKey = "HARDWARE_ACCELERATION_KEY"
 let automaticDownloadFilesKey = "AUTOMATIC_DOWNLOAD_FILES_KEY"
 let acceptTransferLimitKey = "ACCEPT_TRANSFER_LIMIT_KEY"
+let defaultAcceptTransferLimitMB = 20
 let limitLocationSharingDurationKey = "LIMIT_LOCATION_SHARING_DURATION_KEY"
 let locationSharingDurationKey = "LOCATION_SHARING_DURATION_KEY"
 let fileRecordingLimitationInBackgroundKey = "FILE_RECORDING_LIMITATION_IN_BACKGROUND"
@@ -105,8 +106,19 @@ class GeneralSettings: ObservableObject {
         self.limitLocationSharing = enable
     }
 
+    /// Largest limit that can be converted to bytes without overflow.
+    static let maxAcceptTransferLimitMB = Int.max / (1024 * 1024)
+
+    static func validDownloadLimit(_ limit: Int?, fallback: Int = defaultAcceptTransferLimitMB) -> Int {
+        guard let limit = limit, limit >= 0 else { return fallback }
+        return min(limit, maxAcceptTransferLimitMB)
+    }
+
     func saveDownloadLimit() {
-        UserDefaults.standard.set(Int(downloadLimit) ?? 0, forKey: acceptTransferLimitKey)
+        let savedLimit = UserDefaults.standard.integer(forKey: acceptTransferLimitKey)
+        let limit = Self.validDownloadLimit(Int(downloadLimit), fallback: savedLimit)
+        downloadLimit = String(limit)
+        UserDefaults.standard.set(limit, forKey: acceptTransferLimitKey)
     }
 
     private func convertMinutesToText(minutes: Int) -> String {

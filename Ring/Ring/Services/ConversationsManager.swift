@@ -42,7 +42,7 @@ class ConversationsManager {
     private let disposeBag = DisposeBag()
     private let textPlainMIMEType = "text/plain"
     private let geoLocationMIMEType = "application/geo"
-    private var maxSizeForAutoaccept: Int {
+    private static var maxSizeForAutoaccept: Int {
         return UserDefaults.standard.integer(forKey: acceptTransferLimitKey) * 1024 * 1024
     }
     private let appState = PublishRelay<ServiceEventType>()
@@ -694,15 +694,24 @@ extension ConversationsManager {
         }
     }
 
+    static func transferStatus(fileExists: Bool, progress: Int, totalSize: Int) -> DataTransferStatus {
+        // An empty file has no progress, so only its presence tells that it is completed.
+        if fileExists && progress >= totalSize {
+            return .success
+        }
+        return progress == 0 ? .awaiting : .ongoing
+    }
+
     func updateTransferInfoIfNeed(newMessage: inout MessageModel, conversationId: String, accountId: String) {
         guard let account = self.accountsService.getAccount(fromAccountId: accountId) else { return }
         if newMessage.type == .fileTransfer {
-            let progress = self.dataTransferService.getTransferProgress(withId: newMessage.daemonId, accountId: accountId, conversationId: conversationId)
-            let transferStatus: DataTransferStatus = progress == 0 ? .awaiting
-                : progress == newMessage.totalSize ? .success : .ongoing
+            let info = self.dataTransferService.dataTransferInfo(withId: newMessage.daemonId, accountId: accountId, conversationId: conversationId)
+            let transferStatus = Self.transferStatus(fileExists: info?.path.map { FileManager.default.fileExists(atPath: $0) } ?? false,
+                                                     progress: Int(info?.bytesProgress ?? 0),
+                                                     totalSize: newMessage.totalSize)
             newMessage = newMessage.updating { $0.transferStatus = transferStatus }
             if newMessage.transferStatus == .awaiting &&
-                (isDownloadingEnabled(for: newMessage.totalSize) || newMessage.authorId == account.jamiId) {
+                (Self.isDownloadingEnabled(for: newMessage.totalSize) || newMessage.authorId == account.jamiId) {
                 var filename = ""
                 self.dataTransferService.downloadFile(withId: newMessage.daemonId,
                                                       interactionID: newMessage.id,
@@ -730,13 +739,15 @@ extension ConversationsManager {
         self.conversationService.messageUpdated(conversationId: conversationId, accountId: accountId, message: message, localJamiId: jamiId)
     }
 
-    func isDownloadingEnabled(for size: Int) -> Bool {
+    static func isDownloadingEnabled(for size: Int) -> Bool {
+        // The size comes from the peer and can be invalid.
+        guard size >= 0 else { return false }
         if !UserDefaults.standard.bool(forKey: automaticDownloadFilesKey) {
             return false
         }
 
         if maxSizeForAutoaccept == 0 { return true}
-        return Int(size) <= maxSizeForAutoaccept
+        return size <= maxSizeForAutoaccept
     }
 
     func newInteraction(conversationId: String, accountId: String, message: SwarmMessageWrap) {
@@ -750,7 +761,7 @@ extension ConversationsManager {
         if self.conversationService.insertMessages(messages: [newMessage], accountId: accountId, localJamiId: account.jamiId, conversationId: conversationId, fromLoaded: false) {
             let incoming = message.body[MessageAttributes.author.rawValue] != account.jamiId
             if incoming {
-                if newMessage.transferStatus != .awaiting || !isDownloadingEnabled(for: newMessage.totalSize) {
+                if newMessage.transferStatus != .awaiting || !Self.isDownloadingEnabled(for: newMessage.totalSize) {
                     return
                 }
             } else {
