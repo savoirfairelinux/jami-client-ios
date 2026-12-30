@@ -308,6 +308,5 @@ extension CallKitService: CXProviderDelegate {
 
     func provider(_ provider: CXProvider, didDeactivate audioSession: AVAudioSession) {
         onAction?(.audioSessionDeactivated(audioSession))
-        try? audioSession.setActive(false, options: .notifyOthersOnDeactivation)
     }
 }
